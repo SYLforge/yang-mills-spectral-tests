@@ -30,6 +30,7 @@ TITLES = {
     "log-time": ("Spectral counting", "A logarithmic-time test for a gap in a relativistic limit"),
     "six-tori": ("Transfer matrices", "Six tori and a bound on the number of vacuum phases"),
     "center-area": ("Center symmetry", "From low thermal rank to an area law in pure Wilson theory"),
+    "su3-angle": ("Strong coupling", "A two-link bound and an area law for SU(3) Wilson theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -577,6 +578,58 @@ def area_scale(path):
     c.save()
 
 
+def su3_domain(path):
+    c=Canvas(str(path),pagesize=(500,133),invariant=1)
+    c.setAuthor("")
+    c.setTitle("A diagonal section of the necessary inequalities and local interpolation")
+    label(c,6,122,"A    TWO EQUAL LEADING VALUES",9,MUTED,"Helvetica-Bold")
+    label(c,282,122,"B    A BOX IN TWO COORDINATES",9,MUTED,"Helvetica-Bold")
+    def xy(a,u):
+        return 19+31*a,62+7.1*u
+    def region(verts,color):
+        p=c.beginPath()
+        p.moveTo(*xy(*verts[0]))
+        for pair in verts[1:]:
+            p.lineTo(*xy(*pair))
+        p.close()
+        c.setFillColor(HexColor(color))
+        c.drawPath(p,fill=1,stroke=0)
+    region([(0,0),(6.75,-6.75),(6.75,6.75)],"#F4DDC8")
+    region([(0,0),(11/3,-11/3),(6.75,2.5),(6.75,6.75)],"#C8E6E1")
+    c.setStrokeColor(HexColor(RULE))
+    c.setLineWidth(.65)
+    c.line(19,12,19,112)
+    c.line(19,62,239,62)
+    c.line(261,7,261,127)
+    label(c,9,103,"u",10,INK,"Times-Italic")
+    label(c,12,51,"0",8,MUTED)
+    label(c,242,59,"a",11,INK,"Times-Italic")
+    label(c,129,79,"retained",9,SEA,"Helvetica-Bold")
+    label(c,181,30,"excluded",9,WARM,"Helvetica-Bold")
+    label(c,130,5,"11/3",9,MUTED,"Helvetica","center")
+    label(c,228,5,"27/4",9,MUTED,"Helvetica","center")
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(1.3)
+    c.line(*xy(11/3,-11/3),*xy(6.75,2.5))
+    c.setStrokeColor(HexColor(SEA))
+    c.setLineWidth(.9)
+    c.rect(292,18,88,88)
+    c.setStrokeColor(HexColor(RULE))
+    c.setDash(2,2)
+    c.line(292,18,380,106)
+    c.line(292,106,380,18)
+    for x,y in [(292,18),(380,18),(292,106),(380,106),(399,86)]:
+        c.setFillColor(HexColor(SEA))
+        c.circle(x,y,3,fill=1,stroke=0)
+    for x,y in [(336,62),(399,53)]:
+        c.setFillColor(HexColor(WARM))
+        c.circle(x,y,3,fill=1,stroke=0)
+    for y,t in [(83,"test the norm"),(72,"at each vertex"),(50,"fix one shift"),(39,"at the center")]:
+        label(c,408,y,t,9,INK)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -624,6 +677,8 @@ def build(key, scratch, target, cached):
         corners(work/"corners.pdf")
     if key == "center-area":
         area_scale(work/"area-scale.pdf")
+    if key == "su3-angle":
+        su3_domain(work/"field-boxes.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

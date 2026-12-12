@@ -1,0 +1,648 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\co}{\operatorname{conv}}
+\newcommand{\adj}{\mathcal A}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ddg}{\operatorname{diag}}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\halfz}{\frac{33}{25}}
+\newcommand{\brac}[1]{\left\langle #1\right\rangle}
+\linespread{1.27}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{A two-link bound and an area law\\for SU(3) Wilson theory}
+\synopsis{On a four-dimensional lattice, two neighboring links have a common plaquette and ten other plaquettes that act as fields. We bound their conditional maximal correlation by $1/8$. The proof chooses two shifts by a fixed point argument, then uses a finite certificate for a family of single-link operators. Gauge symmetry converts the local estimate into the following bounds.}
+
+\topic{Model}
+Use the pure gauge theory on rectangular tori with integer side lengths at least ten. On positive links take probability Haar measure on $\SU(3)$. Reverse traversal uses the inverse. Weight the configuration by
+\[
+        \exp\Big(\sum_p b_p f(U_p)\Big),\qquad
+        f(U)=\tfrac13\operatorname{Re}\tr U,\qquad 0\le b_p\le6/5.
+\]
+The sum counts each unit square once, with $U_p$ its oriented product.
+
+\begin{theorem}\label{main}
+At rate one per link the heatbath gap is at least $3/50$. If $b_p=\beta>0$ is constant, then on every such spatial section the one-step physical transfer satisfies
+\[
+           \log(\la_1/\la_2)\ge m=2\log(33/25)>0.555 .
+\]
+The periodic infinite-volume limit exists. For every fundamental rectangular Wilson loop with positive integer sides $a,b$ and trace divided by three,
+\[
+ \left(\frac{\log\int_{\SU(3)}\ee^{\beta f(U)}\dd U}{\beta}\right)^{ab}
+       \le W(a,b)\le \exp\left(-\frac{61}{52900}\,ab\right).
+\]
+\end{theorem}
+
+The proof includes a separate stability estimate for additional interactions. All lengths, energies and rates here use the fixed lattice regulator.
+
+\readnote{AI-assisted mathematical draft for independent review. The finite certificate uses rational and outward interval arithmetic. The analytic proof and program correctness remain subject to review. No claim of priority, continuum confinement or a continuum mass gap is made.}
+
+\parttitle{1}{Two local variables and four field coordinates}
+View $\HH=M_3(\CC)$ as a real inner product space with
+\[
+          X\cdot Y=\tfrac13\operatorname{Re}\tr X^*Y .
+\]
+We use $\norm X^2=X\cdot X$ and denote the ordinary complex matrix operator norm by $\norm X_{\op}$. Elements of $\GG=\SU(3)$ have both norms equal to one. For $U\in\GG$, $-1/2\le f(U)\le1$. Indeed its eigenangles are $u,v,-u-v$ and
+\[
+      3f(U)=2\cos((u+v)/2)\cos((u-v)/2)+2\cos^2((u+v)/2)-1
+              \ge -3/2 .
+\]
+
+\begin{lemma}\label{two}
+Let $B=6/5$. In the law on $\GG^2$ proportional to
+\[
+       \ee^{h\cdot X+k\cdot Y+b X\cdot Y}\dd X\dd Y,\qquad 0\le b\le B,
+\]
+let $h,k$ each be a sum of at most five elements of $\GG$ with coefficients in $[0,B]$. The maximal correlation of $X$ and $Y$ is less than $1/8$.
+\end{lemma}
+
+Here maximal correlation means the supremum of the absolute correlation over real square-integrable nonconstant functions of the two respective variables. Fix the complement of any two links sharing a plaquette. By cyclicity, left and right multiplications and inversion we may write the plaquette term as $b X\cdot Y$. These transformations act orthogonally on $\HH$ and preserve Haar. The five other staples per link give precisely fields of the indicated kind. Two links without a common plaquette are conditionally independent.
+
+\topic{Context}
+Strong-coupling clustering and confinement have a long history. For related approaches see \cite{sz,forest,luscher,kan}. The assumptions on the regulator, on boundary conditions and on the dynamics matter for comparisons. Our tools for turning this local estimate into global bounds are the tree argument of \cite{cuts} and the electric-sector comparison of \cite{area}. We include the steps and constants below.
+
+\parttitle{2}{A certificate on a single group}
+Write
+\[
+ F(t)=\int_\GG \ee^{t\cdot X}\dd X,\qquad
+ \mu_t(\dd X)=\ee^{t\cdot X}\dd X/F(t),\qquad
+ m_t=\nabla\log F(t)=\EE_t X .
+\]
+The Hessian of $\log F$ is the covariance of $X$ in the real space $\HH$. It lies between $0$ and $I$ globally. For $a\in\HH$ and $b\ge0$ let
+\[
+ K_{b,a}(X,Y)=\ee^{b(X-a)\cdot(Y-a)}-1,\qquad
+ M(t,a)=\norm{K_{B,a}}_{L^2(\mu_t)\to L^2(\mu_t)} .
+\]
+The kernel defines a positive operator by the tensor expansion in degrees at least one. At fixed $a$ the operators increase in the positive semidefinite order as $b$ increases.
+
+\topic{The field domain}
+Use the following compact convex set in all 18 real coordinates:
+\[
+ \DD=\{t:\ \norm t_{\op}\le27/4,\quad
+                    t\cdot V\ge-11/3\ \text{for every }V\in\GG\}.
+\]
+The second constraint uses the asymmetry of the range of $f$. It removes a corner of the singular-value box where a large negative determinant phase is combined with three large singular values.
+
+\begin{lemma}\label{field}
+Put $r=27/200$, $c=31/250$, $\eps=1/25$. Throughout $\DD$ one has $\nabla^2\log F\preceq rI$. There is a continuous function
+\[
+      A:\DD\longrightarrow
+        \mathcal C=\{a\in\co\GG:\ \norm a_{\op}\le13/25\}
+\]
+such that
+\[
+        \norm{A(t)-m_t}<\eps,\qquad
+                      M(t,A(t))< c\,\ee^{r/24}.
+\]
+\end{lemma}
+
+Sections~5--13 prove the lemma, including the interval tests. We first explain why a continuous choice close to the mean suffices. Taking $a=m_t$ at every field would couple the shift to a varying parameter in the interpolation.
+
+\parttitle{3}{A fixed point and two inactive projections}
+For $a,d\in\mathcal C$ set
+\[
+         t=h+b d,\qquad s=k+b a.
+\]
+Both are in $\DD$. Their operator norms are bounded by $B(5+13/25)=6.624$. Each scalar product with a group element is at least $-3B$, since the fields are positive combinations and $f\ge-1/2$.
+
+With $\Pi$ the metric projection onto $\DD$ in $\HH$, define
+\[
+ t'=\Pi(t+b(d-m_s)),\qquad s'=\Pi(s+b(a-m_t)).
+\]
+By Brouwer the continuous self-map $(a,d)\mapsto (A(t'),A(s'))$ of the nonempty compact convex set $\mathcal C^2$ has a fixed point. Fix that choice below. Set
+\[
+              e=\max(\norm{a-m_t},\norm{d-m_s}).
+\]
+Nonexpansiveness of $\Pi$ gives $\norm{t'-t},\norm{s'-s}\le Be$. The Hessian bound on each segment in $\DD$ now yields
+\[
+          e\le\eps+rBe,\qquad e\le\frac{\eps}{1-rB}=\frac{20}{419}.
+\]
+
+\topic{Why no clipping remains}
+The two unprojected arguments have operator norm at most
+\[
+         6.624+\sqrt3\,B(20/419)<27/4,
+\]
+since $\norm X_{\op}\le\sqrt3\norm X$. Their scalar products with every $V\in\GG$ are at least $-3B-B(20/419)>-11/3$. Thus
+\begin{equation}
+        t'=t+b(d-m_s),\qquad s'=s+b(a-m_t).
+        \label{exact}
+\end{equation}
+We introduced the projection only to define the map on every input. Its removal will let us read a change of density as a field translation with exactly the right sign.
+
+\readnote{The selector in Lemma~\ref{field} need not respect left or right translations. Both shifts may break the symmetry of the external fields. Only the two displayed inequalities of that lemma enter the proof.}
+
+\parttitle{4}{Bounding the second singular value}
+Up to a scalar, the joint density relative to $\mu_t\otimes\mu_s$ is
+\[
+          L(X,Y)=\ee^{b(X-a)\cdot(Y-d)}.
+\]
+Denote its row and column integrals by $R(X)$ and $S(Y)$. Conditional expectation between the marginal probability spaces is unitarily equivalent to the operator with kernel $L/\sqrt{RS}$ between $L^2(\mu_s)$ and $L^2(\mu_t)$. The constant functions give the first singular value one. The next is the maximal correlation.
+
+Subtract the rank-one kernel $1/\sqrt{RS}$. In positive tensor degrees the remainder is a cross inner product of the feature vectors
+\[
+  \frac1{\sqrt{R(X)}}\bigoplus_{j\ge1}
+        \sqrt{b^j/j!}\,(X-a)^{\otimes j},
+   \qquad
+  \frac1{\sqrt{S(Y)}}\bigoplus_{j\ge1}
+        \sqrt{b^j/j!}\,(Y-d)^{\otimes j}.
+\]
+The norm of the remainder is at most the geometric mean of the norms of the two corresponding Gram operators. For the first one the relevant measure for the unweighted feature vectors is $\mu_t/R$.
+
+\topic{Correcting the row measure}
+Jensen gives $R(X)\ge\exp[b(X-a)\cdot(m_s-d)]$. By \eqref{exact},
+\begin{align*}
+ \frac{\dd\mu_t}{R\,\dd\mu_{t'}}(X)
+ &\le\exp[\log F(t')-\log F(t)-a\cdot(t'-t)]\\
+ &\le\exp[(m_{t'}-a)\cdot(t'-t)]
+ \le\exp(\eps Be).
+\end{align*}
+The second line uses the tangent at $t'$. Apply the same argument to columns. Integrating rank-one feature operators preserves the measure bound. Monotonicity in $b$ and Lemma~\ref{field} bound both norms by
+\[
+             c\exp\left(r/24+B\eps^2/(1-rB)\right)<1/8 .
+\]
+Indeed the exponent is $5307/670400<1/125$, and $\ee^x\le(1-x)^{-1}$ for $x<1$. The rank-one approximation inequality proves Lemma~\ref{two}.
+
+\parttitle{5}{Covering the field domain}
+Left and right special unitary rotations and complex conjugation preserve the problem. By singular value decomposition it suffices first to consider
+\[
+     t=\ddg(\alpha,\gamma,u+\ii v),\qquad
+     0\le\sqrt{u^2+v^2}\le\gamma\le\alpha,\quad v\ge0 .
+\]
+Indeed one can absorb both determinant phases on the last coordinate and conjugate if needed. There is no nonsingularity requirement. In $\DD$, testing against $\ddg(-1,-1,1)$ gives
+\[
+                     \alpha\le 27/4,\qquad \alpha+\gamma-u\le11.
+\]
+
+\topic{Boxes}
+Use closed cubes of width $1/2$ in these four real coordinates. Initially take lower corners $(i,j,k,l)/2$ with
+\[
+      0\le j\le i\le13,\qquad -j-1\le k\le j,\qquad 0\le l\le j.
+\]
+For a box of width $w$ with lower corner $(A,D,C,H)$ discard when $D>A$ or
+\[
+                 \max(C,-C-w,0)^2+H^2>(D+w)^2 .
+\]
+For the operator test also discard when $A\ge27/4$ or $A+D-C-w>11$. Bisection splits each axis. Never discard on the basis of the numerical covariance or operator value. An unsuccessful operator test requires all relevant children to pass.
+
+These rules cover the target even at ties. Assign each nonnegative coordinate to the interval immediately below it at a positive grid tie, with zero assigned to the first interval. Use the same rule on $|u|$ and reflect if $u<0$. The assignments for $\alpha,\gamma$ respect their order and all assignments are nested. The upper bound $27/4$ is then included.
+
+\medskip
+\includegraphics[width=\linewidth]{field-boxes.pdf}
+\legend{At $\alpha=\gamma=a$, $v=0$, the cut $u\ge2a-11$ removes part of the ordered triangle. The green region only shows necessary conditions. The actual vertex calculation uses four coordinates per box.}
+
+\topic{Distance}
+For product interpolation at a point of such a box, let $T$ be the random vertex with independent endpoint choices giving that mean. Then
+\[
+             \EE\norm{T-t}^2\le w^2/3,\qquad
+                  \norm{t-t_{\rm mid}}\le w/\sqrt3 .
+\]
+Each coordinate variance is at most $w^2/4$ and the metric divides their sum by three.
+
+\parttitle{6}{Log convexity and the continuous choice}
+For a unit vector $q\in\HH$, the function $F(t)^2\Var_t(q\cdot X)$ is log convex by the positive integral
+\[
+  \tfrac12\int_{\GG^2}\ee^{t\cdot(X+Y)}
+                         (q\cdot(X-Y))^2\dd X\dd Y.
+\]
+At all initial vertices after the first discard rule the covariance test below gives $\Var_t(q\cdot X)<.123$. As $\nabla^2\log F\preceq I$, interpolation bounds the variance on the whole box by
+\[
+          .123\exp(2(\EE\log F(T)-\log F(t)))
+              \le .123\exp(1/12)< r .
+\]
+This controls even the segments from a selected corner to a center outside the ordered chamber.
+
+At fixed shift $a$, $F(t)M(t,a)$ is log convex. Indeed it is the supremum over unit vectors $z$ of integrals of $\ee^{t\cdot X}|\ip z{\Phi_a(X)}|^2$ for the tensor feature vector $\Phi_a$ at $B$. On each accepted box the test gives
+\[
+ a=m_{t_{\rm mid}},\quad \norm a_{\op}\le13/25,\qquad
+                           M(T,a)<c \text{ at every vertex}.
+\]
+The improved Hessian bound yields $M(t,a)<c\exp(r/24)$ and $\norm{a-m_t}\le r/(2\sqrt3)<\eps$. Each $a$ belongs to $\co\GG$.
+
+\topic{Combining the shifts}
+At fixed $t$, $M(t,a)$ is convex in the shift. For a standard Gaussian $Z$ in the real space $\HH$ put $g_Z(X)=\exp(\sqrt B\,Z\cdot X-B\norm X^2/2)$. Then
+\[
+       1+K_{B,a}(X,Y)
+        =\EE_Z[g_Z(X)g_Z(Y)\exp(-\sqrt B\,Z\cdot a+B\norm a^2/2)] .
+\]
+The weights are convex in $a$ and the rank-one operators positive. Subtracting the constant kernel preserves order convexity. Rotate the candidates back to the full domain. Each fixed shift works on a relative open neighborhood by continuity and the strict bounds. A finite partition of unity combines them and proves the asserted continuity in Lemma~\ref{field}.
+
+\parttitle{7}{The leading Haar modes}
+We derive the operator test used at vertices. Introduce the column $u(X)$ of 19 real functions consisting of $1$ followed by the real and imaginary parts of the nine entries of $X$, with no normalization. Set
+\[
+  G_t=\int_\GG \ee^{t\cdot X}u(X)u(X)^\top\dd X,\qquad
+  e_0=(1,0,\ldots,0)^\top,\qquad N=\ddg(1,6,\ldots,6).
+\]
+By unitary orthogonality, $G_0=N^{-1}$. The fundamental and conjugate fundamental are inequivalent. In particular the orthogonal projection onto these real modes together with the constants has Haar kernel $u(X)^\top N u(Y)$.
+
+\topic{Residual kernel}
+In the Haar convolution by $\ee^{B X\cdot Y}$ let $c_0,c_1$ be the eigenvalues on constants and on the fundamental modes, including their conjugates. Write
+\[
+     \ee^{B X\cdot Y}=u(X)^\top D u(Y)+L_0(X,Y),
+       \qquad D=\ddg(c_0,6c_1,\ldots,6c_1).
+\]
+Then $L_0$ is positive, vanishes on those modes and is bounded in operator order by $\omega$ times the complementary projection. For the pointwise square $L_0(X,Y)^2$ use upper eigenvalue bounds $d_0$ on constants and $d_1$ on the orthogonal complement. Section~10 gives the finite rational calculation.
+
+\topic{Return to $\mu_t$}
+For a fixed shift $a$ write $v=t-Ba$, $w=t-2Ba$, $E=\exp(B\norm a^2)$ and $F=F(t)$. Let $U$ send a column $b$ to $\ee^{-Ba\cdot X}u(X)^\top b$. On $L^2(\mu_t)$,
+\[
+ K_{B,a}=E U D U^*+H-\one\otimes\one,\qquad
+       H(X,Y)=E\ee^{-Ba\cdot(X+Y)}L_0(X,Y).
+\]
+The positive operator $H$ has norm bounded by its Hilbert--Schmidt norm, hence by
+\[
+            h=\frac E F\sqrt{(d_0-d_1)F(w)^2+d_1 F(2w)} .
+\]
+Indeed the squared norm uses $L_0^2$ tested on $\ee^{w\cdot X}$ in Haar measure. Both spectral upper bounds multiply nonnegative squared norms.
+
+\parttitle{8}{A finite sufficient matrix inequality}
+Use $D_c=c I+\one\otimes\one$. Check $h<c$. The desired strict norm bound follows from
+\[
+                  cD^{-1} \succ cE U^*(D_c-H)^{-1}U .
+\]
+This is the Schur complement obtained by comparing $EUDU^*$ with $D_c-H$. The inverse satisfies
+\[
+     (D_c-H)^{-1}\preceq
+     D_c^{-1}+\frac c{c-h} D_c^{-1}H D_c^{-1}.
+\]
+Conjugate by $D_c^{1/2}$ and use $(1-s)^{-1}\le1+c s/(c-h)$ for $0\le s\le h/c$. This controls the residual on specific vectors in place of a uniform additive norm error.
+
+\topic{Computing the two forms}
+Define
+\begin{align*}
+   p&=G_v e_0/((1+c)F),&
+   G&=G_w/F-(1+c)pp^\top,\\
+   M_0&=G_w-p e_0^\top G_v .
+\end{align*}
+Since $cD_c^{-1}U$ has columns $\ee^{-Ba\cdot X}u(X)-p$, one has $cU^*D_c^{-1}U=G$. For the correction term change the two integrations to Haar. Use the residual $L_0$ on the vector of functions
+\[
+           \ee^{w\cdot X}u(X)-\ee^{v\cdot X}p .
+\]
+Their matrix of inner products with $u$ is $M_0$. The Gram matrix after projecting off the leading modes is
+\[
+ R_0=G_{2w}-G_{w+v}e_0 p^\top-p e_0^\top G_{w+v}
+                   +F(2v)pp^\top-M_0 N M_0^\top .
+\]
+It is positive semidefinite. Applying the Haar bound with $\omega$ gives the following sufficient check:
+\begin{equation}
+      cD^{-1}-E\left(G+
+          \frac{E\omega}{(c-h)F^2}R_0\right)\succ0 .
+      \label{test}
+\end{equation}
+The use of upper endpoints for $c_0,6c_1,\omega,h$ weakens the test in the safe direction. A strictly positive lower endpoint at each pivot in symmetric elimination proves \eqref{test}.
+
+\parttitle{9}{Four blocks of the Gram matrix}
+For a diagonal field $q$ write $\brac{\cdot}$ for integration with $\ee^{q\cdot X}\dd X$ without division by $F(q)$. Use $x_i=X_{ii}$ and compute
+\[
+       F(q),\qquad \brac{x_i},\qquad
+       P_{ij}=\brac{x_i x_j},\qquad Q_{ij}=\brac{x_i\bar x_j},
+                        \qquad i\le j .
+\]
+These are the 16 complex moments for each field in the program. Complete $P$ by symmetry and $Q$ by Hermitian symmetry. In the block of the constant and the diagonal entries, the real-real and imaginary-imaginary moments are $\operatorname{Re}(Q\pm P)/2$, respectively. The real-imaginary block is $\operatorname{Im}(P-Q)/2$.
+
+\topic{The other entries}
+Diagonal conjugations preserve the law. Their three pairs of nonzero opposite weights separate the remaining entries into blocks indexed by $\{i,j\}$, each of real dimension four. Means outside the diagonal vanish. Transposition and the row sums give, for $\{i,j,k\}=\{1,2,3\}$,
+\[
+ \brac{|X_{ij}|^2}=\brac{|X_{ji}|^2}
+                    =\tfrac12(F(q)-Q_{ii}-Q_{jj}+Q_{kk}).
+\]
+The cofactor identity for a special unitary matrix gives
+\[
+               \brac{X_{ij}X_{ji}}=P_{ij}-\overline{\brac{x_k}}.
+\]
+All other complex second moments within this block vanish or follow by conjugation. Thus each real coordinate has half the squared-modulus moment and the cross terms are obtained as above.
+
+\topic{Normalization}
+The center mean is diagonal with entries $\brac{x_i}/F(q)$. Hence all fields used in \eqref{test} remain diagonal. The covariance test omits the constant coordinate and checks
+\[
+       .369 F(q) I-\left(G_q-(G_q e_0)(G_q e_0)^\top/F(q)\right)
+                       \succ0
+\]
+on the remaining coordinates. This gives the threshold $.123$ in $\HH$ since the coordinate vector of a unit $q$ has ordinary Euclidean norm $\sqrt3$ and the inner product divides by three.
+
+\parttitle{10}{Bounding the Haar spectrum}
+By Peter--Weyl, a central convolution with character coefficient $a_{pq}$ has eigenvalue $a_{pq}/d_{pq}$ on the corresponding space, up to duality. Here
+\[
+          d_{pq}=(p+1)(q+1)(p+q+2)/2 .
+\]
+The real class functions used here are invariant under inversion. Multiplication by $f=(\chi_{10}+\chi_{01})/6$ adds the six increments
+\[
+          (1,0),\ (-1,1),\ (0,-1),\ (0,1),\ (1,-1),\ (-1,0)
+\]
+to $(p,q)$, discarding negative coordinates and weighting each survivor by $1/6$ \cite{fh}.
+
+Expand $P=\sum_{j=0}^{20}(B f)^j/j!$ by this rule. Let $u_0,u_1$ be its two leading types of eigenvalues as in Section~7. The polynomial for its residual is $P_*=P-u_0-18u_1 f$. This residual kernel is positive and has maximum absolute value at most $P_*(I)$ by Cauchy--Schwarz.
+
+\topic{Error bounds}
+The exponential remainder is uniformly at most
+\[
+          \delta=\frac{B^{21}}{21!}\frac1{1-B/22}.
+\]
+Thus each leading eigenvalue costs at most $\delta$ in error. The residual kernel error is at most $20\delta$ pointwise. The pointwise square error is at most $20\delta(2P_*(I)+20\delta)$. These uniform errors bound all eigenvalue errors by Haar normalization. Compute the remaining coefficients from $P_*$ and $P_*^2$ using the same rule. The five upper bounds used in the test are shown approximately.
+\[
+ \begin{array}{ccccc}\toprule
+     c_0&6c_1&\omega&d_0&d_1\\\midrule
+     1.04355953&.45839324&.00589801&.00354299&.00107591\\\bottomrule
+ \end{array}
+\]
+The independent program multiplies each Laurent polynomial on the torus $(x,y,1/(xy))$ by the Weyl alternant of exponents $(2,1,0)$. Reading monomials in the strict dominant chamber recovers the character coefficients without the six-increment decomposition.
+
+\parttitle{11}{A direct formula for diagonal Haar moments}
+By left multiplication by the diagonal torus an entry monomial in the $x_i,\bar x_i$ can have nonzero integral only when all three excesses of positive over conjugate powers agree. Complex conjugation and permutations allow us to take this excess $t\ge0$ and evaluate
+\[
+       M(i,j,k,t)=\int |x_1|^{2i}|x_2|^{2j}|x_3|^{2k}
+                                    (x_1x_2x_3)^t\dd X .
+\]
+We give the calculation to specify the exact input to the computer proof. For general Haar integration methods see \cite{cs}.
+
+Write $v,w$ for the first two columns. Given $v$, the vector $w$ is uniform on the unit sphere of $v^\perp$ in $\CC^3$. Set $y=w_2$ and $z=v_1 w_2-v_2 w_1$, so $x_3=\bar z$. Put $s_a=|v_a|^2$. The Gram entries of the two linear forms on the plane are
+\[
+          G_{yy}=s_1+s_3,\qquad G_{zz}=s_1+s_2,\qquad G_{zy}=v_1.
+\]
+Integrate $y^{j+t}z^k\bar y^j\bar z^{k+t}$ conditionally. Sum all pairings of positive with conjugate factors, dividing by $(j+k+t+1)!$. This follows by doing the same integral on a complex standard Gaussian in dimension two and removing its independent radial moment.
+
+If $l$ copies of $z$ pair with $\bar y$, then $l+t$ copies of $y$ pair with $\bar z$. With $a=j-l$, $b=k-l$, $0\le l\le\min(j,k)$, the contribution including $x_1$ is
+\[
+ \frac{(j+t)!\,j!\,k!\,(k+t)!}{(j+k+t+1)!\,a!\,b!\,(l+t)!\,l!}
+           \EE[s_1^{i+t+l}(s_1+s_3)^a(s_1+s_2)^b].
+\]
+Sum these contributions to obtain $M$. The remaining expectation uses the uniform simplex law from the first column, with monomial integral
+\[
+                 \EE[s_1^i s_2^j s_3^k]=\frac{2i!j!k!}{(i+j+k+2)!}.
+\]
+
+\parttitle{12}{An independent Schur calculation}
+The second program obtains the same moments from the unitary character identity
+\[
+ M(q_1,q_2,q_3,t)=
+ \prod_{i=1}^3 q_i!(q_i+t)!
+       \sum_{\la\vdash |q|,\ \ell(\la)\le3}
+            \frac{K_{\la,q}}{d_\la H_\la H_{\la+(t,t,t)}} .
+\]
+Here $H$ is the hook product, $d$ the dimension and $K$ a weight multiplicity.
+
+\topic{Derivation}
+In the integral on $\mathrm U(3)$ of
+\[
+     \det(X)^{-t}\exp\!\big(\tr(D X)+\tr(D'X^*)\big)
+\]
+use independent diagonal variables in $D,D'$. The coefficient at powers $q_i+t,q_i$ is the desired moment divided by the factorial product, since the central phase cancels. Expand $\exp(\tr Y)=\sum_\la s_\la(Y)/H_\la$ by Schur--Weyl duality and the hook formula. Orthogonality pairs the first shape $\la+(t,t,t)$ with the second shape $\la$. The integral of the character product including the determinant factor is
+\[
+                      \det(D)^t s_\la(DD')/d_\la .
+\]
+Indeed the full-column shift tensors the polynomial representation by a determinant power. The indicated coefficient of the Schur polynomial gives $K_{\la,q}$ \cite{fh}.
+
+\topic{Integer ranges}
+Write $\la=(i,j,k)$ in decreasing order and let $s=q_1+q_2$. In a three-row interlacing pattern the middle row is $(v,s-v)$, the bottom entry $q_1$. Count integers in
+\[
+          \max(j,q_1,q_2,s-j)\le v\le \min(i,s-k).
+\]
+This is the multiplicity, also obtained by adding horizontal strips for each label. The hook product is
+\[
+                  H_\la=\frac{(i+2)!(j+1)!k!}
+                            {(i-j+1)(i-k+2)(j-k+1)} .
+\]
+Thus every moment comparison in the replay uses integer and rational arithmetic. No floating quadrature of a group integral is used.
+
+\parttitle{13}{Replaying the certificate}
+For a diagonal field with entries $h_i$ put $z_i=h_i/6$. The exponent on $X$ is $\sum_i(\bar z_i x_i+z_i\bar x_i)$. Choose the first even $R=2,4,\ldots,16$ satisfying $\sum|h_i|/3\le R$. Use total degree $n=12+3R$ in the exponential with absolute error per moment at most
+\[
+                    \frac{R^{n+1}}{(n+1)!}\frac1{1-R/(n+2)} .
+\]
+Each inserted word in Section~9 has absolute value at most one.
+
+For each word group the exponential terms by their excesses $d_i$ in $x_i$ over $\bar x_i$. The word's excess plus $d_i$ must be common to all three coordinates. Extract the corresponding powers of $\bar z_i$ or $z_i$. What remains is a polynomial in the $|z_i|^2$ of degree at most $\lfloor(n-\sum|d_i|)/2\rfloor$. Its coefficient for powers $a_i$ is the Haar moment including the word, divided by $\prod_i a_i!(a_i+|d_i|)!$. All coefficients are nonnegative. Sections~11 and 12 independently supply dyadic enclosures and verify them.
+
+\topic{Reproduction}
+Run \texttt{python -I -B tests/three\_color.py}. Python generates and checks 2,373,480 coefficients involving 6,912 different sorted diagonal moment arguments. Rust uses IEEE binary64 with rounding to nearest, widening each operation outward by one adjacent number. This includes fused multiply-add in nonnegative Horner evaluation and square roots. For the scalar exponential in Section~7 it uses degree 22 plus twice the next term as an upper remainder, checking the argument is in $[0,2)$.
+
+\[
+  \begin{array}{rrr|rrr}
+    \toprule
+     \text{covariance}&\text{initial}&\text{attempted}&
+       \multicolumn{3}{c}{\text{accepted boxes by width}}\\
+     \text{vertices}&\text{boxes}&\text{vertices}&1/2&1/4&1/8\\
+    \midrule
+     13756&5578&113804&5106&1799&45\\\bottomrule
+  \end{array}
+\]
+There were no unresolved boxes. On accepted boxes $h<.083$ and the least certified pivot of \eqref{test} exceeded $6.24\cdot10^{-7}$. These tests complete the computational part of Lemma~\ref{field}.
+
+\parttitle{14}{Projection inequalities and gauge symmetry}
+Let $P_i$ be conditional expectation integrating only link $i$, $Q_i=I-P_i$, $\mathcal L=\sum_i Q_i$ and $\Eff(F)=\sum_i\norm{Q_iF}_2^2$. All measures here are finite-volume probabilities. Write $v_i=Q_iF$. Two nontrivial interacting variables in a conditional fiber have centered single-variable spaces at angle with absolute cosine at most $\rho=1/8$ by Lemma~\ref{two}. Put $\eta=1/(1-\rho)=8/7$.
+
+\topic{Two projections}
+For positive $a_i$ put $\theta_{ij}=(a_i/a_j+a_j/a_i)/2$. On neighboring pairs
+\begin{align*}
+    (a_i^2+a_j^2)\ip{v_i}{v_j}
+     &\ge \eta(a_i^2\norm{Q_j v_i}^2+a_j^2\norm{Q_i v_j}^2)\\
+     &\quad-(\rho\theta_{ij}+\eta\rho^2)
+                   (a_i^2\norm{v_i}^2+a_j^2\norm{v_j}^2).
+\end{align*}
+For nonneighbors use $\rho=0$ and $\eta=1$ in this display. To see it, split the conditional fiber into constants, the sum of the two centered spaces and the remaining orthogonal complement. On the last summand both projections $Q$ act as the identity. On the sum, singular vectors of conditional expectation give orthogonal planes where the two complementary lines have absolute cosine at most $\rho$. Thus $\norm{Q_jv_i}\le\rho\norm{v_i}$ there, and similarly in reverse. Use $2a_i a_j\norm{v_i}\norm{v_j}\le a_i^2\norm{v_i}^2+a_j^2\norm{v_j}^2$. The conditional kernels are bounded, so the singular decomposition applies. This also gives $\ip{v_i}{v_j}\ge-\rho\norm{v_i}\norm{v_j}$ on the full space.
+
+\topic{Forced variance}
+For invariant $F$, choose a tree of sites containing just one endpoint of $i$, induced by all internal links. On the crossing links other than $i$ the conditional mean of $v_i$ vanishes. Indeed $v_i$ is gauge invariant. Propagate a rotation at the root along the tree, preserving every internal link. This varies $i$ transitively while the other crossing links are integrated. The mean is independent of $i$, hence zero by $P_i v_i=0$.
+
+In this argument a rotation $g$ propagates along a directed tree link $U$ to $U^{-1}gU$. The choice depends only on fixed internal links. All other vertices outside the tree have identity rotations. Thus the conditional integral changes by a product of fixed Haar-preserving transformations, even if the boundary links are mutually dependent. For general invariant $L^2$ functions the conclusion follows by approximating with continuous functions and averaging over the vertex group.
+
+\parttitle{15}{A new set of weights on the same trees}
+For a tree as in Section~14 let $J$ consist of its crossing links except $i$. Let $\adj$ be common-plaquette adjacency with zero diagonal. Suppose $D_J=I-\rho\adj_J$ dominates $\ddg(1/w_j)$ for positive weights $w$. Then $\sum_{j\in J} w_j Q_j$ has conditional gap at least one. In fact its square dominates itself by applying the last pair estimate in Section~14 to the vector $(w_j\norm{v_j})$. The kernel consists of constants in this fiber by equivalence to product Haar. Thus
+\[
+                   \sum_{j\in J} w_j\norm{Q_j v_i}^2\ge\norm{v_i}^2 .
+\]
+
+\topic{Data}
+Use the 14 induced trees and the positive integer vectors $u$ and coefficients $\alpha$ of \cite{cuts}, Section~3. Let $R=10^{12}$ and take
+\[
+               w_j=R^{-1}\left\lceil R u_j/(D_J u)_j\right\rceil .
+\]
+Check $D_Ju>0$. Congruence by $\ddg(u)$ gives diagonal dominance of $D_J-\ddg(1/w_j)$ and hence the required comparison. Use all 96 placements preserving the unoriented link, counting repeated placements.
+
+Add the inequalities with weights $\alpha/(96R)$ and divide by $M$, the larger of the maximal load divided by $\eta$ at the 18 neighbors and the maximal load elsewhere. Before taking the maximum these two ratios are $.98771188$ and $.98845862$ approximately. The program \texttt{tests/su3\_rates.py} verifies the loads and the resulting sum of weights
+\[
+             \frac{806880948203000000000000}{494229308987591946743653}
+               > f_*:=653/400 .
+\]
+All endpoints fit in coordinate intervals of length at most eight. Hence at side ten or more no identification or additional unit adjacency affects the check. This proves, with no spatial invariance hypothesis on the coefficients,
+\[
+ \sum_{j\ne i}(1+(\eta-1)\adj_{ij})\norm{Q_j v_i}^2
+                                       \ge f_*\norm{v_i}^2 .
+\]
+
+\parttitle{16}{Dynamics and a physical transfer bound}
+Use link midpoint times $\tau_i$ and $a_i=\exp(m\,d(\tau_i))$ for a 1-Lipschitz function on the time circle. Put $z=\ee^{m/2}$. Summing Section~14 and using Section~15 for invariant $F$ gives
+\begin{align*}
+ \sum_i a_i^2\ip{Q_iF}{\mathcal L F}&\ge K(z)\sum_i a_i^2\norm{Q_iF}^2,\\
+ K(z)&=1+f_*-18/7-
+             \tfrac18(z^2+z^{-2}-2+2(z+z^{-1}-2)).
+\end{align*}
+A spatial link has 12 neighbors with the same time, two at distance one and four at half a step. This gives the larger row cost compared with a temporal link having six at zero and twelve at half a step.
+
+At $z=1$ we have $K=171/2800>3/50$. This proves the invariant heatbath gap. On its orthogonal complement decompose by the commuting vertex gauge averages. A component killed by one average has zero conditional mean on the eight incident links. Their adjacency degree is six, giving conditional gap at least $1-6\rho=1/4$.
+
+\topic{Covariance}
+At $z=33/25$ the bound is $K=162931/76230000>1/500$. Solve $\mathcal L F=G$ for centered invariant $G$. Take $d$ equal to the distance from the time support of $G$. Cauchy--Schwarz bounds the weighted gradient norm by $500\sqrt{\Eff(G)}$. Pairing with the gradient of an invariant observable $H$ yields
+\begin{equation}
+      |\Cov(H,G)|\le500\,\ee^{-m d_*}\sqrt{\Eff(H)\Eff(G)}
+      \label{decay}
+\end{equation}
+for midpoint separation $d_*$.
+
+\topic{Transfer}
+For constant $\beta$ the transfer $T$ is a product of positive convolutions with gauge projection and spatial square-root weights \cite{luscher}. Its continuous strictly positive kernel gives a simple top state $\psi_1$ bounded away from zero. On a fixed spatial section the limiting time correlation of $\psi_i/\psi_1$ for a real excited eigenfunction of positive eigenvalue is $(\la_i/\la_1)^t$ as the period tends to infinity. The slice energy is uniformly bounded by its finite support and supremum norm. Apply \eqref{decay} and take $t$ large.
+
+\parttitle{17}{A trace estimate with an explicit volume factor}
+For the ordinary transfer in any direction with section of volume $A$ set
+\[
+  q_i=\la_i/\la_1,\qquad H(s)=\sum_{i>1}q_i^s,\quad E(s)=\log(1+H(s)),
+       \qquad Z(s)=\tr T^s .
+\]
+For even $t\ge10$ we claim
+\begin{equation}
+  E(t)\le 2\log Z(t)-\log Z(2t)\le 68040\,A\,(25/33)^{t-2}.
+  \label{thermal}
+\end{equation}
+The first inequality follows by $E(2t)\le E(t)$.
+
+\topic{Two seams}
+On the torus of period $kt$, $k=1,2$, multiply the strength of temporal plaquettes crossing into layers $0$ and $t/2$ modulo $t$ by $u$ and $v$ respectively. Let $F_k(u,v)$ be the log integral. On either parameter axis $2F_1-F_2=0$, by cutting the now independent slabs and assigning links by their tails. The mixed derivative of $F_k$ is the covariance of the two seam sums.
+
+There are $kA$ temporal links in either sum, touching six terms each, and $6kA$ spatial links, touching one each. Each term has half oscillation at most $3B/4=.9$. Thus the heatbath energy of either sum is bounded by $42(.9)^2 kA$. The midpoint separation is at least $t/2-1$. Integrating \eqref{decay} on the unit parameter square gives \eqref{thermal} since $4\cdot500\cdot42(.9)^2=68040$.
+
+Whenever the last bound in \eqref{thermal} is at most one, Section~16 gives
+\begin{equation}
+           E(s)\le H(s)\le 2(25/33)^{2(s-t)},\qquad s\ge t.
+           \label{cool}
+\end{equation}
+This uses $\ee-1<2$. A gap alone would leave the number of states to be controlled. Here the volume dependence in the trace bound will suffice even on sections growing polynomially faster than the transfer length.
+
+\parttitle{18}{The limit and the two kinds of growth}
+Take a bounded local observable, enclosed in a slab of fixed width $w$ along a longest axis of length $s$. Its insertion kernel is bounded in absolute value by its supremum norm times the unmodified kernel of $T^w$. The operator norm is thus bounded by that supremum norm times $\la_1^w$. In the normalized periodic trace the error on keeping only the vacuum expectation is at most twice the supremum norm times $H(s-w)$.
+
+Reduce $s$ by one with the same section. The vacuum expectation cancels and the section volume is at most $s^3$. Choose $t$ even near $s/2$ in \eqref{thermal}--\eqref{cool}. The difference is exponentially small in $s$, also for $s-1$ at large $s$. Reduce to a cube with the smallest side. There are at most four reductions at each longest length. The same estimate compares successive cubes. Summability gives one periodic limit for all rectangles as the minimum side tends to infinity.
+
+\topic{Electric flux}
+In a plane of lengths $s,t$ with transverse lengths $x,y$, let $p=1-\overline Z/Z$, where $\overline Z$ averages $Z$ after multiplying the $st$ plaquettes at one common pair of plane coordinates by a common element of the order-three center. With $s$ as time this implements the average over a commuting center action on the cut in the $t$ direction. It projects onto the trivial character, so $p$ is the remaining trace fraction. The vacuum is neutral. Both plane axes are interchangeable.
+
+As shown in \cite{area}, Sections~2 and 4, increasing a plane side $s$ to $us$ gives
+\[
+                     p_{\rm new}\le p^u\exp(u E(s))
+\]
+by the power-sum inequality. Increasing $x$ to $X$, with $l<x$ and $\alpha=(X-x)/(x-l)$, gives
+\[
+                     p_X\le(1+\alpha)p_x+\alpha E(l)
+\]
+using the transfer along $x$. Indeed the twist now only changes spatial weights, making $\log\overline Z$ convex as a log sum of powers. Extrapolate its secant from $l,x$, use $\overline Z(l)\le Z(l)$ and $Z(X)\le Z(x)^{X/x}$. This gives $1-p_X\ge(1-p_x)^{1+\alpha}\ee^{-\alpha E(l)}$.
+
+\parttitle{19}{Propagation of an area exponent}
+For $j\ge0$ set
+\[
+           n=230\cdot2^j,\qquad x=460\cdot4^j,\qquad d_j=7+61\cdot4^j .
+\]
+We prove $p(n,n,x,x)\le\ee^{-d_j}$. Use the following rows for \eqref{thermal}. All entries in the last column are rounded up at $j=0$.
+\[
+\begin{array}{lrrr}
+ \toprule
+     &t&\text{upper bound on }A&68040 A(25/33)^{t-2}\\\midrule
+ \text{initial}&106&4\cdot230^3&.956\\
+ \text{transverse}&110+16j&8\cdot230^3\,16^j&.630\\
+ \text{plane}&126+16j&(8\cdot230)^3\,64^j&.475\\\bottomrule
+\end{array}
+\]
+The entries stay below one since $64(25/33)^{16}<1$. In the initial box the neutral vacuum and \eqref{cool} give
+\[
+              p\le 2(25/33)^{248}<\ee^{-68}.
+\]
+
+\topic{Growth in the transverse directions}
+Increase both transverse sides to a common target anywhere in $[x,4x]$. For either step use $l=236\cdot4^j$, giving $\alpha\le1380/224<7$. The second row applies, and $l-t\ge124\cdot4^j$. Hence $E(l)\le\ee^{-68\cdot4^j}\le\ee^{-d_j}$. The two steps together give $p\le127\ee^{-d_j}$ since $8^2+7(8+1)=127$.
+
+\topic{Growth in the plane}
+For the target $4x$ double both plane sides. In each step at the old length $n$ the third row gives $E(n)<.001$ by $n-t\ge104$. Thus
+\[
+       p_{\rm new}\le(127\ee^{-d_j})^4\ee^{.006}\le\ee^{-d_{j+1}}
+\]
+since $\log127<5$ and $d_{j+1}=4d_j-21$. This closes the induction.
+
+For a cube of any side $N\ge460$ take $N\in[x,4x]$, transverse target $N$ and plane ratio $v=N/n$. All other sides stay below or equal to $4x$. We obtain
+\[
+    -\log p(N,N,N,N)\ge v^2(d_j-\log127-.002)\ge61N^2/52900 .
+\]
+
+\parttitle{20}{From electric flux to the static potential}
+For clarity we give the two comparisons in \cite{area}, Sections~11--12 and 18. On the $N$-cube use $a,b\le N/2$ and the fundamental loop.
+
+\topic{Two charges}
+In the transfer along $a$, let $T_Q$ include the gauge projection with fundamental and conjugate charges at two sites distance $b$ apart. The normalized parallel transport between them gives an isometry $J$ from invariant wave functions into the charged space, using the matrix Hilbert--Schmidt norm and division by $\sqrt3$. The temporal gauge integrations give charge transport at the two endpoints. Thus by Schatten H\"older
+\[
+  0\le W_N(a,b)=\frac{\tr(T^{N-a}J^*T_Q^a J)}{Z}
+                   \le\left(\frac{\tr T_Q^N}{Z}\right)^{a/N}.
+\]
+In $\tr T_Q^N$ the two charge factors trace to conjugate winding lines. Rotate the time direction to the $b$ axis. Multiplication by one unnormalized winding trace has norm at most three and shifts the character of the cut by a fixed nontrivial $\chi$. For thermal probabilities $p_\alpha$ on that cut and $h=b/N$ a second H\"older inequality gives
+\[
+   \tr T_Q^N/Z\le9\sum_\alpha p_\alpha^{1-h}p_{\chi\alpha}^h
+                  \le9(p^h+p^{1-h})\le18p^h .
+\]
+Keep the trivial character separately and use scalar H\"older on the others. Now use Section~19 and let $N$ tend to infinity.
+
+\topic{Lower bound}
+The loop is log convex in each side by the nonnegative spectral weights of the first trace, and equals one at zero. Hence $W(a,b)\ge W(1,1)^{ab}$. When changing one temporal plaquette coefficient from zero to $\beta$, its convolution dominates the zero-coefficient projection times the Haar integral of the weight. Other link convolutions and the gauge projection commute with it. Taking the spatial sandwich and the trace preserves this inequality. Convexity of the log partition function in the changed coefficient bounds its endpoint derivative below by the secant slope. This proves Theorem~\ref{main}. In particular $-\lim_{a\to\infty}\log W(a,b)/a$ exists and is at least $61b/52900$.
+
+\parttitle{21}{Stability under additional interactions}
+For real continuous gauge-invariant terms $V_X$ supported on link sets $X$ add $\sum_X V_X$ to the exponent of the model. Put $\delta_i=\sum_{X\ni i}\osc V_X$. A sufficient hypothesis is
+\begin{align*}
+ r_{ij}&=\begin{cases}
+  (\delta_i+\delta_j)/2 & i,j\text{ neighbors},\\
+  \tfrac12\sum_{X\ni i,j}\osc V_X & i\ne j\text{ otherwise},
+  \end{cases}\\
+ R&=\max_i\sum_{j\ne i}r_{ij}\cosh(m'\operatorname{dist}(\tau_i,\tau_j))
+                  \le3/500,\qquad m'=2\log(11/10).
+\end{align*}
+Then the full heatbath gap is at least $7/1000$ and \eqref{decay} holds with $1000/7$ and $m'$. For instance take at most 32 links per term, midpoint diameter in time at most $8.5$ and every $\delta_i\le10^{-4}$.
+
+\topic{Proof}
+As in \cite{cuts}, Section~8, a log tilt of oscillation $\delta_i+\delta_j$ raises the angle bound by at most $r_{ij}$ on a neighboring pair. This follows by comparing the ratios $\Var(u-v)/\Var(u+v)$ before and after tilting for single-variable functions. On other pairs changing one spin gives a log likelihood of oscillation at most $4r_{ij}$ on the other spin. Both conditional expectations then contract oscillations by at most $\tanh r_{ij}\le r_{ij}$, giving the bound on singular values by composition.
+
+The cut graph degree is at most six. Since $D_J\succeq(1-6\rho)I$, each conditional gap retains the factor $1-R/(1-6\rho)$. Use the actual majorants $\rho\adj_{ij}+r_{ij}$ in the two negative terms of Section~14, keeping the same $\eta$ on neighbors and one elsewhere. The remaining weighted margin is at least
+\[
+        K(11/10)-f_*\frac{R}{1-6\rho}-(1+2\eta\rho+\eta R)R
+                         \ge\frac{442103}{60500000} .
+\]
+The vertex estimate becomes $1-6\rho-R$. This establishes the claim without imposing a positive transfer for the perturbed action.
+
+\parttitle{22}{Scope of verification and references}
+\topic{Which checks are computational}
+The script \texttt{tests/three\_color.py} regenerates its temporary inputs and rejects any disagreement of the exact table check or any unresolved box. The file \texttt{tests/su3\_rates.py} checks scalar estimates, tree loads and the scale recursion. The arithmetic of the table uses the Python standard library. The Rust checker assumes ordinary IEEE operations without reassociation, correct rounding of elementary arithmetic, fused multiply-add and square root, with gradual underflow. No vendor exponential or eigenvalue routine is used in the certificate.
+
+The Lean file \texttt{formal/ThreeColor.lean} verifies selected steps including the pair identity for finite weights, the inactive bounds, a quadratic-form estimate for the residual, the exponential loss and the scalar area step. The two-group reduction, continuous selection, spectral formulas, transfer interpretation and infinite limits need analytic review.
+
+\topic{What the theorem leaves open}
+The field bound uses the actual upper limit on the Wilson coefficients at fixed cutoff. It does not establish such a bound for effective interactions obtained by integrating out modes along a refining weak-coupling trajectory. In particular one would have to control the partition function normalization in such an argument.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{sz} H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}.
+\bibitem{forest} D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood and T. Romanov, \href{https://hexagonmath.org/pdf/2610.00341v6}{Yang--Mills mass gap on the lattice and one cube from the continuum}, version 6.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{kan} T. Kanazawa, \href{https://arxiv.org/abs/0808.3442}{Generalizing the Tomboulis--Yaffe inequality to SU(N) lattice gauge theories and general classical spin systems}.
+\bibitem{cuts} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/gauge-cuts.pdf}{Gauge cuts and the SU(2) Wilson measure}, companion draft, Sections~1--3, 8--10.
+\bibitem{area} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/center-area.pdf}{From low thermal rank to an area law in pure Wilson theory}, companion draft, Sections~2, 4, 11--12 and 18.
+\bibitem{fh} W. Fulton and J. Harris, \emph{Representation Theory. A First Course}, GTM 129, Springer (1991).
+\bibitem{cs} B. Collins and P. \'Sniady, \href{https://arxiv.org/abs/math-ph/0402073}{Integration with respect to the Haar measure on unitary, orthogonal and symplectic group}.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A two-link bound and an area law for SU(3) Wilson theory**](papers/su3-angle.pdf) · [TeX](papers/su3-angle.tex)
+
+In four dimensions at fixed lattice spacing, with plaquette weight $\exp(\beta\operatorname{Re}\operatorname{Tr} U_p/3)$ and $0<\beta\le6/5$, the proposed transfer gap is at least $2\log(33/25)$ on spatial tori of minimum side ten. The corresponding fundamental string tension in the periodic limit is at least $61/52900$. The link heatbath gap bound of $3/50$ also allows nonconstant couplings in $[0,6/5]$. The argument reduces maximal correlation to single-link operators by a continuous choice of two shifts. It combines a finite interval certificate with the gauge cuts and the center-sector argument below.
+
 [**From low thermal rank to an area law in pure Wilson theory**](papers/center-area.pdf) · [TeX](papers/center-area.tex)
 
 For four-dimensional pure Wilson theory, success of the six-shape criterion would also give a Wilson area law in the periodic limit. The proposed result covers up to five allowed low states for the SU(2) fundamental loop and eight for SU(3). A second bound gives an area coefficient of at least $1/(280000 L^2)$ under the one-torus information test. The key steps use positivity of a partial Fourier transform of the center twists and one-sided Hermite interpolation. Sections 15–18 discuss a limit of electric flux energies for arbitrary fixed finite rank. The weak-coupling thermal hypotheses and continuum loop renormalization remain open.
@@ -53,6 +57,19 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the SU(3) field bounds and rates
+
+Use Python 3.12 and `rustc` 1.95.0 on PATH. The Python scripts use the standard library. The first command compiles Rust without third-party crates and checks the whole covering. Allow a few minutes on a recent four-core CPU with hardware fused multiply-add.
+
+```sh
+python -I -B tests/three_color.py --threads 4
+python -I -B tests/su3_rates.py
+```
+
+The [runner](tests/three_color.py) creates a fresh table in temporary storage. [Direct Haar moments](tests/su3_tables.py) and an [independent Schur expansion](tests/su3_replay.py) check 2,373,480 coefficients. The [interval calculation](tests/su3_grid.rs) must finish with 13,756 covariance vertices, zero unresolved boxes and `PASS`. The review run accepted 5,106 boxes of width 1/2, 1,799 of width 1/4 and 45 of width 1/8. The runner requires ordinary IEEE binary64 operations as specified in Section 22. Pass `--baseline` to omit native CPU targeting.
+
+The second command checks the scalar estimates and recalculates all tree weights from [the templates](tests/cut_templates.json). [ThreeColor.lean](formal/ThreeColor.lean) verifies selected analytic and arithmetic steps. No finite test here checks the weak-coupling extrapolation.
 
 ## Check the center and area estimates
 
@@ -227,6 +244,7 @@ git clone https://github.com/leanprover-community/mathlib4.git ../spectral-test-
 git -C ../spectral-test-mathlib checkout 81a5d257c8e410db227a6665ed08f64fea08e997
 cd ../spectral-test-mathlib
 lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean Mathlib/Analysis/MeanInequalities.lean Mathlib/Analysis/MeanInequalitiesPow.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Analysis/Complex/Basic.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
+lake exe cache get Mathlib/Analysis/SpecialFunctions/Exp.lean Mathlib/Tactic/FieldSimp.lean
 lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
 lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
 lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
@@ -238,6 +256,7 @@ lake env lean ../yang-mills-spectral-tests/formal/LoopFrame.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColdTrace.lean
 lake env lean ../yang-mills-spectral-tests/formal/SixShapes.lean
 lake env lean ../yang-mills-spectral-tests/formal/CenterArea.lean
+lake env lean ../yang-mills-spectral-tests/formal/ThreeColor.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
