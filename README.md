@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Gauge cuts and the SU(2) Wilson measure**](papers/gauge-cuts.pdf) · [TeX](papers/gauge-cuts.tex)
+
+The paper proposes volume-uniform heatbath and covariance bounds on four-dimensional rectangular tori of side lengths at least ten, with plaquette strengths up to 0.512 in the convention $w(U)=\operatorname{Re}\operatorname{Tr}(U)/2$. At constant coupling it gives a physical transfer gap of at least $2\log(31/30)$ in lattice units. It also gives a perturbed result up to 0.5. Page 13 identifies the unproved pressure matching needed for the continuum application. Page 14 gives a smaller range by an analytic proof without numerical certificates.
+
 [**A sharp mass-gap test using the local energy density**](papers/energy-density.pdf) · [TeX](papers/energy-density.tex)
 
 The proposed theorem compares the full positive energy threshold $\Delta$ with the threshold $M$ seen by a locally smeared energy density. Under the spectral, locality, domain and translation-generator hypotheses on page 1 it gives $\Delta\le M\le 2\Delta$. Pages 5–6 give the single-point Euclidean test and specify the input from the [Wilson reconstruction statements](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills). A uniform long-time estimate for that density is still needed.
@@ -13,6 +17,21 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the gauge-cut estimates
+
+Use Python 3.12 from the repository root. The first two commands use exact arithmetic in the standard library. The third test uses Arb. The last two commands compile and run a separate interval calculation with Rust and no crates. Rust 1.95.0 was used. On Windows the executable is `angle_replay.exe`.
+
+```sh
+python -I -B tests/cut_check.py
+python -I -B tests/pressure.py
+python -m pip install python-flint==0.9.0
+python -I -B tests/link_angle.py
+rustc --edition=2021 -O -C overflow-checks=yes tests/angle_replay.rs -o angle_replay
+./angle_replay
+```
+
+The compact [template table](tests/cut_templates.json) is an input to the verifier. The expected forced weight is `806880948203/500000000000`. The two angular checks must cover the full field interval. The expected accepted subinterval counts are 2,959 and 1,653 in Python, and 5,921 and 2,050 in Rust. The analytic reductions shared by the programs are on pages 5–8.
 
 ## Reproduce the finite examples
 
@@ -34,16 +53,17 @@ python -I -B tests/shell_upper.py --help
 
 The sign checker also accepts a JSON file. Supply `times` and `values` as equal-length lists of decimal strings, `lag` as 1 or 2, and `nodes` as the ordered list of a proposed lower bound and auxiliary masses. The tool reports `EXCLUDED` or `INCONCLUSIVE` for the proposed bound. It requires actual enclosures of the continuum correlator at positive times. An uncertain fit or a raw lattice measurement does not meet that hypothesis.
 
-## Check the geometric lemma
+## Check selected Lean lemmas
 
-[`DoubleCone.lean`](formal/DoubleCone.lean) verifies the segment placement and the covering of the closed ball on page 3. The field theory, the wave equation and the limits are external to this check. The following commands use Lean 4.32.0 with the indicated Mathlib revision. Use an installation of `elan` or an equivalent matching Lean toolchain. Run in a clean workspace, starting at the repository root.
+[`DoubleCone.lean`](formal/DoubleCone.lean) verifies the segment placement and the covering of the closed ball on page 3 of the energy-density paper. [`GaugeWeights.lean`](formal/GaugeWeights.lean) verifies the pair algebra, diagonal comparison, cut summation, weighted summation, two scalar inequalities and two rational margins. The conditional laws, field theory, wave equation and limits are external to these checks. The following commands use Lean 4.32.0 with the indicated Mathlib revision. Use an installation of `elan` or an equivalent matching Lean toolchain. Run in a clean workspace, starting at the repository root.
 
 ```sh
 git clone https://github.com/leanprover-community/mathlib4.git ../spectral-test-mathlib
 git -C ../spectral-test-mathlib checkout 81a5d257c8e410db227a6665ed08f64fea08e997
 cd ../spectral-test-mathlib
-lake exe cache get Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
+lake exe cache get Mathlib/Analysis/MeanInequalities.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
 lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
+lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
 ```
 
 The last path assumes the default clone name. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

@@ -20,6 +20,7 @@ HERE = Path(__file__).resolve().parent
 TITLES = {
     "energy-density": ("Relativistic field theory", "A sharp mass-gap test using the local energy density"),
     "finite-samples": ("Spectral analysis", "What finite energy-density data can say about a mass gap"),
+    "gauge-cuts": ("Lattice gauge theory", "Gauge cuts and the SU(2) Wilson measure"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 

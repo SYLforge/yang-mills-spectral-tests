@@ -1,0 +1,440 @@
+\input{layout}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\la}{\lambda}
+\newcommand{\sg}{\sigma}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\adj}{\mathcal A}
+\newcommand{\SO}{\mathrm{SO}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\gc}{c_*}
+\newcommand{\ff}{f_*}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\Qt}{\mathcal Q}
+\linespread{1.11}
+\begin{document}
+\pdfbookmark[1]{Results and normalization}{results}
+\noteheading{Gauge cuts and the SU(2) Wilson measure}
+\synopsis{A gauge symmetry can force a fluctuation on each of several boundaries surrounding a link. We combine these constraints with conditional two-link angles. The resulting estimates concern local heatbath dynamics, decay of correlations and finite-volume transfer spectra. An application to partition functions uses a second, distant set of cuts. This is a strong-coupling result. The required control of a weak-coupling trajectory is open.}
+
+\topic{Normalization}
+Use a four-dimensional rectangular periodic lattice with every side at least ten. Give each positive link $e$ an $\SU(2)$ variable $U_e$. Reverse traversal uses its inverse. Start from product probability Haar measure and use the density proportional to
+\[
+  \exp\left(\sum_p b_p w(U_p)+V(U)\right),\qquad
+  w(U)=\tfrac12\operatorname{Re}\Tr U.
+\]
+Here $U_p$ is the oriented plaquette product. Let $P_e$ integrate just link $e$ with its exact conditional law, $Q_e=I-P_e$, and $\mathcal L=\sum_e Q_e$. Time for this nonnegative heatbath generator assigns rate one to each link. Write $\mathcal E(F)=\sum_e\|Q_eF\|_2^2$ in the probability measure of the model.
+
+\begin{theorem}\label{main}
+With $V=0$ and arbitrary $0\le b_p\le64/125$, the heatbath spectral gap on the full $L^2$ space is at least $1/4000$. For gauge-invariant functions supported on link sets at time distance $d$,
+\[
+ |\cov(F,G)|\le4000\,\ee^{-m d}\sqrt{\mathcal E(F)\mathcal E(G)},
+ \qquad m=2\log(31/30)>0.0655 .
+\]
+Distance uses link midpoints on the time circle. With constant $b_p$, the one-step Wilson transfer on gauge-invariant states has a simple largest eigenvalue and $\log(\lambda_0/\lambda_1)\ge m$ at every such spatial volume.
+\end{theorem}
+
+\begin{theorem}\label{perturb}
+Suppose $0\le b_p\le1/2$ and $V=\sum_X V_X$ is a sum of real continuous gauge-invariant terms on at most $32$ links each. In each coordinate their link tails fit in an interval of length at most eight. If $\sup_e\sum_{X\ni e}\osc V_X\le10^{-4}$, the heatbath and covariance assertions hold with $1/200$, $200$ and $m=2\log(11/10)>0.19$, respectively.
+\end{theorem}
+For a common translation-invariant action as in Theorem \ref{perturb} we obtain a bound below $1/20000$ on the absolute logarithmic doubling defect at side 512. The perturbation need not preserve reflection positivity. This statement uses the precise common-action convention on page 11.
+
+\readnote{AI-assisted research draft for review. The angular and geometric certificates are finite computations. The operator, gauge and transfer arguments are analytical proofs offered for independent checking. We make no priority claim. Theorems \ref{main} and \ref{perturb} give no positive continuum mass gap by themselves.}
+
+\parttitle{1}{Conditional angles}
+We use real functions. Apply the results to real and imaginary parts when needed. Every $P_i$ is an orthogonal projection. Since the Gibbs density is continuous and strictly positive on a finite product of compact groups, all conditional densities in the argument exist with those properties. A pair of links is called neighboring when it shares a plaquette. There are 18 neighbors per link, three for each of six plaquettes.
+
+Fix all links other than $i,j$. The \emph{maximal correlation} of $U_i$ and $U_j$ is the supremum of the absolute inner product of centered functions of the two variables, each of conditional norm one. Suppose it is bounded uniformly over the fixed links by $c_{ij}<1$. With $v_i=Q_iF$, one has
+\begin{equation}
+           \langle v_i,v_j\rangle\ge-c_{ij}\|v_i\|\|v_j\| .
+ \label{pairbasic}
+\end{equation}
+In fact, choose positive $a_i,a_j$, put $\theta_{ij}=(a_i/a_j+a_j/a_i)/2$, and take $0\le c\le c_{ij}$ and $\eta=1/(1-c)$. Then
+\begin{align}
+ (a_i^2+a_j^2)\langle v_i,v_j\rangle
+ &\ge\eta\big(a_i^2\|Q_j v_i\|^2+a_j^2\|Q_i v_j\|^2\big)\notag\\
+ &\quad-(c_{ij}\theta_{ij}+\eta c_{ij}^2)
+                      \big(a_i^2\|v_i\|^2+a_j^2\|v_j\|^2\big).
+ \label{pair}
+\end{align}
+
+\topic{Proof}
+In the two-variable fiber take the constants, the sum of the centered one-variable spaces and the orthogonal complement of both. On the latter both $Q$'s act as identity. Inequality \eqref{pair} holds there because $\eta(1-c_{ij}^2)-c_{ij}\theta_{ij}\le1$. On constants the terms vanish.
+
+On the sum of the one-variable spaces, use the two-projection decomposition \cite{halmos}. For clarity, conditional expectation from the centered $i$-space to the centered $j$-space is compact since its kernel relative to the marginal laws is bounded. Each singular value $s>0$ gives a plane generated by a matched pair of unit vectors with inner product $s$. Distinct planes are orthogonal, and the remaining null-space directions are orthogonal. The sum is closed since all $s\le c_{ij}<1$. In each plane the complementary projection lines have absolute cosine $s$. Thus on this part $\|Q_jv_i\|\le c_{ij}\|v_i\|$, and likewise in reverse, and the absolute inner product is at most $c_{ij}\|v_i\|\|v_j\|$. The inequality $2a_i a_j\|v_i\|\|v_j\|\le a_i^2\|v_i\|^2+a_j^2\|v_j\|^2$ gives \eqref{pair}. Integrate the fiber inequalities, using Cauchy--Schwarz for \eqref{pairbasic}. \hfill$\square$
+
+\topic{Conditional gaps}
+For a set $B$ with exterior fixed, put $C_B=(c_{ij})_{i,j\in B}$ with zero diagonal. If weights $w_i>0$ satisfy
+\[
+         I-C_B\succeq \kappa\,\operatorname{diag}(1/w_i),\qquad \kappa>0,
+\]
+then $\sum_{i\in B}w_i Q_i$ has conditional gap at least $\kappa$. Expand its norm squared on a test function and apply \eqref{pairbasic} to the vector $(w_i\|v_i\|)$. This gives $A^2\succeq\kappa A$ for the weighted sum $A$. Its kernel consists of constants by equivalence with product measure. Use the spectral theorem.
+
+\parttitle{2}{A tree forces a conditional variance}
+\topic{A zero conditional mean}
+Let $e$ join $x$ to $y$. For a vertex set $S$ with $x\in S$, $y\notin S$, write $\partial S$ for the links with just one endpoint in $S$. Assume the graph induced by $S$ is a tree. For gauge-invariant $F$ we claim
+\[
+              \EE[v_e\mid U_{B^c}]=0,\qquad B=\partial S\setminus\{e\}.
+\]
+Conditional projections commute with vertex gauge transformations, since the action preserves the Gibbs law and the sigma field omitting the updated variable. Thus $v_e$ is gauge invariant. Choose any gauge rotation at $x$ and propagate it along the tree to preserve each internal link. More explicitly, along a tree link $U$ from $z$ to $z'$ take $g_{z'}=U^{-1}g_z U$. There are no cycle constraints. Use the identity off $S$. This action varies $U_e$ transitively while preserving all other fixed links and changing the integrated links by Haar-preserving maps. Both numerator and denominator of the conditional mean are therefore independent of $U_e$.
+
+The mean equals the conditional mean with $e$ integrated out as well. That one is zero by $P_e v_e=0$. One can first use continuous invariant functions, then density and contraction of conditional expectations. Either endpoint of $e$ can serve as the tree root. This proof works also for the perturbations of Theorem \ref{perturb}.
+
+\topic{Why there is a gain}
+If the weighted conditional gap on $B$ is at least one, the claim implies
+\begin{equation}
+           \sum_{j\in B} w_j\|Q_jv_e\|^2\ \ge\ \|v_e\|^2 .
+ \label{cut}
+\end{equation}
+Several such estimates can be added as long as their weights fit the coefficients available in \eqref{pair}. This is the role of the geometric certificate. There is no need to fix a global gauge or assume a regular orbit.
+
+\topic{A small version without templates}
+Take the two singleton roots $x,y$ and the tree consisting of $x$ with its seven neighbors other than $y$. Their three sets $B$ are disjoint for lengths at least four. Each singleton set has seven links. The internal neighbor graph is the complete multipartite graph $K_{1,2,2,2}$, with largest eigenvalue $2+\sqrt{10}$ by the two types of vertices. The third set has 49 links and maximum internal neighbor degree six. Indeed a plaquette with four crossings would have two opposite leaves in the tree and neither of its other vertices in the tree. Two leaves on a common diagonal force the center to be in that plaquette. The two leaves on opposite rays cannot be diagonal vertices.
+
+For the unperturbed model assume the angle bound is $c$ on neighboring links and zero otherwise. The three conditional gaps with unit weights give
+\[
+        \sum_{j\ne e}\|Q_jv_e\|^2
+             \ge \big[3-(10+2\sqrt{10})c\big]\|v_e\|^2 .
+\]
+This weaker version helps isolate the effect of gauge invariance. The larger certificates allow overlap and unequal weights.
+
+\parttitle{3}{Combining 1,344 placements}
+Here are the exact specifications for the finite combinatorial part. Work first in $\ZZ^4$ with the distinguished unoriented link $e$ from the origin to $(1,0,0,0)$. Use
+\[
+         \gc=507/4000,\qquad \eta_*=(1-\gc)^{-1},
+          \qquad \ff=\frac{806880948203}{500000000000}.
+\]
+Let $\adj$ have entry one for distinct links in a common plaquette and zero otherwise. If $C\le\gc\adj$ entrywise, the following bound holds for each $e$:
+\begin{equation}
+ \sum_{j\ne e}\big(1+(\eta_*-1)\adj_{ej}\big)\|Q_jv_e\|^2
+                     \ge\ff\|v_e\|^2 . \label{force}
+\end{equation}
+
+\topic{Certificate format}
+The data file \texttt{cut\_templates.json} gives 14 lists of vertices, a positive integer $\alpha$ per list, and one positive integer per cut link, in lexicographic order of sorted endpoint pairs. All trees contain the origin and exclude $(1,0,0,0)$. With $B$ as on page 3, write $u$ for the integer vector of a template. Put $R=10^{12}$ and use
+\[
+        H_B=I-\gc\adj_B,\qquad
+        w_i=R^{-1}\left\lceil R\,\frac{u_i}{(H_B u)_i}\right\rceil .
+\]
+The script \texttt{cut\_check.py} reconstructs the induced tree, all its boundary links, the plaquettes and the matrix. It checks $H_Bu>0$ and that the degree in each cut graph is at most six. Since $u>0$ and all off-diagonal entries are nonpositive, congruence by $\operatorname{diag}(u)$ makes $H_B-\operatorname{diag}(1/w_i)$ diagonally dominant with nonnegative diagonal. It is positive semidefinite. A smaller angle matrix works as well by applying the comparison to coordinatewise absolute values. This proves the local hypothesis of \eqref{cut}.
+
+\topic{Averaging}
+Use the transverse signed permutations and the reflection in the midpoint of $e$ reversing its own axis. Take all $96=2\cdot 2^3\cdot 3!$ transformations, counting repetitions. Multiply \eqref{cut} for each placement by $\alpha/(96R)$. The verifier adds the resulting loads on each physical link exactly. It checks the ceiling $\eta_*$ at the 18 neighbors and one on all other links. The sum of the right coefficients is exactly $\ff$. This proves \eqref{force}.
+
+There are 1,496 weight entries before applying the transformations and 2,176 distinct loaded links afterwards. The vertex coordinate ranges for these link endpoints are $[-3,4]$ in the distinguished direction and $[-4,4]$ in each transverse direction. Thus lengths at least ten suffice to prevent identifications or spurious unit adjacencies. Every placement is a local argument, including on unequal sides or with nonconstant $b_p$. No invariance of the measure under the averaging group is needed.
+
+\readnote{How the data were found. We searched over small induced trees, estimated useful weights with $(I-\gc\adj_B)^{-1}$ on each graph, then allocated the available coefficients by linear programming. The certificate requires no optimizer or floating-point graph decisions. Only feasibility of the listed data is used.}
+
+\parttitle{4}{A conditional two-spin estimate}
+\begin{lemma}\label{angle}
+On two unit three-spheres take the density proportional to
+\[
+ \exp(h\cdot x+k\cdot y+b\,x\cdot y),\qquad
+   |h|,|k|\le5p,\quad 0\le b\le p .
+\]
+The maximal correlation is at most $c$ for either row below.
+\[
+ \begin{array}{c|cc}
+    &p & c\\ \hline
+    \mathrm{I} &64/125&507/4000\\
+    \mathrm{II}&1/2&31/250
+ \end{array}
+\]
+\end{lemma}
+Given all other links, two neighboring Wilson links have this form after an orthogonal change in $y$. In quaternion coordinates, multiplication by unit elements and inversion are orthogonal real operations. The common plaquette therefore gives $b x\cdot O y$ and the remaining five plaquettes per link give linear terms. Nonneighbors are conditionally independent when $V=0$.
+
+\topic{One spin}
+Let $\mu_t$ have density $\exp(t\cdot x)/F(|t|^2)$ relative to normalized area on $S^3$, and mean $M(t)$. Spherical integration gives
+\[
+ F(q)=\sum_{j\ge0}\frac{(q/4)^j}{j!(j+1)!},\qquad F_1(q)=2F'(q),\qquad
+ M(t)=t\,F_1(|t|^2)/F(|t|^2).
+\]
+For $r=|t|>0$ put $A=I_2(r)/I_1(r)$ with the usual modified Bessel functions \cite{dlmf}. The mean length is $A$. Its radial derivative is $A'=1-3A/r-A^2$ and the transverse covariance eigenvalue is $A/r$. Since $A/r=F_1(r^2)/F(r^2)$ has decreasing coefficient ratios $1/[2(j+2)]$, it decreases in $r$. This follows by pairing terms in the derivative of the quotient. Thus $A'\le A/r\le1/4$.
+
+The recurrence $r_j=I_{j+1}/I_j=r/(2(j+1)+r r_{j+1})$ gives $r_3\le r/8$, $r_2\ge r/(6+r^2/8)$ and $A/r\le B=1/4-r^2/(96+6r^2)$. Now
+\[
+ 1-3B-r^2 B^2-\left(\tfrac14-r^2/32\right)
+     =\frac{r^4(240+7r^2)}{288(16+r^2)^2}\ge0 .
+\]
+Consequently $(1/4-r^2/32)I\preceq\nabla M(t)\preceq I/4$, also at zero.
+
+\topic{Centering both spins}
+Solve $t=h+b M(s)$ and $s=k+b M(t)$. The upper derivative bound makes this a contraction in the maximum norm. Write $\kappa=|t|$, $l=|s|$, both at most $6p<3.1$. With $Z=x-M(t)$ and $Y=y-M(s)$, the joint density relative to $\mu_t\otimes\mu_s$ is proportional to $L=\exp(bZ\cdot Y)$. Write $R(Z)$ and $C(Y)$ for its row and column integrals, before dividing by the common total.
+
+\parttitle{5}{From a two-spin angle to a one-spin operator}
+Conditional expectation between the two marginal $L^2$ spaces is unitarily equivalent to the operator with kernel $L/\sqrt{RC}$ between $L^2(\mu_s)$ and $L^2(\mu_t)$. The leading singular value one belongs to the constants in the original spaces. The next one is the maximal correlation. Subtract the rank-one kernel $1/\sqrt{RC}$. The norm of the remainder bounds the second singular value from above.
+
+\topic{A Gram factorization}
+Factor $L-1$ as the inner product of the vectors with components $\sqrt{b^j/j!}\, Z^{\otimes j}$ and $\sqrt{b^j/j!}\,Y^{\otimes j}$ for $j\ge1$. Write $K_b$ for the operator on $L^2(\mu_t)$ with kernel $\exp(b Z\cdot Z')-1$, where $Z'$ is a second centered argument. Define
+\[
+        W(l)=1+0.003l+0.005l^2,\qquad \lambda=c\, W(l)/W(\kappa).
+\]
+It suffices to prove the quadratic form inequality
+\begin{equation}
+                  K_b\preceq\lambda R \label{operator}
+\end{equation}
+with $R$ acting by multiplication, and its analogue with the sides exchanged. Indeed the squared norm of the feature integral operator divided pointwise on its input by $\sqrt R$ is the norm of $R^{-1/2}K_bR^{-1/2}$. The two factors in the remainder then have norm product at most $\sqrt{c W(l)/W(\kappa)}\sqrt{c W(\kappa)/W(l)}=c$.
+
+\topic{Lower bound for the marginal}
+Let $a=|M(t)|\le 3/5$ (checked below) and $w=|Z|^2$. Use
+\[
+ D=\left[\frac{p^2}{2}\left(\frac14-
+     \frac{l^2+\tfrac23 l p(1+a)+p^2(1+a)^2/6}{32}\right)\right]_+ .
+\]
+The Hessian estimate on page 5 applied to $\log F(|s+bZ|^2)$ in the vector argument gives
+\[
+           R\ge 1+(b/p)^2 D w .
+\]
+In detail, $\log R$ subtracts the value and linear Taylor term at $s$. Integrate the lower Hessian bound along $s+u bZ$ with weight $1-u$ for $0\le u\le1$, using $|s+u bZ|\le l+u p(1+a)$. Jensen gives $\log R\ge0$. This proves the inequality.
+
+Since $Dw\le p^2(8/5)^2/8<1$, the last lower bound dominates $(b/p)(1+Dw)$. Also $K_b\preceq(b/p)K_p$ by positivity of the separate tensor powers. It remains to show $K_p\preceq\lambda(1+Dw)$.
+
+\topic{Linear subspace}
+Rotate $t$ to the first coordinate axis, and let $e$ denote a normalized centered coordinate function. The four such functions are orthonormal. Define
+\[
+ G=\ip e{K_pe},\qquad \delta=\|K_pe-Ge\|,\qquad
+ U=\ip e{we},\qquad \sigma=\|we-Ue\| .
+\]
+Parity under the three independent transverse sign changes shows that the four residual directions are mutually orthogonal across coordinate types, including cross terms between residuals for $K_p$ and $w$ from different coordinates.
+
+\parttitle{6}{The angular certificate}
+Write $x$ for the first coordinate, $z=x-a$, $s=1-x^2$ and $w=1+a^2-2ax$ in this section. Thus $s$ now denotes a scalar. Expectations use $\mu_t$. On the complement of the centered linear functions the first power in the kernel vanishes. For $|u|\le p(8/5)^2$, one has $0\le\ee^u-1-u\le0.85 u^2$ by its positive-order series at the upper endpoint. A Hilbert--Schmidt bound on that complement is
+\[
+ H=0.85p^2\sqrt{(\EE z^4)^2+2(\EE z^2s)^2+(\EE s^2)^2/5}.
+\]
+The radicand is $\EE(Z\cdot Z')^4$ for independent copies. The scalar product of two independent uniform transverse directions on $S^2$ is uniform on $[-1,1]$.
+
+Put $b_0=c/W(\kappa)$ and $d=p^2(1/4-p^2(1+a)^2/192)/2$. For $0<U<6/5$ one has $W(l)(1+DU)\ge1+dU$, since $0.003l+0.005l^2$ absorbs the two $l$-dependent losses in $DU$. Also $\lambda D\le0.0045$. Completing the square between the linear subspace and its complement therefore proves \eqref{operator} if
+\begin{equation}
+      H<b_0,\qquad b_0(1+dU)-G-
+       \frac{(\delta+0.0045\,\sigma)^2}{b_0-H}>0
+       \quad\text{for both coordinate types}. \label{margin}
+\end{equation}
+Indeed the complementary diagonal block is at least $b_0-H$, and the squared cross norm for a linear combination is bounded by the sum of squared coefficients times the corresponding squared numerators, by the parity observation.
+
+\topic{One-dimensional formulas}
+Let $v=\kappa+pz$, $q=v^2+p^2s$, and
+\[
+ A(x)=\frac{\ee^{-paz}}{F(\kappa^2)}\big[v F_1(q)-a F(q)\big],
+ \qquad B(x)=\frac{\ee^{-paz}}{F(\kappa^2)}p F_1(q).
+\]
+Differentiate the spherical integral. Then $K_p$ sends $z$ to $A$, and sends each transverse coordinate $x_j$ to $B x_j$. For the axial type $G=\EE[zA]/\EE[z^2]$. For the transverse type $G=\EE[sB]/\EE[s]$ by symmetry. For $U$ average $w$ with weights $z^2$ or $s$. For $\delta^2$ use $\EE[(A-Gz)^2]/\EE[z^2]$ or $\EE[s(B-G)^2]/\EE[s]$, and for $\sigma^2$ average $(w-U)^2$ with the same coordinate weights. Replacing a projection coefficient in a squared residual by the midpoint of its enclosure only raises the squared error.
+
+\topic{Coverage}
+The verified interval $[0,99/32]$ contains $[0,6p]$ in each case. Both programs check $a<3/5$, $0<U<6/5$, $0<G<1$ and a lower margin of $10^{-6}$ in \eqref{margin}, by subdividing the whole interval. For the compensation estimates above, $(6/5)p^3(8/5)/96<0.003$, $(6/5)p^2/64<0.005$ and $cW(3.1)p^2/8<0.0045$. The numerical enclosures and their analytic error bounds are detailed on the next page.
+
+\parttitle{7}{Two arithmetic implementations}
+\topic{Quadrature and error}
+Every integral used on page 7 is an integral against the probability measure $(2/\pi)\sqrt{1-x^2}\dd x$ on $[-1,1]$, with factor $\ee^{\kappa x}/F(\kappa^2)$ inside. Use nodes $\cos(j\pi/(N+1))$ for $1\le j\le N$ and weights $2\sin^2(j\pi/(N+1))/(N+1)$. These are positive, sum to one and integrate all polynomials through degree $2N-1$ exactly. This follows by discrete sine orthogonality for the Chebyshev polynomials of the second kind up to degree $N-1$, followed by polynomial division by the degree-$N$ polynomial vanishing at the nodes.
+
+For a fixed real $\kappa$ in the covered interval and $|x|\le4$ in the complex plane, $|z|\le4.6$, $|s|\le17$, $|w|\le6.16$, $|v|<5.5$ and $|q|<36$. The power series imply $|F(q)|\le\ee^6$, $|F_1(q)|\le\ee^6/4$ and $F(\kappa^2)\ge1$. Thus $|A|<4000$ and $|B|<300$. With $\abs{\ee^{\kappa x}}\le\ee^{12.4}$ and the residual centers of modulus below two, every integrand before the ratios and square roots is entire and bounded on that disk by $10^{18}$. For either value of $N$ below, Taylor truncation and positivity of the rule bound the absolute error in each integral by
+\[
+                         2\cdot10^{18}\,\frac{4^{-2N}}{1-1/4}.
+\]
+
+\topic{First implementation}
+\texttt{link\_angle.py} uses 130-bit Arb balls and $N=28$. It adds $10^{-14}$ of absolute uncertainty to each integral. It uses $\vphantom{F}_0F_1(2,q/4)$ for $F(q)$ and $\vphantom{F}_0F_1(3,q/4)/4$ for $F_1(q)$. All intervals are dyadic. The two cases require 2,959 and 1,653 accepted intervals, respectively, with maximum subdivision depths 14 and 12 measured from unit length.
+
+\topic{Second implementation}
+\texttt{angle\_replay.rs} uses signed 128-bit integers, outward rounding on a $2^{-52}$ grid, $N=31$ and one grid unit for each quadrature error. It constructs the nodes by nested square roots and uses no external library. For $\ee^x$ first divide by eight, then use degree 16 and square three times. At argument of modulus at most $2/5$ the Taylor error is bounded by $2(2/5)^{17}/17!$. The series for $F,F_1$ are evaluated through degree 16 in $q/4$. At modulus at most four their tails are bounded by $2\cdot4^{17}/(17!\,18!)$. Each bound is below one grid unit.
+
+The replay uses the more conservative constants $H\le0.09$, $a\le0.6$ in $d$, and $2(\delta^2+0.0045^2\sigma^2)$ in place of the squared sum in \eqref{margin}. It verifies 5,921 and 2,050 intervals with maximum depths 16 and 12. Both implementations reject an unclosed interval at their depth limit. This finishes the computer-assisted part of Lemma \ref{angle}. \hfill$\square$
+
+\topic{What to audit}
+The two implementations share the reduction to \eqref{margin}. Their analytic assumptions include the normalization of the marginal laws, the removal of a rank-one kernel and the complex disk bound. A small sampled eigenvalue at several external fields would not establish Lemma \ref{angle}. The subdivisions above include every magnitude $\kappa$ in the stated range. The other magnitude $l$ was removed by inequalities, and the relative orientation by the feature factorization.
+
+\parttitle{8}{Perturbations and a weighted estimate}
+\topic{Effect of tilting a pair}
+Write $\delta=10^{-4}$. For a neighboring pair the conditional perturbation has oscillation at most $2\delta$. If a probability law of maximal correlation at most $c$ is tilted by a weight of log oscillation $2\delta$ or less, its maximal correlation is at most $c+\delta$. Indeed for one-variable functions $u,v$ the untilted ratio $\Var(u-v)/\Var(u+v)$ is at least $(1-c)/(1+c)$. Variances are infima over constants of mean square errors, so the ratio falls by at most a factor $\ee^{2\delta}$. With $u,v$ normalized in the tilted law and signs chosen for nonnegative correlation, this bounds that correlation by $\tanh(\operatorname{arctanh}c+\delta)\le c+\delta$.
+
+For nonneighbors, only terms containing both variables affect the dependence. The conditional log likelihood ratio for one spin under two choices of the other has oscillation at most $2\sum_{X\ni i,j}\osc V_X$. A log oscillation $a$ bounds total variation by $\tanh(a/4)$, by bounding the positive excess of the likelihood ratio by its endpoint chord and optimizing the normalization. Hence the conditional expectation operators each contract oscillation by at most $\tfrac12\sum_{X\ni i,j}\osc V_X$. Their product has eigenvalues bounded in modulus on nonconstants by the square of this number. Nonzero singular modes have continuous bounded representatives by the continuous conditional densities.
+
+In case I take $c=\gc$ and $r_{ij}=0$. In case II take $c=31/250$ and use the preceding bounds, so $c_{ij}=c\adj_{ij}+r_{ij}$ with $r_{ij}=\delta$ at neighbors and half the common oscillation sum otherwise. For $m$ of the respective theorem and midpoint times $\tau_i$,
+\[
+ \max_i\sum_{j\ne i} r_{ij}\cosh(m\,\mathrm{dist}(\tau_i,\tau_j))
+ \le R,\quad R=0\ \text{or}\ 3/500 .
+\]
+Indeed in case II the bound is $\delta(18\cosh m+\tfrac{31}{2}\cosh(8.5m))$.
+
+\topic{Assembly}
+Let $a_i=\exp(m d(\tau_i))$ for a 1-Lipschitz periodic function $d$. Sum \eqref{pair} over unordered pairs, using $\eta=1/(1-c)$ on neighbors and one on other pairs. The cut contribution in \eqref{force} retains at least
+\[
+         f=\frac{\eta}{\eta_*}\left(1-\frac R{1-6\gc}\right)\ff .
+\]
+In fact each original cut matrix $H_B$ dominates $(1-6\gc)I$. The residual costs at most $R I$, so the conditional gap with the old weights retains the factor in parentheses. The prefactor $\eta/\eta_*$ keeps every coefficient within the new budget. The per-row cost in \eqref{pair}, apart from the unperturbed part, is at most $(1+2\eta c+\eta R)R$ by $\theta_{ij}\le\cosh(m\,\mathrm{dist}(\tau_i,\tau_j))$.
+
+\parttitle{9}{Heatbath and physical transfer gaps}
+A spatial link has twelve same-time neighbors, two at distance one and four at distance one half. A time link has six same-time neighbors and twelve at distance one half. The former is the larger row bound since $2(\cosh m-1)\ge8(\cosh(m/2)-1)$. Including the diagonal terms gives, for gauge-invariant $F$,
+\begin{align}
+ \sum_i a_i^2\langle Q_i F,\mathcal L F\rangle
+       &\ge K\sum_i a_i^2\|Q_i F\|^2 ,\label{weighted}\\
+ K&=1+f-18\eta c-c\{2(\cosh m-1)+4(\cosh(m/2)-1)\}\notag\\
+  &\qquad -(1+2\eta c+\eta R)R.\notag
+\end{align}
+The exact checks in \texttt{cut\_check.py} and \texttt{pressure.py} give $K>1/4000$ in case I and $K>1/200$ in case II. Here $\exp(m/2)$ is rational in both cases.
+
+\topic{Full heatbath space}
+Constant weights first give the gap on the invariant subspace by the spectral theorem. To treat its orthogonal complement, use the mutually commuting Haar averages for gauge rotations at the vertices. They commute with $\mathcal L$. Decompose into their joint ranges and kernels. A component in the kernel at a vertex has zero conditional mean over its eight incident links, by averaging that rotation in the conditional integral. The neighbor graph on these links has degree six, so their conditional gap is at least $1-6\gc-R$. This exceeds the stated bounds. Constant functions are the entire zero space.
+
+\topic{Covariance}
+For centered invariant $G$ solve $\mathcal L F=G$ in the centered invariant space. In \eqref{weighted} take $d$ to be distance from the time support of $G$. Since $Q_iG$ vanishes outside its link support, Cauchy--Schwarz gives
+\[
+        \left(\sum_i a_i^2\|Q_i F\|^2\right)^{1/2}
+               \le K^{-1}\sqrt{\mathcal E(G)} .
+\]
+Use $\langle H,G\rangle=\sum_i\langle Q_i H,Q_i F\rangle$ to obtain the claimed decay. The same bound holds for arbitrary observables with disjoint sets of incident vertices by local gauge averaging. On such supports the group integral of their product factors, the individual supports are preserved and each energy can only decrease.
+
+\topic{Physical spectrum}
+For the constant Wilson action the usual transfer $W$ is positive semidefinite. In temporal gauge, the single-link convolution has nonnegative coefficients since $\exp(b\, x\cdot y)$ is a positive kernel by its tensor series. Split spatial weights equally at the endpoints and average the simultaneous gauge symmetry on one side \cite{luscher}. On the physical subspace the kernel is continuous and strictly positive. Its largest eigenvalue $\lambda_0$ is simple and the normalized eigenfunction $\psi_0$ has positive minimum. Take the temporal period to infinity at fixed spatial size. For a real normalized excited eigenfunction $\psi_i$ with positive eigenvalue, use the continuous slice function $\psi_i/\psi_0$. Its limiting connected correlation at distance $t$ is $(\lambda_i/\lambda_0)^t$ by the transfer trace. Its energy is uniformly bounded in the temporal period by the finite slice size and its sup norm. Let $t\to\infty$ to get $\lambda_i/\lambda_0\le\ee^{-m}$.
+
+\parttitle{10}{A pressure comparison from two distant seams}
+Use a translation-invariant sum of fixed local terms on $\ZZ^4$, periodized by summing the same translates once per cell on each torus. Count distinct term types separately, even when their supports coincide. A volume term is allowed. Assume the bounds of Theorem \ref{perturb} on each of the tori used. Let $Z(L_1,\ldots,L_4)$ use probability Haar normalization. Then
+\begin{theorem}\label{pressurethm}
+For $L=512$, writing $Z(L^4)$ for the cube,
+\[
+       \big|\log Z((2L)^4)-16\log Z(L^4)\big|<1/20000 .
+\]
+\end{theorem}
+\topic{Proof}
+Choose one axis. Hold the transverse section of size $A$ fixed, and compare lengths $kL$ for $k=1,2$. Assign each positive link to its tail layer. Place seams between $q-1$ and $q$ at $q=0$ and $q=L/2$ modulo $L$. Scale each term that straddles a seam of the first type by $s$ and each that straddles one of the second type by $t$, with $0\le s,t\le1$. Use the lifted, unwrapped support of the term. Its span is at most $r=8$, so it straddles at most one seam. The deformation includes the Wilson plaquettes. It preserves the hypotheses of Theorem \ref{perturb}.
+
+Denote the log partition functions by $F_k(s,t)$. If either parameter vanishes, the torus decomposes along those cuts into identical open slabs of length $L$, with independent link variables assigned by tail. Consequently $F_2-2F_1=0$ along both coordinate axes in parameter space. There is no mixed derivative of the exponent itself. Thus
+\[
+ (F_2-2F_1)(1,1)
+      =\int_0^1\!\!\int_0^1(\partial_s\partial_t F_2-2\partial_s\partial_t F_1)
+                                      \dd s\dd t ,
+\]
+where each mixed derivative is the covariance of two seam sums.
+
+Each sum uses at most $8rkA$ links, from $2r$ layers per seam and four directions. The one-link half oscillation is at most $6/2+10^{-4}/2<4$. Its heatbath energy is therefore at most $128rkA$ by the range bound for variance. The midpoint separation is at least $L/2-2r$. Apply Theorem \ref{perturb} to obtain
+\[
+              |F_2(1,1)-2F_1(1,1)|
+              \le 512r A\cdot200\,(10/11)^{L-4r}.
+\]
+Double one axis at a time. At step $i=0,1,2,3$, the transverse size is $2^i L^3$ and the error is repeated $2^{3-i}$ times. The resulting upper bound
+\[
+           32\cdot512r L^3\cdot200\,(10/11)^{L-4r}
+\]
+is below $1/20000$ by exact arithmetic. \hfill$\square$
+
+This argument concerns partition functions. It requires neither positivity of a hypothetical coarse transfer nor identification of coarse observables with continuum fields.
+
+\parttitle{11}{From a small defect to spectral suppression}
+We give the finite-size argument needed here. It belongs to the family of purity tests discussed by Grover and in the four-dimensional refinement \cite{grover,purity}. Let $Z$ now be a \emph{fine} partition function, positive and a power sum of nonnegative eigenvalues in any one length with the others fixed. The eigenvalues in that direction must be independent of the varied length. This holds for the ordinary Wilson action at fixed coupling. Define
+\[
+            d_L=16\log Z(L^4)-\log Z((2L)^4)\ge0 .
+\]
+Nonnegativity, and all length monotonicities below, follow from $Z(t)^{1/t}$ decreasing along a single axis by the power-sum inequality.
+
+\begin{lemma}\label{power}
+If $d_L\le1/512$, then $d_{2L}\le80d_L^2$. For $l=2^j L$ this implies
+\[
+           d_l\le\frac1{80}\exp[-\alpha l/L],
+          \qquad \alpha=\log(512/80)>37/20.
+\]
+\end{lemma}
+
+\topic{Proof}
+Use sides measured in units of $L$ and define
+$D(u)=(\prod_i u_i)\log Z(L^4)-\log Z(Lu)$ for the intermediate rectangles. Start at $(2,2,2,2)$ with $D=d_L$. Change each side successively from $2$ to $4$. In a step let $A$ be the current $D$ and $p_i$ the normalized eigenvalue weights for the varied side at length $L$ with the other lengths held as they stand. Write $P_t=\sum p_i^t$. The rectangle with that side reset to $1$ has nonnegative $D$, hence $-\log P_2\le A$. The new $D$ is
+\[
+              A'=2A+\ell,\qquad \ell=2\log P_2-\log P_4 .
+\]
+If $A\le1/32$, then $p_0=\max_i p_i\ge P_2\ge1-A$. Also $2p_0(1-p_0)\le1-P_2\le A$. Dividing out $p_0$ gives
+\[
+  0\le\ell\le 2((1-p_0)/p_0)^2\le\tfrac35 A^2,
+                  \qquad A'\le(101/50)A .
+\]
+The starting bound ensures that the first inequality applies through all four steps. At the end subtract $16d_L$ exactly. The remaining sum is at most
+$\frac35\sum_{i=0}^3 2^{3-i}(101/50)^{2i} d_L^2\le80d_L^2$.
+Iterating proves the lemma. \hfill$\square$
+
+\topic{An arbitrary large fine cube}
+Choose $l=2^jL\le S<2l$. With the three spatial lengths fixed at $S$, the temporal purity $Z(S,S,S,2l)/Z(S,S,S,l)^2$ is at least $\exp[-d_l(S/(2l))^3]\ge\exp[-d_l]$. Use length monotonicity on the three spatial sides in the numerator relative to $2l$ and in the denominator relative to $l$. Thus the top thermal weight at temporal length $l$ is at least $\ee^{-d_l}$. At length $S$ it can only increase. Moreover $(\lambda_1/\lambda_0)^l\le\ee^{d_l}-1\le2d_l$, giving a fine transfer gap at least $\alpha/L$ and excited weight at length $S$ at most $\ee^{-\alpha S/(2L)}/80$.
+
+\parttitle{12}{A conditional continuum application}
+Use a fine Wilson family with $D$ steps per physical unit, period $P$ in physical units and fine sides $S=PD$. Fix one hierarchy with refinement first at fixed $P$, then an increasing volume subsequence. We state the extra hypothesis explicitly.
+
+\topic{Missing input}
+For arbitrarily large periods on that subsequence, and at arbitrarily large refinements at each such period, suppose some integer $L\le A D$ with one finite $A$ satisfies
+\[
+ \left|\,d_L^{\rm fine}-
+ \big[16\log Z_{\rm coarse}(512^4)-\log Z_{\rm coarse}(1024^4)\big]\,\right|
+                         \le 1/600 .
+\]
+Here the fine coupling is held fixed for the two fine cubes and the large box. The coarse model satisfies Theorem \ref{pressurethm}. It may depend on $P,D$. A common volume term cancels. For example a block integration with these local effective interactions and this control of the difference of the two normalization errors would suffice. Merely obtaining a weakly coupled marginal on a sparse set of links does not control that error. Theorem \ref{pressurethm} would give $d_L^{\rm fine}\le 1/20000+1/600<1/512$.
+
+\topic{Transfer to one field}
+Let $T$ be the fine transfer to the power $D$. For an insertion kernel $J$ spanning $b$ physical time units, including its propagation, set
+\begin{align*}
+ K(n)&=\Tr(J^*T^n JT^{P-2b-n})/Z,\qquad Z=\Tr T^P,\\
+ G_4&=\Tr((J^*J)^2T^{P-4b})/Z,\qquad B(n)=K(n)-K(n+2).
+\end{align*}
+Assume a fixed time-time stress insertion strictly inside the interval, with conjugate reflection represented by $J^*$, so these traces use only separated insertions at fixed $n$ and large $P$. Assume convergence of $K(n)$ to the correlator of \cite{energy} and bounded ordered limit of $G_4$. These are the reconstruction and convergence inputs, distinct from the missing pressure estimate.
+
+In an eigenbasis of $T$ put $p_j=t_j^P/Z$, $w_{ij}=|J_{ij}|^2 t_j^{P-2b}/Z$ for $t_j>0$. Then $K(n)=\sum w_{ij}(t_i/t_j)^n$ for $n<P-2b$, with $0^0=1$. Omit zero columns. In $B(n)$ terms with $t_i>t_j$ are nonpositive. For $j=0$ only excited rows can contribute. The other columns cost at most $\sqrt{G_4(1-p_0)}$, since
+\[
+ \sum_{j:p_j>0}\frac{(\sum_i w_{ij})^2}{p_j}
+   =\frac1Z\sum_{j:p_j>0}|(J^*J)_{jj}|^2 t_j^{P-4b}\le G_4 .
+\]
+By page 12, $B(n)\le K(0)\ee^{-\alpha n/A}+\sqrt{G_4(1-p_0)}$ and $1-p_0\to0$ on the indicated boxes. Pass to the two limits for each fixed $n$. Under the local generator and phase assumptions of \cite{energy}, every phase has $\Delta\ge\alpha/(2A)$. The pressure hypothesis itself is unproved for the weak-coupling Yang--Mills family.
+
+\parttitle{13}{An analytic version and a thermal estimate}
+\topic{An alternative needing no templates}
+For $V=0$ and all sides at least four, the three disjoint cuts on page 3 suffice with smaller couplings. Here is a closed-form check for $b_p\le0.39$. For two neighboring links with $b>0$, introduce an auxiliary variable $z\in\RR^4$ with joint density proportional to
+\[
+              \exp[-|z|^2/(2b)+(h+z)\cdot x+(k+z)\cdot y] .
+\]
+Integration in $z$ restores the two-spin law. Given $z$ the spins are independent. The negative log density of $z$ has Hessian at least $(1/b-1/2)I$ by the one-spin covariance bound. For any bounded $f(x)$ write $g(z)=\EE[f(x)\mid z]$. Its gradient is the conditional covariance of $f$ with $x$, hence $|\nabla g|^2\le\Var(f\mid z)/4$. The Brascamp--Lieb variance inequality \cite{bl} gives
+\[
+  \Var(g)\le\frac{\EE\Var(f\mid z)}{4(1/b-1/2)},\qquad
+  \Var(g)\le\frac b{4-b}\Var(f).
+\]
+Use the same estimate for the other spin, then conditional independence and Cauchy--Schwarz. The conditional angle is at most $b/(4-b)$, with the zero case immediate.
+
+Use $c=39/361$ and $\eta=1$ in the pair argument, using $c$ as the upper angle and zero as the auxiliary lower parameter in \eqref{pair}. With $m=2\log(13/10)$ the margin from the three disjoint cuts is
+\[
+  4-(28+2\sqrt{10})c-18c^2
+            -c\{2(\cosh m-1)+4(\cosh(m/2)-1)\}>1/32 ,
+\]
+as follows already with $\sqrt{10}<19/6$. The conclusions on page 10 hold with this margin and rate. This illustrates the argument independently of the interval and template optimizations.
+
+\topic{Total excited weight for Wilson}
+For a constant coupling $b$ satisfying Theorem \ref{main}, take a spatial volume of $V_s$ sites and time length $2N$. Let $Z(s,t)$ set the temporal plaquette strengths at two opposite time steps to $s,t\in[0,b]$. In the same normalization as the transfer $W$,
+\[
+ 0\le\log\frac{\Tr W^{2N}}{\lambda_0^{2N}}
+ \le\log\frac{Z(b,b)Z(0,0)}{Z(b,0)^2}
+ \le\frac{21 b^2 V_s}{2K}\ee^{-m(N-1)} .
+\]
+Indeed the step of strength zero has a rank-one positive kernel $U=u\otimes u$. For $B=W^{(N-1)/2}U W^{(N-1)/2}$, $Z(0,0)=\|B\|_2^2$ and $Z(b,0)=\Tr(W^N B)\le\lambda_0^N\|B\|_2$. The middle log ratio integrates a mixed covariance. Each seam derivative uses $6V_s$ spatial links once and $V_s$ temporal links six times. Its energy is at most $(6+36)V_s/4$ by the conditional one-spin covariance bound. The separation is at least $N-1$. This proves the estimate. It controls the population outside the ground state even as the spatial size grows.
+
+\parttitle{14}{Interpretation, checks and references}
+\topic{What the estimates establish}
+The Gibbs sampler and the physical transfer act on different spaces. The former resamples links in a four-dimensional box. The latter advances one time layer on the spatial gauge-invariant space. The proof passes between them by a covariance estimate with an explicit time weight. It does not identify their generators.
+
+For orientation, stochastic methods for lattice Yang--Mills at strong coupling are developed in \cite{szz}. A recent note \cite{forced} exploits a forced Hessian of gauge-invariant functions. Here a finite gauge transformation on a tree gives a zero conditional mean, and the comparison uses two-link maximal correlations and weighted conditional projections. Recent preprints use other gauges, decimation and expansions. In particular Rajabu's comparison table \cite{rajabu} reports a larger range for a transfer gap for the exact action. Our claims concern the listed periodic-box bounds, including heatbath dynamics, nonuniform plaquette strengths and a direct pressure bound under bounded local errors. No optimality or record claim is intended.
+
+\topic{Review points}
+The local angle estimate needs the rank-one subtraction, the change to centered product laws and the linear-subspace bound. The cut estimate needs induced trees, a separate bound for nonneighbors in the perturbed law, and the per-link capacity check. The pressure comparison needs the same translated terms at the two sizes. The last assumption does real work in matching a fine model to a coarse one. The existence of such a matching is not inferred from asymptotic freedom.
+
+\topic{Reproducibility}
+The files \texttt{link\_angle.py} and \texttt{angle\_replay.rs} implement the two enclosure arguments. The files \texttt{cut\_check.py}, \texttt{cut\_templates.json} and \texttt{pressure.py} check the combinatorial and scalar parts by integer and rational operations. Build and run instructions are in the repository. The proofs require no simulated Wilson data.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{halmos} P. R. Halmos, \href{https://doi.org/10.1090/S0002-9947-1969-0251519-5}{Two subspaces}, Trans. Amer. Math. Soc. 144 (1969).
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.25}{10.25}, \href{https://dlmf.nist.gov/10.29}{10.29} and \href{https://dlmf.nist.gov/10.32}{10.32}.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{grover} T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400.
+\bibitem{purity} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices}, research note 4.
+\bibitem{energy} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/energy-density.pdf}{A sharp mass-gap test using the local energy density}, companion manuscript. See also the stated \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills}{Wilson reconstruction hypotheses}.
+\bibitem{bl} E. Carlen, D. Cordero-Erausquin and E. Lieb, \href{https://arxiv.org/abs/1106.0709}{Asymmetric Covariance Estimates of Brascamp--Lieb Type and Related Inequalities for Log-concave Measures}, arXiv:1106.0709.
+\bibitem{szz} H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, arXiv:2204.12737.
+\bibitem{forced} rStation, \href{https://rstation.ai/problems/yang_mills/papers/11}{A linkwise forced-Hessian bound for gauge-invariant observables in lattice Yang--Mills}, research note 11.
+\bibitem{rajabu} H. T. Rajabu, \href{https://www.academia.edu/181611384/Landing_transfer_and_the_interface_the_strong_coupling_end_of_four_dimensional_SU_2_lattice_Yang_Mills_theory_Preprint_3_}{Landing, transfer and the interface}, preprint 3 (2026), Table 1 and references therein.
+\end{thebibliography}
+\endgroup
+\end{document}
