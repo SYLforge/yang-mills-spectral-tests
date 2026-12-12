@@ -28,6 +28,7 @@ TITLES = {
     "one-box": ("Information and gauge fields", "An information test on one Wilson torus"),
     "loop-frame": ("Wilson lattice theory", "A loop bound for four-dimensional SU(2) Wilson theory"),
     "log-time": ("Spectral counting", "A logarithmic-time test for a gap in a relativistic limit"),
+    "six-tori": ("Transfer matrices", "Six tori and a bound on the number of vacuum phases"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -489,6 +490,52 @@ def growing_gaps(path):
     c.save()
 
 
+def corners(path):
+    c=Canvas(str(path),pagesize=(500,133),invariant=1)
+    c.setTitle("The measured shapes and an extrapolation")
+    c.setAuthor("")
+    label(c,5,121,"A   MEASURED BOXES",8.8,MUTED,"Helvetica-Bold")
+    label(c,236,121,"B   LENGTHS CONTROLLED BY INTERPOLATION",8.8,MUTED,"Helvetica-Bold")
+    c.setStrokeColor(HexColor(RULE))
+    c.line(218,6,218,128)
+    for x,y,a,b in [(12,22,1,1),(58,22,1,3),(103,22,3,3),(119,79,2,2)]:
+        c.setStrokeColor(HexColor(SEA if a!=2 else WARM))
+        c.setFillColor(HexColor("#DCEFEB" if a!=2 else "#FFE7D3"))
+        c.rect(x,y,16*a,16*b,fill=1,stroke=1)
+        if a==2:
+            label(c,x+38,y+12,"center",9,WARM)
+        else:
+            label(c,x+a*8,7,f"{a} x {b}",9,INK,"Helvetica","center")
+    org,bas,s=264,21,40
+    c.setFillColor(HexColor("#DCEFEB"))
+    c.setStrokeColor(HexColor(SEA))
+    c.rect(org,bas,2*s,2*s,fill=1,stroke=1)
+    c.setFillColor(HexColor("#EFF4F6"))
+    c.setStrokeColor(HexColor(RULE))
+    c.rect(org+2*s,bas,3*s,2*s,fill=1,stroke=1)
+    for j in range(3):
+        y=bas+j*s
+        c.line(org,y,org+5*s,y)
+        label(c,org-11,y-3,str(1+j),9,MUTED,"Helvetica","right")
+    for i in range(6):
+        x=org+i*s
+        c.line(x,bas,x,bas+2*s)
+        label(c,x,7,str(i+1),9,MUTED,"Helvetica","center")
+        for j in range(3):
+            y=bas+j*s
+            center=(i==1 and j==1)
+            endpoint=(i in (0,2) and j in (0,2))
+            c.setFillColor(HexColor(WARM if center else SEA if endpoint else MUTED))
+            c.circle(x,y,3.5 if center or endpoint else 1.4,stroke=0,fill=1)
+    label(c,404,77,"extension",9,MUTED,"Helvetica","center")
+    c.setStrokeColor(HexColor(INK))
+    c.line(363,42,444,42)
+    c.line(439,39,444,42)
+    c.line(439,45,444,42)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -532,6 +579,8 @@ def build(key, scratch, target, cached):
     if key == "log-time":
         windows(work/"windows.pdf")
         growing_gaps(work/"gaps.pdf")
+    if key == "six-tori":
+        corners(work/"corners.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

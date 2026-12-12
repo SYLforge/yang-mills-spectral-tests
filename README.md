@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Six tori and a bound on the number of vacuum phases**](papers/six-tori.pdf) · [TeX](papers/six-tori.tex)
+
+For isotropic positive transfers in four dimensions a test of six partition functions can certify a gap above at most $k$ low states. The maximum measured length is $3L$ for every $k$. The proof uses an affine interpolation and a rounding argument before the exterior-power test. Under the stated limit and phase hypotheses, success at bounded physical size gives at most $k$ observable phases and a common positive gap. At rank two the curvature tolerance is about $1.65\times10^{-21}$. The required estimate at weak coupling is open. In a two-dimensional Ising check the largest measured length is 90.
+
 [**A logarithmic-time test for a gap in a relativistic limit**](papers/log-time.pdf) · [TeX](papers/log-time.tex)
 
 On a spatial cube of physical period $P$, compare two ordinary partition functions using $R_s=\mathcal Z(s)^2/\mathcal Z(2s)$. With the stated transfer, moment and reconstruction hypotheses, even polynomial growth of $R_s$ at $s=\lceil c\log P\rceil$ suffices for a common gap of at least $3/c$. The argument gives a quantitative lower bound on the count of low states if that gap fails. A massive scalar comparison attains the coefficient three. A [Lean corollary](formal/bridge/AllSeparated.lean) derives the required fixed-grid moment bound for arbitrary orders from named inputs of a Wilson construction. The thermal upper bound at weak coupling is open.
@@ -45,6 +49,22 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the six shapes
+
+Use Python 3.12. The first program requires only the standard library. The second uses 384-bit Arb enclosures. Both should report `PASS`. The final two commands exercise the interval input reader with a successful two-dimensional example.
+
+```sh
+python -I -B tests/six_shapes.py
+python -m pip install python-flint==0.9.0
+python -I -B tests/six_models.py
+python -I -B tests/six_models.py --ising-input > ising-input.json
+python -I -B tests/six_shapes.py ising-input.json
+```
+
+The input is a UTF-8 JSON object with positive integer `rank` and `length`, integer `dimension` of at least two, and rigorous enclosures for log partition functions. Each enclosure is a pair of strings containing rational or decimal endpoints in increasing order. The list `corners` starts with all lengths equal to $L$, followed by the shapes with one through $d$ lengths equal to $3L$. The pair `center` is for the cube of side $2L$. A common bulk term may be subtracted. Optional `parameters` gives the integers $[r,m,b,h]$ of Section 1. The default examples use a finite search for ranks one to three, then the general parameter choice, which can be costly as rank grows.
+
+`SUFFICIENT` is conditional on the trace hypotheses and certified inputs. `INCONCLUSIVE` makes no assertion against a gap. The Ising test is inconclusive at length 29 and sufficient at 30. The [Lean checks](formal/SixShapes.lean) include the cubic bound, error margins and the symmetric shift construction given the finite Hankel identities.
 
 ## Check the logarithmic-time test
 
@@ -191,7 +211,7 @@ python -I -B numerics/endpoint.py
 git clone https://github.com/leanprover-community/mathlib4.git ../spectral-test-mathlib
 git -C ../spectral-test-mathlib checkout 81a5d257c8e410db227a6665ed08f64fea08e997
 cd ../spectral-test-mathlib
-lake exe cache get Mathlib/Analysis/MeanInequalities.lean Mathlib/Analysis/MeanInequalitiesPow.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Analysis/Complex/Basic.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
+lake exe cache get Mathlib/Analysis/InnerProductSpace/Basic.lean Mathlib/Analysis/MeanInequalities.lean Mathlib/Analysis/MeanInequalitiesPow.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Analysis/Complex/Basic.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
 lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
 lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
 lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
@@ -201,6 +221,7 @@ lake env lean ../yang-mills-spectral-tests/formal/Exterior.lean
 lake env lean ../yang-mills-spectral-tests/formal/OneBox.lean
 lake env lean ../yang-mills-spectral-tests/formal/LoopFrame.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColdTrace.lean
+lake env lean ../yang-mills-spectral-tests/formal/SixShapes.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

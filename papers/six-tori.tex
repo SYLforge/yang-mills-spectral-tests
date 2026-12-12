@@ -1,0 +1,461 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Ff}{\mathcal F}
+\newcommand{\AAa}{\mathsf A}
+\newcommand{\sh}{\widehat x}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\ch}{\chi}
+\newcommand{\tol}{\varepsilon_k}
+\linespread{1.18}
+\begin{document}
+\pdfbookmark[1]{Six shapes}{summary}
+\noteheading{Six tori and a bound\\on the number of vacuum phases}
+\synopsis{For an isotropic four-dimensional family with positive transfers, six ordinary partition functions suffice for a test of a gap above at most $k$ states. The number of shapes and the maximum aspect ratio stay fixed as $k$ increases. We also show how a finite low band limits the number of phases in a relativistic limit, even when their weights are unequal.}
+
+\topic{Measurements}
+For integer $L$ use five boxes with $j$ lengths $3L$ and the rest $L$, and one cube of side $2L$. Write $F_j$ and $F_*$ for the respective log partition functions and form
+\[
+ \begin{aligned}
+ \AAa &= F_0+4F_1+6F_2+4F_3+F_4-16 F_*,\\
+ C_j&=\exp((3F_j-F_{j+1})/2),\quad j=0,1,2,3 .
+ \end{aligned}
+\]
+A common constant times volume cancels. Under the positive trace hypothesis of Section~1, $\AAa\ge0$.
+
+\begin{theorem}\label{main}
+Take a positive integer $k$. If
+\[
+         \boxed{\qquad \AAa\le\tol,\qquad |C_j-k|\le1/2
+                         \quad(0\le j\le3),\qquad}
+\]
+then every spatial section of minimum length at least $L$ has
+\[
+ \sum_{a=1}^{k+1}\log(\la_1/\la_a)\ge k\log2/L,\qquad
+       \log(\la_1/\la_{k+1})\ge\log2/L.
+\]
+The eigenvalues are in decreasing order with multiplicities. Section~1 gives explicit tolerances. At $k=2$ one may use $\tol=1/606512811305166962688$.
+\end{theorem}
+
+Under the limit hypotheses in Section~8, success with fixed $k$ at lengths bounded by $a$ in physical units implies at most $k$ observable vacuum phases and a common gap at least $(\log2)/a$. More phases can improve the numerical lower bound.
+
+\readnote{AI-assisted mathematical draft for independent review. High precision is the price of this reduction. The required small curvature on a refining weak-coupling Wilson trajectory has not been proved.}
+
+\parttitle{1}{Constants for any dimension}
+Let $d\ge2$ be the total dimension. Use a permutation-invariant positive function $Z$ of rectangular integer side lengths at least $L$. On each fixed transverse section assume $Z_i(s\mid\sh)=\sum_a\la_a^s$ with $\la_1>0$, all $\la_a\ge0$, summable powers for $s\ge L$ and the same spectrum for every such $s$. Only the partition function needs permutation symmetry. In general use $0\le j\le d$,
+\[
+       \AAa=\sum_{j=0}^d \binom dj F_j-2^d F_*,
+       \qquad C_j=\exp((3F_j-F_{j+1})/2)\quad(j<d) .
+\]
+Theorem~\ref{main} holds with these $d+2$ shapes. Each $C_j$ is the exponential of the order-three R\'enyi entropy in one short direction.
+
+\topic{Choosing the tolerance}
+Let $p=k+1$, $H=p^p$ and let $R$ be the coefficient of $z^p$ in $\prod_{i=1}^p(1-z^i)^{-k}$. Choose integers $m,h\ge1$, $b\ge p$ and $r\ge2$ with $(R-1)h\le(b-k)m$. Define
+\[
+ \begin{aligned}
+ W&=\max\{\lceil(4kb-k)m/h\rceil,6(R-1)\},\\
+ C&=\sum_{\ell=0}^{R-1}2^\ell\binom W\ell,\quad
+ M=H^2[(1+k!)C+k!],\quad D=M^{d-1}.
+ \end{aligned}
+\]
+Require $2D^2\le 2^{(r-1)km}$. With $J=bm$ use
+\begin{equation}
+            \tol=\frac{1}{256 k\,2^{rk}(4J^2)^{d-1}} .
+            \label{tol}
+\end{equation}
+For example the following choices all satisfy the inequalities.
+\[
+\begin{array}{rr|rrrr|rrr}
+\toprule
+d& k&r&m&b&h & R& W&\tol\ \text{(approx.)}\\\midrule
+ 2&2&3&36&3&4&10&198&6.54\cdot10^{-10}\\
+ 4&1&9&7&2&7&2&7&1.58\cdot10^{-14}\\
+ 4&2&5&54&3&6&10&198&1.65\cdot10^{-21}\\
+ 4&3&4&300&4&6&51&2250&1.66\cdot10^{-27}\\
+\bottomrule
+\end{array}
+\]
+One can always take $r=2$, $b=2k$, $m$ a sufficiently large multiple of $R-1$ and $h=km/(R-1)$. This keeps $W$ independent of $m$. The sizes $mL$ and $JL$ in the proof are constructed mathematically. They need no measurements.
+
+\parttitle{2}{A separately affine envelope}
+Put $F(x)=\log Z(x)$ and interpolate its corner values on $[L,3L]^d$ by the unique function $G$ affine separately in each variable. On lattice boxes $G\ge F$ by directional log convexity. At the center the difference is $\AAa/2^d$. In fact for every integer box in this range
+\begin{equation}
+                        0\le G(x)-F(x)\le\AAa.
+                        \label{range}
+\end{equation}
+Indeed the difference is nonnegative and separately concave on the integer grids. In any coordinate the midpoint $2L$ is a convex combination of $x_i$ and the opposite endpoint with weight at least $1/2$ on $x_i$. Iterate the concavity inequality, retaining just the nonnegative term for $x$.
+
+\topic{Rounding the effective rank}
+For a line along one axis write $G(t)=a t+\log B$ on this line. First take the other coordinates at endpoints. Then $B=C_j$ for some $j$. With $u_i=\la_i^L\ee^{-aL}$ and $S_l=\sum_i u_i^l$,
+\[
+ S_1=S_3=B,\qquad B\ee^{-\AAa}\le S_2\le B,\qquad
+ V:=\sum_i u_i(1-u_i)^2=2(B-S_2)\le \AAa B.
+\]
+The last inequality uses the sharper edge bound $2(G(2L)-F(2L))\le\AAa$. Indeed sum the nonnegative midpoint deficits over the parallel edges. The sum is at most $\AAa/2$ by separate convexity on the remaining directions.
+
+For every $u\ge0$,
+\begin{equation}
+        |\one_{\{u\ge1/2\}}-3u^2+2u^3|
+                       \le 4u(1-u)^2 .
+        \label{round}
+\end{equation}
+Above the cut factor $(1-u)^2(1+2u)$. Below it the slack is $u(1-2u)(4-3u)$. Thus for $n=\#\{i:u_i\ge1/2\}$,
+\[
+       |n-B|\le4V+3(B-S_2)\le\tfrac{11}2\AAa B .
+\]
+Since $|B-k|\le1/2$ and $\tol<1/(1100 k)$, necessarily $n=k$ and $|\log(B/k)|\le6\AAa$.
+
+
+\parttitle{3}{Removing the bulk contribution}
+On every other parallel line the intercept $\log B$ of $G$ is an affine interpolation in each transverse variable. The last bound therefore holds throughout the box. Write $V(x)=\prod_j x_j$ for the volume and choose $f$ so that $F=fV+\log k$ at the all-long corner.
+
+Lower one coordinate from $3L$ to $t$ with the others fixed. The quantity $G-fV-\log k$ is now the convex combination of its previous value and $\log(B/k)$ with first weight $t/(3L)$. Lowering the coordinates successively, then applying \eqref{range}, gives
+\[
+   |F(x)-fV(x)-\log k|\le7\AAa,\qquad
+   |Y(x)-k|\le 8\AAa k,\qquad Y(x)=Z(x)\ee^{-fV(x)} .
+\]
+The same $f$ is used everywhere. It was defined using only finite volumes.
+
+\includegraphics[width=\linewidth]{corners.pdf}
+\legend{In two dimensions three distinct corner shapes and the center are measured. In four dimensions there are five distinct corner shapes. Interpolation gives the entire small box before extending each transverse side.}
+
+\topic{Why rank information is necessary}
+Consider the symmetric family in dimension four
+\[
+                      Z(x)=2^{\sum_{i<j}x_i x_j}.
+\]
+It has a valid single positive eigenvalue with multiplicity $2^{\sum_{i<j,\ i,j\ne a} x_i x_j}$ along axis $a$, the eigenvalue being $2^{\sum_{j\ne a}x_j}$. One realization assigns independent constant binary labels to all coordinate planes, one for each plane at each transverse position. The log partition function is already separately affine. Thus $\AAa=0$ at every scale although the top multiplicity is unbounded.
+
+At $L=2$ the four values of $\log_2 C_j$ are $12,28,60,108$. This example also explains why subtracting a general separately affine function as a freely chosen correction would spoil the rank test.
+
+\parttitle{4}{An optional single rank estimate}
+For large enough $L$ the four rank inequalities can be replaced by one average. In dimension $d$ define
+\[
+          \log C_{\rm mid}=2^{1-d}
+                       \sum_{j=0}^{d-1}\binom{d-1}j\log C_j .
+\]
+In particular for $d=4$,
+\[
+           16\log C_{\rm mid}=3F_0+8F_1+6F_2-F_4 .
+\]
+Thus $C_{\rm mid}$ is the exponential of the intercept on a central line in the separately affine envelope.
+
+\begin{prop}\label{center}
+If $L\ge 2^d k\log(2k)$ and $\AAa\le\tol$, it suffices that $|C_{\rm mid}-k|\le1/2$.
+\end{prop}
+
+\topic{Proof}
+Take any line through an integer transverse position. Now $B\ee^{-\AAa}\le S_l\le B$ at all three powers. In particular $B\ge\ee^{-\AAa}$ by $S_2\le S_1^2$. We have $V=S_1-2S_2+S_3\le 2B\AAa$ and $|3S_2-2S_3-B|\le3B\AAa$. So \eqref{round} gives
+\[
+            |n-B|\le11\AAa B,\qquad n\ge1,\qquad
+            |\log n-\log B|\le12\AAa .
+\]
+At the central line $n=k$.
+
+The intercept $\log B$ is everywhere at least $-\AAa$, and the corner average is at most $\log(k+1/2)$. Since there are $2^{d-1}$ transverse corners, its range has length at most $2^{d-1}(\log(k+1/2)+\AAa)\le2^{d-1}\log(2k)$. In moving one lattice step transversely its change is at most this length divided by $2L$, hence at most $1/(4k)$.
+
+At neighboring positions the logarithms of the rounded integers therefore differ by less than $1/(2k)\le\log(1+1/k)$. Starting with $k$ at the center, they stay at $k$ along every grid path. At the corners the sharper estimate of Section~2 now applies and gives $|\log(B/k)|\le6\AAa$. This is all that Section~3 needs. \hfill$\square$
+
+\parttitle{5}{Extension to the auxiliary sizes}
+Suppose $|Y-k|\le kE$ at lengths $L,2L,3L$ on a line. Absorb the volume normalization into the eigenvalues and let $x_i$ denote their $L$-th powers. Thus $S_l=\sum x_i^l$ are these three $Y$ values. We have
+\begin{equation}
+       V=\sum_i x_i(1-x_i)^2\le4 k E,\qquad
+       x_i\le1+2\sqrt{kE}.
+       \label{variance}
+\end{equation}
+For $3\le q\le J$ and $x\ge0$ Taylor's formula gives
+\[
+ \big|x^q-x-(q-1)x(x-1)\big|
+   \le\tfrac12(q-1)(q-2)\max(1,x^{q-3})\,x(x-1)^2.
+\]
+Apply the formula to $x^{q-1}$ about one and multiply by $x$. This also works for nonintegral $q$. When $k E J^2\le1/9$, the maximum at any $x_i$ is at most $\ee^{2/3}<2$. The linear terms sum to $S_1+(q-1)(S_2-S_1)$. Therefore
+\[
+           \left|\sum_i x_i^q-k\right|
+        \le [2q-1+4(q-1)(q-2)]kE\le4J^2 k E .
+\]
+
+Keep the time length in $\{L,2L,3L\}$. Extend the $d-1$ transverse sides one at a time, keeping all integer lengths in $[L,3L]$ and adjoining those up to $JL$. After $j$ extensions the error parameter is
+\[
+             E_j=8\AAa(4J^2)^j,\qquad
+             k E_{d-1}\le 2^{-rk}/32 .
+\]
+In particular $k E_j J^2\le1/9$ whenever another extension is needed.
+
+\topic{A small tail on every constructed section}
+Return to the time line. By \eqref{round} and \eqref{variance}, the number of $x_i\ge1/2$ differs from $k$ by at most $21 k E_{d-1}<1$. Below the cut $x_i\le4 x_i(1-x_i)^2$. Thus
+\begin{equation}
+     \eta=\sum_{i>k}(\la_i/\la_1)^L\le 32 k E_{d-1}\le 2^{-rk}.
+     \label{tail}
+\end{equation}
+The first $k$ weights need no further control on their mutual splittings.
+
+\parttitle{6}{Amplification and extrapolation}
+The purity arguments of \cite{grover,total} propagate concentration at a single eigenvalue. Here we must track the loss of weight past $k$ eigenvalues even if the first $k$ split as the section grows. Use $e_p$ for the elementary symmetric function of order $p=k+1$ and put
+\[
+        B_i(s\mid\sh)=e_p\big((\la_j/\la_1)^s:j\ge1\big).
+\]
+The new $B_i$ is an exterior trace. It obeys $B_i(vs)\le B_i(s)^v$ for $v\ge1$ by the power-sum inequality. At $s=mL$ the tail past $k$ is at most $\eta^m$. Retaining the number $q\ge1$ of factors drawn from that tail gives
+\[
+ B_i(mL)\le\sum_{q=1}^p\binom{k}{q-1}\eta^{mq}
+      =\eta^m(1+\eta^m)^k\le2^{1-rkm}\le 2^{-km}/D^2.
+\]
+Here $k\eta^m\le1/2$. This holds with every transverse length in $[L,bmL]$.
+
+\topic{One transverse extension}
+We recall the mechanism of \cite{exterior} to specify the constants and the range of frozen short sides. Suppress other lengths and write the chosen pair as $(s,t)$ for directions $i,j$. Suppose $B_i$ is at most $\delta$ at $(s,t_0+l h')$ for $0\le l<R$, and $B_j$ at most $\delta$ at $(as,s)$ for $1\le a\le p$. Let $t_0\ge ks$. If $M\delta<1$, then
+\begin{equation}
+ B_i(s\mid t)\le M\delta,\qquad R-1\le (t-t_0)/h'\le W .
+ \label{step}
+\end{equation}
+
+Indeed let $w$ be the leading $j$ eigenvalue at $i$-length $s$. The corresponding eigenvalue at $as$ is at most $w^a$ since $Z(as,t)\le Z(s,t)^a$ at all $t$, and we can take $t$-th roots and let $t\to\infty$. Write $A_a(t)=Z(as,t)/w^{at}$. For $t\ge ks$ it is at most $p$ and its tail after $k$ terms is at most $k!\delta$. To see this, if the tail in relative weights at power $s$ is $u$, keep the leading index and choose $k$ additional distinct indices successively. The available sum is always at least $u$, giving $u^k\le k!B_j\le1$. Raise the power to $t$.
+
+\parttitle{7}{Keeping the cancellation and growing the sections}
+By the cycle identity the unnormalized exterior trace divided by $w^{pt}$ is
+\[
+       E(t)=\frac1{p!}\sum_{\pi\in S_p}\operatorname{sgn}(\pi)
+                            \prod_{\text{cycles }c} A_{|c|}(t).
+\]
+Retaining $k$ terms per factor costs at most $Hk!\delta$ by telescoping. The result is a signed sum of at most $R$ exponentials $z^t$, $0\le z\le1$, by counting cycles of each length assigned to each retained index. At the input points $0\le E\le H\delta$ because $A_1\le p$.
+
+At the distinct bases $z^{h'}$ interpolate the power $x^{(t-t_0)/h'}$ by its Newton polynomial. The divided difference of order $\ell<R$ is bounded by $\binom W\ell$ using the derivative formula. Each basis polynomial has coefficient absolute sum at most $2^\ell$. Thus the extrapolation costs at most $C$ times the maximum absolute value on the progression. Restoring the tails gives $E(t)\le M\delta/H$. Since $A_1\ge1$, the exterior trace on probabilities is also at most $M\delta/H<1/H$. The top probability must exceed $1/p$. Otherwise the probability that $p$ independent draws are distinct is at least $p!/p^p$, a contradiction. Divide by the $p$-th power of that top probability to get \eqref{step}.
+
+\topic{Induction}
+Write $s_n=2^n b m L$, $\theta=2^{-km}$. We obtain
+\[
+ B_i(s_n\mid\sh)\le D^{-1}\theta^{s_n/(mL)}
+       \quad\text{for transverse lengths in }[L,4k s_n].
+\]
+First use $s=mL,t_0=ks,h'=hL$ and extend from $[L,bmL]$ to $[L,4k s_0]$. Induct on the number of transverse lengths exceeding $bmL$. Both input types in \eqref{step} have one fewer such length. The cost is at most $D$, then raise to power $b$.
+
+At $s=2s_n$ first square and extend from $[L,2ks]$ to $[L,4ks]$ using $t_0=ks$, $h'=\lfloor ks/(R-1)\rfloor\ge ks/[2(R-1)]$. The cost after squaring is at most $D$ again. Thus the lower endpoint stays at $L$. Each fixed section eventually enters. Keeping the first $p$ indices proves Theorem~\ref{main}. \hfill$\square$
+
+\parttitle{8}{The limiting phase question}
+Now take four-dimensional physical tori of period $P$ and resolution $a_P$ steps per unit. This notation allows a refinement index at each period. Take the refinement limit before the period limit. The coupling for each test is that of the target torus, unchanged across the auxiliary shapes.
+
+\topic{Limit hypotheses}
+Use the transfers, fixed-grid bound, separated moment convergence and phase reconstruction of \cite{log}, Section~1. Assume the phase space is compact and the probability law $\mu$ has full support. Words at separated fixed-grid sites have continuous signatures $\sigma_w(\ch)$, their phase expectations. These functions separate phases. Assume the following identity for trains. Translate each word of a finite list in time by $j n$ for consecutive $j=0,1,\ldots$, optionally taking its conjugate time reflection first. In the limiting mixture, let $n\to\infty$ through integers. The expectation tends to
+\[
+                    \int \prod_j f_j(\ch)\dd\mu(\ch),
+\]
+where $f_j$ is $\sigma_{w_j}$ or its complex conjugate as specified. The relevant Wilson declarations are discussed in Section~14.
+
+\begin{theorem}\label{phase}
+Suppose the finite test succeeds with fixed $k$ and parameters of Section~1 at arbitrarily large periods of this limit and, at each, arbitrarily fine resolutions, with $L\le a a_P$ for a constant $a>0$. Then the number $n_0$ of phases satisfies
+\[
+         \boxed{\qquad n_0\le k,\qquad
+            \Delta\ge \frac{k\log2}{(k+1-n_0)a} .\qquad}
+\]
+Here $\Delta$ is the infimum of the positive energy thresholds in all phases.
+\end{theorem}
+
+\topic{A distinction}
+The theorem counts phases distinguished by local observables. It permits finite-volume states invisible to those observables. Thermal probabilities of slow eigenstates need not coincide with probabilities of individual phases. Sections~9--12 keep both sets of weights. One outcome under an additional uniformity condition is an integer multiplicity rule for the phase probabilities.
+
+The statement for $k=1$ gives a unique observable phase, in addition to a gap. It concerns a fixed reconstructed hierarchy. It does not compare different subsequential limits unless they obey common additional identification conditions.
+
+\parttitle{9}{Isolating the slow subspace}
+Normalize the physical one-unit time transfer $Q$ to have largest eigenvalue one. Put $q_j=(\la_j/\la_1)^{a_P}$, $E_j=-\log q_j$, $Z_P=\tr Q^P$ and $\rho=Q^P/Z_P$ with probabilities $p_j$. Use $+\infty$ at a zero eigenvalue and append zeros as needed. At successful tests Section~7 gives
+\begin{equation}
+       \sum_{j=1}^{k+1} E_j\ge k\log2/a,\qquad
+       \sum_{j>k}p_j\le\exp[-P(\log2)/a]
+       \label{hyp}
+\end{equation}
+for sufficiently large $P$. Indeed $P a_P\ge s_0$ eventually. Take $s_n\le P a_P<2s_n$. The estimate on $B_i(s_n)$ applies to this spatial cube. Raise it to power $P a_P/s_n$ and apply the tail bound $u^k\le k!B_i$ at the target time, with $D\ge k!$.
+
+\topic{Subsequences}
+First fix a finite list of test words. Choose a diagonal sequence of successful tori approaching the ordered limits of every fixed train and moment needed for them. There are only countably many integer spacings and arities. At each stage request accuracy on a longer finite prefix, sufficiently large period and then sufficiently fine resolution. The hypothesis permits this order. All reflected slab products used below obey the uniform grid bounds. Extract limits of the first $k+1$ eigenvalue ratios and first $k$ probabilities.
+
+Let $g$ be the number of the $q_j$ tending to one. By \eqref{hyp}, $1\le g\le k$. With $\Pi$ the projection on the first $g$ eigenvectors, eventually
+\[
+   q_{g+1}\le\ee^{-\delta},\qquad
+   \tr((1-\Pi)\rho)\longrightarrow0,\qquad
+   (p_1,\ldots,p_g)\longrightarrow(d_1,\ldots,d_g)
+\]
+for some $\delta>0$, with $\sum d_i=1$. Some $d_i$ may vanish. These conclusions also hold with any positive lower bound on $E_{k+1}$ and any vanishing probability tail past $k$. They suffice for the phase count. We return to the stronger cumulative estimate for the gap.
+
+\parttitle{10}{A self-adjoint measurement of a signature}
+Place the chosen words in one open time slab of even integer width $w$ centered at zero. Use a real linear combination of their real and imaginary signature parts, writing the resulting real function as $f$. Implement it by the corresponding combination $J$ of $(J_v+J_v^*)/2$ and $(J_v-J_v^*)/(2\ii)$ on the slab. The starred slab reflects time through the midpoint. Use the normalization of the empty slab $Q^w$. Put
+\[
+        A_t=Q^t J Q^t,\quad n=w+2t,\quad
+        B_l=J(Q^{2t}J)^{l-1},\quad w_l=lw+2(l-1)t .
+\]
+For integer $t\ge1$ and $l\ge1$ the physical train is
+\[
+               Z_P^{-1}\tr(B_l Q^{P-w_l}).
+\]
+First take the chosen sequence limit at fixed $t$, then $t\to\infty$. Its limit is $\int f^l\dd\mu$ by the train hypothesis.
+
+\topic{Removing a time correction}
+The moment $\tr(\rho A_t^l)$ uses $P+2t$ in place of $P-w_l$. Their difference in absolute value is at most
+\[
+        \left(\frac{\tr(B_l^*B_l Q^{P-2w_l})}{Z_P}\right)^{1/2}
+        \left(\sum_i p_i |1-q_i^{ln}|^2\right)^{1/2}.
+\]
+Apply Cauchy--Schwarz to the diagonal entries. The first factor is bounded by a constant $C_l$ independent of $t$ once $P>2w_l$ and the grid bounds apply. The product uses $2l$ fixed words, each in its own open slab. For fixed $t$ the second factor vanishes in the sequence limit by Section~9. Hence
+\begin{equation}
+             \lim_{t\to\infty}\lim_{\rm seq}\tr(\rho A_t^l)
+                         =\int f^l\dd\mu .
+             \label{mom}
+\end{equation}
+Choose a further diagonal with $t\to\infty$ slowly, preserving all needed moments, $P>2w_l$ for every needed order and $t/P\to0$. This construction uses no uniform convergence at increasing time separations.
+
+\parttitle{11}{One shift for several thermal columns}
+For each $l\ge1$,
+\[
+ \|(1-\Pi) A_t^l\sqrt\rho\|_{\HS}
+   \le\ee^{-\delta t}\|B_l Q^t\sqrt\rho\|_{\HS}\le\ee^{-\delta t} C_l.
+\]
+Use $A_t^l=Q^t B_l Q^t$ and compare the squared norm on the right with the first trace of Section~10 by decreasing the final time exponent to $P-2w_l$. There is also negligible weight on columns beyond $g$,
+\[
+ \|A_t^l\sqrt\rho(1-\Pi)\|_{\HS}^2
+  \le \big(\tr((1-\Pi)\rho)\tr(\rho A_t^{4l})\big)^{1/2}.
+\]
+This is Cauchy--Schwarz on the column norms, with the square of a diagonal bounded by the diagonal of the square. Both claims hold for $l=0$ by Section~9.
+
+Identify $\Pi$ with $\CC^g$ in the ordered eigenbasis. By \eqref{mom} the vectors $\Pi A_t^l\sqrt\rho\,e_i$ for $1\le i\le g$ and $0\le l\le g+1$ are bounded. Extract limits $v_{l,i}\in\CC^g$. In particular $v_{0,i}=\sqrt{d_i}e_i$. Self-adjointness and the two negligible parts give
+\begin{align*}
+  \ip{v_{l+1,i}}{v_{m,j}}&=\ip{v_{l,i}}{v_{m+1,j}},\\
+  \sum_{i=1}^g\ip{v_{l,i}}{v_{m,i}}&=\int f^{l+m}\dd\mu
+                          \qquad(0\le l,m\le g).
+\end{align*}
+
+\topic{The dimension saving}
+Let $V$ span the vectors through degree $g$. Define $T v_{l,i}=\operatorname{proj}_V v_{l+1,i}$ for $0\le l\le g$. If a linear combination of the inputs is zero, the same combination of outputs is orthogonal to all the inputs by the first identity. Thus $T$ is well-defined and self-adjoint. We get
+\[
+                      v_{l,i}=T^l v_{0,i}\quad(0\le l\le g).
+\]
+The same $T$ works for all columns. Counting the entries of a compressed matrix separately would have permitted $g^2$ indices.
+
+\parttitle{12}{Counting phases and assigning probabilities}
+Let $p$ be the characteristic polynomial of $T$ on $V$. Its degree is at most $g$. The two identities of Section~11 imply
+\[
+                 \int |p(f)|^2\dd\mu
+                          =\sum_i\|p(T)v_{0,i}\|^2=0 .
+\]
+By full support and continuity, $f$ takes at most $g$ values. If there were more than $k$ phases, select $k+1$ and finitely many signatures distinguishing every pair. A real linear combination of their real and imaginary parts distinguishes all these phases, by avoiding finitely many proper hyperplanes. Use this combination at the start of Section~9. This contradicts $g\le k$.
+
+\topic{The mixture}
+Now choose $f$ distinguishing all the finitely many phases. Include its words in each new diagonal argument. Necessarily $n_0\le g$. Extend $T$ to $\CC^g$ by placing any missing directions at an observed eigenvalue. From the moment identity and polynomial interpolation on its at most $g$ eigenvalues,
+\begin{equation}
+         \mu(\{\ch\})=\tr(D_0 P_\ch),\qquad
+             D_0=\diag(d_1,\ldots,d_g).
+         \label{weights}
+\end{equation}
+Here $P_\ch$ projects onto the eigenvalue $f(\ch)$. Any other eigenvalues have zero weight. Indeed the trace measure and the law of $f$ agree on the powers through degree $2g$, and the law of $f$ is supported on the roots of $p$. The extension on $V^\perp$ changes no trace weights because the range of $D_0$ lies in $V$.
+
+If every $d_i=1/g$, each phase weight is a positive integer multiple of $1/g$. In particular, it suffices that the inverse purity $1/\tr\rho^2$ on the target cubes tend to $k$ along the successful sequence. By \eqref{hyp} and Cauchy--Schwarz this forces $g=k$ and $d_i=1/k$. Section~14 illustrates why equal weights cannot be inferred from bounded rank alone.
+
+Only finitely many powers are used here. The row and column estimates through degree $g+1$ need moments up to $4(g+1)$. Thus $4(k+1)$ suffices in the train argument, besides the auxiliary reflected products and the separate two-point argument for the gap.
+
+\parttitle{13}{The gap improves when several phases survive}
+Include any fixed Euclidean test word $J$ with its integer time translates in the diagonal choice together with the phase-separating signatures. By Section~12 and \eqref{hyp},
+\[
+      \liminf E_{k+1}\ \ge\ \frac{k\log2}{(k+1-g)a}
+            \ \ge\ \gamma_*:=\frac{k\log2}{(k+1-n_0)a}.
+\]
+Indeed the first $g$ terms tend to zero. For clarity we repeat the spectral step of \cite{exterior}. If $w$ is the slab width of this test, put
+\[
+ K(n)=\frac{\tr(J^* Q^n J Q^{P-2w-n})}{Z_P},\qquad
+ b_{ij}=|J_{ij}|^2 q_j^{P-2w}/Z_P.
+\]
+At zero the columns $j>g$ contribute at most
+\[
+   \left(\sum_{j>g}p_j\right)^{1/2}
+      \left(\tr((J^*J)^2 Q^{P-4w})/Z_P\right)^{1/2}
+\]
+by Cauchy--Schwarz on the diagonal. The second factor is bounded by the grid estimate. At each fixed $n$ their contribution still vanishes by scalar H\"older with the opposite endpoint $K(P-2w)$ and exponent $n/(P-2w)$.
+
+On the remaining columns $q_j^{-n}\to1$. Hence the measures $\sum_{j=1}^g\sum_i b_{ij}\delta_{q_i}$ converge weakly to the limiting mixture of the spectral measures of $\ee^{-H}$ for this word. Indeed all nonnegative integer moments converge by the formula for $K(n)$, and the space is compact.
+
+In $(\ee^{-\gamma_*},1)$ the limiting measure is supported on at most $k$ points by the lower bound on $E_{k+1}$ and the extracted first $k$ limits. Each positive energy has zero spectral projection in a relativistic phase. Average over boosts in one direction. The energy $E\cosh u+p_1\sinh u$ hits a given positive value on a null set of rapidities for every forward momentum. Tonelli and strong continuity give the claim. Thus the interval has zero mass, which holds in each phase by positive mixture weights. Density proves Theorem~\ref{phase}. \hfill$\square$
+
+\parttitle{14}{What one thermal state can hide}
+\topic{The Wilson phase hypothesis}
+The \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills/Phases.lean}{observable phase law} in the pinned source of \cite{log} states separation by distinct-site words and the train identity with optional adjoints. One may restrict the separating words to the union of the fixed grids by continuity away from collisions. The times of a word need not all be different in Sections~9--12. The application to the gap in Section~13 only needs ordered positive-time words for density. The fixed-grid estimate used to bound reflected products is the subject of the separate Lean check in \cite{log}.
+
+\topic{Two local readings with almost pure thermal state}
+Here is a one-dimensional Markov example for the weight issue in Section~12. On a circle of length $P=4z^2$ take
+\[
+      T_z=vv^*+q(1-vv^*),\qquad
+        v=(3,4)^\mathsf T/5,\qquad q=1-1/(2z).
+\]
+In this formula $v$ is a column vector. All entries are positive. Interpret products of entries around the circle as weights of two-state paths. The eigenvalues are $1,q$ and the second thermal probability $q^P/(1+q^P)$ tends to zero. The inverse purity tends to one.
+
+At every fixed collection of distances the paths converge in law to constant paths. Indeed $T_z^n\to1$ as an operator for fixed $n$, while $T_z^{P-n}\to vv^*$. The limiting probabilities of the two labels are $9/25$ and $16/25$. The train identity holds by taking the period limit first. The second eigenvalue approaches one, so the slow dimension is two, and the limiting thermal density has rank one. The two weights arise by projecting that rank-one density onto the two label directions. This example is for finite transfer systems. It makes no assertion about which pattern occurs in a four-dimensional gauge theory.
+
+Conversely one can multiply any partition function by a constant $k$ by appending a single global label with $k$ equally likely values. Reading that label yields $k$ signatures, while ignoring it leaves all old correlations unchanged. This explains the need for separation in the phase count.
+
+\parttitle{15}{Numerical scale of the test}
+\topic{Periodic two-dimensional Ising model}
+Use the zero-field ferromagnet with coupling $K$ such that $\ee^{2K}=3$. The row transfer is positive by the tensor product of positive two-spin kernels sandwiched by diagonal weights. There are only four required shapes, $(L,L),(L,3L),(3L,3L),(2L,2L)$. The product formula \cite{ising} and the order-two constants of Section~1 give the following interval decisions, rounded for display.
+\[
+\begin{array}{rrrl}
+\toprule
+ L & \AAa & \AAa/\tol & \text{test at }k=2\\\midrule
+ 28&2.20630\cdot10^{-9}&3.37304&\text{inconclusive}\\
+ 29&1.01701\cdot10^{-9}&1.55483&\text{inconclusive}\\
+ 30&4.68229\cdot10^{-10}&0.71584&\text{sufficient}\\
+ 31&2.15326\cdot10^{-10}&0.32920&\text{sufficient}\\
+\bottomrule
+\end{array}
+\]
+Both rank inequalities pass throughout this table. Thus the third level is separated from the first by at least $(\log2)/30$ at every width of at least 30. The earlier exterior calculation \cite{exterior} at $L=113$ used widths through 1,243. Here the largest measured length is 90. These are comparisons of sufficient conditions.
+
+\topic{A four-dimensional check}
+Use the bound of \cite{loop} for the pure isotropic $\SU(2)$ Wilson measure with weight $\exp(\beta\operatorname{Re}\tr U_p/2)$, $0<\beta\le3/4$. At fixed lattice spacing it gives the relative tail past one at time $s\ge32$ at most $h_s=\exp(-3.2-0.15s)$ when all transverse lengths lie in $[6,2s]$. We use this input conditionally on that analytical argument.
+
+For $t\ge1$ with lengths admissible let $D_t^i(s)=tF(s)-F(ts)$ along one axis with its section suppressed. This belongs to $[0,t h_s]$ in the indicated range. At $t=2$ we can extend the range to $[6,3s]$ with upper bound $14 h_s$. The next section gives the details and the quantitative curvature estimate.
+
+\parttitle{16}{From a relative tail to the six shapes}
+In the Wilson example increase one long transverse direction $j$ from $2s$ to $2us$, with $1\le u\le3/2$. Keep every other transverse length at most $3s$. The exact identity in the two varying directions is
+\begin{align*}
+ D_2^i(s\mid 2us)
+   &=u D_2^i(s\mid 2s)+D_u^j(2s\mid 2s)-2D_u^j(2s\mid s)\\
+   &\le \tfrac32 D_2^i(s\mid 2s)+\tfrac32 h_{2s}.
+\end{align*}
+The new positive term transfers at $2s$, with all transverse lengths at most $4s$. For the last term only nonnegativity is needed. Starting at $2h_s$, three applications with $h_{2s}\le h_s$ yield at most $(111/8) h_s<14h_s$.
+
+Let $x$ denote any measured box with shortest length at least $L\ge32$. Double the sides in order of increasing original length. At the step for $s$ every previously doubled side is at most $2s$ and each untouched side is at most $3s$. Thus
+\[
+                 0\le16 F(x)-F(2x)\le15\cdot14 h_L .
+\]
+The log partition function per site decreases in each length by the power-sum inequality and is bounded below by the bounded action. Its infimum $f$ is the limit on all the dyadic sequences here. Summing the inequalities divided by successive powers of 16 gives
+\[
+                       0\le F(x)-f V(x)\le14 h_L.
+\]
+In particular $\AAa\le224h_L$. Multiplication by $k$ for a separate constant label leaves this curvature unchanged and multiplies all the $C_j$ by $k$.
+
+\topic{Interval decisions}
+Using only the range $[\log k,\log k+14h_L]$ at the bulk-subtracted shapes gives success at $L=227,334,426$ respectively for $k=1,2,3$. For each of these three ranges the same procedure is inconclusive one step earlier. Only $k=1$ is the pure Wilson example. All three use the strong-coupling input. They give no control as the bare coupling parameter $\beta$ diverges.
+
+\parttitle{17}{Growth with rank and checks}
+\topic{The tolerance can be singly exponential}
+Take the general choices at the end of Section~1 with $m$ the smallest allowed multiple. The coefficients defining $R$ are nonnegative. Evaluating their series at $1/2$ gives
+\[
+              R\le2^{k+1}\Big(\prod_{i\ge1}(1-2^{-i})^{-1}\Big)^k .
+\]
+Hence $R\le\exp(O(k))$. Now $W=(8k-1)(R-1)$, $C\le3^W$ and $\log D=O_d(kR+k\log(k+1))$. The cost condition with $r=2$ can thus be met by $m=\exp(O_d(k))$. Substitution in \eqref{tol} gives $\log(1/\tol)=O_d(k)$.
+
+\topic{Replaying the numbers}
+The file \texttt{tests/six\_shapes.py} uses rational arithmetic. It compares the parameter calculations with an independent partition count and binomial recurrence. It checks the rank polynomial and power identity, 4,935 tail inequalities, and 3,900 rectangular interpolation weights. It also accepts interval endpoints of log partition functions. The endpoints must be valid bounds with the same normalization throughout. A raw simulation estimate is insufficient.
+
+The program \texttt{tests/six\_models.py} uses Arb at 384 bits for the Ising calculation and Wilson ranges. It feeds outward rational enclosures into the first program. The Ising implementation in \cite{exterior} also has small integer transfer checks. The two examples concerning hidden multiplicity are reproduced by finite arithmetic. The Lean file \texttt{formal/SixShapes.lean} checks \eqref{round}, finite count and cost bounds, and the existence of the common self-adjoint shift in Section~11 given its projected vectors and inner product identities. Limit arguments and the transfer estimates remain for mathematical review.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{exterior} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/exterior.pdf}{Exterior powers and gaps above a finite band}, companion draft, Sections~1--5, 10--11 and 13.
+\bibitem{log} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/log-time.pdf}{A logarithmic-time test for a gap in a relativistic limit}, companion draft, Sections~1 and 12--15, with links to the Wilson reconstruction declarations.
+\bibitem{loop} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/loop-frame.pdf}{A loop bound for four-dimensional SU(2) Wilson theory}, companion draft.
+\bibitem{ising} B. Kastening, \href{https://arxiv.org/abs/cond-mat/0104398v6}{Pedestrian Solution of the Two-Dimensional Ising Model}, Eq.~(146).
+\bibitem{grover} T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400.
+\bibitem{total} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion and arbitrary aspect ratios}, research note 4.
+\end{thebibliography}
+\endgroup
+\end{document}
