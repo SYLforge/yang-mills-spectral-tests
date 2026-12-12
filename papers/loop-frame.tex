@@ -1,0 +1,593 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\NNb}{\mathcal B}
+\newcommand{\Qr}{\mathsf Q}
+\newcommand{\cf}{\mathcal C}
+\newcommand{\Sym}{\operatorname{Sym}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\HS}{\rm HS}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\ZZt}{\mathbb F_2^3}
+\newcommand{\cv}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\xx}{\widehat x}
+\newcommand{\om}{\omega}
+\newcommand{\flux}{\mathfrak p}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\spc}{\mathsf S}
+\newcommand{\rd}{\operatorname{rd}}
+\linespread{1.10}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{A loop bound for four-dimensional\\SU(2) Wilson theory}
+\synopsis{We propose a computer-assisted strong-coupling bound for the periodic Wilson measure. On a $4^3$ spatial section we dominate the electric kernel, in quadratic form order, by a positive sum over closed walks without immediate reversals. Centering and the eight electric sectors make the required third moment small. A change of aspect ratio then permits a transfer estimate on arbitrarily large spatial sections.}
+
+\topic{Conventions}
+Give each positive link probability Haar measure on $\SU(2)$. Periods are positive integers and boundary conditions are periodic. A square $p$ has weight $\exp(\beta w(U_p))$, where $w=\tfrac12\operatorname{Re}\tr$ and each geometric square is counted once. All quantitative conclusions use lattice units.
+
+\begin{theorem}\label{main}
+Let $0<\beta\le3/4$. On every rectangular spatial section with each length at least six, the gauge-invariant one-step transfer matrix, including every electric sector, satisfies
+\[
+               \boxed{\ \log(\la_1/\la_2)\ \ge\ 0.15\ } .
+\]
+The eigenvalues are in decreasing order with multiplicities. Expectations of bounded local observables have one common limit as all four periods tend to infinity, without a restriction on their ratios. The connected correlations of any two fixed bounded local observables decay in time at rate at least $0.15$.
+\end{theorem}
+
+\begin{theorem}\label{area}
+In this periodic limit the fundamental rectangular Wilson loop $W(a,b)$, normalized by the dimension, satisfies
+\[
+            \left(\frac{I_2(\beta)}{I_1(\beta)}\right)^{ab}
+            \le W(a,b)\le \exp(-0.003\,ab).
+\]
+The static potential and the area coefficient exist. In particular
+$0.003a\le V(a)\le a\log(I_1(\beta)/I_2(\beta))$.
+\end{theorem}
+
+\readnote{AI-assisted draft for independent review. The finite calculations are supplied with the manuscript. The analytical arguments have not been externally certified. No claim is made about all Gibbs boundary conditions, optimality or priority. These bounds do not extend here to the refining weak-coupling trajectory required by the continuum problem.}
+
+\parttitle{1}{What has to be small on the $4^3$ section}
+Let $F(s,\xx)=\log Z(s,\xx)$ on a four-torus with time period $s$ and spatial lengths $\xx$. With a fixed section, the physical transfer $T$ is positive and
+\[
+             Z(s,\xx)=\tr T^s,\qquad
+             H_s(\xx)=\sum_{j>1}(\la_j/\la_1)^s .
+\]
+The Wilson transfer construction \cite{luscher} works along every axis. We describe the projection and normalization in Section~2. The main finite calculation is
+\begin{equation}
+                       H_3(4,4,4)<0.003322 .                  \label{seed}
+\end{equation}
+It controls an entire spectrum, including degenerate levels. Unlike a direct calculation of a small difference of free energies, the bound will sum nonnegative majorants.
+
+\topic{Why the third power}
+For $u>s$ set
+\[
+          D(s,u\mid\xx)=\tfrac us F(s,\xx)-F(u,\xx).
+\]
+This is nonnegative because the normalized thermal weights at $s$ sum to one. Permutation symmetry and this same inequality give, for $s<c<u$ and any two remaining sides $X$,
+\begin{equation}
+             D(s,c\mid u,X)\le D(s,u\mid c,X).               \label{cross}
+\end{equation}
+Indeed the $F(c,u,X)$ terms cancel, leaving $c F(s,u,X)\le u F(s,c,X)$. This lets us pass from \eqref{seed} to $D(3,6\mid6,6,6)<.039$ in three steps. We only need to estimate an electric kernel on the smaller section.
+
+\topic{Structure}
+Sections~2--5 construct the loop comparison. Sections~6--11 estimate centered moments of products of traces in a \emph{three-dimensional} spatial probability measure. Sections~12--13 explain two computations of the resulting series. Sections~14--16 derive the transfer and volume conclusions. Sections~17--20 prove Theorem~\ref{area} using two different directions of transfer.
+
+\topic{Relation to prior methods}
+The finite-size approach builds on the Sussman--Alp\"oge program and purity estimates \cite{program,grover,total,one}. A three-dimensional computation with spin networks and electric sectors is described in \cite{francescato}. For four-dimensional strong-coupling estimates see \cite{szz,rajabu}. Our finite calculation works directly with the spatial Wilson measure, without a truncation of its plaquette action. The area argument belongs to the electric-flux approach of Tomboulis and Yaffe \cite{kanazawa}.
+
+\parttitle{2}{The projected electric kernel}
+The spatial graph has one oriented representative of each edge. On the small section it has 64 vertices, 192 edges and 192 plaquettes. Write $dU$ for product Haar measure on its links, $B(U)$ for the product of the spatial plaquette weights, and
+\[
+             d\nu(U)=B(U)dU/Z_{\rm sp},\qquad Z_{\rm sp}=\int B\,dU.
+\]
+For $g$ a collection of site rotations, $(gV)_e=g_x V_e g_y^{-1}$ when $e$ goes from $x$ to $y$. Let $f_\beta$ be $\exp(\beta w)$ divided by its one-group Haar integral $c_0$. Define
+\[
+ K(U,V)=\int\prod_e f_\beta(U_e^{-1}(gV)_e)\,dg .
+\]
+On product Haar space the corresponding operator is the product of the central link convolutions followed by gauge averaging. These operations commute. The unnormalized transfer is $c_0^{\# E} B^{1/2} K B^{1/2}$ there, with the kernel integrated against $dV$. Multiplication by $(B/Z_{\rm sp})^{1/2}$ identifies $L^2(\nu)$ unitarily with product Haar space. Thus the operator with kernel $K$ against $\nu$ has the required eigenvalue ratios. Gauge averaging annihilates the nonphysical subspace.
+
+\topic{Expansion}
+Write $\chi_j$ for the character of $\Sym^j\CC^2$ of dimension $j+1$. The elementary character formulas give
+\[
+ f_\beta(U)=\sum_{j\ge0}(j+1)u_j(\beta)\chi_j(U),\qquad
+ u_j(x)=I_{j+1}(x)/I_1(x).
+\]
+Indeed $c_0=2I_1(\beta)/\beta$ and the angle integral uses
+$\sin\theta\sin((j+1)\theta)$ with density factor $2\exp(\beta\cos\theta)/\pi$. The Bessel recurrence gives the stated coefficients \cite{dlmf}. Use the continuous limits at zero. The bound $u_j(\beta)\le(\beta/2)^j/(j+1)!$ follows termwise, so convergence is absolute and uniform.
+
+The convolution eigenvalues $u_j$ are positive. The operator is trace class, by the dimension bound on each link and boundedness of the spatial multiplier. Integrating successive time slices gives the trace representation. The entrywise positive continuous kernel also gives a simple top state by strict improvement of the Rayleigh quotient under absolute values for a real sign-changing maximizer. The constant term of $K$ contributes the constant kernel one. Each remaining term is positive semidefinite as explained next. Thus $\la_1(K)\ge1$ in the probability measure $\nu$.
+
+
+\parttitle{3}{An invariant projector as a sum over pairings}
+Choose a degree $n_e\ge0$ for each link in the character expansion. Take the tensor of the matrices $D_{n_e}(U_e)$ in their Hilbert--Schmidt spaces and view it as a vector $W(U)$, with one index at each end of each link. The product of characters in $K$ for these degrees integrates to
+\[
+                     \ip{W(U)}{\mathcal P W(V)}
+\]
+where $\mathcal P$ is the orthogonal projection onto invariants for the vertex action. Here the inner product is conjugate linear in the first argument. This is a positive semidefinite kernel.
+
+\topic{Fundamental strands}
+Embed the symmetric powers in tensor powers of $\CC^2$. A degree-$n$ matrix is $U^{\otimes n}$ with the symmetric projection inserted. Since the two commute, insert this projection at only one end. In this way each spatial link has $n_e$ labelled strands. Identify the dual fundamental representation unitarily with the fundamental one by the real alternating tensor
+\[
+                    \eps=\begin{pmatrix}0&1\\-1&0\end{pmatrix}.
+\]
+The symmetric projections commute with the vertex action, so we can average in the full tensor spaces. At a vertex having an odd number of ends the projection vanishes, by the central element $-1$. At a vertex with $2k$ ends one has
+\begin{equation}
+          P_{\rm inv}=\frac{1}{(k+1)!}\sum_{\pi}
+                               |E_\pi\rangle\langle E_\pi|.  \label{pairing}
+\end{equation}
+The sum is over perfect matchings. For each pair place one copy of the unnormalized alternating tensor in $E_\pi$. The order of its two indices fixes a sign that disappears from the projection.
+
+\topic{Proof}
+An $\SU(2)$ matrix $g$ is linear in a uniform real unit vector in four dimensions. For two entries one has
+$\int g_{ab}g_{cd}\,dg=\eps_{ac}\eps_{bd}/2$, either directly or by projection onto the normalized singlet. For $2k$ entries write a standard real Gaussian as its independent radius and direction. Gaussian moments pair the entries. The Gaussian covariance of two entries is four times the spherical covariance. Divide the resulting expression by the radial moment $4\cdot6\cdots(2k+2)$. Thus each matching has factor $2^k/[4\cdot6\cdots(2k+2)]=1/(k+1)!$. This proves \eqref{pairing}, including $k=0$ by the empty product. \hfill$\square$
+
+The matchings in \eqref{pairing} are generally redundant. Orthogonality of the displayed tensors is unnecessary. For related loop evaluations of spin networks see \cite{fh}.
+
+\parttitle{4}{Routing and the order of quadratic forms}
+A vertex matching joining two ends from the same link vanishes in the symmetrized contraction. Indeed its alternating tensor meets two symmetric slots. This holds at either end of a link, since one can slide the symmetric projection to that end.
+
+Fix matchings $\pi$ with no such pairs. Average over independent bijections of the strands across each link, implementing the symmetric projections. A bijection choice $\sigma$ and the matchings specify an unoriented collection $\om$ of circuits, with no immediate reversal, including at the cyclic join. The scalar obtained by contracting before the bijection average has the form
+\[
+   f_{\pi,\sigma}(U)=\pm X_\om(U),\qquad
+   X_\om(U)=\prod_{C\in\om}\tr U_C .
+\]
+The sign is independent of the field. To check the formula, read indices around a circuit. The dual identification supplies one alternating tensor at each dual end. A pair of incoming and outgoing ends contracts to a Kronecker delta up to sign. At two incoming or two outgoing ends move the alternating tensor along the line using
+$\eps U^{\mathsf T}\eps^{-1}=U^{-1}$. This reverses the matrix on a backward step. The alternating tensors cancel in pairs up to sign, and the closed line sums its last index, giving the ordinary trace. Orientation and starting point do not affect the real trace.
+
+\topic{A positive comparison}
+Write $\preceq$ for the order of quadratic forms of integral operators on $L^2(\nu)$. The rank-one operator from a fixed $\pi$ is bounded by
+\[
+   |\EE_\sigma f_{\pi,\sigma}\rangle\langle\EE_\sigma f_{\pi,\sigma}|
+           \ \preceq\ \EE_\sigma |X_\om\rangle\langle X_\om|.
+\]
+Test on any vector and use the squared modulus inequality for averages. This step allows the signs to disappear. A bound on the absolute value of a kernel at each pair of configurations would not justify the later centering.
+
+\topic{Counting the resulting circuits}
+Simultaneously relabel the matching slots at one end of each link. This bijects all allowed matchings and takes any fixed routing to the identity routing. Hence the sum of the upper forms over matchings uses just the identity routing. We may now remove the strand numbers. For any symmetric weight of the circuit collection, sum over \emph{ordered} lists of directed, based circuits with the required total edge multiplicities. Give a list of $m$ circuits of lengths $l_C$ the factor
+\[
+                      \frac{1}{m!}\prod_{C}\frac1{2l_C}.
+\]
+Multiplying this weighted sum by $\prod_e n_e!$ recovers the sum over vertex matchings with identity routing.
+
+\parttitle{5}{The walk majorant}
+\topic{Counting proof}
+Give the occurrences of each link all distinct labels in every ordered circuit list. There are $\prod_e n_e!$ choices. Every vertex matching with fixed strand labels is obtained $m!\prod_C(2l_C)$ times by ordering, orienting and starting its circuits. The labels distinguish repeated traversals. This argument counts powers of a primitive circuit with their stabilizers already included.
+
+Combine the count with the coefficients in Sections~2--3. In addition to the list factor, the upper form for a list carries
+\[
+               \frac{\prod_e(n_e+1)!\,u_{n_e}(\beta)}
+                    {\prod_v(k_v+1)!}.
+\]
+Here $2k_v$ counts strand ends at $v$. Put $N=\sum_e n_e=\sum_v k_v$ and $R=N-\#\{v:k_v>0\}$. Let $t=u_1(\beta)$, $B_*=\beta/(4t)\ge1$. For $n_e=1$ the numerator factor is $2t$. For $n_e\ge2$ it is at most $(2t)^{n_e} B_*^{2(n_e-1)}$ by the series estimate. Since at least two distinct links meet each visited vertex, $\sum_e(n_e-1)_+\le R$. At $k\ge1$, $(k+1)!\ge2^k(3/2)^{k-1}$. Hence the displayed coefficient is at most $t^N(2B_*^2/3)^R$.
+
+\begin{lemma}\label{majorant}
+For $0<\beta\le3/4$ put $\tau=.183255$ and $\theta=.698$. Then
+\[
+ K\preceq |1\rangle\langle1|+\sum_{\om\ne\varnothing}
+                   c_\om\theta^{R(\om)}|X_\om\rangle\langle X_\om|,
+ \qquad
+ c_\om=\frac1{m!}\prod_{C\in\om}\frac{\tau^{l_C}}{2l_C}.
+\]
+\end{lemma}
+The numerical bounds $t\le\tau$ and $2B_*^2/3\le\theta$ are checked in Section~7. The positive series converges in trace norm. For one based walk of length $l$ there are at most $384\cdot5^{l-1}$ choices, since after the first directed link there are at most five continuations. Also $\norm{X_\om}^2\le4^m$, and $5\tau<1$. The unrestricted sum is bounded by an exponential series. The character expansion and the preceding finite comparisons therefore prove Lemma~\ref{majorant} by limits.
+
+\medskip
+\includegraphics[width=\linewidth]{routes.pdf}
+\legend{The same eight edges meet at seven vertices. Pairing the four ends at the shaded vertex in two different ways gives lengths $4,4$ on the left and $8$ on the right. In each case the repeat count $R$ is one. The arcs indicate the pairing within the vertex.}
+
+\parttitle{6}{Centering and electric sectors}
+Let $P$ be the orthogonal projection off constants in $L^2(\nu)$. The min--max principle gives $\la_{j+1}(K)\le\la_j(PKP)$ on the compressed subspace. Together with $\la_1(K)\ge1$ and Lemma~\ref{majorant} this gives
+\[
+ H_3(4,4,4)\le\tr[(PKP)^3] \le \tr \Qr^3,\qquad
+ \Qr=\sum_{\om\ne\varnothing}c_\om\theta^{R(\om)}
+                              |P X_\om\rangle\langle P X_\om|.
+\]
+Here and below a trace of a power is intended. We use ordered eigenvalues of positive compact operators. In particular we do not need operator monotonicity of the cube function.
+
+For each of the three spatial directions multiply by $-1$ all links crossing a periodic cut in that direction. Every spatial plaquette meets the cut evenly, so the measure is unchanged. $X_\om$ acquires the sign of the total winding parity in that direction. Code the three parities by $h(\om)\in\ZZt$. The centered vectors for different parities are orthogonal. Write $\Qr_h$ for the sum of terms in sector $h$. Then
+\begin{align}
+ B_h&=\norm{\Qr_h}_{\HS}^2\notag\\
+ &=\sum_{h(\om)=h(\eta)=h}
+ c_\om c_\eta \theta^{R(\om)+R(\eta)}
+                  \cv_\nu(X_\om,X_\eta)^2 ,                 \label{block}\\
+ H_3(4,4,4)&\le\sum_{h\in\ZZt} B_h^{3/2} .                \label{third}
+\end{align}
+Lists in this calculation are nonempty. For the last inequality bound each eigenvalue of $\Qr_h$ by $\sqrt{B_h}$ and sum squares. The quantities $B_h$ depend only on the Hamming weight of $h$ by permutation symmetry.
+
+\topic{Aim of the calculation}
+We want simultaneous upper bounds for the four kinds of $B_h$,
+\[
+  \begin{array}{c|rrrr}
+    |h|&0&1&2&3\\\hline
+    \text{number of sectors}&1&3&3&1\\
+    \text{ceiling}&.01956&.00320&.000561&.000217 .
+  \end{array}
+\]
+They suffice in \eqref{third}. The eighth sector and the three pairs of winding directions are retained, even though they contribute little. The main savings in the neutral block are obtained by centering an elementary plaquette and integrating several of its links together.
+
+\parttitle{7}{Integrating links on the spatial section}
+A link, given all others, is a point $U$ on the unit sphere of quaternions with density proportional to $\exp(H\cdot U)$. In three spatial dimensions there are four incident plaquettes, so $|H|\le4\beta$. In the irreducible representation of degree $j$, the conditional mean matrix is $u_j(|H|)$ times a unitary, by central convolution about the direction of $H$. The same norm bound holds for an inverse link. At zero field use zero for $j>0$.
+
+\topic{Monotonicity}
+Each ratio $I_{i+1}(x)/I_i(x)$, $i\ge1$, increases for $x\ge0$. Indeed it is the logarithmic derivative of $I_i(x)/x^i$, proportional before differentiation to
+$\int_{-1}^1\exp(xz)(1-z^2)^{i-1/2}\dd z$ \cite{dlmf}. Its derivative is a variance. Factor $u_j$ into these ratios. Also $t/\beta$ decreases from $1/4$. Its two power series in $\beta^2$ have positive coefficients with decreasing numerator-to-denominator coefficient ratios $1/[2(k+2)]$. Cross multiplication at two arguments and pairing indices proves the assertion. This justifies testing the upper bounds for $t$ and $B_*$ at $3/4$.
+
+The constants for one link used below are
+\[
+             a=.568\ge u_1(3),\qquad b=.243\ge u_2(3).
+\]
+To check these and Lemma~\ref{majorant}, factor $(x/2)^i/i!$ from $I_i(x)$ and sum through degree 24 in $x^2$. The next ratio is $x^2/[4\cdot25(i+25)]$ and all following ratios are smaller. This gives rational bounds at the required arguments.
+
+\begin{lemma}\label{private}
+Suppose a circuit has $k$ distinguished links, each used exactly once, no two lying on a common plaquette. Conditional on every other link,
+\[
+     |\EE(\tr U_C\mid\mathrm{rest})|\le2a^k,\qquad
+        \EE((\tr U_C)^2\mid\mathrm{rest})\le 1+3b^k .
+\]
+\end{lemma}
+The distinguished links are conditionally independent. Integrate the single occurrences inside the matrix product in each of degrees one and two. Use $\chi_1^2=1+\chi_2$ for the second inequality. The formulas include $k=0$.
+
+\parttitle{8}{A plaquette with several links left free}
+For an elementary spatial plaquette let $Z_p=\tr U_p$. Leave $k$ of its four links free and condition on all others. Remove its own Boltzmann factor temporarily. No other square contains two of these links, so the free links are independent with field magnitudes at most $3\beta$. The density of the plaquette product under this conditional law is
+\[
+       1+\sum_{j\ge1}(j+1)r_j\chi_j(U_p M^{-1}),
+       \qquad 0\le r_j\le u_j(3\beta)^k .
+\]
+Indeed each free factor is a translated central distribution and the fixed factors can be moved through central convolutions. $M$ is a group element depending on the fixed data. This remains valid if a field vanishes.
+
+\topic{Restoring the factor}
+Multiply by $f_\beta$ and normalize. With $d_i=i+1$ and $f_i=u_i(3/4)$, $g_i=u_i(9/4)$ put
+\[
+ \begin{split}
+   D_k&=1-\sum_{j\ge1} d_j^2 g_j^k f_j,\\
+   E_{k,r}&=D_k^{-1}\sum_{j\ge1}d_j g_j^k
+       \max\left\{\sum_{i=|j-r|,\,\mathrm{step}\ 2}^{j+r} d_i f_i,
+                    d_j f_j d_r f_r\right\}.
+ \end{split}
+\]
+For $k\ge2$ we have $D_k>0$ and
+$|\EE(\chi_r(U_p)\mid\mathrm{rest})-d_r u_r(\beta)|\le E_{k,r}$ for $r=1,2$. To see this, average $\chi_j(U_pM^{-1})$ against any central function of $U_p$. Conjugation replaces the character by $\chi_j(U_p)\chi_j(M^{-1})/d_j$. The denominator is at least $D_k$. In the centered numerator the coefficient of $r_j\chi_j(M^{-1})$ is the difference of two nonnegative numbers, bounded in absolute value by the displayed maximum using the character product rule.
+
+\topic{Bounds}
+For $k=2,3,4$ the mean of $Z_p$ differs from $2t$ by at most
+\[
+          \delta_2=.608,\qquad\delta_3=.249,\qquad\delta_4=.111 .
+\]
+With all four links free its second moment is at most $\mu_p=1.109$, using $1+3f_2+E_{4,2}$. The rational verifier sums to $j=18$. In both the denominator correction and the numerator the remaining terms are bounded by summing $3(j+1)^2((9/8)^j/(j+1)!)^2$ from $j=19$ by a geometric series. The sum is less than $10^{-25}$.
+
+\parttitle{9}{Second moments of lists}
+For a list $\om=(C,\sigma)$, let $n$ be the length of $C$ and put
+\[
+ d=R(\om)-R(\sigma)=n-\#\{v:\ v\text{ appears in } C
+                                          \text{ but not in }\sigma\}.
+\]
+Use $R(\varnothing)=0$ and $X_\varnothing=1$. Call a link private here if used once by $C$ and absent from $\sigma$. We construct a number $\mu(C)$ depending only on the single circuit such that
+\begin{equation}
+ \theta^{d}\EE_\nu X_\om^2\le \mu(C)\EE_\nu X_\sigma^2 .
+                                                               \label{peel}
+\end{equation}
+This gives the bound $\theta^{R(\om)}\EE X_\om^2\le M_\om=\prod_{C\in\om}\mu(C)$.
+
+\topic{Short circuits}
+For $n\le10$ write $r=n-\#V(C)$ and find the largest number $k$ of links used once by $C$ with no two on a common plaquette. This definition ignores the rest of the list. Use $\mu_p$ for a plaquette circuit. Otherwise set
+\[
+ \mu(C)=\max\{\theta^r(1+3b^k),\ \theta^{\max(2,r)}(1+3b),
+                                 \ 4\theta^{\max(4,r,n/2)}\}.
+\]
+If no edges are shared with $\sigma$, use $d\ge r$ and Lemma~\ref{private}, or Section~8. If an edge is shared and a private link remains, $d\ge2$ because both endpoints of the shared edge are in $\sigma$. Use one private link. If no private link remains, each vertex visited just once by $C$ must occur in $\sigma$. Indeed both incident edges there are distinct and used just once by $C$. Other vertices are visited at least twice. Thus $d\ge n/2$. For $n=4,6$ the circuit is simple, since splitting at a repeated vertex would require two closed portions of length at least four. Thus $d=n$ in this last case for $n=4,6$. For a plaquette the extra bounds $\theta^2(1+3b)$ and $4\theta^4$ are both below $\mu_p$.
+
+\topic{Long circuits}
+For length $n\ge12$ use the largest $l$ in $12,16,20,26,36,52$ with $l\le n$. There are at least $n-2d$ private links. A vertex visited once by $C$ and absent from $\sigma$ supplies a distinct outgoing private edge. There are at least $n-2d$ such vertices by counting the other visits. Indeed if there are $n-d$ fresh vertices, at most $d$ of them are visited more than once.
+
+\parttitle{10}{Marking a circuit in a covariance}
+The spatial links admit four colors such that every plaquette sees all four. Identify colors with two bits using addition modulo two. Give an edge $(x,i)$ color
+\[
+    c_i+\sum_j x_j A_{ij},\qquad c=(0,2,3),\quad
+    A=\begin{pmatrix}0&1&2\\1&0&3\\2&3&0\end{pmatrix}.
+\]
+Integers here denote bit pairs. The rule is periodic and direct substitution checks the four colors. Thus in the long case we can choose $k_d$ private links without a common plaquette between any two, where
+\[
+ k_d=\max(0,\lceil(l-2d)/4\rceil),\qquad
+ \mu(C)=\max_{0\le d\le l/2}\theta^d(1+3b^{k_d}).
+\]
+Larger $d$ only decreases the bound because $k_d=0$ there. This completes \eqref{peel}.
+
+\topic{A normalized cost}
+Mark the first circuit in $\om=(C,\sigma)$. For the second list $\eta$ define
+\[
+ D_{\om\eta}=\frac{\theta^{R(\om)+R(\eta)}
+                    \cv(X_\om,X_\eta)^2}{M_\om M_\eta}\le1
+\]
+by Cauchy--Schwarz. For a short circuit other than a plaquette, fix any of the maximizing $k$-sets in Section~9. Suppose $j$ of these links occur in $\sigma$ or $\eta$. Condition on the complement of the remaining $i=k-j$ links in
+$\EE[X_C X_\sigma (X_\eta-\EE X_\eta)]$. Lemma~\ref{private}, Cauchy--Schwarz on the last two factors, and \eqref{peel} give
+\[
+                   D_{\om\eta}\le v_i=
+                   \min(1,4\theta^r a^{2i}/\mu(C)).
+\]
+For long circuits use $d,k_d$ in place of $r,k$. In this case the chosen links are already private to $C$ within $\om$.
+
+\topic{The plaquette exception}
+Mark all $k=4$ edges. For $i\ge2$ use
+$v_i=\min(1,(\delta_i+q)^2/\mu_p)$ with $q=0$ if $\sigma$ is empty, $q=2\tau$ otherwise. For $i<2$ take $v_i=1$. When the plaquette is alone we subtract the constant $2t$ before integrating, as permitted by centering. With a remaining product $X_\sigma$ this subtraction would in general be invalid.
+
+\parttitle{11}{From local costs to block sums}
+Use an affine majorant with
+\[
+        x=v_k,\qquad y=k\max_{1\le j\le k}\frac{v_{k-j}-v_k}{j}.
+\]
+Thus $D_{\om\eta}\le x+yj/k$. Take $y=0$ and omit the last term if $k=0$. For long walks maximize $x,y$ separately over $0\le d\le l/2$. When $d>l/2$, use the value at $l/2$.
+
+\topic{Classes}
+Each short circuit is classified by $(n,|h|,r,k)$, each longer one by $(l,|h|)$. Within one fixed total sector $h$, group lists by the class of the first circuit and by whether the remainder is empty. The weight of a list is $c_\om M_\om$. For a group $i$ let $S_i,L_i$ be its weight sum and its sum weighted additionally by total length. For a list in that group give its remainder the exposure
+\[
+          \ell(\sigma)/M(h(\sigma)),\qquad
+          M(0)=192,\quad M(v)=64\text{ for }v\ne0 ,
+\]
+where $\ell$ counts steps. Write $J_i$ for the weight sum times this exposure, summed list by list.
+
+Given the first circuit, the remainder has a fixed parity and is translation invariant in distribution. If its parity is zero it is invariant also under permutations of the axes. A given edge is therefore hit with probability at most the mean exposure, by counting link occurrences. For the independent list in group $j$ the same argument gives $L_j/(M(h)S_j)$. At $h=0$ the group includes all orientations of its first parity of the specified Hamming weight. This inclusion is important for symmetry.
+
+\topic{Contribution of an ordered pair of groups}
+For short marks use the union bound over hits by the remainder and the independent list. For long marks count hits by the latter conditional on the whole first list, retaining the nonnegative remainder allowance for convenience. Thus in \eqref{block} use
+\[
+ \min(S_iS_j,G_{ij},G_{ji}),\qquad
+ G_{ij}=(x_i S_i+y_i J_i)S_j+y_i S_iL_j/M(h).
+\]
+For two single plaquettes take the further minimum with $S_iS_j$ times
+$(1+12\delta_3^2/\mu_p+179\delta_4^2/\mu_p)/192$. A fixed square shares all edges with itself and one edge with twelve others. All formulas for the group sums use nonnegative coefficients.
+
+\parttitle{12}{Reproducing the small-section calculation}
+\topic{Based circuits}
+The first implementation, \texttt{loop\_frame.py}, fixes a first directed edge. It finds 52,630 cyclically nonbacktracking walks through length ten in 44 classes. Multiply by 384 and divide by $\binom3{|h|}$ to count a fixed parity vector. Use the factor $\tau^n/(2n)$ and $\mu(C)$ for its weight. For long walks lift to the $8^3$ torus, recording the last direction and counting paths that finish on a lift of the origin without reversing the first edge at the join. The lift gives the parity vector. Beyond 400 steps the length-weight error per sector is at most $192\mu(C)(5\tau)^{401}/(1-5\tau)$ with the last class multiplier. Divide by 401 for the weight error.
+
+\topic{Lists}
+On the eight-element group $\ZZt$ let $U,L$ be the single-circuit sums of weights and length-weights. With $*$ denoting group convolution, the nonempty remainders after marking have sums
+\[
+          S=\sum_{j\ge1}\frac{U^{*j}}{(j+1)!},\qquad
+          Y=\sum_{j\ge1}\frac{j\,L*U^{*(j-1)}}{(j+1)!}.
+\]
+Multiply the first-circuit weight by the appropriate $S$ entry and add its length contribution and the $Y$ term. For $J_i$ use $Y$ divided by $M$ in the remainder sector. With $u=\sum U<1$ and $v=\sum L$, after 24 terms add $2u^{25}/26!$ and $2vu^{24}/25!$, respectively. The code uses exact fractions, rounding selected nonnegative upper bounds up on a $10^{-15}$ grid. Costs themselves are formed before rounding their slopes and intercepts upwards.
+
+\topic{Results}
+The four sums bounding $B_h$, in order of increasing Hamming weight, are
+\[
+  .019552407044793,\quad .003195789163228,\quad
+  .000560641919806,\quad .000216714053104 .
+\]
+For the ceilings of Section~6 use square-root bounds $.139858$, $.056569$, $.023686$ and $.014732$ to get \eqref{seed}. Using the grid values directly gives the upper bound $.003319012732385$.
+
+\readnote{The program \texttt{haar\_pairing.py} checks the local representation step separately. On two vertices with parallel links it compares 168 polynomial Haar integrals to the pairing expansion and compares the unsymmetrized square sum to the exponential generating series. The Jensen differences pass rational semidefiniteness checks. These examples test the normalization and multiplicities.}
+
+\parttitle{13}{A second summation by determinants}
+The check \texttt{loop\_replay.py} uses 288-bit Arb arithmetic. It generates the short walks by joining two paths at their midpoint, allowing every first direction from the origin. This gives 315,780 rooted walks. The maximal sets of distinguished edges are found using bit sets. The link constants are checked with Bessel functions.
+
+For the infinite sums use a sign on edges across each cut in a subset of the axes. Let $H$ be the matrix on directed edges that allows a nonbacktracking next step, weighted by the sign of the new edge. Write $A$ for the corresponding signed adjacency matrix on vertices. The Ihara--Bass determinant identity here reads \cite{ihara}
+\[
+        \det(I-zH)=(1-z^2)^{128}\det(I-zA+5z^2 I).
+\]
+Indeed take $D_{e,v}=1_{\mathrm{head}(e)=v}$, $E_{v,e}=s_e1_{\mathrm{tail}(e)=v}$ and $(Jf)(e)=s_e f(\bar e)$ with symmetric edge signs. Then $H=DE-J$, $J^2=I$, $ED=A$ and $EJD=6I$. Factor $I+zJ$, use $(I+zJ)^{-1}=(I-zJ)/(1-z^2)$ and exchange the factors in the smaller determinant. Each of the 192 undirected edges contributes $1-z^2$ before canceling 64 such factors.
+
+The logarithm of the determinant times $-1/2$ sums the signed based walks with factor $z^n/(2n)$. Applying $z\partial_z$ gives length-weights. At $z=\tau$ the series converge. If the bits of the signs are $c_i$, the eigenvalues of $A$ are
+\[
+           2\sum_{i=1}^3 \cos\big(\pi(2j_i+c_i)/4\big),
+                          \qquad j_i\in\{0,1,2,3\}.
+\]
+These are ordinary periodic or antiperiodic plane waves. Fourier inversion in the three signs separates all parities. The replay extracts the shorter coefficients by the trace recurrence of each quadratic factor. It subtracts their contributions before applying the common last-class bound to the infinite remainder. It performs the two sums of Section~12 by Fourier transformation using $(\exp u-1)/u-1$ and its derivative on the scalar transforms.
+
+This gives $.0033190127300128582\pm 10^{-18}$ for the majorant before grid rounding. The enclosure concerns the value of the upper bound. Both implementations use the same analytical comparison with the actual $H_3$.
+
+\parttitle{14}{Three changes of section}
+We pass from \eqref{seed} to the aspect ratio used in the one-torus criterion \cite{one}. For any fixed time $s$ put $p=u/s>1$, $x_j=(\la_j/\la_1)^s$ for $j>1$ and $h=\sum_{j>1}x_j$. Then
+\[
+ D(s,u)=p\log(1+h)-\log(1+\sum_{j>1}x_j^p).
+\]
+Consequently $D(s,u)\le p\log(1+h)$, and two lower bounds are
+\[
+ (p-1)\log(1+h),\qquad p\log(1+h)-\log(1+h^p).
+\]
+The first uses $x_j^p\le x_j$. The second uses $\sum x_j^p\le h^p$ and is increasing in $h$ up to one.
+
+\topic{The three steps}
+Fix $s=3$, $c=4$, $u=6$ in \eqref{cross}. If the previous third-power tail is bounded by $h$, the new section with another side changed from four to six satisfies $D(3,4)\le2\log(1+h)$. As long as $(1+h)^6<2$ the first lower bound forces the new tail below one. The second now bounds the new tail by $z^3$ if $0<z<1$ and
+\[
+                (1+h)^6(1+z^4)^3<(1+z^3)^4 .
+\]
+Starting with $.003322$, the following rational choices work.
+\[
+ \begin{array}{ccr}
+ \toprule
+ \text{new spatial lengths} &z & z^3\\\midrule
+ (6,4,4)&.17934 &.005768082936504\\
+ (6,6,4)&.21815 &.010381632518375\\
+ (6,6,6)&.26989 &.019658952799669\\
+ \bottomrule
+ \end{array}
+\]
+With $y$ the final bound, $D(3,6\mid6,6,6)\le2(y-y^2/2+y^3/3)<.039$.
+
+\topic{Role of a finite moment}
+Each crossing changes a spatial length while keeping the time in the numerator fixed. Positive trace representations in all four directions are essential. The choice of three time steps makes the higher moments small enough, and still leaves room to use the strict inequality $3<4$ on the starting section.
+
+\smallskip
+\includegraphics[width=\linewidth]{width-change.pdf}
+\legend{Spatial lengths only. Each orange edge gives the direction enlarged at that step. In every comparison the shorter time is three and the bare coupling is unchanged.}
+
+\parttitle{15}{Propagation to all spatial lengths}
+We specify the result from Sections~2--4 and 9 of \cite{one} that we use, including its numerical inputs. For each $s\ge3$ consider $D(s,2s)$ for all spatial lengths in $[6,2s]$ along every axis. Bound these losses by
+\[
+    \phi(r_s)=2\log(1+r_s)-\log(1+r_s^2),\qquad 0\le r_s<1.
+\]
+Then $H_s\le r_s$ by the two lower bounds of Section~14. Start with $r_3=\phi^{-1}(.039)$. With $u=(s+1)/s$, the comparison permits
+\[
+ r_{s+1}=\big(U_u^{\circ3}(r_s)\big)^u,\qquad
+       U_u(r)=\phi^{-1}\big(2u\log(1+r)-\log(1+r^{2u})\big).
+\]
+The three maps pay for extending the spatial upper endpoints. The final power increases time. For clarity, the nontrivial analytic inputs are the following two lemmas of \cite{one}.
+
+\begin{itemize}
+\item On one fixed spectrum the binary parameter of the loss at time $us$ is at most the $u$th power of the parameter at $s$. This follows by differentiating the purity and applying Jensen to the pairs involving the largest level.
+\item At $r\le1/4$, $v\ge1$ the loss $vF(2s)-F(2vs)$ is at most $v\log(1+r^2)-\log(1+r^{2v})$ on the same section. Concentrating the nonleading weight on a single level maximizes this expression.
+\end{itemize}
+The integer program of \cite{one} checks the steps through time 59 on a $10^{-15}$ grid, bounding every input and spatial output below $1/4$. Its final upper integer is $4\,634\,946\,459$, below $10^{15}/200000$. The analytic barrier of that paper with $c=3.2$, $b=.01$ then gives
+\[
+    -\log r_s\ge(2639/17405)s+3.2(1+1/s),\qquad s\ge59 .
+\]
+The new verifier also checks each of the earlier lengths from 32 through 58. In summary,
+\begin{equation}
+  H_s(\xx)\le z_s:=\exp(-3.2-.15s),\qquad
+               s\ge32,\quad 6\le x_i\le2s .                \label{all}
+\end{equation}
+Every fixed section of minimum length six or more is eventually included. Taking $s$th roots gives the spectral conclusion of Theorem~\ref{main}. Zero tails satisfy the bounds directly.
+
+\parttitle{16}{The periodic limit and long sections}
+\topic{Local convergence}
+Put a bounded local observable $G$ inside a time slab of $f$ steps, increasing $f$ by a fixed amount if needed. Take a common $f$ large enough in each of the four possible time directions. The kernel of the slab insertion $J$ is bounded in absolute value by $\norm G_\infty$ times the nonnegative kernel of $T^f$. This follows by taking absolute values in the integral with fixed end data. In particular $\norm J\le\norm G_\infty\la_1^f$, including for insertions that are not invariant. Let $\psi$ be the normalized top vector. At period $s+f$ the expectation differs from $\ip{\psi}{J\psi}/\la_1^f$ by at most $2\norm G_\infty H_s$, by expanding $\tr(JT^s)/Z(s+f)$.
+
+Reduce a longest side $M$ by one. Compare both expectations to the same vacuum element. For large $M$ the other sides are at most $2(M-1-f)$, so the cost is at most $4\norm G_\infty z_{M-1-f}$. Reduce to a common cube of side $m$ at most the initial minimum. Each maximum $M>m$ occurs at most four times. The sum tends to zero as $m\to\infty$, proving common convergence. For two insertions with $u$ steps between supports, taking the time period to infinity and using the transfer off the top state gives a connected correlation bounded by $\norm{G_1}_\infty\norm{G_2}_\infty\exp(-.15u)$ on each fixed section. Take the spatial limit to finish Theorem~\ref{main}.
+
+\topic{A bound for very long transverse sides}
+For $s\ge32$ and $x_j\ge6$ put
+\[
+  E(s,\xx)=F(s,\xx)-s\log\la_1(\xx),\qquad
+   M(s,\xx)=2.1 z_s\prod_j\max(1,x_j/(2s)).
+\]
+Then $0\le E(s,\xx)\le D(s,2s\mid\xx)\le M(s,\xx)$. The first comparison follows from Section~14. For the last use induction on the number $r$ of sides exceeding $2s$, with coefficient $2(1+\exp(-.15s))^r$ in place of 2.1. The case $r=0$ follows from \eqref{all}. Growing one side from $2s$ to $2vs$ costs at most
+\[
+ vD(s,2s\mid 2s,X)+v E(2s\mid 2s,X)
+\]
+as an upper bound for the new loss. Indeed use $F(s,2vs,X)\le vF(s,2s,X)$ and bound $F(2s,2vs,X)$ below by the top term with the grown side as time. The second estimate in the induction now uses $z_{2s}/z_s=\exp(-.15s)$ and at most $r-1$ excessive sides.
+
+\parttitle{17}{Growing two types of sides}
+Choose the first two directions as a plane. Reverse the sign of the coupling on the plaquettes in this orientation at fixed first and second coordinates, throughout the transverse directions. Use $Z_\times$ for the resulting partition function. Set
+\[
+       p=\frac{Z-Z_\times}{2Z},\qquad F_\times=\log Z_\times.
+\]
+In either direction of the plane, $Z_\times$ is a transfer trace with a center flip across a spatial cut in the other direction. Indeed put the sign change in a single time seam. Changing the corresponding end links by the center element produces exactly the signs, leaving the spatial plaquettes unchanged. The flip is an involution commuting with $T$. Thus $p$ is the ordinary thermal probability of the odd subspace. It is less than $1/2$ since the modified integrand is strictly positive. The unique positive vacuum is even.
+
+\topic{In the plane}
+Increase one length $s$ of the plane to $vs$ with $v\ge1$. The odd trace is a sum of powers with nonnegative terms. Its new value is bounded by the $v$th power of its old value. Hence
+\begin{equation}
+                  p_{\rm new}\le p^v\exp(v E(s,\xx)).         \label{pl}
+\end{equation}
+We used $Z(vs)\ge\la_1^{vs}$. The gain in the exponent will come from doing this in both directions.
+
+\topic{In a transverse direction}
+Here the negative couplings are spatial, so the same positive transfer representation works with a changed positive spatial multiplier. The twisted log trace is convex in the length. Fix $t<x<X$, $\alpha=(X-x)/(x-t)$. Holding the other sides fixed gives
+\begin{align*}
+ F_\times(X)&\ge(1+\alpha)F_\times(x)-\alpha F_\times(t),\\
+ F_\times(X)-F(X)&\ge (1+\alpha)\log(1-2p_x)-\alpha E(t).
+\end{align*}
+For the second line use $F_\times(t)\le F(t)$ and $F(X)\le (X/x)F(x)$, then $F(x)\ge x\log\la_1$. As $1-ab\le(1-a)+(1-b)$ on the unit square, this implies
+\begin{equation}
+                  p_X\le(1+\alpha)p_x+\tfrac\alpha2 E(t).   \label{tr}
+\end{equation}
+Here we used $1-(1-2p_x)^{1+\alpha}\le2(1+\alpha)p_x$ and $1-\exp(-y)\le y$ for $y\ge0$. This is the reason for using transverse lengths of order the area. The additive error can then be made exponentially small in that area.
+
+\parttitle{18}{An explicit electric-flux bound}
+Take plane lengths $n,n$ and transverse lengths $x=x(n)=n^2/16$. At $n=32$ the odd probability is at most $\exp(-8)$ by \eqref{all}. Suppose $p\le\exp(-d)$ and choose $n<N\le2n$, $X=x(N)$, $v=N/n$. Use the same intermediate $t$ in both transverse changes $x\to X$, setting $\alpha=(X-x)/(x-t)$. By \eqref{tr} twice the intermediate probability is bounded by
+\[
+ B=(1+\alpha)^2\ee^{-d}+\frac{\alpha}{2}
+       \big((1+\alpha)M(t,n,n,x)+M(t,n,n,X)\big).
+\]
+By \eqref{pl} twice the final probability is at most
+$B^{v^2}\exp((v^2+v)M(n,n,X,X))$, since $N\le2n$. The table gives an upper bound $\exp(-d')$ at each successive size. The final column is an upper bound for $B\exp(d'/v^2+(1+1/v)M(n,n,X,X))$.
+\[
+ \begin{array}{r|rrr|c}
+ \toprule n&N&t&d'&\text{ratio at most}\\\midrule
+ 32&40&38&9.27&.99942\\
+ 40&48&52&11.26&.99456\\
+ 48&56&70&13.78&.99659\\
+ 56&64&89&16.77&.99676\\
+ 64&80&111&23.97&.99857\\
+ 80&96&163&32.88&.99910\\
+ 96&112&226&43.46&.99616\\
+ 112&128&299&55.70&.99800\\
+ \bottomrule
+ \end{array}
+\]
+
+\topic{All subsequent doublings}
+At $n=128$ the table implies $p\le\exp(-d)$ with $d=6+.003 n^2$. Now double $n$ and quadruple $x$. Use $t=x/2$, so $\alpha=6$. We have $z_t\le\exp(-d)$ since $3.2+.075x\ge6+.048x$. Thus $B\le84\exp(-d)$, using $49+(3/2)(7+4)2.1<84$. Also $M(n,n,4x,4x)<.0001$ by monotonicity of $n^2\exp(-.15n)$ from 128 onwards. Since $84^4\exp(.0006)<\exp(18)$, the next exponent is at least $4d-18=6+.003(2n)^2$. This completes the induction.
+
+The script \texttt{flux.py} checks the steps rationally. It divides exponential arguments by 256, uses degree 32 with a geometric tail, and squares eight times with outward rounding on a grid of step $10^{-48}$.
+
+\parttitle{19}{Two transfer inequalities for a rectangle}
+On a torus with plane $n\times n$, write $W_n(a,b)$ for the expectation of the rectangular fundamental Wilson loop, with trace divided by two. Suppress the other side lengths. For $0<a<n$ and $0<b\le n/2$ we will use
+\begin{equation}
+       0\le W_n(a,b)\le\big(8p^{b/n}\big)^{a/n}.             \label{rect}
+\end{equation}
+The argument is related to the Tomboulis--Yaffe inequality \cite{kanazawa}. The following derivation needs no divisibility of the periods by the loop lengths.
+
+\topic{Two static sources}
+Take the first direction as time. In the spatial section let $i,j$ be the endpoints of a straight segment of length $b$. Take the transfer $T_Q$ with a fundamental and a dual color at those sites. Explicitly, insert $R(g)=g_i\otimes\overline{g_j}$ into the gauge averaging of Section~2 and keep the ordinary normalization for the transfer. This averages the unitary action $v(U)\mapsto R(g)v(g^{-1}U)$, by Haar inversion. It is an orthogonal projection commuting with the product convolution and spatial multipliers. Thus $T_Q$ is positive.
+
+Let $A$ multiply a scalar function by the segment holonomy as a vector in the two color indices, divided by $\sqrt2$. This is an isometry and intertwines the gauge action. Integrating the slabs of the rectangle gives
+\[
+     W_n(a,b)=Z^{-1}\tr(T^{n-a} A^* T_Q^a A)
+          \le (\tr T_Q^n/Z)^{a/n}.
+\]
+The color contraction transports the final segment by $g_i$ on the left and $g_j^{-1}$ on the right and contracts with the initial segment. This gives exactly the closed loop. Positivity gives the lower bound zero, and Schatten H\"older with $\norm A=1$ gives the upper bound.
+
+\topic{Turn the picture}
+Taking the full color trace in $\tr T_Q^n$ inserts the product of two unnormalized Polyakov traces along the first direction. Now take the second direction as time. Multiplication by one such trace, $M_P$, has norm at most two and interchanges the even and odd sectors for the first-direction cut. The two insertions are $b$ steps apart. In the trace $\tr(T^{n-b}M_P^*T^b M_P)$, apply the same H\"older inequality separately to each choice of sector. After division by $Z$ the result is at most
+\[
+ 4\big((1-p)^{1-b/n}p^{b/n}+p^{1-b/n}(1-p)^{b/n}\big)
+          \le8p^{b/n}.
+\]
+This proves \eqref{rect}. The same $p$ occurs by the two plane representations of $Z_\times$.
+
+\parttitle{20}{Area coefficient and static energy}
+Fix $a,b$ and take $n=128\cdot2^k$ with transverse lengths $n^2/16$. The periodic limit exists by Section~16. Substitution of the electric-flux estimate into \eqref{rect} gives
+\[
+              W(a,b)\le\lim_{k\to\infty}
+              8^{a/n}\exp(-(6+.003n^2)ab/n^2)
+                         =\exp(-.003 ab).
+\]
+The order of limits is important. Only after the infinite-volume limit do we let the rectangle grow.
+
+\topic{A lower bound}
+Vary the strength $x$ of a single temporal plaquette in one transfer step, keeping the other strengths equal to $\beta$. Its convolution factor, after division by $c_0(x)$, is $\sum_{j\ge0}u_j(x)P_j$ on that link, with $P_j$ the degree-$j$ orthogonal projector. These projectors commute with the other link convolutions and gauge averaging. The same spatial multiplier on both sides preserves positivity. Consequently
+\[
+                    Z(x)/c_0(x)=\sum_{j\ge0} b_j u_j(x),\qquad b_j\ge0 .
+\]
+Indeed each coefficient is the trace of a positive step times $T^{n-1}$ up to a positive constant. The right side is increasing by Section~7. Differentiate the smooth left side at $\beta$. The derivative of $\log Z$ is the mean half trace on that square. The derivative of $\log c_0$ is $t=I_2/I_1$. Hence $W(1,1)\ge t$ in the periodic limit.
+
+The trace with two sources in Section~19 is log convex in $a$ at fixed $b$, by spectral expansion with nonnegative coefficients and Cauchy--Schwarz. For the value at $a=0$ use $A^*A=I$ and $T_Q^0=I$, including its null space in that expansion. Its value there is one after normalization. This gives $W(a,b)\ge W(1,b)^a$ in the limit. Exchange the axes to get the lower bound of Theorem~\ref{area}.
+
+\topic{Limits}
+By the same log convexity the nonnegative quantity $-\log W(a,b)/(ab)$ is nonincreasing in each length. Thus
+\[
+ V(a)=\lim_{b\to\infty}-b^{-1}\log W(a,b),\qquad
+ \sigma=\lim_{a,b\to\infty}-(ab)^{-1}\log W(a,b)=\inf_{a\ge1}V(a)/a
+\]
+exist, with $.003\le\sigma\le-\log t$. This proves Theorem~\ref{area}. \hfill$\square$
+
+\parttitle{21}{Checks, limitations and references}
+\topic{Logical status}
+The proof uses the analytic comparison and propagation lemmas in \cite{one}. The integer trace and angular bounds are in \texttt{tests/loop\_frame.py}, which also calls \texttt{one\_box.py}. The second evaluation uses the same inequalities and independent arithmetic. The file \texttt{formal/LoopFrame.lean} checks finite weighted averaging, a multiplicity comparison, an exposure bound, the passage from a sum of squares to a cubic sum, the four sector ceilings, the shape inequality, the three changes of width and two flux estimates. These files do not formalize the operator and integration arguments.
+
+\topic{Scale}
+The estimates hold with one fixed lattice spacing. Our summation uses $5\tau<1$ and the cost bounds impose a stronger restriction. None of the calculations establishes the corresponding thermal estimate when $\beta$ tends to infinity. A renormalization argument would also have to account for the other interactions and normalization produced by integrating out variables.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{12}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{program} E. Sussman and L. Alp\"oge, \href{https://github.com/ethanwsussman/Yang--Mills-LLM-experiment}{Yang--Mills LLM experiment}, work in progress. See the finite-lattice program discussed in \cite{francescato}.
+\bibitem{grover} T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400.
+\bibitem{total} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices}, research note 4.
+\bibitem{one} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e58b838e257a447a712aac474d1b63fb23e01940/papers/one-box.pdf}{An information test on one Wilson torus}, companion draft, Sections~2--4 and 9.
+\bibitem{francescato} A. Francescato, \href{https://hexagonmath.org/2612.00919v1}{A volume-uniform transfer-matrix gap and a unique periodic infinite-volume limit for three-dimensional Wilson SU(2) lattice gauge theory}, review preprint, especially Sections~3--6.
+\bibitem{szz} H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, arXiv:2204.12737.
+\bibitem{rajabu} H. T. Rajabu, \href{https://www.academia.edu/181611384/Landing_transfer_and_the_interface_the_strong_coupling_end_of_four_dimensional_SU_2_lattice_Yang_Mills_theory_Preprint_3_}{Landing, transfer and the interface}, preprint 3, Table~1 and references therein.
+\bibitem{kanazawa} T. Kanazawa, \href{https://arxiv.org/abs/0808.3442}{Generalizing the Tomboulis--Yaffe inequality to SU(N) lattice gauge theories and general classical spin systems}, arXiv:0808.3442, Theorems~1--2.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.25}{10.25}, \href{https://dlmf.nist.gov/10.29}{10.29} and \href{https://dlmf.nist.gov/10.32}{10.32}.
+\bibitem{fh} L. Freidel and J. Hnybida, \href{https://arxiv.org/abs/1201.3613}{On the exact evaluation of spin networks}, arXiv:1201.3613.
+\bibitem{ihara} M. Kempton, \href{https://arxiv.org/abs/1603.05553}{Non-backtracking random walks and a weighted Ihara's theorem}, arXiv:1603.05553.
+\end{thebibliography}
+\endgroup
+\end{document}

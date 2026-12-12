@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A loop bound for four-dimensional SU(2) Wilson theory**](papers/loop-frame.pdf) · [TeX](papers/loop-frame.tex)
+
+For the pure isotropic Wilson action with weight $\exp(\beta\operatorname{Re}\operatorname{Tr}(U_p)/2)$ and $0<\beta\le3/4$, the proposed strong-coupling estimates are a transfer gap of at least $0.15$ on every rectangular spatial torus of minimum side six and a fundamental string tension of at least $0.003$ in the periodic infinite-volume limit. The calculation uses a $4^3$ spatial section, Haar pairings, a bound by closed walks and the propagation lemmas from the next note. It keeps the lattice spacing fixed. The bounds use no Monte Carlo inputs.
+
 [**An information test on one Wilson torus**](papers/one-box.pdf) · [TeX](papers/one-box.tex)
 
 In isotropic four-dimensional Wilson theory, an upper bound of 0.029 nats on the mutual information of opposite time slices of a single $L\times(2L)^3$ torus at even $L\ge256$ would give a transfer gap of at least $0.01/L$ on every spatial section with sides at least $2L$. The draft gives separate criteria for smaller boxes. For SU(2) it expresses the information through a heat integral of local force predictions, with an explicit bound on the tail. Control of the integral on the refining weak-coupling trajectory is open. Pages 14–17 describe separate, exploratory measurements of the rectangular partition ratio.
@@ -37,6 +41,20 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the four-dimensional loop estimate
+
+Run with Python 3.12. The first three commands use only the standard library. The fourth program uses 288-bit Arb arithmetic, joins pairs of paths and sums the infinite walk series with a twisted determinant. The rational and interval programs implement the same analytical estimates. Each should give `PASS`.
+
+```sh
+python -I -B tests/loop_frame.py
+python -I -B tests/haar_pairing.py
+python -I -B tests/flux.py
+python -m pip install python-flint==0.9.0
+python -I -B tests/loop_replay.py
+```
+
+The first program fixes the first directed edge and should find 52,630 walks through length ten. The replay includes all six initial directions and should find 315,780. Both have 44 short classes. The third-power upper bound should be below 0.003322 in both implementations. The exact Haar test covers 168 integrals on small graphs. The flux script checks the eight changes of size on page 19 and the subsequent doubling margin. See [the Lean file](formal/LoopFrame.lean) for the finite inequalities it verifies. In particular the analytic projection, integration and transfer steps are open to independent review.
 
 ## Check the one-torus test
 
@@ -165,6 +183,7 @@ lake env lean ../yang-mills-spectral-tests/formal/LoopRules.lean
 lake env lean ../yang-mills-spectral-tests/formal/AxisBlocks.lean
 lake env lean ../yang-mills-spectral-tests/formal/Exterior.lean
 lake env lean ../yang-mills-spectral-tests/formal/OneBox.lean
+lake env lean ../yang-mills-spectral-tests/formal/LoopFrame.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

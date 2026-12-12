@@ -26,6 +26,7 @@ TITLES = {
     "entropy": ("Statistical mechanics", "A transfer gap with residual entropy"),
     "exterior": ("Transfer operators", "Exterior powers and gaps above a finite band"),
     "one-box": ("Information and gauge fields", "An information test on one Wilson torus"),
+    "loop-frame": ("Wilson lattice theory", "A loop bound for four-dimensional SU(2) Wilson theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -352,6 +353,84 @@ def two_circles(path):
     c.save()
 
 
+def routes(path):
+    """Two pairings of four ends at the same vertex."""
+    c=Canvas(str(path),pagesize=(500,144),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Reading the same eight links as different circuits")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    c.setStrokeColor(HexColor(RULE))
+    c.setLineWidth(.6)
+    c.line(249,5,249,141)
+    for j,(x,text) in enumerate(((122,"A    TWO CIRCUITS"),(373,"B    ONE CIRCUIT"))):
+        y=63
+        label(c,x-110,130,text,10,MUTED,"Helvetica-Bold")
+        c.setFillColor(HexColor("#EDF4F5"))
+        c.circle(x,y,21,stroke=0,fill=1)
+        for q in (-1,1):
+            color=SEA if q<0 or j else WARM
+            c.setStrokeColor(HexColor(color))
+            c.setLineWidth(2.)
+            p=c.beginPath()
+            p.moveTo(x-13*q,y)
+            for a,b in ((-51,0),(-51,51),(0,51),(0,13)):
+                p.lineTo(x+a*q,y+b*q)
+            c.drawPath(p)
+            p=c.beginPath()
+            p.moveTo(x,y+13*q)
+            w=(1 if j else -1)*q
+            p.curveTo(x,y+6*q,x+6*w,y,x+13*w,y)
+            c.drawPath(p)
+            for a,b in ((-51,0),(-51,51),(0,51)):
+                c.setFillColor(HexColor(INK))
+                c.circle(x+a*q,y+b*q,2.5,fill=1,stroke=0)
+    c.showPage()
+    c.save()
+
+
+def width_change(path):
+    """Spatial sections for the three applications of the crossing estimate."""
+    c=Canvas(str(path),pagesize=(500,130),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Increasing the spatial lengths at fixed time three")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for j in range(4):
+        x,y=20+125*j,30
+        a,b,d=[6 if k<j else 4 for k in range(3)]
+        def point(p,q,r):
+            return x+9*p+4.5*q,y+3*q+9*r
+        for verts,fill in (
+              ([(0,0,0),(a,0,0),(a,0,d),(0,0,d)],"#E7F2F0"),
+              ([(a,0,0),(a,b,0),(a,b,d),(a,0,d)],"#B9DCD4"),
+              ([(0,0,d),(0,b,d),(a,b,d),(a,0,d)],"#F0F5F7")):
+            c.setStrokeColor(HexColor(SEA))
+            c.setFillColor(HexColor(fill))
+            c.setLineWidth(.8)
+            p=c.beginPath()
+            p.moveTo(*point(*verts[0]))
+            for v in verts[1:]:
+                p.lineTo(*point(*v))
+            p.close()
+            c.drawPath(p,stroke=1,fill=1)
+        c.setStrokeColor(HexColor(WARM))
+        c.setLineWidth(2.5)
+        if j:
+            v1,v2=[((0,0,0),(a,0,0)),((a,0,0),(a,b,0)),
+                   ((0,0,0),(0,0,d))][j-1]
+            c.line(*point(*v1),*point(*v2))
+        label(c,x+38,9,f"{a}  x  {b}  x  {d}",10.4,INK,"Helvetica-Bold","center")
+        if j<3:
+            c.setStrokeColor(HexColor(MUTED))
+            c.setLineWidth(1.)
+            c.line(x+91,60,x+112,60)
+            c.line(x+108,64,x+112,60)
+            c.line(x+108,56,x+112,60)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -389,6 +468,9 @@ def build(key, scratch, target, cached):
         bands(work/"bands.pdf")
     if key == "one-box":
         two_circles(work/"circles.pdf")
+    if key == "loop-frame":
+        routes(work/"routes.pdf")
+        width_change(work/"width-change.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
