@@ -1,0 +1,52 @@
+% Shared format for the review manuscripts. Page furniture is added by build_notes.py.
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm,top=24mm,bottom=24mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,graphicx}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage[hypertexnames=false]{hyperref}
+\definecolor{ink}{HTML}{172E43}
+\definecolor{sea}{HTML}{11675E}
+\definecolor{muted}{HTML}{465C6E}
+\hypersetup{colorlinks=true,linkcolor=sea,citecolor=sea,urlcolor=sea,pdfborder={0 0 0}}
+\urlstyle{same}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{.36em plus .08em minus .04em}
+\setlength{\emergencystretch}{1.6em}
+\setlength{\abovedisplayskip}{7pt plus 3pt minus 3pt}
+\setlength{\belowdisplayskip}{7pt plus 3pt minus 3pt}
+\raggedbottom
+\newcommand{\noteheading}[1]{{\sffamily\bfseries\color{ink}\fontsize{22}{25}\selectfont #1\par}\vspace{5pt}}
+\newcommand{\synopsis}[1]{{\color{muted}\noindent #1\par}\vspace{4pt}}
+\newcommand{\topic}[1]{\par\vspace{4pt}{\sffamily\bfseries\color{sea}#1}\quad\ignorespaces}
+\newcommand{\parttitle}[2]{\clearpage\phantomsection\pdfbookmark[1]{#2}{sec:#1}%
+{\sffamily\bfseries\large\color{sea}#1\hspace{.72em}}{\sffamily\bfseries\color{ink}\fontsize{16}{19}\selectfont #2\par}\vspace{5pt}}
+\newcommand{\tagtext}[1]{{\sffamily\bfseries\color{sea}#1}}
+\newcommand{\legend}[1]{\par {\small\color{muted}#1\par}\medskip}
+\newtheoremstyle{note}{6pt}{5pt}{\itshape}{}{\sffamily\color{sea}\bfseries}{.}{.5em}{}
+\theoremstyle{note}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{prop}[theorem]{Proposition}
+\newtheorem{cor}[theorem]{Corollary}
+\newcommand{\dd}{\,\mathrm d}
+\newcommand{\RR}{\mathbb R}
+\newcommand{\CC}{\mathbb C}
+\newcommand{\ZZ}{\mathbb Z}
+\newcommand{\NN}{\mathbb N}
+\newcommand{\vac}{\Omega}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\ee}{\mathrm e}
+\newcommand{\spec}{\operatorname{spec}}
+\newcommand{\tr}{\operatorname{Tr}}
+\newcommand{\supp}{\operatorname{supp}}
+\newcommand{\abs}[1]{\lvert#1\rvert}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\newcommand{\ip}[2]{\langle #1,#2\rangle}
+\newcommand{\one}{\mathbf 1}
+\newcommand{\bx}{\mathbf x}
+\newcommand{\bp}{\mathbf p}
+\newcommand{\bq}{\mathbf q}
+\newcommand{\upi}{\mathrm{\pi}}
+\newcommand{\readnote}[1]{\par\medskip{\small\color{muted}#1\par}}

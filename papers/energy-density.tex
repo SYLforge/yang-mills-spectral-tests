@@ -1,0 +1,292 @@
+\input{layout}
+\newcommand{\Jc}{J_{\mathrm c}}
+\newcommand{\Vf}{\overline V_+}
+\newcommand{\Mpt}{M_{\!00}}
+\newcommand{\Gzero}{\mathcal G}
+\begin{document}
+\pdfbookmark[1]{The local generator and the spectral threshold}{main}
+\noteheading{A sharp mass-gap test using the\\local energy density}
+\synopsis{A single energy-density two-point function can detect a gap even when the density has no one-particle matrix element. The ingredient is its local commutator with arbitrary fields. We prove a factor-two threshold bound, give a test at a single spatial point in Euclidean time and show why finitely many stress measurements cannot in general settle it. The infrared estimate needed in four-dimensional Yang--Mills theory remains open.}
+
+\topic{Setting}
+Use units with propagation speed one and $d\ge2$ spatial dimensions. In a vacuum Hilbert space take a strongly continuous unitary translation representation
+\[
+ U(t,\bx)=\int \ee^{\ii(p^0t+\bp\cdot\bx)}P(\dd p),\qquad
+ \supp P\subset\Vf=\{p:p^0\ge|\bp|\}.
+\]
+Write $H$ for the time generator, with $\ker H=\CC\vac$ and $\|\vac\|=1$. We use local bosonic fields on a common translation-invariant domain, with adjoints there, translation covariance, and tempered joint vacuum distributions for their products. The vacuum is cyclic. Let $A$ range over products of fields smeared with compactly supported smooth tests. Their vacuum vectors span a dense subspace and belong to $\operatorname{Dom} H$ (see page 4).
+
+Choose a real time test $f$ and a real spatial test $g$, both smooth, compactly supported and of integral one. Set $J=T_{00}(f\otimes g)$ and $J(x)=U(x)JU(-x)$. We require the following local implementation of time translations for all $A$ and all $t$,
+\begin{equation}
+ \int_{\RR^d}[J(t,\bx),A]\vac\dd\bx=HA\vac. \tag{W}\label{ward}
+\end{equation}
+For fixed $t$ locality makes the integrand compactly supported. An overall sign in (W) is immaterial. No global convergence of local charges is assumed.
+
+\begin{theorem}\label{mainthm}
+Put $\Jc=J-\ip{\vac}{J\vac}\one$. Let $\Delta$ be the infimum of the strictly positive spectrum of $H$ and $M$ the infimum of the positive energy support of $\Jc\vac$. With $\inf\varnothing=+\infty$,
+\[
+                         \boxed{\Delta\le M\le 2\Delta.}
+\]
+\end{theorem}
+The lower inequality is spectral inclusion. The upper one follows from a support argument for a commutator. It requires neither boosts nor isolated mass shells, scattering states or asymptotic completeness. The constant is attained by a free massive scalar on its full Fock space. The trace of the stress tensor has no such general translation identity.
+\topic{What can be measured}
+With the Euclidean continuation on page 5, let $K(n)$ be the uncentered density correlator at one spatial point and time separation $2a+n$ for fixed $a>0$. In a nontrivial vacuum theory define $B(n)=K(n)-K(n+2)$. Then
+\[
+ q=\sup_{n\ge0}\frac{B(n+1)}{B(n)},\qquad
+ -\tfrac12\log q\le\Delta\le-\log q .
+\]
+For a full-support continuous mixture the same bounds hold for the infimum of the phase gaps. A single ratio bounds the gap from above. A uniform upper bound below one on \emph{all} ratios certifies a positive lower bound.
+\readnote{This AI-assisted manuscript is for independent review. The proofs are mathematical arguments. The accompanying Lean file checks a geometric sublemma. Two separate programs check finite-data examples. No claim of priority or peer review is made.}
+
+\parttitle{1}{A spectral hole for a thickened causal cone}
+Use the Fourier kernel $\exp[-\ii(\omega t+qx)]$. The mechanism below is the wave-equation method of Jost, Lehmann and Dyson with the double-cone continuation used in localization theory \cite{dyson,kuckert}. We give the details because compact smearing thickens the spacetime cone, and a bare cosine extension can grow exponentially there.
+
+\begin{lemma}\label{hole}
+Let $F$ be continuous of polynomial growth on $\RR^2$, supported in $|x|\le|t|+R$ for finite $R\ge0$. Suppose, in the sense of distributions,
+\begin{equation}
+ \widehat F=0\quad\text{on}\quad b-|q|<\omega<m,\qquad 0\le b<m/2 .
+ \label{holeband}
+\end{equation}
+Then $\widehat F$ vanishes on an open neighborhood of $(0,0)$.
+\end{lemma}
+
+\topic{Regularization}
+Fix $\epsilon>0$ so that $B=b+2\epsilon$ and $L=m-\epsilon$ obey $2B<L$. Smooth in frequency by a probability density on $[-\eta,\eta]^2$, $0<\eta\le\epsilon$, whose characteristic function $\phi_\eta$ satisfies
+\[
+ |\phi_\eta(t,x)|\le C_\eta\exp[-c_\eta(|t|^{2/3}+|x|^{2/3})].
+\]
+In each coordinate take the sum of independent uniforms on $[-a j^{-3/2},a j^{-3/2}]$ for $j\ge1$, where $a\sum j^{-3/2}=\eta$. The first $\lfloor(a|t|/2)^{2/3}\rfloor$ factors in the sinc product are at most $1/2$ in modulus. Fourier inversion gives a smooth density. Take the two coordinates independent. Define
+\[
+ W(\omega,q,u,v)=\int_{\RR^2} F(t,x)\phi_\eta(t,x)\,
+ \ee^{-\ii(\omega t+qx)}\cos\!\left(u\sqrt{t^2-x^2}\right)\dd t\dd x .
+\]
+The cosine uses its power series and $v$ is a dummy coordinate. On the support, $x^2-t^2\le2R|t|+R^2$. All derivatives on bounded $u$-sets are integrable since $\exp(|u|\sqrt{2R|t|+R^2})$ times any polynomial is absorbed by the decay. Consequently
+\[
+ W_{\omega\omega}=W_{qq}+W_{uu}+W_{vv}.
+\]
+On $u=v=0$, convolution gives $W=0$ for $B- |q|<\omega<L$. All derivatives vanish on this planar region by evenness in $u$, independence of $v$, and the wave equation.
+
+\topic{From a segment to a diamond}
+For a smooth $1+3$ wave whose full jet vanishes on a timelike segment, the wave vanishes throughout the open double cone between the endpoints. Indeed, put the segment vertically by a Lorentz change of wave coordinates. At its spatial center $y$ the spherical means satisfy
+\[
+ \frac1{4\pi}\int_{S^2}W(t,y+r\theta)\dd\theta
+   =\frac1{2r}\int_{t-r}^{t+r} W(s,y)\dd s\qquad (r>0).
+\]
+Here $t$ denotes wave time. The identity follows by the one-dimensional wave equation for $r$ times the spherical mean, with zero value and derivative $W(t,y)$ at $r=0$ in the radial variable. It also holds for every spatial derivative.
+
+Whenever the right-hand interval lies inside the segment, all these spherical averages vanish. The same follows for every polynomial weight $h^\alpha$ in $h=r\theta$. To induct, apply the divergence theorem in $|h|<r$ to
+\[
+ \partial_{h_i}\left(h^\alpha\partial_y^\beta W(t,y+h)\right).
+\]
+The boundary weight is $h^{\alpha+e_i}/r$. Each volume term has degree at most $|\alpha|$ in its polynomial factor and integrates to zero by the induction hypothesis on all smaller spheres. Polynomial density on the sphere proves the stated vanishing.
+
+\parttitle{2}{Two segments cover the required wave data}
+\topic{Proof of Lemma \ref{hole}, continued}
+Choose $B<a<\tau<L/2$, $2\tau<c<L$, and $S>0$ so large that $2S(\tau-a)>\tau^2$. In the plane $u=v=0$ use the two segments
+\[
+ P_\pm=(a-S,\pm S,0,0)\quad\longrightarrow\quad Q=(c,0,0,0).
+\]
+Each is timelike. On each one $\omega+|q|\ge a>B$ and $\omega\le c<L$. Therefore both open diamonds are zero regions for $W$.
+
+\noindent\begingroup\setlength{\unitlength}{.002\linewidth}%
+\begin{picture}(500,193)
+\put(0,0){\includegraphics[width=\linewidth]{diamonds.pdf}}
+\put(119,170){\color{ink}$\omega$}
+\put(181,99){\color{ink}$\tau$}
+\put(390,111){\color{ink}$\tau$}
+\end{picture}\endgroup
+\legend{\tagtext{Figure 1.} The dashed segments run inside the frequency band. Panel A uses $B=0.4$, $L=2.55$, $a=0.55$, $\tau=1$, $c=2.3$ and $S=1.5$. The orange lines lead back to the origin. In panel B, at $v=0$ and time $\tau$, the dashed arcs are future boundaries from $P_\pm$ and the outer circle is the past boundary from $Q$. The calculation covers the full three-dimensional ball.}
+
+At time $\tau$ take $q^2+u^2+v^2\le\tau^2$. This closed ball lies strictly in the past cone of $Q$ since $c-\tau>\tau$. Choose the sign of $P_\pm$ to match $q$, either sign at zero. Then
+\[
+ (\tau-a+S)^2-(|q|-S)^2-u^2-v^2
+ \ \ge\ (\tau-a)^2+2S(\tau-a)-\tau^2>0.
+\]
+The ball lies in the union of the open diamonds. Both the wave and its time derivative vanish on a neighborhood of it. By compactness, even a slightly larger ball works. Finite propagation back to time zero gives vanishing in a neighborhood of the origin. This neighborhood depends only on $B,L,a,\tau,c,S$. Restrict to $u=v=0$ and take $\eta\downarrow0$ in distributions to prove the lemma. \hfill$\square$
+
+\topic{Why the factor two occurs}
+Equality $m=2b>0$ need not suffice in the lemma. Let $D_b$ have spatial Fourier transform $\sin(t\sqrt{q^2+b^2})/\sqrt{q^2+b^2}$. It is the Klein--Gordon solution with initial data $(0,\delta_0)$ and is supported in $|x|\le|t|$. Smooth
+\[
+ (2b+\ii\partial_t)\big(\ee^{\ii bt}D_b\big)
+\]
+by spacetime convolution with a compact test of integral one. This gives a smooth, polynomially bounded example. Its frequencies are on $\omega=b\pm\sqrt{q^2+b^2}$, outside the open band in \eqref{holeband}. At $q=0$ the operator kills the upper branch and leaves the nonzero constant $\ii$. Hence there is no hole at zero.
+
+\parttitle{3}{From the commutator to the full spectrum}
+\topic{Domain facts}
+For fixed labels the squared norm of a difference of word vectors expands into joint vacuum distributions with adjoint tests on the left. Schwartz tensor products are continuous and a translated test grows at most polynomially in each Schwartz seminorm. It follows that word vectors are jointly continuous in the tests and grow at most polynomially under translations of individual factors. Compact tests are dense in Schwartz space, hence their word vectors span densely. Translation of all tests in a word is norm differentiable by the same argument applied to difference quotients and the product rule. Thus $A\vac\in\operatorname{Dom}H$.
+
+\topic{Proof of Theorem \ref{mainthm}}
+Take $0<m\le M$ finite. The case $M=0$ is immediate. Choose a spatial unit vector $e$, $0<b<m/2$, and an arbitrary $\psi$ in the range of the spectral projection onto
+\[
+                 0<p^0,\qquad p^0+|\bp\cdot e|\le b .
+\]
+Its spectral support is compact by the forward cone. There is no field-domain requirement on $\psi$. Set
+\[
+ C(t,\bx)=\ip{\psi}{[\Jc(t,\bx),A]\vac},\qquad
+ F(t,x)=\int_{e^\perp}C(t,xe+y)\dd y.
+\]
+Locality gives $|\bx|\le|t|+R_A$ on the support of $C$. The integral is continuous, of polynomial growth, and supported in $|x|\le|t|+R_A$.
+
+\topic{The two spectral restrictions}
+Write $X=(t,\bx)$. First, $X\mapsto\Jc U(-X)A\vac$ has vector-valued Fourier support in $-\Vf$. Indeed, pair first with vectors in the common domain and move $\Jc$ to the other side. The spectral theorem gives the support assertion for those pairings. For a Schwartz test with the required Fourier localization, the integrated vector exists by the polynomial bound. It vanishes by orthogonality to a dense set.
+
+In $\ip{U(-X)\psi}{\Jc U(-X)A\vac}$ approximate the first vector by finite sums $\sum_j\ee^{-\ii p_j\cdot X} P(E_j)\psi$ for fine Borel partitions of its compact spectral support. Choose the $p_j$ in the closed support. Orthogonality gives a uniform norm bound and locally uniform convergence. The inner product is linear in its second argument. Each frequency $p_j-k$, $k\in\Vf$, obeys $\omega+|q|\le b$, where $q$ denotes the spatial frequency along $e$. This closed restriction passes to the distributional limit.
+
+Second, $X\mapsto A U(X)\Jc\vac$ has frequencies $\omega\ge m$ by the same dense-domain argument, now moving $A$ to the other side. We never apply $A^*$ to $\psi$. Both bounds ignore transverse frequencies. Fourier transform a smooth compact test supported in the band with the same minus sign, then multiply by a transverse Schwartz cutoff $\chi(y/R)$ with $\chi(0)=1$. Pass to $R\to\infty$ using the causal support and polynomial bound on the \emph{difference}. This proves \eqref{holeband} for $F$.
+
+\topic{Using the zero}
+By Lemma \ref{hole}, integrate $F$ against a time Schwartz function of integral one with Fourier support sufficiently near zero and a spatial Schwartz function $\xi(x/R)$ with compact Fourier support and $\xi(0)=1$. For all large $R$ this pairing is zero. Dominated convergence and (W) give $\ip{\psi}{HA\vac}=0$. Therefore $H\psi=0$ by density, so $\psi=0$. Every $0<p^0<m/2$ admits a direction perpendicular to $\bp$. A countable dense set of directions and rational $b$ covers this band by the excluded regions. Thus $\one_{(0,m/2)}(H)=0$. Increasing $m$ to $M$, also if infinite, proves the theorem. \hfill$\square$
+
+\topic{One space dimension}
+The argument still excludes $0<p^0<m/4$, since $|\bp|\le p^0$. If the joint support is invariant under boosts, any support point with $0<p^0<m/2$ can be boosted to violate $p^0+|\bp|\ge m/2$. For a timelike point use its rest frame, and for a null point use a sufficiently large finite redshift. The sharp bound then holds also in $1+1$ dimensions.
+
+\parttitle{4}{A single Euclidean time series}
+We spell out the continuation needed to use the theorem. Work in one phase and write $T=T_{00}$. Assume a continuous two-point wave at real spatial positions, holomorphic in the two time variables for increasing imaginary parts. Its values at pure imaginary times give the separated Euclidean function $S$. At each fixed ordered height, the slice is tempered, with a tempered distributional boundary equal on tensor tests to the vacuum two-point function. Use the Hermitian density and a consistent Wick sign at the two insertions.
+
+\topic{Construction at positive time}
+For compact spacetime tests $h,k$, let $w_h=T(h)\vac$. Fix $s,t>0$. Integrate the wave against $\overline{h(X)}k(Y)$, replacing its two time arguments by $X^0-sz,Y^0+tz$ for $\Im z>0$. The result is holomorphic by compactness and Morera's theorem. For $z=u+\ii v$ change real time variables so that the tests are translated by $-su,tu$. Along any $v_j\downarrow0$ the slice functionals are equicontinuous on Schwartz space by pointwise convergence and uniform boundedness. Hence the boundary is continuous even for varying $u_j\to u$. By covariance it equals
+\[
+ \ip{U(-su,0)w_h}{U(tu,0)w_k}
+   =\ip{w_h}{\ee^{\ii(s+t)uH}w_k}.
+\]
+The right side extends continuously to the closed upper half-plane and holomorphically inside. Schwarz reflection across the zero boundary of the difference and the identity theorem give equality throughout. Use $z=\ii$ and let $h,k$ be real nonnegative smooth approximate identities at the spacetime origin with radii tending to zero independently. Then
+\[
+ \ip{\ee^{-sH}w_h}{\ee^{-tH}w_k}\longrightarrow S((-s,0),(t,0)).
+\]
+At $s=t$ this gives the norm Cauchy criterion. Write $b_s$ for the limit vector. Thus $b_{s+r}=\ee^{-rH}b_s$ for $r\ge0$. No restriction of a Minkowski field to a time-zero surface has been taken.
+
+For a compact smooth test $h$, covariance, applied first to $h$ convolved with an approximate identity, gives
+\[
+                  \ee^{-aH}T(h)\vac=\int h(X) U(X)b_a\dd X .
+\]
+The left limit follows from continuity in the tests, the right one from norm convergence and $h\in L^1$. A positive low-energy interval missing from $b_a$ is therefore also missing from $J\vac$ by injectivity of the semigroup. For the positive threshold $\Mpt$ of $b_a$, Theorem \ref{mainthm} gives $\Delta\le\Mpt\le M\le 2\Delta$.
+
+\begin{cor}\label{moment}
+Take $K(n)=S((-a,0),(a+n,0))$ with $a>0$, $n\ge0$ integral. For $B(n)=K(n)-K(n+2)$, in a nontrivial theory
+\[
+ 0<\frac{B(n+1)}{B(n)}\ \nearrow\ q=\exp(-\Mpt),\qquad
+  -\tfrac12\log q\le\Delta\le-\log q .
+\]
+\end{cor}
+Indeed $K(n)=\ip{b_a}{\ee^{-nH}b_a}$ and $B(n)$ is the moment of $x^n$ under $(1-x^2)\dd\nu(x)$, where $\nu$ is the scalar spectral measure of $\ee^{-H}$ on $b_a$. Its nonzero weighted part has positive support supremum $\exp(-\Mpt)$. Cauchy--Schwarz gives log convexity. The root limit is that supremum by testing arbitrarily near it. The increasing ratios have the same limit by telescoping. \hfill$\square$
+
+\parttitle{5}{The Yang--Mills implication and its inputs}
+\topic{Mixtures}
+Suppose a probability measure on phases has full support and each $K_\chi(n)$ is continuous in the phase $\chi$ on a compact phase space. Write $K=\int K_\chi\dd\mu$. In the nontrivial case, the conclusion of Corollary \ref{moment} holds for $K$ with $\Mpt$ replaced by $\inf_\chi\Mpt(\chi)$ and $\Delta$ by $\inf_\chi\Delta_\chi$.
+
+To see this without identifying the Hilbert spaces, the measures of $\ee^{-H_\chi}$ on $b_{a,\chi}$ have uniformly bounded masses $K_\chi(0)$ and continuous moments. Uniform polynomial approximation gives continuity against any test in $C[0,1]$, likewise after multiplication by $1-x^2$. The averaged positive functional defines a measure. A nonnegative continuous test with positive integral at one phase has positive integral under the average. Thus the support supremum of the averaged weighted measure equals the supremum over phases, including possible accumulation at $1$. Apply the argument on page 5. This gives a common bound without asserting equality of phase gaps.
+
+\topic{Where the local charge enters}
+Consider the mathematical hypotheses in the public Wilson construction \cite{wilson}. We describe the specialization so the conditional inference can be checked separately from that construction. Its time axis comes last. Its Minkowski time-time label multiplies the Euclidean label by $-(-\ii)^2=1$.
+
+\textit{(i) Fields and spectra.} In \texttt{Wightman.lean}, W0 and polarization supply the joint spectral representation. The forward cone and vacuum uniqueness identify $\ker H$. W1--W3 supply cyclicity, adjoints, covariance and locality. In \texttt{VacuumReconstruction.lean}, \texttt{PhaseSource} supplies trivial translation on labels, a Hermitian stress tensor, joint tempered boundary values and the ordered tube used on page 5. The conditions \texttt{tensor}, \texttt{sliceGrowth} and \texttt{boundary} concern the same vacuum fields.
+
+\textit{(ii) The charge.} In \texttt{ContinuedStress.implements}, choose the constant identity Lorentz path, zero velocity matrix and a unit time translation. The label variation vanishes by injectivity in each grade. Choose the time test $f(\cdot-t)$, and a spatial cutoff equal to one on the causal region of all the factors of $A$. The identity for one factor reads $\ii[Q,\Phi(h)]=\Phi(-\partial_0 h)$ on the common domain. By the product rule and vacuum invariance its action on $A\vac$ gives $\ii[Q,A]\vac=\ii HA\vac$.
+
+More explicitly, integrating $J(t,\bx)$ with a compact plateau $\zeta_R(\bx)$ gives this charge with spatial test $\zeta_R*g$. Choose the plateau large enough for the convolution to equal one throughout the required ball, and for every point outside the ball over the time support to be spacelike to the compact tests in $A$. Integration in the matrix element is justified by continuity of the joint test maps. Locality removes $\zeta_R$ from the commutator. This is (W). Grade coverage permits all the fields of the cyclic domain.
+
+\textit{(iii) The open step.} The \texttt{Reconstructed} conditions in \texttt{CorrelationHierarchy.lean} give continuity, the mixture and full support. With these inputs one needs to show, for the same hierarchy, that the supremum of the ratios on page 1 is strictly below one. The density is read at a spatial point. Integrating over all space instead would select a conserved charge. No such infrared bound is deduced from ultraviolet control, and this argument does not resolve the Clay problem \cite{clay}.
+
+\parttitle{6}{Finite data can coincide in two local theories}
+\topic{Sharpness of Theorem \ref{mainthm}}
+Take a free real scalar of mass $m>0$ on its full Fock space in $3+1$ dimensions. Use the canonical normal-ordered energy density
+\[
+ T_{00}=\tfrac12:\!\big((\partial_0\phi)^2+|\nabla\phi|^2+m^2\phi^2\big)\!:\ .
+\]
+Its spatial integral implements time translations in (W). Indeed, the canonical equal-time commutator gives the identity on $\phi,\partial_0\phi$ at that time. The Klein--Gordon Cauchy formula extends it to all the smeared elementary fields, with compact spatial support needed at each fixed time by finite propagation. The derivation rule then applies to Wick products, also by point splitting and subtraction of translation-invariant contractions. Time averaging with a unit-integral test preserves the identity.
+
+Here $\Delta=m$, while the vacuum-subtracted density creates just a pair. Its creation coefficient is proportional, apart from mode normalizations, to $m^2-E_p E_q-\bp\cdot\bq$ with $E_p=\sqrt{m^2+|\bp|^2}$. For $\bp=\bq\ne0$ it is $-2|\bp|^2$. Use a time bump with nonzero Fourier transform at $2m$ and the unit-integral space bump. By continuity there are nonzero pair contributions arbitrarily close to $2m$, so $M=2m$. The same holds for the point threshold.
+
+\begin{theorem}\label{matching}
+Fix any finite list of components and derivatives of Euclidean stress-tensor correlation functions at distinct insertion points in four dimensions. Fix any $g>0$. Two finite products of independent free real scalars, with the same number of fields and the canonical total stress tensor, can agree exactly on this list while having gaps $0$ and $g$.
+\end{theorem}
+Replace the list by the finite list of connected functions needed in the partition formula for moments, including derivatives and separating real and imaginary parts. These quantities add on independent products. For one field of mass $m$ denote the vector by $v(m)\in\RR^k$. It is continuous at zero and real analytic for $m>0$. Indeed, Wick contractions at separated points use the covariance
+\[
+ D_m(r)=\frac{mK_1(mr)}{4\pi^2 r},\qquad D_0(r)=\frac1{4\pi^2 r^2},
+\]
+its derivatives and powers of $m$. Here $K_\nu$ is the modified Bessel function \cite{dlmf}. The small-argument series gives continuity of every fixed position derivative away from collisions.
+
+Put $V=\operatorname{span}\{v'(m):m>g\}$. Any functional annihilating $V$ is constant on the curve for $m>g$, hence for all $m\ge0$ by analyticity and continuity. Thus $v(0)-v(g)\in V$. Choose $r=\dim V$ masses $m_j>g$ whose derivatives give a basis. The map
+\[
+       (z_1,\dots,z_r)\longmapsto\sum_{j=1}^r[v(m_j+z_j)-v(m_j)]
+\]
+is locally onto a neighborhood of zero in $V$ by the inverse function theorem. Choose an integer $N$ large enough to hit $(v(0)-v(g))/N$ with all $m_j+z_j>g$. The two mass lists are $0$ and $N$ copies of the block $(m_j)$, versus $g$ and $N$ copies of $(m_j+z_j)$. They have the claimed data and gaps. For $V=0$ no blocks are needed. \hfill$\square$
+
+\parttitle{7}{An explicit pair with twelve identical time samples}
+At zero spatial separation and positive time $t$, Wick's rule gives the connected canonical density correlator of one field as
+\begin{align*}
+ K_m(t)
+ &=\tfrac12\big[(D_m'')^2+3(D_m'/t)^2+m^4D_m^2-2m^2(D_m')^2\big]\\
+ &=\frac{3}{2\pi^4 t^8}\,F(mt).
+\end{align*}
+The time derivative enters the Euclidean density squared term with the opposite sign from the mass term. With $x=mt$, $y=xK_1(x)$ and $z=x^2 K_2(x)$ one obtains
+\begin{align*}
+ F(x)&=\frac{x^4 y^2+3x^2 yz+(6-x^2)z^2}{24},\qquad F(0)=1,\\
+ F'(x)&=\tfrac5{24}x(x^2y^2-z^2),\qquad
+ F''(x)=\tfrac5{24}(7x^2 y^2-z^2).
+\end{align*}
+Use $y'=(2y-z)/x$ and $z'=-xy$. The integral of $\ee^{-x\cosh u}\cosh(\nu u)$ on the positive half-line gives $K_\nu(x)$, so $K_2>K_1>0$. Thus $0<xy<z\le2$, $F$ decreases and $|F''|\le5$.
+
+\topic{Witness}
+Take one massless field and twelve other masses
+\[
+ \begin{gathered}
+ 0.05,\ 0.099,\ 0.1645,\ 0.2467,\ 0.3453,\ 0.4606,\\
+ 0.5924,\ 0.7408,\ 0.9057,\ 1.0873,\ 1.2853,\ 1.5 .
+ \end{gathered}
+\]
+In the second theory take $g=0.03$ and twelve masses near the following values. These are rounded for display. The exact decimal box centers are in \texttt{stress\_rational.py}.
+\[
+ \begin{gathered}
+ 0.03133499,\ 0.10749096,\ 0.15711822,\ 0.25323838,\\
+ 0.33855789,\ 0.46790650,\ 0.58444774,\ 0.74897797,\\
+ 0.89819304,\ 1.09256540,\ 1.28263717,\ 1.50063677 .
+ \end{gathered}
+\]
+For $t=1,\ldots,n$ let $f_t(c)=F(gt)+\sum_j F(tc_j)-1-\sum_j F(tm_j)$ with $m_j$ in the first list. For each example in Table 1 a fixed-point inclusion proves $f=0$ exactly at some masses in the box. No equality is inferred from rounding. By time $512$ the normalized quantity $(2\pi^4/3)t^8 K(t)$ is at least one in the massless theory and below $10^{-5}$ in the gapped theory. Indeed $512g>15$ and $K_1(15)<K_2(15)<\ee^{-15}$ by the integral and $\cosh u\ge1+u^2/2$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}\toprule
+Fields per theory & Matched $t$ & Gap pair & Box radius & Upper bound in (2)\\
+\midrule
+4 & $1$--$3$  & $0,\ 0.20$ & $10^{-14}$ & $0.000001$\\
+9 & $1$--$8$  & $0,\ 0.06$ & $10^{-14}$ & $0.000002$\\
+13 & $1$--$12$ & $0,\ 0.03$ & $10^{-14}$ & $0.000624$\\
+\bottomrule\end{tabular}
+\end{center}
+\legend{\tagtext{Table 1.} Each row uses different mass lists. The comparisons are in common units for both theories in the row. All stress tensors have their full translation normalization.}
+
+\parttitle{8}{Verification and scope}
+\topic{Integer intervals}
+Use a closed cube of radius $r$ around the exact center $c$. Let $A$ be the matrix of rational midpoints of the enclosures of $Df(c)$ and let $R=A^{-1}$ be computed by exact elimination. With the induced infinity norm, $|F''|\le5$ gives $\|Df(u)-Df(c)\|\le5n^3 r$ throughout the cube. The standard-library verifier checks
+\begin{equation}
+ \|R\|\left(\|f(c)\|/r+\|Df(c)-A\|+5n^3r\right)<1 .
+ \label{fixedpt}
+\end{equation}
+Then $u\mapsto u-Rf(u)$ maps the cube into itself and contracts there. Its fixed point solves the equations. The code encloses Bessel values using \cite{dlmf}
+\[
+ K_0(x)=\sum_{j\ge0}[H_j-\log(x/2)-\gamma]\,
+          \frac{(x/2)^{2j}}{(j!)^2},\qquad H_j=\sum_{i=1}^j i^{-1}.
+\]
+Use $y=-xK_0'(x)$ and $z=x^2K_0(x)+2y$. For $j\ge N\ge\max(1,x)$, the series term without the square bracket multiplied by $j^2$ majorizes the four weights $1,H_j,j,jH_j$ and has successive ratio at most $1/4$. The verifier bounds $\gamma$ by the same identity at $x=200$ using $0<K_0(200)<1$. Logarithms use the series for twice the inverse hyperbolic tangent after reduction to $[1,2]$. All arithmetic rounds outwards.
+
+\topic{Independent check}
+The file \texttt{stress\_match.py} uses Arb via python-flint, starting with rough guesses and finding its own centers. It encloses the full Jacobian on a box and checks strict inclusion for an invertibly preconditioned fixed-point map. The integer verifier uses the resulting decimal centers as guesses and recomputes all bounds without Arb. The Lean theorem \texttt{EnergyDensity.geometry} in \texttt{DoubleCone.lean} checks the timelike segments, frequency band and ball coverage on page 3. These checks do not formalize the wave or field arguments.
+
+\topic{Interpretation}
+Theorem \ref{matching} rules out a universally correct decision based on a prescribed finite list in this class of local theories. The examples do not share the microscopic content of pure Yang--Mills theory. Additional dynamical input can allow finite-scale criteria. Results on reconstructing smeared spectral information from finitely many Euclidean data address a distinct task \cite{hlt,mt}.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{dyson} F. J. Dyson, \href{https://doi.org/10.1103/PhysRev.110.1460}{Integral Representations of Causal Commutators}, Phys. Rev. 110 (1958).
+\bibitem{kuckert} B. Kuckert, \href{https://arxiv.org/abs/math-ph/0002040}{Localization Regions of Local Observables}, math-ph/0002040. See also the \href{https://www.physik.uni-hamburg.de/th2/ag-fredenhagen/dokumente/desy-thesis-98-026.pdf}{DESY dissertation 98-026}, Sec.\ 3.3.
+\bibitem{wilson} Yang--Mills group, \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills}{Wilson comparator declarations}, revision \texttt{c1bb5a5566b2}. We use the stated hypotheses. No independent build of that project is claimed.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\bibitem{dlmf} NIST, Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.29}{10.29}, \href{https://dlmf.nist.gov/10.30}{10.30}, \href{https://dlmf.nist.gov/10.31}{10.31}, \href{https://dlmf.nist.gov/10.32}{10.32}.
+\bibitem{hlt} M. Hansen, A. Lupo and N. Tantalo, \href{https://arxiv.org/abs/1903.06476}{On the extraction of spectral densities from lattice correlators}, 2019.
+\bibitem{mt} S. Mutzel and A. Tilloy, \href{https://arxiv.org/abs/2606.09791}{Certified spectral functions from lattice Monte Carlo data}, 2026.
+\end{thebibliography}
+\endgroup
+\end{document}

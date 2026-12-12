@@ -1,0 +1,44 @@
+# Spectral tests for the Yang–Mills mass-gap problem
+
+This repository contains AI-assisted mathematical manuscripts for independent review and the code needed to check their examples and selected lemmas. **The four-dimensional Yang–Mills mass gap remains open in this work.** No peer review or machine verification of the full arguments is claimed.
+
+## Manuscript
+
+[**A sharp mass-gap test using the local energy density**](papers/energy-density.pdf) · [TeX](papers/energy-density.tex)
+
+The proposed theorem compares the full positive energy threshold $\Delta$ with the threshold $M$ seen by a locally smeared energy density. Under the spectral, locality, domain and translation-generator hypotheses on page 1 it gives $\Delta\le M\le 2\Delta$. Pages 5–6 give the single-point Euclidean test and specify the input from the [Wilson reconstruction statements](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills). A uniform long-time estimate for that density is still needed.
+
+Pages 7–9 give free-field examples with exactly matching finite stress data and different gaps. These examples illustrate an obstruction to inference from finite data in a general class of theories. They say nothing against the conjectured gap in pure Yang–Mills theory.
+
+## Reproduce the finite examples
+
+Run from the repository root with Python 3.12. The first check uses only the standard library. The second uses Arb in a separate implementation. Both must report `PASS`, for 3, 8 and 12 equal time samples. Their proof obligations are stated on page 9.
+
+```sh
+python -I -B tests/stress_rational.py
+python -m pip install python-flint==0.9.0
+python -I -B tests/stress_match.py
+```
+
+## Check the geometric lemma
+
+[`DoubleCone.lean`](formal/DoubleCone.lean) verifies the segment placement and the covering of the closed ball on page 3. The field theory, the wave equation and the limits are external to this check. The following commands use Lean 4.32.0 with the indicated Mathlib revision. Use an installation of `elan` or an equivalent matching Lean toolchain. Run in a clean workspace, starting at the repository root.
+
+```sh
+git clone https://github.com/leanprover-community/mathlib4.git ../spectral-test-mathlib
+git -C ../spectral-test-mathlib checkout 81a5d257c8e410db227a6665ed08f64fea08e997
+cd ../spectral-test-mathlib
+lake exe cache get Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
+lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
+```
+
+The last path assumes the default clone name. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
+
+## Typeset the manuscript
+
+The [build script](build_notes.py) uses Tectonic 0.17.0, ReportLab and pypdf. Run the following from the repository root. The first TeX run may fetch package resources. Generated copies go to `output/pdf` and scratch files to `tmp/pdfs`. The expected page count is 9 for the energy-density manuscript. Font and PDF metadata may vary between installations.
+
+```sh
+python -m pip install reportlab==5.1.3 pypdf==7.3.1 fonttools==4.69.1
+python -I -B build_notes.py
+```

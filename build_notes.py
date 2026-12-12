@@ -1,0 +1,207 @@
+"""Typeset the review notes with Tectonic, ReportLab and pypdf.
+
+Use Python 3.12. Pass --scratch and --output to keep generated files separate.
+The build works on copies of the TeX files in a dedicated scratch directory.
+"""
+from argparse import ArgumentParser
+import io
+import os
+from pathlib import Path
+import re
+from shutil import copyfile
+import subprocess
+
+from reportlab.lib.colors import HexColor
+from reportlab.pdfgen.canvas import Canvas
+from pypdf import PdfReader, PdfWriter
+
+
+HERE = Path(__file__).resolve().parent
+TITLES = {
+    "energy-density": ("Relativistic field theory", "A sharp mass-gap test using the local energy density"),
+}
+INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
+
+
+def label(c, x, y, text, size=9, color=INK, font="Helvetica", anchor="left"):
+    c.setFont(font, size)
+    c.setFillColor(HexColor(color))
+    {"left": c.drawString, "right": c.drawRightString,
+     "center": c.drawCentredString}[anchor](x, y, text)
+
+
+def geometry(path):
+    """Two causal diamonds and a central section of their time-tau slice."""
+    c = Canvas(str(path), pagesize=(500, 193), invariant=1)
+    c.setTitle("The spectral hole and the wave equation")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    label(c, 5, 181, "A    FREQUENCY PLANE", 9, MUTED, "Helvetica-Bold")
+    label(c, 265, 181, "B    SECTION AT THE TEST TIME", 9, MUTED, "Helvetica-Bold")
+    # a=.55, S=1.5, tau=1, c=2.3, B=.4, L=2.55
+    def pt(q,w):
+        return 123+39*q, 62+39*w
+
+    def line(x, y, color, width=.8, dash=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*x, *y)
+
+    def path_fill(points, color):
+        p = c.beginPath()
+        p.moveTo(*points[0])
+        for xy in points[1:]:
+            p.lineTo(*xy)
+        p.close()
+        c.setFillColor(HexColor(color))
+        c.drawPath(p, stroke=0, fill=1)
+
+    def point(xy, color=INK):
+        c.setFillColor(HexColor(color))
+        c.circle(*xy, 2.2, stroke=0, fill=1)
+
+    path_fill([pt(-2.76,2.55),pt(2.76,2.55),pt(2.76,-1.18),pt(1.58,-1.18),
+               pt(0,.4),pt(-1.58,-1.18),pt(-2.76,-1.18)], "#EEF4F5")
+    for sign in (-1,1):
+        p0 = pt(1.5*sign,-.95)
+        p1 = pt(2.375*sign,-.075)
+        p2 = pt(0,2.3)
+        p3 = pt(-.875*sign,1.425)
+        path_fill([p0,p1,p2,p3],"#CAE6DF")
+    line(pt(-2.75,0),pt(2.75,0),RULE)
+    line(pt(0,-1.18),pt(0,2.72),RULE)
+    line(pt(-2.73,2.55),pt(2.73,2.55),MUTED,.65,(3,2))
+    label(c, 7, 158,"L",10,INK,"Times-Italic")
+    for sign in (-1,1):
+        line(pt(0,.4),pt(1.58*sign,-1.18),MUTED,.65,(3,2))
+        p0,p1,p2,p3 = (pt(1.5*sign,-.95),pt(2.375*sign,-.075),pt(0,2.3),
+                       pt(-.875*sign,1.425))
+        for a,b in ((p0,p1),(p1,p2),(p2,p3),(p3,p0)):
+            line(a,b,SEA,.8)
+        line(p0,p2,SEA,1.6,(4,2))
+        point(p0)
+    point(pt(0,2.3))
+    point(pt(0,0), WARM)
+    for sign in (-1,1):
+        line(pt(0,0),pt(sign,1),WARM,1)
+    line(pt(-1,1),pt(1,1),WARM,2.2)
+    label(c, 47, 18,"P-",10,INK,"Helvetica-Oblique")
+    label(c, 188, 18,"P+",10,INK,"Helvetica-Oblique")
+    label(c, 132, 151,"Q",10,INK,"Times-Italic")
+    label(c, 114, 49,"0",9,WARM)
+    point(pt(0,.4), MUTED)
+    label(c, 233, 58,"q",11,INK,"Times-Italic")
+    line((250,8),(250,169),RULE,.65)
+
+    # In a section of v=0 the two green regions are discs of radius 1.95
+    # clipped to the past of Q, a disc of radius 1.3.
+    x,y,r = 383,94,49
+    c.saveState()
+    mask = c.beginPath()
+    mask.circle(x,y,r*1.3)
+    c.clipPath(mask,stroke=0,fill=0)
+    c.setFillColor(HexColor("#EEF4F5"))
+    c.circle(x,y,r*1.3,fill=1,stroke=0)
+    for sign in (-1,1):
+        c.setFillColor(HexColor("#CAE6DF"))
+        c.circle(x+sign*1.5*r,y,1.95*r,fill=1,stroke=0)
+    c.setLineWidth(.8)
+    c.setDash([4,2])
+    c.setStrokeColor(HexColor(SEA))
+    for sign in (-1,1):
+        c.circle(x+sign*1.5*r,y,1.95*r)
+    c.restoreState()
+    line((x-93,y),(x+93,y),RULE,.7)
+    line((x,y-72),(x,y+72),RULE,.7)
+    c.setStrokeColor(HexColor(SEA))
+    c.setLineWidth(1)
+    c.circle(x,y,1.3*r)
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(1.9)
+    c.circle(x,y,r)
+    point((x,y),WARM)
+    line((x,y),(x+39.2,y+29.4),WARM,1)
+    label(c,x-3,y+74,"u",10,INK,"Times-Italic")
+    label(c,x+96,y-3,"q",10,INK,"Times-Italic")
+    for sign in (-1,1):
+        point((x+sign*1.5*r,y),SEA)
+    label(c,x-81,y-14,"-S",9,SEA,"Times-Italic")
+    label(c,x+70,y-14,"S",9,SEA,"Times-Italic")
+    label(c,x,9,"The orange circle is strictly covered.",9,MUTED,anchor="center")
+    c.showPage()
+    c.save()
+
+
+def overlay(w, h, category, name, index, total):
+    stream = io.BytesIO()
+    c = Canvas(stream, pagesize=(w,h), invariant=1)
+    c.setAuthor("")
+    c.setTitle(name)
+    left, right = w*26/210, w*184/210
+    c.setLineWidth(.6)
+    c.setStrokeColor(HexColor(RULE))
+    c.line(left,h-49,right,h-49)
+    c.line(left,47,right,47)
+    label(c,left,h-39,category.upper(),8.4,SEA,"Helvetica-Bold")
+    label(c,right,h-39,"REVIEW DRAFT     /     13 DEC 2026",8.4,MUTED,"Helvetica", "right")
+    label(c,left,30,name,8.3,MUTED)
+    label(c,right,30,f"{index:02}   /   {total:02}",8.6,INK,"Helvetica-Bold","right")
+    c.showPage()
+    c.save()
+    return PdfReader(io.BytesIO(stream.getvalue())).pages[0]
+
+
+def build(key, scratch, target, cached):
+    cat, name = TITLES[key]
+    work = scratch/key
+    work.mkdir(parents=True,exist_ok=True)
+    for inp in ("layout.tex",f"{key}.tex"):
+        copyfile(HERE/"papers"/inp, work/inp)
+    if key == "energy-density":
+        geometry(work/"diamonds.pdf")
+    cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
+    if cached:
+        cmd.append("--only-cached")
+    env = dict(os.environ,SOURCE_DATE_EPOCH="1797120000")
+    subprocess.run([*cmd,f"{key}.tex"],cwd=work,env=env,check=True)
+    log = (work/f"{key}.log").read_text("utf-8",errors="replace")
+    for line in log.splitlines():
+        if re.search(r"Overfull|LaTeX Warning|^! ",line):
+            print(line)
+    src = PdfReader(work/f"{key}.pdf")
+    pdf = PdfWriter(clone_from=src)
+    total = len(pdf.pages)
+    for index,p in enumerate(pdf.pages,1):
+        p.merge_page(overlay(float(p.mediabox.width),float(p.mediabox.height),
+                             cat,name,index,total))
+        p.compress_content_streams()
+    pdf.metadata = None
+    pdf.add_metadata({"/Title":name,"/Subject":"AI-assisted research draft for review",
+                      "/Creator":"Tectonic, ReportLab, pypdf"})
+    target.mkdir(parents=True,exist_ok=True)
+    output = target/f"{key}.pdf"
+    with output.open("wb") as file:
+        pdf.write(file)
+    check = PdfReader(output,strict=True)
+    if len(check.pages) != total or check.metadata.title != name:
+        raise ValueError("PDF round trip failed")
+    print(key, "page characters", [len(p.extract_text()) for p in check.pages])
+
+
+def main():
+    p = ArgumentParser(description=__doc__)
+    p.add_argument("--scratch", type=Path,default=Path("tmp/pdfs/notes"))
+    p.add_argument("--output", type=Path,default=Path("output/pdf"))
+    p.add_argument("--cached", action="store_true")
+    p.add_argument("notes",nargs="*",metavar="NAME")
+    args = p.parse_args()
+    for key in args.notes or TITLES:
+        if key not in TITLES:
+            p.error("unknown note")
+        build(key, args.scratch.resolve(), args.output.resolve(), args.cached)
+
+
+if __name__ == "__main__":
+    main()
