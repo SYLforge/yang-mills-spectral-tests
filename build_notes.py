@@ -29,6 +29,7 @@ TITLES = {
     "loop-frame": ("Wilson lattice theory", "A loop bound for four-dimensional SU(2) Wilson theory"),
     "log-time": ("Spectral counting", "A logarithmic-time test for a gap in a relativistic limit"),
     "six-tori": ("Transfer matrices", "Six tori and a bound on the number of vacuum phases"),
+    "center-area": ("Center symmetry", "From low thermal rank to an area law in pure Wilson theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -536,6 +537,46 @@ def corners(path):
     c.save()
 
 
+def area_scale(path):
+    c=Canvas(str(path),pagesize=(500,115),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Two transverse extensions and two increases in the plane")
+    label(c,6,101,"A    TRANSVERSE LENGTHS",9,MUTED,"Helvetica-Bold")
+    label(c,286,101,"B    PLANE LENGTHS",9,MUTED,"Helvetica-Bold")
+    c.setLineWidth(0.7)
+    c.setStrokeColor(HexColor(RULE))
+    c.line(266,8,266,104)
+    c.line(15,51,250,51)
+    c.setFillColor(HexColor("#C6E0DD"))
+    c.rect(48,43,198,16,fill=1,stroke=0)
+    for i in range(1,9):
+        x=15+(i-1)*33
+        c.line(x,42,x,61)
+        label(c,x,30,str(i),9,INK,"Helvetica","center")
+    for x in (15,114):
+        c.setStrokeColor(HexColor(WARM))
+        c.setLineWidth(3.5)
+        c.line(x,43,x,62)
+    label(c,13,75,"input",9,WARM,"Helvetica")
+    label(c,114,75,"next input",9,WARM,"Helvetica","center")
+    label(c,147,48,"available targets",8.4,SEA,"Helvetica-Bold")
+    label(c,133,7,"units of the current transverse length",9,MUTED,"Helvetica","center")
+    for x,w in ((307,29),(407,58)):
+        c.setStrokeColor(HexColor(SEA))
+        c.setFillColor(HexColor("#E4F2EE"))
+        c.setLineWidth(1)
+        c.rect(x,25,w,w,fill=1,stroke=1)
+        label(c,x+w/2,9,"s" if w==29 else "2s",11,INK,"Times-Italic","center")
+    c.line(436,25,436,83)
+    c.line(407,54,465,54)
+    c.setStrokeColor(HexColor(INK))
+    c.line(354,47,389,47)
+    c.line(383,42,389,47)
+    c.line(383,52,389,47)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -581,6 +622,8 @@ def build(key, scratch, target, cached):
         growing_gaps(work/"gaps.pdf")
     if key == "six-tori":
         corners(work/"corners.pdf")
+    if key == "center-area":
+        area_scale(work/"area-scale.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

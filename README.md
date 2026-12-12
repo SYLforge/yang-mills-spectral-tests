@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**From low thermal rank to an area law in pure Wilson theory**](papers/center-area.pdf) · [TeX](papers/center-area.tex)
+
+For four-dimensional pure Wilson theory, success of the six-shape criterion would also give a Wilson area law in the periodic limit. The proposed result covers up to five allowed low states for the SU(2) fundamental loop and eight for SU(3). A second bound gives an area coefficient of at least $1/(280000 L^2)$ under the one-torus information test. The key steps use positivity of a partial Fourier transform of the center twists and one-sided Hermite interpolation. Sections 15–18 discuss a limit of electric flux energies for arbitrary fixed finite rank. The weak-coupling thermal hypotheses and continuum loop renormalization remain open.
+
 [**Six tori and a bound on the number of vacuum phases**](papers/six-tori.pdf) · [TeX](papers/six-tori.tex)
 
 For isotropic positive transfers in four dimensions a test of six partition functions can certify a gap above at most $k$ low states. The maximum measured length is $3L$ for every $k$. The proof uses an affine interpolation and a rounding argument before the exterior-power test. Under the stated limit and phase hypotheses, success at bounded physical size gives at most $k$ observable phases and a common positive gap. At rank two the curvature tolerance is about $1.65\times10^{-21}$. The required estimate at weak coupling is open. In a two-dimensional Ising check the largest measured length is 90.
@@ -49,6 +53,17 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the center and area estimates
+
+Use Python 3.12 with only its standard library. Both commands should report `PASS`.
+
+```sh
+python -I -B tests/center_sectors.py
+python -I -B tests/flux_scales.py
+```
+
+The first program checks twists on the quaternion and order-27 finite groups and two arrays saturating the counting step. It covers 64 and 729 twists respectively. The second checks the two scale recursions and 276 Hermite interpolation polynomials. The [Lean file](formal/CenterArea.lean) checks finite inequalities given their sign, weight and interpolation hypotheses. These checks do not estimate the thermal input at weak coupling.
 
 ## Check the six shapes
 
@@ -222,6 +237,7 @@ lake env lean ../yang-mills-spectral-tests/formal/OneBox.lean
 lake env lean ../yang-mills-spectral-tests/formal/LoopFrame.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColdTrace.lean
 lake env lean ../yang-mills-spectral-tests/formal/SixShapes.lean
+lake env lean ../yang-mills-spectral-tests/formal/CenterArea.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

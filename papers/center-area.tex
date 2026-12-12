@@ -1,0 +1,522 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\la}{\lambda}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\ZZz}{\mathcal Z}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\xx}{\widehat x}
+\newcommand{\sh}{\mathsf S}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\ang}{\vartheta}
+\newcommand{\rad}{\mathfrak r}
+\newcommand{\prob}{\mathsf p}
+\newcommand{\rt}{\mathrm{rank}}
+\newcommand{\logtwo}{\log_2}
+\linespread{1.19}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{From low thermal rank to an area law\\in pure Wilson theory}
+\synopsis{On four-dimensional periodic lattices a finite spectral test can force a Wilson loop area law even if several slow states are allowed. A partial Fourier transform of center twists bounds the population of each charged sector. A one-sided interpolation then propagates small total electric flux without any spectral gap assumption in a magnetically twisted ensemble.}
+
+\topic{Setting}
+Use a compact matrix group, probability Haar, and the pure isotropic Wilson action of Section~1. An irreducible loop representation $R$ has nontrivial character on a finite cyclic central subgroup $C$. Let $W_R(a,b)$ be the normalized rectangular loop in the periodic infinite-volume limit through cubes. All rates use lattice units.
+
+\begin{theorem}\label{area}
+Suppose the six-shape test of \cite{six} succeeds at length $L$ with
+\[
+       k\le5,\qquad\text{or}\qquad k\le8\ \text{if $|C|$ is odd}.
+\]
+There is an explicit integer $U$ depending only on the test parameters, given in Section~7, such that
+\[
+           0\le W_R(a,b)\le\exp[-\sigma ab],\qquad
+                    \sigma=\frac{2\log 2}{(224UL)^2}.
+\]
+These cases include fundamental $\SU(2)$ and $\SU(3)$ loops respectively. On every sufficiently large cube of side $N$ the probability of nonzero electric flux in one direction is at most $\exp(-\sigma N^2)$.
+\end{theorem}
+
+\begin{theorem}\label{one}
+For even $L\ge256$ it also suffices that the mutual information of opposite time slices on the $L\times(2L)^3$ torus be at most $0.029$ nats. In this case one can use $\sigma=1/(280000 L^2)$ and all cube sides $N\ge2800L$ in the flux bound.
+\end{theorem}
+
+\readnote{AI-assisted draft for independent review. The inputs are conditional and concern the full periodic transfer spectrum. Charged matter is excluded. We do not prove the required bounds at weak coupling or an area law for renormalized continuum loops.}
+
+\parttitle{1}{Symmetry and the scope of the conclusion}
+Give each plaquette the weight
+\[
+             w(U)=\exp\!\left(\beta\,\frac{\operatorname{Re}\tr D(U)}{\dim D}\right),
+              \qquad \beta>0,
+\]
+where $D$ is a finite-dimensional unitary representation. The loop has trace divided by $d_R=\dim R$. In the principal example $D=R$ is fundamental. The group may be finite. Use integer rectangular periods at least two, or any fixed larger minimum needed for the test.
+
+\topic{Two distinctions}
+A gap read only from local infinite-volume correlations may miss charged states on a torus. The thermal traces here include them. Also the center transformations of the links must preserve the action. A gauge theory with fundamental Higgs matter need not have this property. The gauge--Higgs counterexample and cautions of \cite{audit,total} are compatible with the results here.
+
+Chatterjee \cite{chatterjee} obtains confinement results from center symmetry and from decay hypotheses uniform over boundary conditions. Here we use periodic boxes, including boxes with specified twists, and draw the loop conclusion in the periodic limit. We do not assert uniformity over boundary conditions. The passage from electric flux to Wilson loops is related to the Tomboulis--Yaffe inequality and its generalizations \cite{kanazawa}.
+
+\topic{Transfer facts}
+Write $Z(s\mid\xx)=\tr T^s$ for the ordinary partition function. On the spatial links the transfer is a product convolution by the plaquette functions, sandwiched by the square roots of the within-slice weight and projected to gauge invariants. The convolution is positive by expansion in characters of tensor products of $D$ and its conjugate. Gauge averaging commutes with it and the spatial factors. The continuous positive kernel gives a trace-class operator on the compact space. Integrating normal links gives the gauge average and taking the trace glues the period \cite{luscher,loop}.
+
+Write $1=q_1\ge q_2\ge\cdots\ge0$ for eigenvalues divided by the largest, counting multiplicities. For any fixed spatial section set
+\[
+          A(s)=Z(s)/\la_1^s,\quad E(s)=\log A(s),\quad
+          H_k(s)=\sum_{i>k}q_i^s .
+\]
+In particular $A(s)\le k+H_k(s)$. The top vector can be taken strictly positive and is unique since the full averaged kernel is strictly positive.
+
+\parttitle{2}{Twisting several planes}
+Number the axes $0,1,2,3$ and first take 0 as time. On a spatial slice let $U_j(z)$ multiply every positive $j$ link leaving coordinate $x_j=0$ by $z\in C$, acting by pullback. Link inversion gives the reverse orientation. Each plaquette within a slice is unchanged, and the temporal convolution commutes with these transformations. Thus the three commuting unitary representations preserve $T$ and the physical subspace.
+
+\topic{Electric sectors}
+The thermal probabilities on $\widehat C^3$ at period $s$ satisfy
+\begin{equation}
+          \frac{Z(z_1,z_2,z_3)}{Z(1,1,1)}
+              =\sum_\alpha P_\alpha
+                  \alpha_1(z_1)\alpha_2(z_2)\alpha_3(z_3).
+              \label{series}
+\end{equation}
+Here $Z(z)$ is the trace of $T^s$ with the three transformations inserted at the gluing. Choose the orientation convention corresponding to this formula. The coefficients are the trace fractions on the simultaneous character spaces. Reversing conventions simply inverts the relevant characters.
+
+In the integral this amounts to multiplying the plaquettes of type $0j$ at $x_0=x_j=0$ by $z_j$ or its inverse with consistent orientation. The twisted partition function is strictly positive and real, so $P_\alpha=P_{\bar\alpha}$. Each $Z(z)\le Z(1,1,1)$ by \eqref{series}.
+
+\topic{The partial transform}
+Fix $z_2,z_3$ and now use axis 1 as time. The $02$ and $03$ twists are entirely within the new slices, identical on every slice. They change the positive spatial multiplication factors. The transfer is still positive because the temporal convolution is unchanged. The remaining $01$ twist acts at the seam by a center transformation commuting with this modified transfer. It preserves even the modified spatial plaquette weights, since the extra factors are central.
+
+Consequently every Fourier coefficient in $z_1$ alone is nonnegative at \emph{each} fixed $z_2,z_3$. The other two axes have the same property. This extra positivity, beyond positivity of the ordinary sector weights, is the main use of rotational freedom in the transfer representation.
+
+
+\parttitle{3}{A bound on each charged sector}
+\begin{lemma}\label{six}
+On a cubic spatial section at any time length, every nontrivial sector has thermal probability at most $1/\kappa$, where
+\[
+            \kappa=6\ \text{in general},\qquad
+            \kappa=9\ \text{if the center subgroup has odd order}.
+\]
+\end{lemma}
+
+\topic{Proof}
+Suppose $\alpha_1=\chi\ne1$. Take the partial Fourier coefficient for $\chi$ in Section~2. It is nonnegative as a function of the remaining two variables. Thus by the triangle inequality $P_\alpha\le P_{(\chi,1,1)}$. Write this latter value as $b$. Symmetry of the spatial cube gives the same value for all three placements of $\chi$, and reality gives the same value for the conjugate.
+
+Evaluate \eqref{series} at $(z,z,z)$ and take real parts. Then
+\[
+       \sum_\alpha P_\alpha\big(1-\operatorname{Re}
+              [\alpha_1(z)\alpha_2(z)\alpha_3(z)]\big)\le1 .
+\]
+For a character of order two, choose $\chi(z)=-1$ and keep the three single-coordinate terms. This gives $6b\le1$. At order at least three choose a root with real part at most $-1/2$ in the character image. Now keep both conjugates at all three placements to get $9b\le1$. In an odd order group the order-two case cannot occur. \hfill$\square$
+
+\topic{Saturation of the counting step}
+Take $q=2$ or $3$ and assign a flux in $\ZZ/q\ZZ$ to each of the six unordered pairs of axes. Let the value of the twisted trace be $q$ times the number of perfect matchings of the four axes whose two edges both have zero flux.
+\[
+        Z(0)=3q,\qquad P_{(\chi,1,1)}=1/(3q)\quad(\chi\ne1).
+\]
+Indeed every matching contains exactly one edge touching the time vertex. For arbitrary fixed spatial twists each surviving matching contributes $q$ times a delta function in one time edge, constant on the other two. This has nonnegative Fourier coefficients. These arrays show the limits of the counting argument with nonnegative data. Some twisted values are zero and we do not realize these arrays as strictly positive Wilson integrals.
+
+\parttitle{4}{The two types of growth}
+Fix a plane, say $01$. For lengths $s,t$ in the plane and $x,y$ transverse to it put
+\[
+     \overline Z=|C|^{-1}\sum_{z\in C} Z(z,1,1),\qquad
+     p(s,t,x,y)=1-\overline Z/Z .
+\]
+This is the probability that the character on the first spatial cut is nontrivial. Exchanging the two axes of the plane yields the same $p$. In each transverse direction $\overline Z$ is a positive average of traces of powers. Thus $0\le p<1$.
+
+\topic{In the plane}
+Enlarge $s$ to $us$ with $u\ge1$ and $us$ integral. The nontrivial-sector trace at $us$ is at most the $u$-th power of that at $s$, by the power-sum inequality. Since $Z(us)\ge\la_1^{us}$,
+\begin{equation}
+                  p_{\rm new}\le p_{\rm old}^u A(s)^u .
+                  \label{power}
+\end{equation}
+If both lengths grow by a factor $u$ and $A(s)$ for the two operations is at most $K$, the cost is $K^{u^2+u}$ and the new power of $p$ is $u^2$.
+
+\topic{Transversely}
+Enlarge $x$ to $X$ and choose a shorter admissible $l<x$. Set $\alpha=(X-x)/(x-l)$ and take the transfer in this direction. With $\overline F=\log\overline Z$ and $F=\log Z$, log convexity gives
+\begin{align*}
+  \overline F(X)&\ge(1+\alpha)\overline F(x)-\alpha\overline F(l),\\
+  \overline F(X)-F(X)&\ge(1+\alpha)\log(1-p_x)-\alpha E(l).
+\end{align*}
+For the second line use $\overline F(l)\le F(l)$, $F(x)\ge x\log\la_1$ and $F(X)\le(X/x)F(x)$. Exponentiating and using $1-ab\le(1-a)+(1-b)$ on the unit square yields
+\begin{equation}
+             p_X\le(1+\alpha)p_x+\alpha E(l).
+             \label{secant}
+\end{equation}
+This additive error is small for rank one. With a low band of several states $E(l)$ alone need not tend to zero.
+
+\parttitle{5}{Extrapolation with no twisted tail estimate}
+Fix the other three lengths. Transfer along a transverse axis at lengths $t$ and divide both $Z$ and $\overline Z$ by the ordinary leading eigenvalue to power $t$. Thus
+\[
+    A(t)=\sum_i a_i^t,\quad B(t)=\sum_j w_j b_j^t,\qquad
+                p_t A(t)=A(t)-B(t).
+\]
+Here $1=a_1\ge a_2\ge\ldots\ge0$ and $w_j>0$. Each $b_j\le1$, by $B(t)\le A(t)$ for arbitrarily large $t$. There is no restriction on the number of terms in $B$.
+
+\begin{lemma}\label{hermite}
+Let $r=2k-1$. At $t_l=x+lh$, $0\le l\le r$, suppose $A(t_l)\le K$ and $p_{t_l}\le z$. Assume $H_k(x)\le\eta$. For a target $X$ with $2k\le\alpha=(X-x)/h\le W$, $W$ integral, put
+\[
+               C_*=\sum_{j=0}^r 2^j\binom Wj .
+\]
+Then $p_X\le K C_* z+(1+C_*)\eta$.
+\end{lemma}
+
+\topic{Proof}
+Interpolate $s^\alpha$ on $[0,1]$ at $a_i^h$ for $1\le i\le k$, counting every occurrence twice. Use Hermite interpolation, combining coincident nodes with multiplicity. The polynomial $P$ has degree at most $r$ and satisfies
+\[
+                   P(s)\le s^\alpha,\qquad
+                   \sum_l|P_l|\le C_*\quad(P(s)=\sum_l P_l s^l).
+\]
+The first claim follows from the nonnegative derivative of order $2k$ and the squared node factors in the remainder. For the second, divided differences of order $j$ have absolute value at most $\binom Wj$ and each Newton basis polynomial costs at most $2^j$ in coefficient sum.
+
+Replacing $b_j^{X-x}$ by $P(b_j^h)$ in the subtracted trace gives an upper bound. The same replacement in the positive trace is exact on its first $k$ terms, with total error at most $(1+C_*)\eta$ elsewhere. What remains is $\sum_l P_l A(t_l)p_{t_l}$, at most $C_* Kz$. Use $A(X)\ge1$. \hfill$\square$
+
+\parttitle{6}{The single-state case}
+We first prove the flux bound of Theorem~\ref{one}. Under its hypothesis \cite{one}, Sections~1--5 and 9, gives
+\[
+       H_1(s)\le\ee^{-ms},\quad m=.01/L,\qquad
+       s\ge L,\quad 2L\le x_i\le2s .
+\]
+It also suffices that $2\log Z(L,(2L)^3)-\log Z((2L)^4)\le0.058$. The Wilson transfer has a nonnegative kernel, giving the required two-slice law by gluing the two half periods. The use of a simple top level here is replaced by a separate argument from Section~7 onwards.
+
+\topic{Long sections}
+For $s\ge14/m$ and $x_i\ge2L$,
+\begin{equation}
+   E(s)\le M(s\mid\xx):=2.1\,\ee^{-ms}\prod_{i=1}^3\max(1,x_i/(2s)).
+   \label{big}
+\end{equation}
+Indeed $E(s)\le D(s):=2\log Z(s)-\log Z(2s)\le2E(s)$. Grow a transverse side from $2s$ to $2us$. Then
+\[
+       D(s\mid2us,\ldots)\le uD(s\mid 2s,\ldots)+uE_j(2s\mid 2s,\ldots),
+\]
+where $j$ is the enlarged axis. Use the power-sum inequality in the numerator of the ratio and keep the top term in the denominator. Each input has at least one fewer excessive length. Induction gives \eqref{big} for $D$ with coefficient $2(1+\ee^{-ms})^j$ at $j$ excessive lengths, at most $2.1$.
+
+\topic{Doubling}
+Let $n=1400L\,2^j$, $x=2800L\,4^j$, $d_j=7+7\cdot4^j$. We claim $p(n,n,x,x)\le\ee^{-d_j}$. It holds initially since the vacuum is neutral and $H_1(n)\le\ee^{-14}$. Indeed a strictly positive unique top vector is fixed by the center transformations.
+
+Increase both transverse lengths from $x$ to $4x$ using \eqref{secant} with $l=x/2$, $\alpha=6$. The new bound is
+\[
+                 49\ee^{-d_j}+6(7+4)\,2.1\,\ee^{-mx/2}
+                            \le119\ee^{-d_j}.
+\]
+
+\parttitle{7}{Returning to the cube and preparing a band}
+The same estimate works for any common transverse target in $[x,4x]$. Now $M(n)$ in both operations to double the plane is at most
+\[
+                  2.1\cdot16\cdot4^j\ee^{-14\cdot2^j}<3\cdot10^{-5}.
+\]
+Thus \eqref{power} twice gives the next bound since $4\log119+6\cdot3\cdot10^{-5}<21$ and $d_{j+1}=4d_j-21$. For any $N\in[x,4x]$ first take that transverse target and then enlarge both plane sides by $u=N/n$. The estimate on $M(n)$ still holds as the newly enlarged side is at most $4x$. Thus
+\[
+            -\log p(N,N,N,N)\ge 7\cdot4^j u^2=N^2/(280000L^2).
+\]
+Here and below $-\log0=+\infty$.
+
+\topic{Thermal estimate for several states}
+We give the explicit choice of $U$ for Theorem~\ref{area}. The test of \cite{six} uses integer parameters with $J=b m_{\rm test}$ and
+$R_0=[z^{k+1}]\prod_{a=1}^{k+1}(1-z^a)^{-k}$. Set $b_2(l)=\lceil\logtwo l\rceil$ and
+\begin{align*}
+  W_0&=\lceil448(R_0-1)/k\rceil+6(R_0-1),\\
+  A_0&=2(k+1)b_2(k+1)+b_2(1+2k!)+2W_0,\\
+  U&=\max\left(1024,J,\left\lceil
+               2(3A_0+b_2(k!))/k\right\rceil\right),\qquad T=UL.
+\end{align*}
+The only thermal bound we shall need is
+\begin{equation}
+  H_k(s\mid\xx)\le 2^{-s/(2L)},\qquad
+       s\ge T,\quad L\le x_i\le224s^2/T.
+       \label{band}
+\end{equation}
+In particular $A(s)\le k+1/2=:K<9$. One can start the argument with any integer $T\ge1024L$ satisfying \eqref{band}. The next section deduces it from the six measured partition functions.
+
+\parttitle{8}{Why the longer sections are available}
+We specify the finite input. In the notation of \cite{six} use the five logs $F_j$ with $j$ lengths $3L$ and the rest $L$, and $F_*$ at the cube of side $2L$. Check the parameters of Section~1 there and
+\[
+ \sum_{j=0}^4\binom4j F_j-16 F_*\le\eps_k,\qquad
+ \left|\exp((3F_j-F_{j+1})/2)-k\right|\le 1/2\quad(j<4).
+\]
+Section~7 of that paper gives a bound for the elementary symmetric function of order $k+1$ on relative powers,
+\[
+        B_i(s)=e_{k+1}((q_j^s)_j)\le 2^{-ks/L},
+            \qquad s\ge JL,\quad L\le x_j\le 2ks .
+\]
+Indeed take the last dyadic time at most $s$ and raise the estimate to the appropriate power. The tail satisfies $H_k(s)^k\le k! B_i(s)$ by successively choosing distinct indices after index one.
+
+\topic{Extending up to $224s^2/T$}
+Use the transverse extension lemma in \cite{six}, Sections~6--7, at fixed $s\ge T$, with progression starting at $ks$ and stride $\lfloor ks/(R_0-1)\rfloor\ge ks/[2(R_0-1)]$. The stride is positive by the definition of $U$. For a new length above $2ks$ the interpolation exponent lies between $R_0-1$ and $W_0s/T$. Its integer upper bound may be taken to be $\lfloor W_0s/T\rfloor$.
+
+All the progression lengths and the auxiliary multiples $s,\ldots,(k+1)s$ are at most $2ks$. Induct on the number of larger transverse lengths. The cost at each step is at most
+\[
+       (k+1)^{2(k+1)}(1+2k!)\,3^{W_0s/T}
+                          \le 2^{A_0 s/T} .
+\]
+The three steps together therefore yield $k! B_i(s)\le 2^{-ks/(2L)}$. This also verifies the strict smallness condition in each use of the lemma. Taking the $k$-th root proves \eqref{band}.
+
+The losses here are conservative. In particular the large finite value of $U$ is independent of the bare coupling when the same test parameters work.
+
+\parttitle{9}{Obtaining the first small-flux rectangle}
+Fix the regime in Theorem~\ref{area} and use \eqref{band}. Put
+\[
+                n=224T,\qquad \xi=2^{-12}.
+\]
+Use time $T$ and a spatial cube of side $n$. By Lemma~\ref{six} each relative eigenvalue to power $T$ in a nontrivial sector of the three cuts is at most $K/\kappa\le17/18$. The sum of all relative powers is at most $K$. Raise them to power 224 and divide by a trace at least one in the new normalization. This gives
+\[
+                 p(n,n,n,n)\le9(17/18)^{223}<\xi .
+\]
+No bound proportional to the order of the center subgroup occurs in this estimate.
+
+\topic{A narrow interval}
+Increase each transverse side independently from $n$ to any integer in $[n,(1+\xi)n]$. Apply \eqref{secant} twice with $l=n/2$ and $\alpha\le2\xi$. We have $E(l)\le\log K<3$ and obtain
+\[
+          p(n,n,x,y)\le(1+2\xi)^2\xi+6\xi(2+2\xi)<16\xi .
+\]
+Increase the plane sides from $n$ to $32n$, one at a time. By \eqref{power},
+\[
+       p(32n,32n,x,y)\le(16\xi)^{1024}9^{1024+32}<2^{-3072}.
+\]
+Thus a short interval of transverse control suffices for a small input on a whole grid. The factor 32 supplies room for extrapolation losses.
+
+\topic{The range used}
+The preparation uses transfer lengths $T,n/2,n$ with the other lengths in the range of \eqref{band}. In the induction below the transverse transfer length is at least $x_j=4^j n$ with other lengths at most $32 x_j$ during interpolation. The plane transfer length is $s_j=32\cdot2^j n$ with all other lengths at most $\max(2s_j,8x_j)$ during doubling. When returning to the cube the upper bound $8x_j$ suffices at $s_j$. All are below the corresponding $224s^2/T$.
+
+\parttitle{10}{An area exponent on cubes}
+Set $s_j=32\cdot2^j n$, $x_j=4^j n$ and $d_j=1024+2048\cdot4^j$. We prove
+\[
+    p(s_j,s_j,x,y)\le2^{-d_j}\qquad
+             (x,y\in[x_j,(1+\xi)x_j]).
+\]
+Section~9 proves the base. For each transverse coordinate use Lemma~\ref{hermite} with $r=2k-1\le15$, starting at $x_j$ with stride
+\[
+              h=\lfloor \xi x_j/r\rfloor\ge \xi x_j/(2r).
+\]
+The inequality follows from $n\ge224\cdot1024$. Allow targets anywhere in $[2x_j,8x_j]$. Then $2k\le r/\xi\le\alpha\le8r/\xi$ and we can use
+\[
+ C_*\le(1+16r/\xi)^r\le2^{300},\qquad K C_*+1+C_*\le2^{304}.
+\]
+For the first bound use $\binom Wl\le W^l$ and the binomial expansion with exponent $r$. The ordinary tail at $x_j$ is at most $2^{-x_j/(2L)}\le2^{-d_j}$. After the two extensions we have the common upper bound $2^{-d_j+608}$.
+
+\includegraphics[width=\linewidth]{area-scale.pdf}
+\legend{First extend both transverse lengths. The target at the next stage lies inside the wider interval. Doubling both lengths in the plane raises the probability bound to its fourth power, with a controlled cost.}
+
+For the next stage take $x,y\in[4x_j,4(1+\xi)x_j]$ and double the plane by \eqref{power}. The new exponent is at least
+\[
+                  4(d_j-608)-24\ge d_{j+1}.
+\]
+To return to cubes take any $N\in[2x_j,8x_j]$ with $j\ge4$ and both transverse targets equal to $N$. Then $v=N/s_j\ge1$ and
+\[
+    -\logtwo p(N,N,N,N)\ge v^2(d_j-608)-4(v^2+v)
+                    \ge 2048\cdot4^j v^2=2N^2/n^2.
+\]
+The successive intervals $[2x_j,8x_j]$ cover every integer $N\ge512n$. This gives $\sigma=2\log 2/n^2$ on cubes.
+
+\parttitle{11}{A pair of static charges}
+We pass from the probability of a nontrivial winding sector to the expectation of a contractible loop. The time inside the rectangle carries two external charges. Closing the thermal circle in that two-charge space will make it possible to use the ordinary sector probabilities in the other direction.
+
+\topic{A rectangle in a cube}
+We next show for $0<a<N$, $0<b\le N/2$,
+\begin{equation}
+       0\le W_{R,N}(a,b)
+            \le (2d_R^2\,p^{b/N})^{a/N}.
+       \label{rect}
+\end{equation}
+The same bound holds with arbitrary other side lengths when the two plane lengths are $N$. We give the argument to avoid divisibility conditions on $a,b$. It follows the two-transfer method of \cite{loop}.
+
+Use the first plane direction as time and let $T_Q$ be the transfer with two external color indices, in $R$ and its dual, at sites $u,v$ separated by $b$. Include $R(g_u)\otimes\overline{R(g_v)}$ in the slice gauge average. This gives an orthogonal projection for the enlarged unitary action, commuting with the convolution and spatial multipliers. In particular $T_Q$ is positive with the same scalar normalization as the ordinary transfer $T$.
+
+The map $J$ multiplies an invariant wave function by the matrix of the path from $u$ to $v$ in representation $R$, divided by $\sqrt{d_R}$, viewed as a vector in the color indices. It is an isometry into the two-charge space by unitarity and transformation at the two endpoints. Gluing the two slabs gives
+\[
+       W_{R,N}(a,b)=
+          \frac{\tr(T^{N-a} J^* T_Q^a J)}{Z}
+          \le \left(\frac{\tr T_Q^N}{Z}\right)^{a/N}.
+\]
+The trace is nonnegative and the inequality is Schatten H\"older. The two spatial segments and the temporal transports at $u,v$ in the gauge projections give the normalized closed holonomy on the left.
+
+\parttitle{12}{From winding lines to a contractible loop}
+The two color traces in $\tr T_Q^N$ insert two conjugate unnormalized Polyakov traces along the first direction. Use the other plane direction as time, with ordinary transfer $S$. Multiplication by one Polyakov trace gives an operator $M$ of norm at most $d_R$. A center flip on the corresponding cut multiplies this trace by a fixed nontrivial character $\chi$, up to inversion. Thus $M$ takes character space $\alpha$ to $\chi\alpha$. These are characters for this one cut. Write $p_\alpha$ for their thermal probabilities, so $\sum_{\alpha\ne1}p_\alpha=p$.
+
+Gluing, then applying Schatten H\"older on each character space with $h=b/N$, gives
+\begin{align*}
+    \tr T_Q^N/Z
+       &=\tr(S^{N-b}M^* S^b M)/Z\\
+       &\le d_R^2\sum_\alpha p_\alpha^{1-h}p_{\chi\alpha}^h\\
+       &\le d_R^2(p^h+p^{1-h})\le2d_R^2 p^h .
+\end{align*}
+For the third line keep the trivial character separately. Its partner has weight at most $p$. Apply scalar H\"older to the other terms. This proves \eqref{rect}.
+
+\topic{Infinite volume}
+For fixed $a,b$ the bound $p\le\ee^{-\sigma N^2}$ now gives
+\[
+              \limsup_{N\to\infty}W_{R,N}(a,b)
+                  \le\lim_{N\to\infty}(2d_R^2)^{a/N}\ee^{-\sigma ab}
+                  =\ee^{-\sigma ab}.
+\]
+The limit exists as shown in Sections~13--14. This finishes the estimates in Theorems~\ref{area} and \ref{one}.
+
+\topic{What changes with charged matter}
+A hopping term across the cut can break the commutation used in Section~2. The character decomposition and the sector change under $M$ then no longer give the preceding estimate. Neither the Fourier counting step nor the flux bootstrap applies to such an action without a separate symmetry argument.
+
+\parttitle{13}{The number of surviving states at a fixed coupling}
+We detail the limit argument also for a finite band of arbitrary fixed size $k$. Assume a successful exterior test \cite{exterior}, for instance via \cite{six}. At rank one the simpler hypothesis of Section~6 suffices. In this section the action and regulator stay fixed as all periods grow. Put
+\[
+           f=\inf_x \log Z(x)/\operatorname{vol}(x),\qquad
+           Y(x)=Z(x)\ee^{-f\operatorname{vol}(x)}.
+\]
+The pressure is bounded by the bounded local action. For boxes of any fixed bounded aspect ratio with minimum $u\to\infty$ one has
+\begin{equation}
+                     Y(x)=g+O(\ee^{-c u}),\qquad 1\le g\le k
+                     \label{quant}
+\end{equation}
+for one integer $g$. Here is the argument from \cite{exterior}, Sections~6--7.
+
+First the ordinary tail past $k$ is exponentially small on each such range by the exterior propagation, using one more interpolation with a fixed larger target ratio if needed. Cauchy--Schwarz on the first $k$ terms gives $2F(s)-F(2s)\le\log k+O(\ee^{-cu})$ in every direction. Telescoping over dyadic boxes yields $1\le Y\le k+O(\ee^{-cu})$, since pressure per volume decreases with each side.
+
+In any direction write $Y=\sum_i y_i$ as a sum of normalized powers. On subsequences where the first $k$ terms converge their limits are at most one, by raising the side by any fixed integral factor. Thus increasing a side by any bounded factor increases $Y$ by at most $o(1)$. If doubling a side makes a vanishing difference, all limiting terms are zero or one.
+
+Apply this to successive dyadic cubes, one side at a time. At the lower limit the next value tends to the same limit, so the lower limit is an integer. A larger upper limit would force upward crossings of an intermediate noninteger value with steps tending to zero. The same doubling argument would make that value an integer. The one-sided comparison with enclosing and enclosed dyadic cubes gives $Y\to g$ on all comparable boxes.
+
+The normalized power sums now pass the exterior test at rank $g$ for sufficiently large base length. Indeed they tend on each fixed shape to the power sums of $g$ equal probabilities, whose exterior coefficient of order $g+1$ is zero.
+
+\parttitle{14}{Exponential convergence and periodic limits}
+The new test supplies an exponentially small tail past $g$. The first $g$ terms $y_i$ tend to one. To see the exponential rate in \eqref{quant}, bound $|Y-g|$ by its supremum $r_u$ on a fixed aspect range at least four with minimum at least $u$. Double or quadruple a shortest side. The new boxes stay in range. On the first $g$ terms use
+\[
+          y-1=\frac{y^2-1}{2}-\frac{(y^2-1)^2}{2(y+1)^2},
+          \qquad \frac1{2(y+1)^2}<.14
+\]
+for large $u$. The square sum is bounded by $3r_u$ plus the tail errors, using the two enlarged boxes. Thus $r_u\le.92 r_u+O(\ee^{-cu})$, proving \eqref{quant}. At rank one it follows directly by the dyadic telescoping.
+
+\topic{Polynomially long boxes}
+Fix $A>1$. The estimate persists, with a possibly smaller exponent, for
+\[
+                       u\le x_i\le u^A
+\]
+in all directions. Start with the interval $[u,3u]$. Apply the power extension in \cite{six}, Section~5, in all four directions with $J=\lceil u^{A-1}\rceil+3$. Its loss at most $4J^2$ per direction is polynomial. The required smallness $gEJ^2\le1/9$ holds at every step for large $u$. The three-power estimate there applied in each direction now gives an exponentially small tail past $g$ and $y_i=1+O(\ee^{-cu})$ on the first $g$ terms. Use a slightly larger polynomial range for the doubled and tripled lengths.
+
+\topic{Local expectations}
+Place any bounded local insertion in a fixed slab of width $w$ with operator $J$. Its norm is at most the supremum norm of the insertion times $\la_1^w$, by kernel domination with fixed endpoints. With period $s$ along a longest axis the spectral sum for its expectation thus differs from the average of the $g$ diagonal entries of $J/\la_1^w$ on the leading states by $O(\ee^{-cu})$. Use the estimates at $s$ and $s-w$ for the weights. This average is unchanged on reducing $s$ by one with the section fixed. Reduce to the smallest cube. Polynomially many steps preserve exponential accuracy. Successive cubes likewise have summable differences, proving common convergence.
+
+\parttitle{15}{A flux alternative for general finite rank}
+Retain any successful finite-band test at fixed coupling. There is an integer $0\le j\le g$ such that on every polynomial range of Section~14,
+\begin{equation}
+                 p(s,t,x,y)=j/g+O(\ee^{-c u}).
+                 \label{integer}
+\end{equation}
+In this formula $j$ counts low states carrying nonzero flux for the chosen cut, not local phases. In particular $j>0$ requires $g\ge\kappa$.
+
+\topic{Proof}
+By the leading-state estimates on either plane axis, $p$ is exponentially close to some integer multiple of $1/g$. The leading space commutes with every cut, since it is separated from the remaining spectrum. Increasing a plane length by one does not change the section or these eigenspaces.
+
+Vary a transverse length $x$ instead. As a function of $x$ the bulk-normalized twisted average $\overline Y$ is a positive sum of exponentials, hence convex. On integer lengths between $\lfloor x/2\rfloor$ and $2x$ its values are in $[0,g+o(1)]$ by $\overline Y\le Y$ and Section~14. The neighboring increment at $x$ is thus $O(1/x)$ by the secant bounds on both sides. Since $p=1-\overline Y/Y$, its change tends uniformly to zero as well.
+
+The rounded integer cannot change at any of these steps once the minimum side is large. Connect to the smallest cube, then connect successive cubes. This gives one integer on the entire polynomial range and the same integer on any larger fixed polynomial range, since all include the cubes. Finally if a leading state on a cube has nontrivial flux, one nontrivial sector of the three cuts has weight at least $1/g-o(1)$. Lemma~\ref{six} yields $g\ge\kappa$. \hfill$\square$
+
+\topic{Consequences}
+In the charged case a nontrivial-sector eigenvalue has an exponentially small logarithmic gap on cubes. The neutral case has an exponentially small probability. The next two sections improve this latter conclusion to an area exponent and identify a limit defined entirely by twisted and ordinary partition functions.
+
+\readnote{The integer rule uses a fixed lattice family as the periods vary. For a sequence of different couplings, no uniform scale of entry into \eqref{integer} is used in Theorems~\ref{area} and \ref{one}.}
+
+\parttitle{16}{An asymptotic electric energy per length}
+With the same assumptions and all lengths integral, put
+\[
+     p^*(n)=\max_{n^3\le x,y\le2n^3}p(n,n,x,y),\qquad
+     a_n=-n^{-2}\log p^*(n).
+\]
+The use of the maximum allows us to keep a whole interval of transverse data in a problem with several slow states.
+
+\begin{theorem}\label{tension}
+The limit $\tau=\lim_n a_n$ exists in $[0,\infty]$. It is positive exactly when the integer $j$ of \eqref{integer} is zero. Moreover
+\[
+     \tau\le \liminf_{N\to\infty}\frac{-\log p(N,N,N,N)}{N^2}
+       \le \limsup_{N\to\infty}\frac{-\log p(N,N,N,N)}{N^2}
+       \le \inf_{a,b\ge1}\frac{-\log W_R(a,b)}{ab}.
+\]
+\end{theorem}
+
+\topic{Proof of convergence}
+For $2n\le m\le4n$ first enlarge the two transverse lengths to arbitrary $X,Y\in[m^3,2m^3]$. Use Lemma~\ref{hermite} twice starting at $n^3$ with $k=g$ and $h=\lfloor n^3/(2g-1)\rfloor$. The targets are between $8n^3$ and $128n^3$, so the interpolation cost is bounded independently of $n$. At each input, $A\le g+1$ by Section~14. The transverse tail at time $n^3$ is in fact $O(\ee^{-c n^3})$. To see this, apply the exterior test at rank $g$ with time $n^3$ and transverse lengths from the fixed test minimum to $128n^3$. The bounded extra interpolation cost depends on 128 and the rank, while the propagation exponent is proportional to time. For the single-state input of Section~6 one can use \eqref{big} directly.
+
+Now enlarge both plane lengths by $m/n$. Again $A\le g+1$ by the polynomial range. Absorbing fixed factors gives some constants $c,C>0$ such that for all sufficiently large $n$,
+\begin{equation}
+                 a_m\ge\min(a_n,cn)-C/n^2,\qquad 2n\le m\le4n.
+                 \label{fa}
+\end{equation}
+
+\parttitle{17}{The limit and the winding spectrum}
+By doubling and using a final ratio in $[2,4]$, \eqref{fa} yields $a_m\ge\min(a_n,cn)-2C/n^2$ for every $m\ge2n$. Thus the lower limit dominates the upper limit, even if infinite. When $j>0$, $\tau=0$ by \eqref{integer}. Otherwise $a_n\ge c'/n$ for large $n$ by the same estimate with $j=0$, so taking any sufficiently large fixed $n$ in the last comparison gives $\tau>0$.
+
+Given $N$, choose $n=\lfloor N^{1/3}\rfloor$. For sufficiently large $N$ the transverse choice $x=y=N$ occurs in the maximum. Increase both plane lengths to $N$ by \eqref{power} with $A\le g+1$. Dividing by $N^2$ gives the first inequality in Theorem~\ref{tension}. The last follows from \eqref{rect} with fixed $a,b$ by taking a subsequence attaining the upper limit. \hfill$\square$
+
+\topic{Spectral interpretation}
+On the spatial section $(n,x,y)$ let $q_{\rm ch}$ be the largest relative eigenvalue carrying nontrivial charge across the $n$ direction, taken as zero for the empty sector. The same $\tau$ satisfies
+\[
+              \tau=\lim_{n\to\infty}
+                   \min_{n^3\le x,y\le2n^3}
+                         \frac{-\log q_{\rm ch}(n,x,y)}n .
+\]
+Indeed at $l=\lfloor\sqrt n\rfloor$ the same section is still in a fixed polynomial range. Keep one term or sum the earlier powers at $l$ to get
+\[
+        q_{\rm ch}^n/(g+1)\le p(n,n,x,y)
+                             \le (g+1)q_{\rm ch}^{n-l}.
+\]
+Take the maximum, then negative logs divided by $n^2$. The multiplicative factor $1-l/n$ tends to one.
+
+\topic{Single-state case}
+If $g=1$, the maximum in the definition of $\tau$ can be replaced by any choices of $x,y$ in the indicated ranges. Starting from just that pair, \eqref{secant} twice with the shorter side half each initial length gives \eqref{fa} for every pair at the new size. Use the exponential estimate on the ordinary tail at those shorter lengths as in Section~16. The same comparison proves the pointwise conclusion for the winding energies.
+
+\parttitle{18}{The Wilson tension and finite numbers}
+For fixed $b$ the trace in Section~11 is log convex in $a$ by spectral expansion with nonnegative coefficients. At zero its value after normalization is one since $J^*J=1$ and zeroth powers are the identity. The same holds on exchanging axes. Hence the limiting values satisfy
+\[
+          W_R(1,1)^{ab}\le W_R(a,b)\le1.
+\]
+When $W_R(1,1)>0$, the quotient $-\log W_R(a,b)/(ab)$ is nonincreasing separately in the two lengths. The infimum in Theorem~\ref{tension} is therefore the simultaneous large-length limit, and the static energy $-\lim_{a\to\infty}\log W_R(a,b)/a$ exists. Its lower bound is $b\tau$, also $b\sigma$ in the two explicit tests. We make no identification of $\tau$ with the Wilson tension.
+
+\topic{A positive lower bound for the action representation}
+Let $D=R$ and set $c_0(\beta)=\int w(U)\dd U$. This number is strictly larger than one by Jensen and the vanishing Haar average of the nontrivial character. Change the coefficient at one temporal plaquette to $x\ge0$ and write $Z[x]$ for the result. On the associated link, convolution at $x$ dominates $c_0(x)$ times the projector onto constants by positivity on its orthogonal complement. At $x=0$ this convolution is exactly that projector.
+
+The other link factors and the gauge average commute with the changed convolution. The spatial sandwich preserves the inequality. Taking the trace with the other unchanged steps gives $Z[x]\ge c_0(x)Z[0]$. Convexity of $\log Z[x]$ in $x$ now gives
+\[
+      W_R(1,1)\ge\frac{\log c_0(\beta)}{\beta}>0
+\]
+by differentiation at $\beta$ and the reality of the loop. Thus both area coefficients are finite in the fundamental examples.
+
+\topic{Physical units}
+If a lattice test works with $L$ bounded in physical units and fixed parameters, the displayed area rates divided by the square of the lattice spacing have uniform positive lower bounds. This is a statement about lattice tensions, with each large-volume and large-loop limit taken at fixed regulator. The continuum renormalization of a loop of fixed physical size is a separate issue.
+
+\parttitle{19}{Checks on small center groups}
+\topic{One periodic cell}
+Use the quaternion group in its two-dimensional representation for $q=2$, and the order-27 group generated by the clock and cyclic shift on $\CC^3$ for $q=3$. In both examples the center has order $q$ and a link modulo the center is $(a,b)\in\mathbb F_q^2$. Consistent generator choices give the commutator of links $i,j$ as the central generator to power $a_i b_j-a_j b_i$. A plaquette on one periodic cell is this commutator. These are direct algebra checks of twists, without using a large-lattice conclusion on the small cell.
+
+Choose $\beta=(\log2)/2$ and $2(\log2)/3$ respectively. After a constant factor the plaquette weighs two at the identity and one at all other central elements. The program \texttt{tests/center\_sectors.py} sums over the four quotient links and all $q^6$ twists. The ordinary sum below omits the common center multiplicities and probability normalization.
+\[
+\begin{array}{r|rrrr}
+ \toprule
+ q&\text{twists}&\text{ordinary sum}&
+       \text{largest nontrivial }P_\alpha&\text{matching example}\\\midrule
+ 2&64&5776&117/1444&1/6\\
+ 3&729&67776&38/1059&1/9\\
+ \bottomrule
+\end{array}
+\]
+For both the one-cell and the matching arrays it checks 420 partial and 3,172 full Fourier coefficients per pair of groups, allowing arbitrary fixed magnetic backgrounds for the full checks. The calculation is integral until the final probabilities.
+
+\topic{Propagation}
+The standard-library program \texttt{tests/flux\_scales.py} checks the constants with rational arithmetic. It divides monomials by the squared node polynomial to test the Hermite remainder at integer exponents. There are 276 polynomial cases including multiple roots and endpoints, and 6,348 point tests. The derivative proof in Section~5 covers noninteger exponents. The lower bounds on $U$ before taking the maximum with $J$ for $k=1,2,3,5,8$ are $5\,484$, $12\,466$, $31\,110$, $290\,070$ and $15\,304\,058$ respectively.
+
+\parttitle{20}{Verification boundaries and references}
+\topic{What can be checked independently}
+The Lean file \texttt{formal/CenterArea.lean} checks the singleton estimate for a nonnegative partial transform, the two counting inequalities, cooling a bounded group of weights, a finite one-sided interpolation inequality given the polynomial comparison, and arithmetic steps of the two scale recursions. It uses no axiom for the value of a Wilson partition function.
+
+The proof still requires the transfer interpretation of all twists, the Hermite estimate on the full interval, the analytic and inductive arguments and the limits. No simulation is used to infer small flux. The sufficient hypotheses in \cite{one,six} have to be verified on the actual ordinary measures. Our general results do not establish them for a weak-coupling sequence.
+
+\topic{Dependence on earlier arguments}
+The single-state scaling calculation uses the structure of \cite{loop}, with a different starting hypothesis and constants valid for a general cyclic center. For the finite-band argument the ordinary heat estimate is obtained from \cite{six,exterior}. The transverse signed interpolation here uses only the ordinary low band. It never assumes that a twisted transfer has precisely the same surviving eigenvalues.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{six} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/six-tori.pdf}{Six tori and a bound on the number of vacuum phases}, companion draft, Sections~1--7.
+\bibitem{one} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/one-box.pdf}{An information test on one Wilson torus}, companion draft, Sections~1--5 and 9.
+\bibitem{audit} rStation, \href{https://rstation.ai/problems/yang_mills/papers/1}{An audit of an Elitzur-type argument that a mass gap implies confinement}, research note 1.
+\bibitem{total} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion and arbitrary aspect ratios}, research note 4, especially the discussion of gauge--Higgs systems.
+\bibitem{chatterjee} S. Chatterjee, \href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement}, Theorems~2.2 and 2.4.
+\bibitem{kanazawa} T. Kanazawa, \href{https://arxiv.org/abs/0808.3442}{Generalizing the Tomboulis--Yaffe inequality to SU(N) lattice gauge theories and general classical spin systems}, Theorems~1--2.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{loop} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/loop-frame.pdf}{A loop bound for four-dimensional SU(2) Wilson theory}, companion draft, Sections~16--20.
+\bibitem{exterior} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/exterior.pdf}{Exterior powers and gaps above a finite band}, companion draft, Sections~1--7.
+\end{thebibliography}
+\endgroup
+\end{document}
