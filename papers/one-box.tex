@@ -1,0 +1,517 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\RRi}{\mathcal I}
+\newcommand{\Drel}{D_{\rm KL}}
+\newcommand{\cF}{\mathcal F}
+\newcommand{\cS}{\mathcal S}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\Gibbs}{\mathsf H}
+\newcommand{\la}{\lambda}
+\newcommand{\eps}{\varepsilon}
+\linespread{1.10}
+\begin{document}
+\pdfbookmark[1]{Main result}{summary}
+\noteheading{An information test on one Wilson torus}
+\synopsis{The mutual information of two opposite spatial slices of a single torus can certify a spectral gap on all sufficiently large sections. We use a two-level comparison for powers of a positive transfer, followed by a rectangular growth argument. For SU(2) a heat identity reduces the information to a positive integral of changes in the predicted local gauge force. The tail has a coupling-independent bound from the absence of gauge-invariant open ends.}
+
+\topic{Observable}
+In the four-dimensional isotropic Wilson theory take a periodic box with temporal length $L$ even and spatial lengths $2L,2L,2L$. Let $X,Y$ consist of all spatial links at times $0,L/2$, respectively. Use probability Haar measure on every link and natural logarithms. For the joint law $\rho$ let
+\[
+              I_L=I(X:Y)=\Drel(\rho\,\|\,\rho_X\otimes\rho_Y).
+\]
+The gap refers to one step of the physical, gauge-invariant transfer. The bare coupling stays fixed throughout each test, including under changes of box size.
+
+\begin{theorem}\label{one}
+Suppose $L\ge256$ is even. If
+\[
+                       \boxed{I_L\le 0.029\ \text{nats}},
+\]
+then the transfer on every spatial torus with all sides at least $2L$ has a simple largest eigenvalue and $\log(\la_1/\la_2)\ge0.01/L$, with multiplicities counted. On a cube of side $S\ge2L$, the thermal weight outside its top state is at most $\exp(-0.01S/L)$.
+\end{theorem}
+The result extends to any isotropic model with the positive trace and nonnegative kernel hypotheses of Sections~1 and 5. If a test succeeds at one size, $-L^{-1}\log I_L$ tends to the optimal asymptotic gap along even lengths. We also give shorter tests requiring stronger information bounds.
+
+\topic{Continuum status}
+For a refining Wilson trajectory one would have to find a successful size bounded in physical units. Neither the force identity nor the small-lattice experiments here prove this estimate. The last sections distinguish interval certificates, exact computations and finite-sample diagnostics.
+
+\readnote{AI-assisted manuscript for independent review. This is a sufficient test, with a conditional implication for continuum Yang--Mills theory. It does not establish a positive gap on the four-dimensional weak-coupling trajectory.}
+
+\parttitle{1}{One rectangular purity}
+Let $F=\log Z$, with $0<Z<\infty$ on integer rectangular boxes in four directions. Along each direction assume the representation
+\[
+              Z(t)=\sum_j\la_j^t,\qquad
+                  \la_1\ge\la_2\ge\cdots\ge0 .
+\]
+Here the transverse lengths are fixed and suppressed. Only lengths used below are needed. Real powers will interpolate one fixed spectrum. In the Wilson application these are the positive transfer spectra \cite{luscher,total}. Define
+\[
+ p_j(t)=\la_j^t/Z(t),\quad P(t)=\sum_j p_j(t)^2,\qquad
+ a(t)=-\log P(t)=2F(t)-F(2t).
+\]
+At base $L$ use the maximum $a_L$ of $a(L)$ over all choices of the time direction, with the other three lengths equal to $2L$. In the isotropic case this is just
+\[
+             a_L=\log\frac{Z(L,2L,2L,2L)^2}{Z(2L,2L,2L,2L)}.
+\]
+
+\begin{theorem}\label{purity}
+Each row gives a sufficient condition and a resulting lower bound $m$ on the gap on every section with lengths at least $2L$. For transfer time $s\ge L$ and transverse lengths in $[2L,2s]$, the relative tail $\sum_{j>1}(\la_j/\la_1)^s$ is at most $\exp(-m s)$ in the first two rows. In the other rows the tail assertion starts at the terminal length in Section~9.
+\[
+\begin{array}{c|cc}
+\toprule
+ L & a_L\ \text{at most} & m\\ \midrule
+ \ge256 & .058 & .01/L\\
+ \ge64  & .055 & .03/L\\
+ 1&.030&.059\\
+ 2&.025&.421\\
+ 2&.040&.121\\
+ 2&.044&.027\\
+ 3&.049&.024\\
+ 4&.052&.013\\
+\bottomrule
+\end{array}
+\]
+\end{theorem}
+A row concerning length one requires the trace identities also at that length. A stronger measured condition can be used if several rows apply. For even $L$ the upper bound $a_L\le 2 I_L$ will prove Theorem~\ref{one}.
+
+\readnote{This is a variant of the purity bootstrap \cite{grover,total}. The input is the purity in the short direction on a single shape. We retain the loss from real powers of the same spectrum and account separately for a change of section. See also \cite{francescato} for a three-dimensional doubling argument and \cite{rayn} for data on the four-dimensional cubic defect.}
+
+\parttitle{2}{The sharp two-level time comparison}
+Omit zero weights. Assume $P=P(t)>1/2$. If there is only one term, put $r=0$. Otherwise define $0<r<1$ by
+\[
+ P=\frac{1+r^2}{(1+r)^2},\qquad a(t)=\phi(r)=2\log(1+r)-\log(1+r^2).
+\]
+The largest probability $p=p_1(t)$ is at least $P$, and $P\le p^2+(1-p)^2$ gives
+\[
+ p\ge p_*=\tfrac12(1+\sqrt{2P-1})=\frac1{1+r}.
+\]
+In particular the total ratio of nonleading to leading terms is at most $r$.
+
+\begin{lemma}\label{time}
+At every larger power on this section,
+\[
+                       r(ut)\le r(t)^u \qquad(u\ge1).
+\]
+Equality holds for a two-level spectrum.
+\end{lemma}
+
+\topic{Proof}
+Differentiate the probabilities at any real time above the starting length. For an infinite series the surplus in the exponent absorbs the logarithmic factors. Symmetrization gives
+\[
+ \frac{dP}{d\log t}=2\sum_{i<j}p_i p_j(p_i-p_j)\log(p_i/p_j)\ge0.
+\]
+Keep only pairs involving the top index. The function $x\mapsto(p-x)\log(p/x)$ is convex since its second derivative is $1/x+p/x^2$. Apply Jensen with weights $p_j/(1-p)$, $j>1$, and argument mean $(P-p^2)/(1-p)$. This yields
+\[
+ \frac{dP}{d\log t}\ge
+                  2p(p-P)\log\frac{p(1-p)}{P-p^2}.
+\]
+At fixed $P$ this right side is nondecreasing for $p\ge p_*$ in the allowed range. The logarithm is nonnegative and its argument has derivative numerator $(p-P)^2+P(1-P)>0$. The lower endpoint $p_*$ gives precisely the derivative for the binary weights proportional to $(1,r)$.
+
+Indeed the binary derivative is $-2r(1-r)\log r/(1+r)^3$ and $dP/dr=-2(1-r)/(1+r)^3$. Thus $d\log r/d\log t\le\log r$, or equivalently $\log r(t)/t$ is nonincreasing. Continuity from the right at the initial length follows by dominated convergence. \hfill$\square$
+
+\readnote{The estimate controls a parameter inferred from the purity. It avoids repeatedly bounding the excited trace and then reconstructing a purity from it, which can lose accuracy at every time step.}
+
+\parttitle{3}{Growing a transverse length}
+\begin{lemma}\label{loss}
+If $r(t)\le1/4$ and $v\ge1$, then
+\[
+ vF(2t)-F(2vt)\le v\log(1+r^2)-\log(1+r^{2v}) .
+\]
+\end{lemma}
+\topic{Proof}
+Set $x_j=(\la_j/\la_1)^t$ for $j>1$, $S_b=\sum_{j>1}x_j^b$. Their sum is at most $r$. For $r>0$ the left side is $v\log(1+S_2)-\log(1+S_{2v})$. The partial derivative at a coordinate $x$ divided by $2v$ is
+\[
+                     \frac{x}{1+S_2}-\frac{x^{2v-1}}{1+S_{2v}} .
+\]
+At a given configuration this expression is increasing on $[0,r]$ with the denominators held fixed. In fact
+\[
+ (2v-1) r^{2v-2}\le\ee^{(2v-2)(1+\log r)}
+        \le\ee^{(2v-2)r^2\log r}\le\frac{1+S_{2v}}{1+S_2}.
+\]
+The middle step uses $(1-r^2)\log(1/r)\ge1$. For the last step use Jensen on the logarithm with normalized weights $1,x_j^2$ and $\sum x_j^2\log x_j\ge r^2\log r$ because $x\log(1/x)$ increases up to $1/\ee$. Thus moving mass from a smaller coordinate to a larger one cannot decrease the expression being bounded. Concentrate the available mass on one term and increase it to $r$. The proof works first for finite truncations and passes by convergence. \hfill$\square$
+
+\topic{Crossing two axes}
+Let $r_s$ be the maximal binary parameter on sections with transverse sides in $[2L,2s]$ and transfer length $s$, over all axes. Take $u=1+1/s$. With lengths $(s,2s)$ in directions $i,j$, enlarge the second to $2vs$, $1\le v\le u$. Use $F$ with the two displayed arguments. The new short-direction loss is at most
+\[
+ v[2F(s,2s)-F(2s,2s)] + vF(2s,2s)-F(2s,2vs).
+\]
+This follows from $F(s,2vs)\le vF(s,2s)$. Lemma~\ref{loss} controls the last two terms using direction $j$ as time at length $s$, with $i$-length $2s$.
+
+For a common input bound $r$ the result is at most $2v\log(1+r)-\log(1+r^{2v})$, increasing in both arguments in the range used. Thus each spatial extension costs at most
+\[
+                U_u(r)=\phi^{-1}\!\big(2u\log(1+r)-\log(1+r^{2u})\big).
+\]
+Use the branch in $[0,1)$ and verify below that every argument stays in range.
+
+\parttitle{4}{A rectangular induction and an analytic barrier}
+At fixed $s$, compare all boxes with at most $j$ transverse lengths in $(2s,2s+2]$. The others stay in $[2L,2s]$. Each input in the preceding two-axis estimate uses at most $j-1$ long sides, since the exchanged direction is then fixed at $2s$. This proves the bound with three applications of $U_u$. Apply Lemma~\ref{time} on each new section to obtain
+\[
+                     r_{s+1}\le \big(U_u^{\circ3}(r_s)\big)^u .
+\]
+The only interpolation of lengths is on one fixed spectrum at a time.
+
+\topic{A bound uniform in the starting size}
+For $0<b\le1/4$ put
+\[
+   C(b)=\frac{1+b}{1-b}
+          \left[(1+b^2)\frac{\log(1+b)}{b}-b\log b\right].
+\]
+As long as the input and output are at most $b$,
+$U_v(r)\le r\exp((v-1)C(b))$. Indeed the derivative of $\log U_v$ is a quotient. Its numerator $2\log(1+r)-2r^{2v}\log r/(1+r^{2v})$ decreases with $v$. Its denominator, evaluated at $w=U_v$, is
+\[
+              w\phi'(w)=\frac{2w(1-w)}{(1+w)(1+w^2)} ,
+\]
+increasing through $1/4$ by differentiation. At $v=1$ their quotient is $C(r)$. This is increasing up to $1/4$ by the factors $(1+r)\log(1+r)/r$, $(1+r^2)/(1-r)$ and $-r\log r$ with $(1+r)/(1-r)$.
+
+Suppose at some $s_0$ we have $r_{s_0}\le R$ and
+\[
+        c\ge3C(b),\qquad R\ee^{c/s_0}<b,\qquad
+       -\log R\ge m s_0+c(1+1/s_0),\qquad m>0 .
+\]
+Each of the three spatial extensions stays below $b$ by continuity up to a putative first contact. With $z_s=-\log r_s$,
+\[
+ z_{s+1}\ge (1+1/s)(z_s-c/s).
+\]
+This preserves $z_s\ge m s+c(1+1/s)$ and makes $z_s$ nondecreasing, so the same extension check continues to work. Zero parameters obey the result by continuity. We obtain $r_s\le\ee^{-ms}$ on the expanding range of sections. Every fixed section with minimum length $2L$ or greater is eventually included. Taking $s$-th roots proves the gap. Section~9 verifies the barriers of Theorem~\ref{purity}.
+
+\parttitle{5}{Information in the two ordinary slices}
+For a fixed section suppose the positive self-adjoint transfer $T$ acts on an $L^2$ space and $T^{L/2}$ has a nonnegative real kernel. Suppose that the ordinary two-slice law is
+\[
+ \rho(dx\,dy)=A(x,y)^2\,dx\,dy,\qquad
+                  A=T^{L/2}/\sqrt{\tr T^L},
+\]
+where $dx,dy$ denote the reference measures. For the Wilson measure this is integration of the two complementary time slabs with identical fixed ends. The full kernel includes the gauge projection, obtained by integrating temporal links. It is symmetric and nonnegative. The nonzero spectrum is the physical spectrum. A shift or a twisted weight is unnecessary.
+
+\begin{lemma}\label{info}
+In this setting, with natural logarithms,
+\[
+ \frac{a(L)}{2}\le-\log p_1(L)\le I(X:Y)
+                         \le -\sum_j p_j(L)\log p_j(L).
+\]
+\end{lemma}
+\topic{Proof}
+The first inequality follows by $P\ge p_1^2$. The affinity of the joint law with the product of its marginals is the inner product of $A$ with the product of the two square-root marginal densities. It is at most the largest singular value $\sqrt{p_1}$. Jensen gives an affinity at least $\ee^{-I/2}$.
+
+For clarity the upper bound is the pure-state measurement inequality \cite{um}. Here is a proof in the kernel setting. First take a normalized finite-rank amplitude $A$, allowing signs, with density $|A|^2$. At fixed $x$ the normalized row is a unit vector $v$ in the space of functions of $y$. Its mean rank-one projector, averaged in $x$ with the marginal density, is a state $\sigma$ with the squared singular values as eigenvalues.
+
+For a finite partition of $y$ let $D$ multiply by arbitrary real constants on the parts. Work in the finite-dimensional span of the restrictions of the row space to the parts. The Golden--Thompson inequality \cite{gt} and scalar Jensen give
+\[
+     \exp\ip{v}{(D+\log\sigma)v}
+             \le\tr\exp(D+\log\sigma)\le\tr(\sigma\ee^D).
+\]
+Regularize $\sigma$ by adding $\eps I$ and pass to zero on its support. Taking logs and optimizing the constants gives the relative entropy of the partition probabilities in $v$ against their average, bounded by $-\ip{v}{(\log\sigma)v}$. Integrate in $x$.
+
+The supremum over finite partitions gives classical mutual information on the compact metric spaces used here. For general amplitudes use normalized finite singular truncations. Densities converge in $L^1$, giving lower semicontinuity by finite partitions, and the truncated entropies converge, including the infinite case. \hfill$\square$
+
+\parttitle{6}{An exact rate and a continuum consequence}
+Theorem~\ref{one} now follows by Lemma~\ref{info} and Theorem~\ref{purity} at $s=S$. A scalar test using the same law can also avoid the logarithm in mutual information. Directly,
+\[
+  \ee^{-a(L)}=\int \sqrt{\rho(x,y)\rho(x',y)\rho(x',y')\rho(x,y')}
+                              \dd x\dd x'\dd y\dd y',
+\]
+using $\rho$ also for its density. This is the affinity of two independent pairs with the law after swapping one set of coordinates. It equals $\tr A^4$.
+
+\topic{Exact asymptotic rate}
+Assume the single-rectangle test succeeds at one length, and take the maximum $I_L$ over orientations if needed. Write $m_\infty$ for the limiting infimum of the log gap over all directions and all sections with minimum length going to infinity. Then
+\[
+                       \lim_{L\to\infty,\ 2\mid L}-\frac{\log I_L}L=m_\infty .
+\]
+To see this, the test gives exponential decay of the normalized excited trace on comparable cubes, hence of their total doubling losses by successive elongation. In detail, for each doubling step from the cube of side $s$ the transverse lengths are $s$ or $2s$, so the directional loss is bounded by $2\log(1+\ee^{-ms})$ for large $s$. Thus the two-box test in \cite{entropy} holds at a sufficiently large length and gives exponential decay of the excess slab log trace at every fixed aspect ratio.
+
+Now take $0<m'<m_\infty$ and $0<\eta<1/2$. By comparison with the normalized trace at $\lfloor\eta L\rfloor$, the sum of $(\la_j/\la_1)^{(1-\eta)L}$ for $j>1$ on the tested sections is $O(\ee^{-m'(1-2\eta)L})$. Shannon entropy is bounded by $\eta^{-1}\log\sum p_j^{1-\eta}$ by Jensen. This and the lemma give the lower limit. Conversely if $I_L$ is exponentially small, then $r_L\le 4 I_L$ for all sufficiently small $I_L$ by inversion of $\phi$. Section~4 with any fixed $b$ gives $m_\infty\ge(-\log(4I_L)-O(1))/L$ along such lengths. This gives the upper limit.
+
+\topic{Refinement}
+Let $D$ be the number of steps per physical unit. If $L\le A_0 D$ meets Theorem~\ref{one} at arbitrarily large periods and arbitrarily fine resolutions on a hierarchy as in \cite{exterior}, all phase gaps are at least $.01/A_0$ under its reconstruction hypotheses. Indeed the finite gap and the total thermal tail are the inputs of its Sections~10--11 with one exceptional state. The physical period tends to infinity after refinement at fixed period.
+
+\parttitle{7}{A positive integral of local force predictions}
+Write the $\SU(2)$ Wilson density relative to product Haar measure as proportional to $\exp W$, where $W=\beta\sum_p\frac12\Re\tr U_p$ and $\beta\ge0$. Regard the links as unit quaternions on $S^3$. For a spatial link $e$ of the first slice let $\cF_e$ be the three derivatives of $W$ from left multiplication by the imaginary quaternion unit directions. Only six squares are used.
+
+Let $X_s$ be obtained by independent round heat evolution of the links of $X$ for time $s$, with generator the sum of the Laplacians, first nonconstant eigenvalue $-3$. This auxiliary noise time has no units of transfer length. Define
+\[
+  B(s)=\sum_e\EE\left\|\EE[\cF_e\mid X_s,Y]
+                               -\EE[\cF_e\mid X_s]\right\|^2 .
+\]
+All three expectations are taken in the same ordinary Wilson box, including the independent heat noise. The following identity tests what additional information the opposite slice supplies about the local force.
+\begin{theorem}\label{heat}
+At every finite volume and for $S\ge0$,
+\[
+       I_L=\int_0^S B(s)\dd s+I(X_S:Y),\qquad
+            I_L=\int_0^\infty B(s)\dd s .
+\]
+\end{theorem}
+
+\topic{Proof}
+Write $\rho_s=H_s^X\rho$ and $\mu_s=H_s\rho_X$ for the joint and first marginal densities. Differentiating mutual information and integrating by parts on the product of spheres gives
+\[
+ -\frac{d}{ds}I(X_s:Y)=
+ \int\rho_s\left|\nabla_x\log\rho_s-\nabla_x\log\mu_s\right|^2.
+\]
+Indeed the cross term integrates to the marginal Fisher information. This is the relative heat entropy identity, related to de Bruijn formulas on groups \cite{chirikjian}. The finite-volume densities are smooth and strictly positive.
+
+The left multiplication fields commute with round heat. Differentiating under the integral for the marginal of the Wilson density and applying heat therefore identifies the two scores in the integrand with the two conditional force averages. As $S\to\infty$ the heat kernel tends uniformly to one at fixed volume. This proves both formulas. \hfill$\square$
+
+\topic{Sampling meaning}
+At positive $s$ the conditional distribution given $X_s=x$ is obtained by multiplying the original weight by the product of one-link heat kernels from the first slice to $x$. The other conditional law also pins $Y$. The squared difference in $B$ is between the conditional means. The squared difference of single noisy evaluations would include an extra variance.
+
+\parttitle{8}{An explicit ultraviolet tail for the auxiliary heat}
+Let $M=3(2L)^3$ be the number of links of $X$. For $L\ge2$ the spatial graph has no loops, parallel edges or triangles. Put
+\[
+       r(S)=\sum_{j\ge1}(j+1)^2\ee^{-2S j(j+2)}.
+\]
+Then for $36r(S)<1$ one has
+\begin{equation}
+           I(X_S:Y)\le M\frac{(36r(S))^4}{1-36r(S)} .
+ \label{tailheat}
+\end{equation}
+This estimate is independent of the Wilson coupling. In fact it only requires that the conditional law of $X$ given $Y$ be invariant under independent vertex gauge rotations on the first slice. The Wilson law has this symmetry, since the temporal links joining the slice to its neighbors are also integrated.
+
+\topic{Proof}
+Fix the second slice and denote the conditional law by $\nu$. Relative entropy of its heated law with respect to Haar is at most the logarithm of the squared $L^2$ norm of its density, by Jensen. Averaging these entropies bounds the mutual information from above, since the entropy of the heated marginal relative to Haar is subtracted.
+
+By symmetry and composition of heat kernels, the squared norm is the expectation for two independent samples $u,v$ from $\nu$ of the product of $K_{2S}(u_e,v_e)$ over links. Average $v$ additionally over all vertex gauge rotations. Expand each factor as one plus its centered part. The latter has absolute value at most $r(S)$ by the spherical harmonic addition formula. A selected edge set with a degree-one vertex integrates to zero by Haar invariance at that vertex.
+
+Every nonempty connected component must therefore contain a cycle and use at least four links. There are at most $M\,6^{2n}$ connected sets of $n$ links. Double the edges and use an Euler tour from a chosen vertex, with at most six choices per step and at most $M$ starting vertices. The edge set can be read from a tour. Dropping incompatibilities between components bounds the squared norm by
+\[
+               \exp\left(M\sum_{n\ge4}(36r(S))^n\right).
+\]
+This gives \eqref{tailheat}. In particular the cost is $O(M\ee^{-24S})$. \hfill$\square$
+
+\topic{A second bound}
+For any $S\ge0$, $I(X_S:Y)\le (18\beta M/4)\ee^{-4S}$. Indeed the Fisher information of the conditional law averaged over $Y$ is initially at most $\sum_e\EE\|\cF_e\|^2\le18\beta M$ by Jensen and integration by parts, since $-\Delta_e W$ sums six terms bounded by $3\beta$ each. Under round heat the Fisher information decays at rate at least four by the Bochner identity with Ricci tensor twice the metric. Integrate the resulting bound on $B(s)$.
+
+\parttitle{9}{Finite arithmetic for the barriers}
+For $L\ge64$ and $a_L\le.055$ take $s_0=L$, $R=.0283$, $b=.03$, $c=3(1.160)$ and $m=.03/L$. For $L\ge256$ and $a_L\le.058$ take $R=.0299$, $b=.0305$, $c=3(1.162)$ and $m=.01/L$. In each case $\phi(R)>a_L$ and the remaining inequalities of Section~4 hold already at the smallest allowed length.
+
+\topic{Shorter starts}
+The integer program \texttt{tests/one\_box.py} bounds the recurrence on the grid with denominator $N=10^{15}$. Its terminal condition is $r_{s_0}\le 1/200000$ and $s_0\ge8$. Use $b=1/100$, $c=3.2$ and $-\log(1/200000)>12.2$. Thus $m=(9-3.2/s_0)/s_0$ works. The terminal lengths are
+\[
+ \begin{array}{ccc|ccc}
+ L&a_L\ \text{ceiling}&s_0& L&a_L\ \text{ceiling}&s_0\\\hline
+ 1&.030&150&2&.044&330\\
+ 2&.025&21&3&.049&365\\
+ 2&.040&74&4&.052&684
+ \end{array}
+\]
+
+For $u=(s+1)/s$ an upward proposal $y/N$ for $(x/N)^u$ is checked by $Ny^s\ge x^{s+1}$. Reverse the inequality for a lower bound. With $r=x/N$ take an upper bound $w/N$ on $(1+r)^u$ and a lower bound $v/N$ on $r^u$. An upper bound $z/N<1/4$ for the spatial output follows from
+\[
+                     (N+z)^2(N^2+v^2)\ge (N^2+z^2)w^2 .
+\]
+The program uses integer square roots and checks this inequality directly. It also checks the initial inverse with a Taylor upper bound on the exponential. Positive Taylor series use a geometric bound on the remaining terms once the ratio is below one. Logarithms can use $2\operatorname{arctanh}((1-b)/(1+b))=-\log b$. The factor $\log(1+b)$ in $C$ uses the alternating cubic upper bound.
+
+\topic{Cross-check}
+\texttt{one\_box\_arb.py} uses 384-bit Arb real powers and logarithms. The comparison requires that the actual numerical upper trajectory is inside the integer enclosure at termination. The Lean file \texttt{OneBox.lean} checks the pair expansion, two rational comparisons, monotonicity of the derivative denominator and the last induction inequality. The analytic lemmas are external to the code.
+
+\parttitle{10}{An exactly reducible gauge example}
+To test the mutual information calculation, take the two-dimensional periodic $\SU(2)$ Wilson measure with four spatial links per slice and time length two. Write $\chi_j$ for the character of dimension $j+1$ and $b$ for the Wilson coupling. On the two holonomies the unnormalized amplitude is
+\[
+      K(u,v)=\sum_{j\ge0}c_j\chi_j(u)\chi_j(v),\qquad
+        c_j=\left(\frac{I_{j+1}(b)}{I_1(b)}\right)^4 .
+\]
+Indeed the physical slice is the class space of the product around the ring. Repeated integration of the central single-link convolution multiplies its eigenvalues four times. The eigenvalue on degree $j$ follows by integrating $\ee^{b\cos\theta}\sin((j+1)\theta)\sin\theta$ and using the Bessel recurrence \cite{bessel,two}. Thus $\rho=K^2/\sum c_j^2$. The conditional density on full slices depends only on the holonomy classes. Heat on all four links multiplies a degree $j$ character in the first holonomy by $\ee^{-4s j(j+2)}$.
+
+\topic{Rigorous enclosures}
+The following figures have absolute error below $10^{-8}$ using \texttt{slice\_heat.py}. The heat integral on $[0,.1]$ is the difference of the last two entries of each row.
+\[
+ \begin{array}{c|ccc}
+ b & -\log(\sum c_j^4/(\sum c_j^2)^2)& I(X:Y)& I(X_{.1}:Y)\\ \hline
+ 2.5& .008723386& .008693201& .000786707\\
+ 3& .021435080& .021260989& .001917542
+ \end{array}
+\]
+These results do not use the Monte Carlo estimates in the following sections.
+
+\topic{Controlling the truncation}
+Keep $0\le j<10$. The series for $I_{j+1}$ gives $I_{j+1}/I_1\le(b/2)^j/(j+1)!$ by termwise comparison. With $|\chi_j|\le j+1$, the omitted majorant $\tau=\sum_{j\ge10}(j+1)^2 c_j$ is below $10^{-20}$ by a geometric tail. The same bound covers the normalizer error. The calculations give $|K-1|<.45$ and $1\le\sum c_j^2<1.02$, also for the retained sum. Densities and both marginals lie in $[1/4,9/4]$, and the sup error in each is at most $6\tau$. Heat preserves both bounds. The resulting information error is at most $36\tau$ since $|(x\log x)'|\le2$ on this interval.
+
+\parttitle{11}{Quadrature and physical scales}
+\topic{Entropy quadrature}
+For the retained sum use $\chi_i\chi_j=\chi_{|i-j|}+\chi_{|i-j|+2}+\cdots+\chi_{i+j}$ before applying heat. Thus the retained density is a polynomial of degree at most 18 in each of $\cos u,\cos v$, with the letters here denoting class angles. For $x=5/4+\cos\theta$,
+\[
+             \log x=2\sum_{j\ge1}(-1)^{j+1}\frac{2^{-j}}j\cos(j\theta)
+\]
+by the power series for $\log(1+\ee^{\ii\theta}/2)$. After $J=34$ terms the uniform error is at most $2^{1-J}/(J+1)$. Multiplying by $x$ gives a polynomial approximation to the entropy integrand with an additional error factor $9/4$.
+
+Use $n=316$ nodes $\theta_j=j\pi/(n+1)$, $1\le j\le n$, with weights $2\sin^2\theta_j/(n+1)$ in each variable. The rule is exact for degree through $2n-1$ for class Haar measure by discrete sine orthogonality. In particular $18(J+1)\le2n-1$. Evaluating the actual logarithm on these nodes, the error in the three entropy integrals together is at most $6(9/4)2^{1-J}/(J+1)$ in addition to the character tail and interval widths. All point evaluations are enclosed with Arb.
+
+\topic{A four-dimensional check}
+For $\beta\le64/125$ in the nonnegative Wilson convention, the thermal estimate on page 14 of \cite{cuts} implies $I_L<.022$ at $L=2400$. In fact the upper entropy bound of Section~5 is at most the order-one-half R\'enyi entropy by Jensen, giving
+\[
+ I_L\le 2\log Z(L/2)-\log Z(L)
+ \le 21(64/125)^2(2L)^3\cdot4000\,(30/31)^{L/2-2}.
+\]
+The last rational comparison is checked in \texttt{one\_box\_arb.py}. This control relies on the earlier strong-coupling estimate.
+
+\topic{Cutoff dependence}
+At general coupling one can restrict the heat integral to $[0,S]$ and add \eqref{tailheat}. Taking $S$ of order $\log M$ suffices for a fixed small error. It remains to control the initial and intermediate parts of the heat integral on a box of bounded physical length. The conditional expectations there include all microscopic links on the observed slices. Measuring only a small set of Wilson loops can lose information.
+
+\parttitle{12}{How much information may be discarded?}
+For deterministic coarse observations $U=U(X)$ and $V=V(Y)$ define $Q$ by sampling their true joint law, then sampling $X$ and $Y$ independently from their correct laws conditional on $U$ and $V$, respectively. On standard Borel spaces the chain rule gives
+\[
+ \Drel(\rho\|Q)=I(X:Y)-I(U:V)
+      = I(X:Y\mid U)+I(U:Y\mid V).
+\]
+This follows also by taking the likelihood ratio of $\rho$ against $\rho_X\otimes\rho_Y$ and dividing by the corresponding ratio for $(U,V)$. The sum on the right is the error to be added to a coarse information estimate. Closeness of a marginal to Haar measure alone gives no such bound.
+
+\topic{Several low levels}
+The stronger lower bound in Lemma~\ref{info} is useful when the lowest thermal state does not dominate. Use the notation of \cite{exterior}, Section~8, with short time $l$ even and $m$ a positive integer amplification. On each section put $u_j=(\la_j/\la_1)^l$. Then
+\[
+                         \sum u_j=1/p_1(l)\le\ee^{I(X:Y)}.
+\]
+Consequently one may use $\ee^I$ in place of an upper bound on the inverse purity in the \emph{hypothesis for the power sums} in that proof. Explicitly if $\ee^I\le N<k+1$, then $u_{k+1}\le(N-1)/k$ and
+\[
+ e_{k+1}((u_j^m)_j)\le
+          \left(\frac{N-1}{k}\right)^{m-1}\frac{N^{k+1}}{(k+1)!}.
+\]
+This is enough for the finite-band input there, even though the inverse purity itself can be larger than $\ee^I$.
+
+\topic{A consequence for a putative gapless limit}
+Use the assumptions of Sections~10--12 of \cite{exterior}, $l=2\max(1,\lfloor\tau D/2\rfloor)$ for fixed physical $\tau>0$, and let $I_\tau^*(R)$ be the iterated lower limit, volume outside refinement, of the largest mutual information at time length $l$ and transverse lengths in $[l,Rl]$, over all axes and integer sections in that range. If the phase gaps have infimum zero, the growth argument there with the displayed replacement gives
+\[
+ \liminf_{R\to\infty}\frac{\exp(I_\tau^*(R))}{\log R}
+ \ \ge\ \frac1{\log\chi},\qquad
+ \chi=\inf_{0<z<1} z^{-1}\prod_{a\ge1}(1-z^a)^{-1}.
+\]
+Gaplessness also requires that for every fixed $A_0>0$, eventually in period and then eventually in resolution, $I_L>.029$ for every even $256\le L\le A_0D$. This is the contrapositive of the refinement implication in Section~6.
+
+\parttitle{13}{Exploratory measurements of the rectangular loss}
+We measure $a_L$, not the conditional information integral, on finite lattices. Use the Wilson exponent with positive $\beta$ multiplying half the real trace on each plaquette. Start with the time circle of length $2L$. At layers $0,L$ introduce extra temporal links to the upper site displaced by $L$ in time. For each seam interpolate its ordinary temporal squares and the new squares with weights $(1-z,z)$. When the new choice is used at both seams the successor map has two disjoint cycles of length $L$. Unused links have Haar mass one. Thus the endpoint log ratio is exactly $a_L$.
+
+\topic{Paths}
+The parallel path changes both seam parameters together. The serial path changes one, then the other. The thermal path decreases $\beta$ to zero before changing the gluing, then restores it. A null path goes between the two mixed corners, related by translation through $L$. Along the interpolation every square closes on the enlarged graph. The CPU geometry check includes inactive link variables and an enumeration of the time cycles.
+
+\topic{Uncorrected estimates}
+We use the independent heatbath ladders, microcanonical reflections, exchanges and Bennett ratios of \cite{shift,bar}. If $X$ is the change in exponent across an edge of the path, solve
+\[
+     \EE_i\sigma(X-c)=\EE_{i+1}\sigma(c-X),\qquad
+                   \sigma(x)=(1+\ee^{-x})^{-1}
+\]
+by sample averages. Sum the roots along the path. Population equality holds at $c=\log(Z_{i+1}/Z_i)$ by substitution. At finite sample size the nonlinear root estimator may be biased.
+
+\[
+ \begin{array}{lrrrr}
+ \toprule
+ \text{model}&L&\beta&\text{estimate}&\text{sampling SE}\\\midrule
+ \text{layers, parallel}&2&3&1.16050&.00379\\
+ \text{layers, serial}&2&3&1.16139&.00429\\
+ \text{layers, thermal}&2&3&1.16335&.00455\\
+ \text{isotropic, null}&2&1.6&.00694&.01488\\
+ \text{isotropic, parallel}&2&1.3&.04012&.00433\\
+ \text{isotropic, serial}&2&1.3&.02595&.00638\\
+ \bottomrule
+ \end{array}
+\]
+The layers use only the $yt$ orientation, with $(x,y,z)=(3,2,2)$. The exact control is $1.16114958\ldots$ from six independent character sums. Despite agreement of the central estimates, the parallel control has a hot/cold contrast of $-3.64$ estimated standard errors. The null row has target zero.
+
+\parttitle{14}{Zero-mean controls on the link spheres}
+For a parallel path write $W_z=\beta(W_{\rm base}+z S)$, where $S$ is the crossed minus ordinary seam sum before multiplication by $\beta$. For each link $i$ define
+\[
+ L_i f=\Delta_i f+\nabla_i W_z\cdot\nabla_i f,\qquad
+             G_i=|\nabla_i S|^2,\qquad A_i=L_i S .
+\]
+Haar integration by parts gives a Schwinger--Dyson control \cite{cv} with zero population mean for any continuously differentiable scalar $g$,
+\[
+                 \EE_z\{g(S)A_i+g'(S)G_i\}=0 .
+\]
+No gap assumption is needed. Use three groups consisting of ordinary seam links, crossed seam links and the spatial links touched by a seam. In each group sum the controls with $g=1,Z,Z^2,Z^3$ where $Z=(S-\mu)/d_0$ uses a training mean and standard deviation. The notation $Z$ in this paragraph denotes only this standardized variable.
+
+\topic{Local formula}
+Write $F,H$ for the Euclidean coefficient vectors of $S,W_z$ at a particular link $x$, so the parts depending on $x$ are $F\cdot x,H\cdot x$. Then
+\[
+ A_i=-3F\cdot x+F\cdot H-(F\cdot x)(H\cdot x),
+                \qquad G_i=|F|^2-(F\cdot x)^2 .
+\]
+A temporal seam link has $F=\epsilon B$ for the sum $B$ of its staples, with $\epsilon=-1$ on ordinary and $+1$ on crossed links. Put $v=B\cdot x$. Also use $\epsilon[v L_i v+G_i]$ and $|B|^2 A_i$ in each temporal group. The first follows from $L_i v^2$ and the second has zero conditional mean since $B$ is fixed given the other links. This gives sixteen controls per ensemble. Dropping the spatial group gives twelve.
+
+\topic{Training and uncertainty}
+Reserve every fourth independent ladder for training. Fit linear coefficients for the influence of each ensemble on the sum of Bennett roots, with variance scaling and a $10^{-6}$ ridge. In each edge influence divide the signed sigmoid contribution by the sum of the two sample means of $\sigma(1-\sigma)$. Use training roots for fitting. On the remaining ladders compute the ordinary root sum anew and subtract the average of the fitted controls using their known zero means. Training cannot enforce a zero sample mean on the evaluation set.
+
+For both estimates sum the evaluation influences over ensembles, average within each ladder over time, and divide the standard deviation across ladders by the square root of their number. The corrected influence includes the control subtraction. These errors are conditional sampling diagnostics. They allow dependence within a ladder. They cannot rule out incomplete equilibration.
+
+\parttitle{15}{Endpoint geometry and path comparisons}
+\includegraphics[width=\linewidth]{circles.pdf}
+\legend{For $L=4$ the arrows give the successors of time layers. Only the two orange arrows change. Each arrow represents a full set of temporal links. The same construction works for $L=2,3$, the lengths used in the simulations.}
+
+\topic{Reproduction}
+The program \texttt{numerics/doubling\_geometry.py} enumerates the active plaquettes at all four corners, tests the field of one link by replacing its quaternion, and checks vertex rotations and exchange of the seams. It uses both the full model and the layer model. The interpolation includes both families of temporal links, so even at length two the two directed steps around a periodic direction are distinct links.
+
+\topic{Additional raw estimates}
+The remaining runs of \texttt{doubling.py} use the parallel path. The integer in the first column after the letter w gives the long side $2L$. A pilot has a shorter observation window. All runs begin with independent ladders divided equally between random and ordered configurations.
+\[
+ \begin{array}{lrrrrr}
+ \toprule
+ \text{case}&\beta&\text{intervals}&\text{ladders}&\text{estimate}&\text{SE}\\\midrule
+ \text{pilot 12}&1.2&24&64& .01076&.01399\\
+ \text{pilot 15}&1.5&24&64& .12404&.01729\\
+ \text{pilot 18}&1.8&32&64&1.04101&.01762\\
+ \text{pilot 22}&2.2&48&64&12.88014&.02380\\
+ \text{w4 120}&1.2&20&128& .02518&.00407\\
+ \text{w4 140}&1.4&24&128& .07264&.00484\\
+ \text{w6 160}&1.6&40&64&-.00129&.01263\\
+ \text{w6 180}&1.8&48&64& .05253&.01104\\
+ \text{w6 200}&2.0&56&64& .11652&.02200\\
+ \bottomrule
+ \end{array}
+\]
+The negative central estimate for w6 160 is retained. Its target is nonnegative by the trace formula. The error bars are large compared with the difference between several of the target values and the constants of Theorem~\ref{purity}.
+
+\topic{What would be needed}
+A proof by the short criterion would need a mathematical upper bound on one of these log ratios, with the correct action and sign. A direct deterministic integration of the $4^4$ box already has $1024$ group variables before gauge reduction. The numbers above help assess the required accuracy.
+
+\parttitle{16}{Evaluation on held-out ladders}
+For each row the raw and corrected estimates use the same held-out ladders. The last column is the ratio of squared standard errors on those ladders. The two runs at $L=2,\beta=1.3$ in this table have different seeds and use 20 and 32 path intervals, respectively. They are kept separate.
+\[
+ \begin{array}{ccrcrcr}
+ \toprule
+ L&\beta&\text{ladders used}&\text{raw}&\text{SE}
+                      &\text{corrected}\ \pm\ \text{SE}&\text{ratio}\\\midrule
+ 2&1.2&96&.01637&.00536& .02111\pm.00164&10.67\\
+ 2&1.3&96&.03226&.00485& .03476\pm.00146&11.08\\
+ 2&1.3&72&.03005&.00577& .03997\pm.00190& 9.18\\
+ 2&1.4&72&.07450&.00690& .07103\pm.00277& 6.21\\
+ 3&1.6&48&.01156&.01425& .01119\pm.00623& 5.22\\
+ 3&1.8&72&.02832&.01409& .02431\pm.00558& 6.37\\
+ 3&1.9&72&.05765&.01629& .05480\pm.00708& 5.30\\
+ 3&2.0&48&.14430&.01805& .12974\pm.01047& 2.97\\
+ \bottomrule
+ \end{array}
+\]
+The two corrected values at $1.3$ differ by $2.18$ combined standard errors. Across these eight rows, the maximal absolute early/late contrast is $1.97$ estimated standard errors, and the maximal hot/cold contrast is $1.31$. At $L=3,\beta=1.8$ the separate uncorrected experiment of Section~15 lies above $.049$ while the present estimates lie below. The difference of central values between that experiment and the corrected row is about $2.28$ combined standard errors.
+
+\topic{Preliminary comparisons}
+In the layer model with the same trajectories, using twelve controls gave $1.16090\pm.00143$ and sixteen gave $1.16142\pm.00122$. In a short four-dimensional run at $L=2,\beta=1.3$ the corresponding values were $.04288\pm.00563$ and $.04551\pm.00510$. The test of the larger set was motivated by the sampling errors. Variance ratios exclude the cost of training and additional measurements.
+
+\topic{A check against an exact target}
+For 64 additional seeds of the layer experiment, the corrected signed error had mean $.000626$ with standard error $.000320$. The raw error had mean $.003074$ with standard error $.001125$. This prompted 256 repetitions with different keys and identical settings. This time the corrected mean error was $-.000087\pm.000151$ and the raw mean error was $-.000481\pm.000574$. The corrected sample deviation in this second batch was $.002415$, close to the mean reported error $.002444$. The ratios of raw to corrected mean squared error against the exact value were $13.03$ and $14.50$, respectively.
+
+\topic{Inference}
+The simulations are exploratory and include adaptive choices of the coupling, path and statistics. The comparisons above use ordinary standard errors without a multiple-comparison adjustment. They give neither one-sided rigorous bounds nor an estimate of the continuum mass. A useful numerical gain would still leave the analytical problem of controlling refinement.
+
+\parttitle{17}{Scope of the checks and references}
+The repository provides the integer, interval and Lean checks of Section~9, independent of all stochastic estimates. The layer example of Section~10 uses a four-link ring. The distinct controls in Sections~13--16 use two-link rings and six layers. The two-dimensional reductions in both cases rely on the physical class-function transfer. Neither example tests a four-dimensional continuum limit.
+
+The programs \texttt{doubling.py} and \texttt{control.py} fix path, sample count, warmup, seed and training split where applicable. The four preliminary runs with control fitting include CPU checks of the GPU drift and squared gradient at both endpoints and at the middle ensemble. The accompanying instructions list the commands and the reference software. Numerical thresholds in proofs use the one-sided enclosures in the test programs.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{14}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{grover} T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400.
+\bibitem{total} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices}, research note 4.
+\bibitem{um} J. Um, H. Park and H. Hinrichsen, \href{https://arxiv.org/abs/1208.4962}{Entanglement versus mutual information in quantum spin chains}, arXiv:1208.4962.
+\bibitem{gt} P. J. Forrester and C. J. Thompson, \href{https://arxiv.org/abs/1408.2008}{The Golden--Thompson inequality --- historical aspects and random matrix applications}, arXiv:1408.2008.
+\bibitem{chirikjian} G. S. Chirikjian, \href{https://arxiv.org/abs/0906.0330}{Information-Theoretic Inequalities on Unimodular Lie Groups}, arXiv:0906.0330.
+\bibitem{two} N. Karthik and R. Narayanan, \href{https://arxiv.org/abs/1411.2477}{The equation of state of two dimensional Yang--Mills theory}, arXiv:1411.2477.
+\bibitem{bessel} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.25}{10.25}, \href{https://dlmf.nist.gov/10.29}{10.29} and \href{https://dlmf.nist.gov/10.32}{10.32}.
+\bibitem{bar} C. H. Bennett, \href{https://doi.org/10.1016/0021-9991(76)90078-4}{Efficient estimation of free energy differences from Monte Carlo data}, J. Comput. Phys. 22 (1976).
+\bibitem{cv} T. Bhattacharya, S. Lawrence and J.-S. Yoo, \href{https://arxiv.org/abs/2307.14950}{Control variates for lattice field theory}, arXiv:2307.14950.
+\bibitem{entropy} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/entropy.pdf}{A transfer gap with residual entropy}, companion draft.
+\bibitem{exterior} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/exterior.pdf}{Exterior powers and gaps above a finite band}, companion draft.
+\bibitem{shift} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/translations.pdf}{One spatial translation as a test of a continuum gap}, companion draft.
+\bibitem{cuts} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/gauge-cuts.pdf}{Gauge cuts and the SU(2) Wilson measure}, companion draft.
+\bibitem{francescato} A. Francescato, \href{https://hexagonmath.org/2612.00919v1}{A volume-uniform transfer-matrix gap and a unique periodic infinite-volume limit for three-dimensional Wilson SU(2) lattice gauge theory}, review preprint, Section~3.
+\bibitem{rayn} T. Rayn-McLean, \href{https://github.com/HaveMindHive/su2-gap-criterion-note}{Measuring and mapping the 4D lattice SU(2) mass-gap criterion}, v1.3.
+\end{thebibliography}
+\endgroup
+\end{document}

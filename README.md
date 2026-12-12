@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**An information test on one Wilson torus**](papers/one-box.pdf) · [TeX](papers/one-box.tex)
+
+In isotropic four-dimensional Wilson theory, an upper bound of 0.029 nats on the mutual information of opposite time slices of a single $L\times(2L)^3$ torus at even $L\ge256$ would give a transfer gap of at least $0.01/L$ on every spatial section with sides at least $2L$. The draft gives separate criteria for smaller boxes. For SU(2) it expresses the information through a heat integral of local force predictions, with an explicit bound on the tail. Control of the integral on the refining weak-coupling trajectory is open. Pages 14–17 describe separate, exploratory measurements of the rectangular partition ratio.
+
 [**Exterior powers and gaps above a finite band**](papers/exterior.pdf) · [TeX](papers/exterior.tex)
 
 For a positive trace family on rectangular tori, a finite set of partition functions can certify a gap above at most $k$ exceptional states without identifying a symmetry relating those states. The draft also gives an integer limit for the bulk-normalized partition function, an aspect-ratio growth alternative and a conditional implication for relativistic limits. A check in the ordered Ising model resolves the change of a sufficient test between lengths 112 and 113. The required input for the refining Wilson trajectory remains open.
@@ -33,6 +37,31 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the one-torus test
+
+Use Python 3.12. The integer program checks the initial and terminal barriers and all rounded recurrence steps. The next two scripts use Arb for a separate numerical check and for an enclosure of the information in two dimensions. The last program tests both endpoint geometries, the mixed corners and the local fields. All four should report `PASS`.
+
+```sh
+python -I -B tests/one_box.py
+python -m pip install python-flint==0.9.0 numpy==2.5.5
+python -I -B tests/one_box_arb.py
+python -I -B tests/slice_heat.py
+python -I -B numerics/doubling_geometry.py
+```
+
+Optional simulations require the GPU packages under [shifted traces](#check-shifted-traces-and-the-numerical-protocol). Use empty output directories. Start with the exact layer controls. The same trajectory is used in each comparison of twelve and sixteen controls. The second layer batch uses distinct random keys. The simulation output has status `exploratory`, including when compared with an exact result.
+
+```sh
+python -I -B numerics/doubling.py layers layers_serial layers_thermal null --out output/ratios
+python -I -B numerics/doubling.py pilot_12 pilot_15 pilot_18 pilot_22 w4_120 w4_130 w4_140 w4_130_serial w6_160 w6_180 w6_200 --out output/ratios
+python -I -B numerics/control.py stack_plain stack_full test_plain test_full --out output/controls
+python -I -B numerics/control.py iso4_120 iso4_130a iso4_130b iso4_140 iso6_160 iso6_180 iso6_190 iso6_200 --out output/controls
+python -I -B numerics/control.py layer_all repeat_all --out output/controls
+python -I -B numerics/summarize_controls.py output/controls layer repeat isotropic
+```
+
+The last three commands include 8 four-dimensional experiments and 320 two-dimensional controls. The reported error ratios compare estimates on the same held-out trajectories. They omit training and measurement costs.
 
 ## Check the finite-band test
 
@@ -135,6 +164,7 @@ lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
 lake env lean ../yang-mills-spectral-tests/formal/LoopRules.lean
 lake env lean ../yang-mills-spectral-tests/formal/AxisBlocks.lean
 lake env lean ../yang-mills-spectral-tests/formal/Exterior.lean
+lake env lean ../yang-mills-spectral-tests/formal/OneBox.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

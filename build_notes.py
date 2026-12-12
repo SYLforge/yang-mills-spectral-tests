@@ -25,6 +25,7 @@ TITLES = {
     "rotor": ("Hamiltonian lattice theory", "A gap and static confinement for SU(2) rotors"),
     "entropy": ("Statistical mechanics", "A transfer gap with residual entropy"),
     "exterior": ("Transfer operators", "Exterior powers and gaps above a finite band"),
+    "one-box": ("Information and gauge fields", "An information test on one Wilson torus"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -301,6 +302,56 @@ def bands(path):
     c.save()
 
 
+def two_circles(path):
+    """Two successor maps, drawn on the same eight time slices."""
+    import math
+    c=Canvas(str(path),pagesize=(500,148),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Cutting and rejoining a time circle at two seams")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    label(c,5,136,"A    LONG CIRCLE",9,MUTED,"Helvetica-Bold")
+    label(c,250,136,"B    RECONNECTED CIRCLES",9,MUTED,"Helvetica-Bold")
+    def line(u,v,color,w=1):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(w)
+        c.line(*u,*v)
+    def arrow(u,v,color,w=1):
+        line(u,v,color,w)
+        dx,dy=v[0]-u[0],v[1]-u[1]
+        length=math.hypot(dx,dy)
+        x,y=dx/length,dy/length
+        for s in (-1,1):
+            line((v[0]-6*x+3*y*s,v[1]-6*y-3*x*s),v,color,w)
+    for offset,swapped in ((116,False),(365,True)):
+        pos=[]
+        for j in range(8):
+            t=math.pi*(.625-.25*j)
+            pos.append((offset+67*math.cos(t),68+49*math.sin(t)))
+        for i in range(8):
+            u=pos[i]
+            v=pos[(i+1+(4 if i in (0,4) and swapped else 0))%8]
+            dx,dy=v[0]-u[0],v[1]-u[1]
+            scale=9/math.hypot(dx,dy)
+            key=i in (0,4)
+            arrow((u[0]+scale*dx,u[1]+scale*dy),(v[0]-scale*dx,v[1]-scale*dy),
+                  WARM if key else SEA,1.75 if key else 1.05)
+        for i,(x,y) in enumerate(pos):
+            c.setFillColor(HexColor(INK))
+            c.circle(x,y,7,stroke=0,fill=1)
+            label(c,x,y-3.15,str(i),9,"#FFFFFF","Helvetica-Bold","center")
+        if swapped:
+            for delta in (-43,43):
+                label(c,offset+delta,65,"L",12,SEA,"Times-Italic","center")
+        else:
+            label(c,offset,65,"2L",12,SEA,"Times-Italic","center")
+    arrow((211,68),(267,68),MUTED,1.05)
+    label(c,239,78,"Swap exits",9,MUTED,anchor="center")
+    label(c,239,49,"at 0 and 4",9,MUTED,anchor="center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -336,6 +387,8 @@ def build(key, scratch, target, cached):
         stripes(work/"stripes.pdf")
     if key == "exterior":
         bands(work/"bands.pdf")
+    if key == "one-box":
+        two_circles(work/"circles.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

@@ -41,7 +41,7 @@ def matrix(q):
 
 
 class Lattice:
-    def __init__(self,dims,mode="wilson"):
+    def __init__(self,dims,mode="wilson",*,divide=False):
         self.dims = tuple(int(l) for l in dims)
         check(len(dims)==4 and min(dims)>=2 and dims[3]%2==0 and dims[3]>=4,"lattice sizes")
         check(mode in ("wilson","stack"),"unknown lattice")
@@ -49,9 +49,13 @@ class Lattice:
         self.volume=prod(self.dims)
         self.sites=list(product(*(range(l) for l in self.dims)))
         half=self.dims[3]//2
-        self.seams={0:1,half:-1}
+        self.divide=divide
+        self.seams={0:half,half:half} if divide else {0:1,half:-1}
+        jump_axis=3 if divide else 0
 
-        # direction 4 is an additional link to a translated upper site.
+        # The extra link in direction 4 goes to a shifted upper site.
+        # With divide=True both horizontal cuts are reconnected in time,
+        # replacing a time circle of length 2L by two of length L.
         self.links=[]
         self.ids={}
         self.ends=[]
@@ -59,7 +63,7 @@ class Lattice:
             for mu in range(5 if x[3] in self.seams else 4):
                 y=self.step(x,min(3,mu))
                 if mu==4:
-                    y=self.step(y,0,self.seams[x[3]])
+                    y=self.step(y,jump_axis,self.seams[x[3]])
                 self.ids[x,mu]=len(self.links)+1
                 self.links.append((x,mu))
                 self.ends.append((x,y))
@@ -74,7 +78,7 @@ class Lattice:
                 for nu in range(3 if mode=="stack" else mu+1, 5 if x[3] in self.seams else 4):
                     top=self.step(x,min(nu,3))
                     if nu==4:
-                        top=self.step(top,0,self.seams[x[3]])
+                        top=self.step(top,jump_axis,self.seams[x[3]])
                     loop=(self.ids[x,mu],self.ids[self.step(x,mu),nu],
                           -self.ids[top,mu],-self.ids[x,nu])
                     check(len(set(map(abs,loop)))==4,"repeated link in a face")
@@ -152,6 +156,7 @@ class Lattice:
 
     def permute(self,q,exchange):
         """Exact permutations for (s,t) -> (1-s,1-t) and (s,t) -> (t,s)."""
+        check(not self.divide,"permutation for the spatial shift geometry only")
         half=self.dims[3]//2
         def site(x):
             a,b,c,d=x

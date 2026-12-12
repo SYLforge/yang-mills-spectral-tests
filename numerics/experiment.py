@@ -87,11 +87,16 @@ def estimate(pars,scores,details=False):
     return result
 
 
-def run(mode,dims,beta,route,parts,batch,warm,measure,micro,seed,exchange=False,details=False,archive=None):
+def run(mode,dims,beta,route,parts,batch,warm,measure,micro,seed,exchange=False,
+        details=False,archive=None,divide=False):
     device=runpy.run_path(str(HERE/"device.py"))
     cp=device["cp"]
-    lat=device["Lattice"](dims,mode)
-    pars=path(beta,parts,route)
+    lat=device["Lattice"](dims,mode,divide=divide)
+    if divide:
+        new_path=runpy.run_path(str(HERE/"doubling_geometry.py"))["cut_path"]
+        pars=new_path(beta,parts,route)
+    else:
+        pars=path(beta,parts,route)
     d=device["Device"](lat,pars,batch,seed)
     need(warm>0 and measure>=8 and measure%2==0 and batch>=8 and micro>=0,"settings")
     need(measure*d.n*24<2**31,"reduce scores array")
@@ -123,6 +128,12 @@ def run(mode,dims,beta,route,parts,batch,warm,measure,micro,seed,exchange=False,
         with Path(archive).open("xb") as f:
             np.savez(f,pars=pars,scores=samples)
     result=estimate(pars,samples,details)
+    if divide:
+        # The positive orientation is 2 log Z(L) - log Z(2L).
+        result.pop("deficit")
+        result.pop("deficit_se")
+        result["one_minus_ratio"]=-math.expm1(-result["log_ratio"])
+        result["one_minus_ratio_se"]=math.exp(-result["log_ratio"])*result["chain_se"]
     if exchange:
         result.update(d.swap_diagnostics())
     # The first endpoint is the ordinary periodic model except on the null route.
@@ -131,6 +142,10 @@ def run(mode,dims,beta,route,parts,batch,warm,measure,micro,seed,exchange=False,
         result.update(plaquette=float(w.mean()),plaquette_se=contrast(w)["chain_se"])
     if route=="null":
         result["reference"]=0.
+    elif divide and mode=="stack":
+        nx,ny,nz,nt=dims
+        true=runpy.run_path(str(HERE/"stack_exact.py"))["stack"]((2,ny,nz,nt//2),str(beta))[0]
+        result["reference"]=-nx*float(true.mid())
     elif mode=="stack":
         true=runpy.run_path(str(HERE/"stack_exact.py"))["stack"](dims,str(beta))[0]
         result["reference"]=float(true.mid())

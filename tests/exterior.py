@@ -30,7 +30,7 @@ def constants(k,d,b=None,step=Q(1)):
     H=p**p
     M=H**2*((1+factorial(k))*C+factorial(k))
     D=M**(d-1)
-    return dict(d=d,k=k,R=R,b=b,W=W,C=C,H=H,M=M,D=D,den=4*H*D**2)
+    return dict(dimension=d,k=k,R=R,b=b,W=W,C=C,H=H,M=M,D=D,den=4*H*D**2)
 
 def elementary(values,p):
     a=[1]+[0]*p
