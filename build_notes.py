@@ -23,6 +23,7 @@ TITLES = {
     "gauge-cuts": ("Lattice gauge theory", "Gauge cuts and the SU(2) Wilson measure"),
     "translations": ("Thermal traces", "One spatial translation as a test of a continuum gap"),
     "rotor": ("Hamiltonian lattice theory", "A gap and static confinement for SU(2) rotors"),
+    "entropy": ("Statistical mechanics", "A transfer gap with residual entropy"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -229,6 +230,31 @@ def cut_diagram(path):
     c.save()
 
 
+def stripes(path):
+    """Example configurations of the two hard-constraint sectors."""
+    c = Canvas(str(path), pagesize=(500, 137), invariant=1)
+    c.setTitle("Colors in two orientations")
+    c.setAuthor("")
+    for sector in range(2):
+        cols = ["#B4DCD3","#F2D0AE","#B9CCDF"]
+        v=[0,2,0,1,1,0,2,0] if sector==0 else [1,2,1,0]
+        x=7+258*sector
+        label(c,x,123,("AXIS 1    /    INDEPENDENT COLUMNS",
+                        "AXIS 2    /    INDEPENDENT ROWS")[sector],
+              10,SEA,"Helvetica-Bold")
+        for i in range(8):
+            for j in range(4):
+                k=v[(i,j)[sector]]
+                a,b=x+i*28,25+j*22
+                c.setFillColor(HexColor(cols[k]))
+                c.rect(a,b,26.8,20.8,stroke=0,fill=1)
+                label(c,a+13.4,b+7.2,str(k+1),10,INK,"Helvetica", "center")
+        label(c,x,8,("8 columns with 3 colors each",
+                     "4 rows with 3 colors each")[sector],9,MUTED)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -260,6 +286,8 @@ def build(key, scratch, target, cached):
         seam_diagram(work/"seams.pdf")
     if key == "rotor":
         cut_diagram(work/"cuts.pdf")
+    if key == "entropy":
+        stripes(work/"stripes.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

@@ -1,0 +1,194 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\slab}{\mathcal S}
+\newcommand{\gap}{\gamma}
+\newcommand{\eps}{\varepsilon}
+\linespread{1.12}
+\begin{document}
+\pdfbookmark[1]{The implication at issue}{summary}
+\noteheading{A transfer gap with residual entropy}
+\synopsis{A nearest-neighbor model on a periodic box has a simple maximal transfer eigenvalue and a fixed positive gap along every axis at every finite size. Nevertheless the excess thermal entropy grows linearly in the transverse size. We also prove a converse with a sublinear pressure assumption, and show why a successful purity test gives the required entropy estimate in every dimension.}
+
+\topic{Question}
+Let $d\ge2$ be the total number of axes. For each direction, fixing the transverse lengths $x_\perp$ gives a representation
+\[
+          Z(t,x_\perp)=\sum_{j\ge1}\lambda_j(x_\perp)^t,\qquad
+                 \lambda_1\ge\lambda_2\ge\cdots\ge0 .
+\]
+The common $Z$ is finite and positive for all admissible lengths. One may use positive integers or their multiples by a common unit, for example even lengths with absolute eigenvalues. In the latter case work in the rescaled units. Include multiplicity. The excess slab quantity is
+\[
+       \slab(t,x_\perp)=\log\frac{Z(t,x_\perp)}{\lambda_1(x_\perp)^t}.
+\]
+It is the negative logarithm of the largest thermal probability.
+
+Section 5 of a recent note on the purity bootstrap \cite{question} asks in Conjecture B whether a uniform transfer gap with a unique vacuum entails a third-law estimate. We use the vacuum convention of its Definition 3.1, namely simplicity at the top in each finite transverse box. Our counterexample has hard constraints and satisfies reflection positivity. It also illustrates the difference between this convention and uniqueness of an infinite-volume Gibbs state.
+
+\begin{theorem}\label{example}
+For every integer $q\ge2$ there is an axis-symmetric local model with
+\[
+        Z(x)=\sum_{i=1}^d q^{x_i},\qquad
+        \log(\lambda_1/\lambda_2)=\log q,\qquad
+        \slab(t,x_\perp)=\log\left(1+\sum_{j\ne i}q^{x_j-t}\right)
+\]
+when axis $i$ is used for transfer. The largest eigenvalue is simple.
+\end{theorem}
+
+\readnote{AI-assisted draft for review. The example addresses the general implication in the stated transfer setting. The question with strictly positive local Boltzmann factors remains separate. The example makes no claim against the mass gap conjecture of continuum Yang--Mills theory.}
+
+\parttitle{1}{A color per hyperplane}
+At each site of the rectangular torus put a spin $(a,c)$ with an axis $a\in\{1,\ldots,d\}$ and a color $c\in\{1,\ldots,q\}$. Use counting measure. Across a nearest-neighbor bond in direction $i$ put the weight
+\[
+ K_i((a,c),(b,e))=\mathbf1_{a=b}
+       \left(\mathbf1_{a=i}+\mathbf1_{a\ne i}\mathbf1_{c=e}\right).
+\]
+Every site uses the same rule. Axis permutations act also on the axis label of a spin. The matrices $K_i$ are positive semidefinite, with one all-ones block and $d-1$ identity blocks. This proves bond reflection positivity on even tori. Indeed the product of the kernels across the two reflecting cuts is a tensor product of positive matrices. Sum the interior weights separately on each half with the test function and its reflected conjugate to obtain a nonnegative quadratic form. Reflections fixing layers follow by conditioning on them.
+
+\topic{Counting}
+Connectivity makes the axis label constant. For a fixed choice $a$ the color is constant on each hyperplane perpendicular to $a$, with an independent choice on every such hyperplane. This gives exactly $q^{x_a}$ configurations. Their weights are one. Summing over $a$ gives the partition function in Theorem~\ref{example}.
+
+\medskip
+\includegraphics[width=\linewidth]{stripes.pdf}
+\legend{Both kinds of configuration on the same two-dimensional torus. The chosen axis is part of the spin. Even an entirely monochromatic configuration is counted once in each sector.}
+
+\topic{Transfer blocks}
+Use axis $i$ as time. Discard layers forbidden by transverse bonds. In the sector $a=i$ each layer is monochromatic. Every consecutive pair is allowed, giving the $q$-by-$q$ all-ones matrix. For $a\ne i$ there are $q^{x_a}$ layers and consecutive layers must agree, giving an identity block. Different sectors have no transitions. Thus the nonzero spectrum consists of $q$ once and one with multiplicity $\sum_{a\ne i}q^{x_a}$. This proves all three formulas. The proof also covers periodic sides of length two with the usual parallel bonds. \hfill$\square$
+
+\parttitle{2}{What the gap misses}
+\topic{Failure of both entropy conclusions}
+In two dimensions the third-law function of \cite{question} is
+\[
+ c(n)=\lim_{L\to\infty}\frac{\slab(n,L)}{L}
+     =\lim_{L\to\infty}\frac{\log(1+q^{L-n})}{L}=\log q .
+\]
+It stays positive as $n\to\infty$. In every dimension, if the transverse sides are all $N$ and $s_N\le\alpha N$, $0<\alpha<1$, then
+\[
+                  \slab(s_N,x_\perp)/N\ge(1-\alpha)\log q .
+\]
+This already violates the quantitative hypothesis H2, which allows transverse sides in $\{N,2N\}$. On cubes the total purity is
+\[
+ \frac{Z((2N)^d)}{Z(N^d)^{2^d}}
+       = d^{1-2^d} q^{(2-2^d)N}\ \longrightarrow\ 0 .
+\]
+Here $Z(N^d)$ denotes a cube of side $N$. Each excited level is suppressed by the same positive energy. The number of such levels compensates that suppression.
+
+\topic{The role of locality}
+The counterexample has forbidden configurations. In particular one cannot interpolate between two different constant axis labels with any finite energy cost. In the infinite-volume constrained spin system fixing a compatible exterior fixes the axis. The resulting Gibbs states need not agree. There is no inference of a unique infinite-volume state from finite-cylinder simplicity.
+
+Merely imposing positive entries on an abstract transfer realization would still permit precisely these traces. After removing null eigenvalues set $h=1+\sum_{a\ne i}q^{x_a}$ and consider
+\[
+       \widetilde T=I_h+(q-1)\one\one^T/h .
+\]
+It is positive definite and has strictly positive entries. Its trace powers are unchanged. This alternative representation depends on the entire slice and gives no strictly positive local spin weights. The original local realization on page 2 is the one used in the theorem.
+
+\topic{The missing information}
+The obstruction can be stated in terms of pressure. Write $V(x)=\prod_i x_i$ and $f=\inf_x \log Z(x)/V(x)$. Here $f=0$ and the finite-size excess $\log Z(N^d)-f N^d$ is $N\log q+\log d$. A sublinear excess along even one sequence rules out this mechanism. We next give the precise equivalence for a general positive trace family.
+
+\parttitle{3}{A converse in every dimension}
+Assume the trace setting of page 1 with finite $f$ and use $F(x)=\log Z(x)$, $G(x)=F(x)-f V(x)$. The pressure $F(x)/V(x)$ is nonincreasing in every length by the power-sum inequality. Thus the infimum is the limit as all lengths grow. Let $m_\infty$ be the limit, as $n\to\infty$, of the infimum of $\log(\lambda_1/\lambda_2)$ over all directions and all transverse lengths at least $n$. Count multiplicities and allow $+\infty$. Set
+\[
+ B=8^d,\qquad A_L=4^d F(L^d)-F((4L)^d).
+\]
+This uses two successive doublings of every side.
+
+\begin{theorem}\label{conv}
+The following statements are equivalent.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item There is a length $L$ with $B A_L<1$.
+\item $m_\infty>0$ and $\liminf_{N\to\infty}G(N^d)/N=0$.
+\item $m_\infty>0$ and H2 holds for at least one $\alpha\in(0,1)$.
+\end{enumerate}
+In these cases $G$ and $\slab$ decay exponentially in the shortest side on every fixed bounded range of aspect ratios. Moreover
+\[
+ m_\infty=\lim_{L\to\infty}\frac{-\log(B A_L)}{L}
+          =\sup_{L\ge1}\frac{-\log(B A_L)}{L}.
+\]
+Use $-\log0=+\infty$. Each positive value inside the supremum bounds the gap in every direction on all transverse tori with sides at least $L$.
+\end{theorem}
+
+\topic{H2}
+For some $\alpha\in(0,1)$ there are admissible $s_N\le\alpha N$ for which the supremum of $\slab(s_N,x_\perp)/N$ tends to zero over directions and all choices of transverse sides $N$ or $2N$. The conclusion gives this for every $\alpha$, by taking $s_N=\lfloor\alpha N\rfloor$ for large $N$.
+
+\topic{A short observation on necessity}
+Taking a length to infinity with fixed transverse section gives $\log\lambda_1\ge f V(x_\perp)$. Thus
+\[
+        0\le\slab(t,x_\perp)\le G(t,x_\perp),\qquad
+        \frac{G(y)}{V(y)}\le \frac{G(x)}{V(x)}\quad(y\ge x).
+\]
+Consequently any purity certificate giving a bounded $G$ on dyadic cubes gives H2 in every dimension. This applies in particular to the dyadic conclusion B1(2) in \cite{question}, without the stronger hypotheses of our fourfold test.
+
+\parttitle{4}{From a two-box test to arbitrary sections}
+For direction $i$ and the understood section write $a_i(t)=2F(t)-F(2t)$ and $\ell_i(t,u)=uF(t)-F(ut)$, $u\ge1$ and $ut$ admissible. With $p_j=\lambda_j^t/Z(t)$ we have
+\[
+  a_i(t)=-\log\sum_j p_j^2,\qquad
+  0\le\ell_i(t,u)\le u\slab(t)\le u a_i(t)
+\]
+by keeping the largest term and using $\sum p_j^2\le\max p_j$. If $a_i(t)\le1/2$, the ratio of the total tail to the largest weight is at most $\ee^{a_i(t)}-1\le 2a_i(t)$. Hence
+\[
+                      a_i(2t)\le 8a_i(t)^2 .
+\]
+
+Put $t_n=2^n L$ and let $r_n$ be the maximum of $a_i(t_n)$ with all transverse lengths in $[L,4t_n]$ over all directions. Then $r_0\le A_L$. Indeed go from the $L$ cube to the $4L$ cube, including the desired step from $L$ to $2L$ in direction $i$. Every step contributes a nonnegative $\ell$ to the total defect with multiplier at least one. This follows by repeatedly substituting $F(ut)=uF(t)-\ell_i(t,u)$.
+
+\topic{Extension in one transverse direction}
+Suppose $r_n\le1/2$. For $s=2t_n$, all transverse lengths up to $2s$ are already covered with cost $8r_n^2$ by squaring. Enlarge the number of allowed lengths greater than $2s$ one at a time. If the old bound is $b$ and $2<u\le4$, write the $i,j$ lengths as the two displayed arguments. The remaining sides are held fixed. Then
+\begin{align*}
+ 2F(s,us)-F(2s,us)
+ &\le u[2F(s,s)-F(2s,s)]+\ell_j(s,u\,;\,x_i=2s)\\
+ &\le 2u b\le8b .
+\end{align*}
+Both inputs use one fewer long side. The lower end $L$ always stays fixed.
+
+Thus $r_{n+1}\le B r_n^2$. The test implies $B r_n\le (B A_L)^{2^n}$. For any fixed section with sides at least $L$ take $n$ sufficiently large to include it. Since $(\lambda_2/\lambda_1)^{t_n}\le\ee^{r_n}-1\le 2r_n$, taking roots proves the claimed gap, also if $A_L=0$.
+
+\readnote{The mechanism is the purity bootstrap of \cite{grover,question}. A larger initial box ratio simplifies the induction with short sides held fixed. The numerical threshold here is chosen for the proof of equivalence.}
+
+\parttitle{5}{Pressure, the reverse implications and rates}
+Set $D_N=2^d F(N^d)-F((2N)^d)$. Successive directional losses give $0\le D_{t_n}\le (2^d-1)r_n$ and
+\[
+ G(t_n^d)=\sum_{j\ge0}2^{-d(j+1)}D_{t_{n+j}} .
+\]
+To verify this, telescope the pressure down the dyadic sequence and use its limit $f$. This proves exponential decay on the dyadic cubes under the test. For any comparable box take the largest dyadic side $t_n$ no larger than its minimum side. The volume ratio is bounded, so Section~3 gives exponential decay for both $G$ and $\slab$ on the box. This proves the forward implications.
+
+\topic{Using the gap}
+Suppose $0<m<m_\infty$. On all sufficiently large sections and for $t\ge s$ one has
+\[
+       \ee^{\slab(t)}-1\le\ee^{-m(t-s)}(\ee^{\slab(s)}-1)
+\]
+term by term. Under H2 use $s=s_N$ and $t=N$. Since $a_i(N)\le2\slab(N)$ by the largest term, all costs for the doubling of the cube vanish. Thus $D_N\to0$ and $A_N=2^d D_N+D_{2N}\to0$.
+
+Alternatively suppose $G(n^d)=o(n)$ on a subsequence. Set $L=2n$. To go from $L$ to $4L$ in each direction use $\ell_i(L,4)\le4\slab(L)$. On each required section, measured first at $s=n$, we have
+\[
+             \slab(n,x_\perp)\le G(n,x_\perp)\le 8^{d-1} G(n^d).
+\]
+The gap estimate makes each $\slab(L)$ tend to zero. Thus the test succeeds at some $L$ under either hypothesis.
+
+\topic{Optimal asymptotic rate}
+Now use the decay for comparable boxes already proved. For any fixed $0<\alpha<1$ choose $s=\lfloor\alpha L\rfloor$ in the gap estimate on the sections for the fourfold test. We get $A_L=O(\ee^{-m(1-\alpha)L})$. Let $\alpha$ decrease to zero and $m$ increase to $m_\infty$. This proves the lower limit assertion. The all-section conclusion of Section~4 gives the reverse inequality at every $L$, proving Theorem~\ref{conv}. \hfill$\square$
+
+\topic{Interpretation}
+A positive transfer gap alone does not control the entropy of a fixed-aspect box under the assumptions of page 1. A successful finite-size test carries that extra information. The reverse direction uses only sublinear excess on a subsequence of cubes. Nothing in the proof assumes a thermodynamic expansion or bounds an individual state count by volume alone.
+
+\parttitle{6}{Checks and scope}
+\topic{An exact check in the smallest model}
+For $q=2$ on a $3$ by $4$ torus the partition function is $2^3+2^4=24$. Transfer along the side of length four has a two-dimensional all-ones block and an identity of dimension eight. Its fourth trace is $2^4+8$. Transfer in the other direction has an identity of dimension sixteen. Its third trace is $2^3+16$. A single eigenvalue of multiplicity one determines the fixed-section zero-temperature limit in both directions. The joint large-box limit has a different behavior.
+
+\topic{Accompanying code}
+The standard-library script \texttt{tests/axes.py} evaluates the local constraints directly on five small tori, visiting $1{,}992{,}768$ spin configurations including disallowed ones. It also builds the allowed-layer matrices for twelve sections, classifies their blocks by row sums and checks trace powers. The enumeration uses directed positive-axis bonds, including both bonds at a periodic length of two.
+
+The Mathlib file \texttt{formal/AxisBlocks.lean} checks positivity, the top and complementary actions and the restriction on an eigenvector above one for the two-block operator. It also verifies the scalar enlargement inequality, the squaring estimate from a tail bound and the iteration of the resulting quadratic inequality. Counting the layers from the local model, reflection positivity and the infinite-size arguments are outside those finite checks.
+
+\topic{Relation to Yang--Mills}
+The obstruction is about a class of transfer systems. For instance on a finite Wilson lattice with a strictly positive continuous plaquette weight, the spin constraint in Section~1 is absent. A purported proof of the entropy condition for that setting needs additional information about the action or the states beyond the general hypotheses used here. In particular our model does not settle a converse restricted to Wilson gauge theory.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{question} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices}, research note 4, version 1, 2 December 2026, Definition~3.1 and Section~5. We use the finite-section convention and hypotheses H1 and H2 there.
+\bibitem{grover} T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400, Section~III.
+\bibitem{wilson} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\end{thebibliography}
+\endgroup
+\end{document}

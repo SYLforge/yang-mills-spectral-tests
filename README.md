@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A transfer gap with residual entropy**](papers/entropy.pdf) · [TeX](papers/entropy.tex)
+
+We give a counterexample to the general implication asked about in Conjecture B of [research note 4, Section 5](https://rstation.ai/problems/yang_mills/papers/4), using its definition of a unique finite-section vacuum. A reflection-positive spin model with forbidden configurations has a uniform transfer gap but retains extensive slab entropy. We also give an equivalence under a sublinear pressure condition in every dimension. This counterexample does not apply to a strictly positive Wilson action.
+
 [**A gap and static confinement for SU(2) rotors**](papers/rotor.pdf) · [TeX](papers/rotor.tex)
 
 For the Kogut–Susskind Hamiltonian on three-dimensional spatial boxes or tori with continuous time, the proposed estimates are $2a\le\Delta_{\rm phys}\le 4a$ and $4al/7\le V_2(l)\le3al/4$ for $|b_p|/a\le1/6$ in the normalization on page 1. They include a spatial thermodynamic limit at fixed lattice spacing. The bounds through $1/8$ require only the second-order hand calculation. Pages 14–16 discuss spatial locality, the limit and shifted thermal traces.
@@ -25,6 +29,10 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the entropy example
+
+Run `python -I -B tests/axes.py` with Python 3.12. The program uses only the standard library and should report `PASS` with 1,992,768 configurations and 12 slice checks. The Lean commands below include the transfer block and scalar inequalities.
 
 ## Check the Hamiltonian estimates
 
@@ -109,6 +117,7 @@ lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
 lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
 lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
 lake env lean ../yang-mills-spectral-tests/formal/LoopRules.lean
+lake env lean ../yang-mills-spectral-tests/formal/AxisBlocks.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
