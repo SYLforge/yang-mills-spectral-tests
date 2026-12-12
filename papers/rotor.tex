@@ -1,0 +1,485 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cA}{\mathcal A}
+\newcommand{\cP}{\mathcal P}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\cD}{\mathcal D}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\ddist}{\operatorname{dist}}
+\newcommand{\vb}{\boldsymbol}
+\newcommand{\sg}{\sigma}
+\newcommand{\dif}{\mathsf D}
+\newcommand{\summ}{\mathop{\sum\nolimits^{*}}}
+\linespread{1.12}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{A gap and static confinement\\for SU(2) rotors}
+\synopsis{We give a finite certificate for the logarithm of the exact ground state of a lattice gauge Hamiltonian. Two simultaneous differences on separate spheres have twice the one-sphere dissipation. This yields control of the remainder after four orders of a loop calculation. Gauge symmetry then gives bounds on the physical excitation energy, the energy of external sources and rectangular loops. The spatial mesh stays fixed.}
+
+\topic{Model}
+Use an open rectangular box in $\ZZ^3$ or a rectangular three-torus with each side at least five sites. Each unoriented link $i$ carries one copy of the unit three-sphere $\SU(2)$ with probability Haar measure. Reverse orientation means inversion. Write $\Delta_i$ for the round Laplacian, with first nonconstant eigenvalue $-3$. For one orientation of each elementary square let $w_p$ be half the real trace of its ordered product. On the full product space take the Kogut--Susskind Hamiltonian \cite{ks}
+\[
+ H=a\sum_i(-\Delta_i/4)+\sum_p b_p(1-w_p),
+ \qquad a>0,\qquad \boxed{|b_p|\le a/6}.
+\]
+The physical space consists of functions invariant under independent vertex gauge rotations. Write $E_0$ for the ground energy and $\Delta_{\rm phys}$ for the gap above it on that space.
+
+\begin{theorem}\label{results}
+The positive normalized ground state is unique and invariant. Uniformly in volume,
+\[
+           2a\ \le\ \Delta_{\rm phys}\ \le\ 4a .
+\]
+For two fundamental static sources at graph distance $l>0$ the excess ground energy $V_2$ and the normalized temporal rectangle $W(l,t)$ along any shortest path satisfy
+\[
+ \tfrac47 al\le V_2\le\tfrac34 al,\qquad
+ \ee^{-3alt/4}\le W(l,t)\le\ee^{-4alt/7}\quad (t\ge0).
+\]
+The estimates pass to the spatial infinite-volume ground-state process of Section~14. For any finite even set of sources replace $l$ by the minimum join length and $4/7$ by $8/25$ in the energy bounds.
+\end{theorem}
+
+\readnote{AI-assisted draft for independent review. The fourth-order upper sums admit two separate implementations. Through $|b_p|\le a/8$ the same conclusions use only the hand calculation in Section~3. These are strong-coupling bounds. They give no continuum mass gap or assertion about superconducting materials.}
+
+\parttitle{1}{A remainder equation at fixed volume}
+Set $\lambda_p=4b_p/a$, $W_0=\sum_p\lambda_p w_p$ and $\Delta=\sum_i\Delta_i$. After rescaling by $4/a$ and dropping a scalar the operator is $-\Delta-W_0$. Compactness, ellipticity and the strictly positive heat kernel give a simple lowest eigenvalue and a smooth positive unit eigenfunction $\psi$. Symmetry and positivity imply gauge invariance. For $V=\log\psi$,
+\begin{equation}
+              \Delta V+|\nabla V|^2+W_0=\mathrm{constant}.
+ \label{ric}
+\end{equation}
+Along a straight segment of couplings starting at zero the normalized eigenfunction is continuous in every smooth norm. Indeed the eigenprojection is locally analytic by the resolvent expansion at a simple isolated eigenvalue. The eigenvalue equation and elliptic regularity upgrade continuity in $L^2$ to all Sobolev norms. All these assertions concern one finite volume at a time.
+
+\topic{A finite trial function}
+Use the exponential form of the coupled cluster equations \cite{coupled}. For $N=2$ or 4 let $P=\sum_{j=1}^N P_j$ be the polynomial in the couplings defined modulo constants by
+\[
+ P_1=W_0/12,\qquad
+ -\Delta P_k=\sum_{i+j=k}\nabla P_i\cdot\nabla P_j\pmod{\text{constants}} .
+\]
+Here $-\Delta w_p=12 w_p$ by multilinearity. With $R=V-P$ we obtain exactly
+\begin{align}
+ \Delta R + 2\nabla P\cdot\nabla R+|\nabla R|^2
+     &=\mathrm{constant}-E,\label{res}\\
+ E&=\sum_{\substack{1\le i,j\le N\\i+j>N}}\nabla P_i\cdot\nabla P_j .\notag
+\end{align}
+There is no convergence hypothesis on the full perturbation series. We control $R$ by a continuity argument for solutions of \eqref{res}.
+
+\topic{What is needed}
+Identify unit quaternions with the sphere in $\RR^4$. The three left multiplication fields $\exp(tc)U_i$, $c=\mathbf i,\mathbf j,\mathbf k$, are an orthonormal Killing frame. Write $X_i F$ for the vector of the three derivatives. Its norm equals $|\nabla_i F|$. We bound the change of $X_iV$ when one link $j$ varies, using chord length $|U_j-U'_j|$. The total cost in a row, even with a small spatial weight, will be less than $5/4$.
+
+The estimates serve two purposes. The weighted matrix gives spatial decay and a limit of the ground-state dynamics. Finer bounds on selected rows for the law $\psi^2$ give the physical factor in Theorem~\ref{results}. The latter step uses three disjoint gauge cuts from the companion note \cite{cuts}.
+
+\parttitle{2}{Inverting the Laplacian on loops}
+For a unit quaternion write $w(A)=\Rea A$. A term is a product of $w$'s of oriented closed walks. Cyclic rotation, reversal and erasure of immediate backtracking preserve each factor. Erase empty words and let the empty product be one. The walks in a term may overlap or repeat links. Its size is the pair (total length $n$, number of nonempty words) in lexicographic order.
+
+\topic{Derivative rules}
+At a chosen occurrence orient the common link as $U$ and differentiate there using $U\mapsto\exp(tc)U$. Reversing the coordinate orientation is an isometry. Rotate a word to start with the marked occurrence. Two occurrences in different words can be brought to the same orientation by reversing one. In the following table the entry is \emph{twice} the contracted derivative at two specified positions. Undisturbed factors stay in place.
+\[
+\begin{array}{lll}
+\toprule
+\text{positions} &\text{input} &\text{contribution}\\
+\midrule
+\text{different words} &w(A)w(B) &w(AB^{-1})-w(AB)\\
+\text{same direction} &w(AB)&-2w(AB)-4w(AB^{-1})\\
+\text{opposite} &w(UDU^{-1}F)&-2w(UDU^{-1}F)+8w(D)w(F)\\
+\bottomrule
+\end{array}
+\]
+In the first two rows $A$ and $B$ both start with $U$. These are identities for marked positions, so other occurrences of the same variable are held fixed in each calculation. In the opposite row the derivative on $U^{-1}$ is $-U^{-1}c$. The rules follow by expanding quaternions and using
+\[
+ \sum_c cAc=A-4w(A)1,\quad
+ 2w(A)w(B)=w(AB)+w(AB^{-1}),\quad
+ \sum_c w(cA)w(cB)=\Im A\cdot\Im B .
+\]
+
+\topic{A triangular recursion}
+The unpaired second derivatives give $-3n$. If $m$ counts unordered pairs of occurrences of the same unoriented edge in a single word, summed over words, then
+\[
+ \Delta u=-(3n+2m)u+\sum_v d_{uv}v,\qquad
+ G(u)=\frac{u+\sum_v d_{uv}G(v)}{3n+2m},\qquad G(1)=0 .
+\]
+Indeed $AB^{-1}$ cancels its outer occurrences cyclically. The opposite split also loses at least two steps. Joining two words without loss of length decreases their number. Every $v$ is strictly smaller and no edge gains occurrences. Thus $-\Delta G(u)=u$ modulo constants. No independence of the trace polynomials is used.
+
+\parttitle{3}{Counting occurrences}
+Each term in $P_j$ descends from $j$ plaquettes connected through common edges, counted with repetition. Every link occurs at most $j$ times. The union spans at most $j$ units in each coordinate. This follows by induction from the pair rule for a gradient product and the nonincrease under $G$. At $j\le4$ a lifted cluster has no identifications on the stated tori. To lift, match the marked link when joining the two smaller clusters. Projection is injective on their combined coordinate box. In an open box some placements are absent.
+
+For $|\lambda_p|\le t$, let $b_{jn}=t^j B_{jn}$ dominate, at \emph{each fixed link}, the sum of absolute term coefficients of order $j$ and length $n$, each multiplied by its occurrence count at that link. The following budgets suffice. A dash is zero.
+\[
+\begin{array}{c|rrrrrrr}
+\toprule
+ n&4&6&8&10&12&14&16\\\midrule
+ B_{1n} &1/3&-&-&-&-&-&-\\
+ B_{2n} &-&5/312&61/3744&-&-&-&-\\
+ 10^6 B_{3n}&1636&280&1383&3050&1478&-&-\\
+ 10^6 B_{4n}&-&362&417&267&524&521&162\\
+\bottomrule
+\end{array}
+\]
+
+\topic{Rooted counting}
+Start with one $xy$ square of weight $1/12$. Implicitly sum over translations and three cyclic coordinate rotations. At order $k$ use each ordered split $i+j=k$. Keep the first term fixed. For each pair of occurrences, exactly one cyclic rotation aligns the axes and exactly one translation aligns the edges. Apply the first row of Section~2 with factor $1/2$, then $G$, taking absolute values for upper bounds. A rooted term of weight $c$ contributes $nc$ to $B_{kn}$ because each of its occurrences can be sent to a prescribed edge in exactly one way. This counting is independent of the actual couplings and bounds every subset of placements.
+
+\topic{Hand calculation through second order}
+There are four matches of a square with itself and twelve with a different square. For an identical match only a double winding survives after removing constants, with divisor $32$. For a distinct one the short walk has length six and divisor $18$. The long walk has length eight, divisor $26$ and a correction of absolute multiplier four on the short walk. Hence
+\[
+ B_{2,6}=\frac{6\cdot12}{288\cdot18}(1+4/26),\qquad
+ B_{2,8}=\frac8{288}\left(\frac4{32}+\frac{12}{26}\right).
+\]
+The two longer rows have finite verifiers described in Section~16.
+
+\parttitle{4}{Derivative budgets and the residual source}
+For a sum $F=\sum c_u u$ of trace products let $A_{i_1\ldots i_k}(F)=\sum |c_u|\prod_{a=1}^k n_{i_a}(u)$ where $n_i$ counts occurrences of edge $i$. These symmetric tensors bound ordered frame derivatives in unit directions. They also bound differences divided by chord length, in distinct coordinates, of the remaining derivatives. Indeed multiplication by unit quaternions, inversion on the sphere and insertion of unit imaginary quaternions have norm one. Telescope the changes over occurrences. For repeated differentiation of one occurrence the inserted unit factors multiply together.
+
+Put $P_{ij}^{\#}=A_{ij}(P)$, using the term list with the order labels retained. Use the sums
+\[
+ B=\sum b_{jn},\quad M=\sum n b_{jn},\quad T=\sum n^2 b_{jn},\quad
+ p=\sum j b_{jn},\quad u=p-t/4 .
+\]
+The first tensor is bounded by $B$. The matrix has row sum at most $M$, diagonal at most $p$ and entries off the diagonal at most $u$. For the last bound two different edges share at most one square, costing $t/12$ at order one. The third tensor summed in two indices is bounded by $T$, or in one index by $\sum jn b_{jn}$.
+
+\topic{The source}
+Below $\sum^*$ sums over $i,n,j,l$ with $i+j>N$. Define
+\begin{align*}
+ e_1&=\summ b_{in} b_{jl}(n+l-1),&
+ e_2&=\summ b_{in} b_{jl}\big((n+l-1)^2+1\big),\\
+ e_d&=\summ b_{in} b_{jl}(n+l-1)(i+j).
+\end{align*}
+These bound $A_f(E)$, the row sum of $A_{fh}(E)$ and its largest entry.
+
+Indeed the two descendants in a contraction have lengths at most $n+l$ and $n+l-2$. At a fixed edge $f$ their occurrence budgets are at most $(n+l)b_{in}b_{jl}$ and $(n+l-2)b_{in}b_{jl}$ before the factor $1/2$. For the short one let $x,y$ be the two actual local absolute budgets at $f$. The bound is
+\[
+            n x b_{jl}+l b_{in}y-2xy .
+\]
+The first term counts the $n$ possible matches in a term containing $f$, with partners bounded at the matching edge. The second interchanges roles. A match at $f$ loses two occurrences. The expression is increasing up to $x=b_{in},y=b_{jl}$. Multiplication by the respective length bounds or by $i+j$ gives the claims. This proof also applies to residual products that wrap around a torus.
+
+\parttitle{5}{A maximum principle for two differences}
+For one coordinate let $\dif_i$ take the difference at two points and divide by their chord distance. Write $\delta_i F=\sup|\dif_i F|$. For distinct coordinates set $\delta_{ij}F=\sup|\dif_i\dif_j F|$. In each supremum the remaining variables are free. Define the midpoint operator $\overline F^{\,i}$ by averaging the two values in coordinate $i$. Combinations with several superscripts average over the indicated rectangle.
+
+\begin{lemma}\label{max}
+Let $D$ be one divided difference or the product of two on distinct links. On smooth real $F$, at a maximizing configuration with $DF=\sup|DF|$ and with $m$ the number of differences,
+\[
+           D X_k F=0\quad\text{for every }k,\qquad
+           D\Delta F\le -3m\,DF .
+\]
+Tangent pairs are included at coincident points.
+\end{lemma}
+
+\topic{Proof}
+Represent a pair by $x$ and $y=x\cos\theta+v\sin\theta$ with $v$ a unit tangent and $\theta\in[0,\pi]$. The quotient extends continuously to zero by differentiation. This gives compact parameter sets also for two differences. Switching the sign by interchanging one pair is allowed. Simultaneously rotate all copies of coordinate $k$ by the same left multiplication. The denominators stay fixed, so stationarity gives $DX_k F=0$, including the tangent case.
+
+The spherical heat operator $H_s$ contracts the chord seminorm by $\ee^{-3s}$. To see this for two distinct points, let $\sg$ reflect across the linear hyperplane bisecting them. On the half sphere containing $x$ let $v(z)$ be the positive normal coordinate. Initially
+\[
+ F(z)-F(\sg z)\le 2v(z)\,\delta F .
+\]
+This difference under heat evolution has zero boundary data on the equator by symmetry. Since $\Delta v=-3v$, the maximum principle gives the same bound with factor $\ee^{-3s}$. Evaluate at $x$ and reverse signs if necessary.
+
+For two differences, apply the one-link contraction to the function already differenced in the other variable, then in reverse order. Heat on the remaining variables is a supremum contraction. Thus $\sup|D\ee^{s\Delta}F|\le\ee^{-3ms}\sup|DF|$. Differentiate at the maximizing configuration at $s=0$. Smoothness gives convergence with two derivatives on the fixed compact product. \hfill$\square$
+
+\topic{First application}
+At a maximum for $\dif_iR$, all $\dif_i X_k R$ vanish. In \eqref{res} the quadratic term disappears and the only drift cost is variation of $X_kP$. Hence
+\[
+   \max_i\delta_i R\le g:=e_1/(3-2M)\qquad(2M<3).
+\]
+
+\parttitle{6}{A symmetric matrix for the exact remainder}
+Define a nonnegative symmetric matrix $L$ by
+\[
+ L_{ij}=\delta_{ij} R\quad(i\ne j),\qquad
+ L_{ii}=\delta_i(X_i R).
+\]
+The last seminorm uses the Euclidean vector norm. In all cases $\delta_i(X_k R)\le L_{ik}$ by letting one chord shrink when $i\ne k$. We claim
+\begin{equation}
+ (6-3\mathbf1_{i=j})L_{ij}
+ \le 2(P^\# L+L P^\#+L^2)_{ij}+C_{ij},
+ \qquad C_{ij}= A_{ij}(E)+2g\sum_k A_{ijk}(P).
+ \label{matrix}
+\end{equation}
+
+\topic{Two distinct links}
+At a maximizing rectangle for $D=\dif_i\dif_j$ and $R$, apply $D$ to \eqref{res}. For any two factors $f,h$, the product rule is
+\[
+ D(fh)=(Df)\overline h^{\,ij}+\overline f^{\,ij}Dh+
+ (\dif_i\overline f^{\,j})(\dif_j\overline h^{\,i})+
+ (\dif_j\overline f^{\,i})(\dif_i\overline h^{\,j}).
+\]
+This follows by twice using the midpoint product rule. It holds for inner products and at tangent pairs. With $h=X_kR$, $Dh=0$ by Lemma~\ref{max}. For $f=X_kP$ the first term costs at most $g A_{ijk}(P)$, and for $f=X_kR$ it vanishes. The remaining products give the three matrix terms in \eqref{matrix}, including the factor two. This uses all $k$, even $i,j$ themselves.
+
+\topic{A single link twice}
+Choose a fixed unit direction and let $Y$ be the corresponding left multiplication derivative on link $i$. Differentiation by this Killing field commutes with $\Delta$ and differentiates a metric inner product by the two scalar product rules. With $h=YR$ we get
+\[
+        \Delta h +2\nabla V\cdot\nabla h
+                  +2\nabla(YP)\cdot\nabla R=-YE .
+\]
+Choose the direction attaining $L_{ii}$ and maximize $\dif_i h$. Then $\dif_i X_k h=0$, while $|X_k h|\le L_{ik}$ even for $k=i$. The first product after differentiation costs at most $2\sum_k(P^\#_{ik}+L_{ik}) L_{ik}$. The second costs $2\sum_k(P^\#_{ik}L_{ik}+g A_{iik}(P))$. The one-link part of Lemma~\ref{max} proves the diagonal case.
+
+\readnote{The mixed quantity is a rectangular difference of a scalar. Merely applying a one-coordinate Lipschitz bound to a component of the gradient would lose half the off-diagonal dissipation used here.}
+
+\parttitle{7}{Closing the bounds independently of volume}
+Let $d(i,j)$ be link distance in the graph joining any two edges in one elementary square. For $q\ge1$ denote entrywise weighting by $q^{d(i,j)}$ with a tilde. Then $\widetilde{AB}\le\widetilde A\widetilde B$ for nonnegative matrices. Since order $j$ uses a connected chain of at most $j$ squares, its distance cost is at most $q^j$. This holds also for a product in $E$ of order $i+j$.
+
+Use Section~4 with $t=q\max|\lambda_p|$ or a fixed upper bound for this number. Its estimates hold for the weighted matrices, including the entry bound $u$ for $\widetilde{P^\#}$ off the diagonal. Use the larger $g$ computed at $t$ also when no distance is charged. Thus $\widetilde C$ has maximum row and entry bounded respectively by
+\[
+                  C=e_2+2gT,\qquad D=e_d+2g\sum jn b_{jn}.
+\]
+Let $r_0$ be the largest row sum of $\widetilde L$ and $w_0$ its largest entry. Sum \eqref{matrix} along a row, then use it at a single entry, to obtain
+\[
+ 6r_0\le4Mr_0+2r_0^2+C+3w_0,\qquad
+ (3-t)w_0\le4u r_0+2w_0 r_0+D .
+\]
+Indeed $(\widetilde{P^\#}\widetilde L)_{ij}\le(p-u)\widetilde L_{ij}+u r_0$, with $4(p-u)=t$. The larger dissipation at $i\ne j$ can be dropped for the second estimate.
+
+\topic{Strict barriers}
+In each row below substitution of $(r,w)$ reverses both displayed inequalities strictly. Decimals throughout the certificates denote rationals.
+\[
+ \begin{array}{ccccccc}
+ \toprule
+ N & \max|\lambda_p|\ \text{allowed} & q & t & r & w &\text{upper bound on }M+r\\\midrule
+ 2&1/2&1&1/2&.26&.09 & 7/6\\
+ 2&1/2&1.02&.51&.32&.11 & 5/4\\
+ 4&2/3&1&2/3&.125&.037 &7/6\\
+ 4&2/3&1.02&.68&.20&.059 &5/4\\
+ \bottomrule
+ \end{array}
+\]
+The two strict margins exceed $.0003$ and $.0001$, respectively. At zero coupling $R$ is constant. Along the segment to the desired couplings, $r_0,w_0$ vary continuously by the compact parametrization in Section~5. The displayed upper bounds use the same endpoint budgets along the entire segment. A first contact with either barrier contradicts the corresponding inequality. Therefore $r_0<r$ and $w_0<w$.
+
+\parttitle{8}{Refining the rows used on a boundary}
+For this section use $q=1$ and the corresponding row in Section~7. A link set $J$ will be called admissible here if it meets each elementary square in at most two edges. A term of order $j$ has at most $2j$ occurrences in $J$. This counting uses the ancestral plaquettes even if cancellation has shortened the word. We have
+\[
+ \sum_{k\in J} P^\#_{ik}\le 2p,\qquad
+ \sum_{k\in J} C_{ik}\le 2D .
+\]
+The first sum costs at most $2p-B$ when $i\in J$ and $k=i$ is excluded. Over all $k\ne i$ the cost is at most $M-B$.
+
+\topic{How much can be subtracted}
+Put $h=e_1+2gM$. For $C$ the corresponding sums off the diagonal are at most $2D-h$ on $J$ with $i\in J$ and $C-h$ over the full row. These are termwise counts. For a source term with $i$ present, replace the bound $n+l$ by $n+l-1$ on the other occurrences for a long join and $n+l-2$ by $n+l-3$ for a short join. This changes the full estimate from $e_2$ to $e_2-e_1$. In $J$ replace $2(i'+j')$ by $2(i'+j')-1$ for orders $i',j'$. For the triple tensor with the last index summed freely the same subtraction costs $2gM$. No upper bound is being applied as a lower bound on an actual diagonal entry.
+
+\topic{Restricted sums of the remainder}
+Let $c_0=\max_i\sum_{k\in J}L_{ik}$. The sum of \eqref{matrix} over $J$ gives
+\[
+ 6c_0\le 2(M+r)c_0+4pr+2D+3w,\qquad
+ c_0\le c:=\frac{4pr+2D+3w}{6-2(M+r)} .
+\]
+For example, in $P^\#L$ the last sum is at most $c_0$, in $LP^\#$ at most $2p$. On summing only over $k\ne i$ one can bound the nonnegative matrix products by their previous sums, drop the diagonal correction $3w$, and use the refined source counts. Consequently
+\[
+ \begin{aligned}
+ \sum_{k\in J\setminus\{i\}}L_{ik}&\le v:=\tfrac16\{2(M+r)c+4pr+2D-h\}
+                  &&(i\in J),\\
+ \sum_{k\ne i}L_{ik}&\le o:=\tfrac16\{4Mr+2r^2+C-h\}&&(\text{every } i).
+ \end{aligned}
+\]
+We next turn these bounds on the ground state into estimates for conditional expectations.
+
+\parttitle{9}{One-link Poincaré and variance estimates}
+Let $\mu=\psi^2\dd U$ with product Haar element $\dd U$. A one-link conditional law is a tilt of the round sphere by
+\[
+ \exp\{H\cdot x+2F(x)\},\qquad |H|\le 2t/3,\qquad
+ \delta F\le \epsilon:= B-t/3+g<.026 .
+\]
+Here the linear part comes from $2P_1$. Throughout this section and the next use $q=1$.
+
+\topic{The linear tilt alone}
+Rotate so that $H\cdot x=\xi u$ with $u$ the first coordinate. We show that its Poincaré gap for the round gradient is at least three. On angular harmonics of degree $l$ on $S^2$ the weighted Laplacian is
+\[
+ (1-u^2)\partial_u^2+(\xi(1-u^2)-3u)\partial_u
+                      -l(l+1)/(1-u^2).
+\]
+For the nonconstant radial eigenfunctions differentiate the equation and write $h=f'$. In the angular part it suffices by the form comparison to take $l=1$, where $f=\sqrt{1-u^2}\,h$. In the two cases respectively the negative generator equation becomes
+\[
+ \left[-(1-u^2)\partial_u^2-(\xi(1-u^2)-5u)\partial_u+3+j\xi u\right]h=\nu h,
+ \quad j=2,1 .
+\]
+Use smooth eigenfunctions on the compact sphere. The radial factors after the indicated division are regular at both poles by smoothness in polar coordinates. The weight is $(1-u^2)^{3/2}\ee^{\xi u}$. With $z=\ee^{\xi u/2}h$ the form above three, integrated against $(1-u^2)^{3/2}\dd u$, has integrand
+\[
+ (1-u^2)(z'^2+\xi^2 z^2/4)+(j-5/2)\xi u z^2 .
+\]
+After integration by parts this equals in integral $(1-u^2)[(z'-A\xi z)^2+(1/4-A^2)\xi^2 z^2]$ with $A=(5/2-j)/5$. Thus $\nu\ge3$.
+
+\topic{Linear observables}
+The linear tilt has normalizer
+$Z(\xi)=\sum_{m\ge0}(\xi^2/4)^m/[m!(m+1)!]$ by the round coordinate moments. Then $Z'/(\xi Z)$ is a weighted average of $1/[2(m+2)]$ with these series weights, so decreases from $1/4$ by the covariance sign. Writing $A_1=Z'/Z$ gives $A_1'\le A_1/\xi\le1/4$. These two values are the parallel and transverse eigenvalues of $\nabla_H^2\log Z$, the covariance matrix. At zero use continuity.
+
+\parttitle{10}{Turning derivatives into angles}
+Choose $(\kappa,\alpha)=(2.91,.91)$ at $N=2$ and $(2.926,.90)$ at $N=4$. The budgets give
+\[
+  \sqrt\kappa<1.732-\epsilon,\qquad
+  \tfrac12\sqrt\kappa\,\ee^{2\epsilon}\le
+             \frac{\sqrt\kappa}{2(1-2\epsilon)}<\alpha.
+\]
+The full conditional gap is at least $\kappa$. Choose $a_0$ so that $\ee^F(f-a_0)$ has zero mean in the linear tilt alone. Apply its gap three and the triangle inequality to the gradient of this product, using $|\nabla F|\le\epsilon$. The full variance is bounded by the second moment about $a_0$. Also $\osc(2F)\le4\epsilon$, so a linear observable of unit coefficient has full conditional standard deviation at most $\ee^{2\epsilon}/2$.
+
+\topic{Two links}
+Fix every link except $i,j$ and consider the conditional expectation of a smooth function of $i$ given $j$. A unit derivative in $j$ is a conditional covariance with the corresponding component of $2X_jV$. Write $P^{(1)}_{ij}$ for the contribution of the first order to $P^\#_{ij}$. That part of $X_jV$ is linear in link $i$, with coefficient norm at most $P^{(1)}_{ij}$. Its conditional standard deviation in the chosen direction is at most $\alpha P^{(1)}_{ij}/\sqrt\kappa$. For the rest apply the conditional gap to bound standard deviation by $(P^\#_{ij}-P^{(1)}_{ij}+L_{ij})/\sqrt\kappa$. Applying the gap also to the input function gives a contraction of its supremum gradient seminorm by
+\[
+        c_{ij}=\frac2\kappa\left(P^\#_{ij}-(1-\alpha)P^{(1)}_{ij}+L_{ij}\right).
+\]
+This bounds maximal correlation as well. The conditional expectation and its adjoint are compact smoothing operators between the centered marginal spaces by the strictly positive smooth density. Apply the two successive contractions to a singular function for a nonzero singular value. Its gradient seminorm cannot vanish.
+
+\topic{Three uniform costs}
+With $y=(1-\alpha)t$, bounds for the off-diagonal row, its restriction to an admissible set containing the row link, and one off-diagonal entry are respectively
+\[
+ d_*=\frac{2(M-B+o-y)}\kappa,\quad
+ s_*=\frac{2(2p-B+v-y/3)}\kappa,\quad
+ z_*=\frac{2(u+w-y/12)}\kappa .
+\]
+Use the scaled first-order budgets $\alpha$ times the original ones, including when squares are absent. These constants satisfy $0<z_*<s_*<d_*<1$. At fourth order they are less than $.556$, $.218$ and $.086$, respectively.
+
+\parttitle{11}{Physical excitations from three cuts}
+Let $Q_i$ subtract the conditional mean integrating link $i$. With $v_i=Q_i f$ the following projection inequalities hold in $L^2(\mu)$ for $i\ne j$:
+\begin{align*}
+ \Rea\ip{v_i}{v_j}&\ge-c_{ij}\|v_i\|\|v_j\|,\\
+ 2\Rea\ip{v_i}{v_j}&\ge\|Q_jv_i\|^2+\|Q_iv_j\|^2
+           -(c_{ij}+c_{ij}^2)(\|v_i\|^2+\|v_j\|^2).
+\end{align*}
+Indeed in each two-link fiber take constants, the closed sum of the centered single-variable spaces, and their common orthogonal remainder. The middle space splits by singular vectors into planes where the complementary lines have cosine at most $c_{ij}$ in absolute value, and null directions. There the first inequality holds and $\|Q_jv_i\|\le c_{ij}\|v_i\|$ and conversely. On the remainder both projections are identity. Integrate, using Cauchy--Schwarz. The first inequality gives a conditional gap $1-s_*$ for $\sum_{i\in J}Q_i$ on an admissible $J$ by squaring the sum. Use $1-d_*$ on any set. Its kernel consists of constants in that fiber by equivalence with product measure.
+
+\topic{Forced fluctuations}
+For invariant $f$ and link $i=xy$, take a vertex set $S$ inducing a tree, containing $x$ but not $y$. Put $J=\partial S\setminus\{i\}$ with $\partial S$ the crossing links. Then $\EE[v_i\mid U_{J^c}]=0$. Indeed $v_i$ is invariant. Rotate at $x$ and propagate by conjugation along the tree to keep all internal links fixed. This moves $U_i$ transitively and changes only the integrated variables otherwise, preserving their Haar elements. The mean is independent of $U_i$ and vanishes upon also integrating $i$.
+
+Use $\{x\}$, $\{y\}$ and $\{x\}$ together with all neighbors of $x$ other than $y$, interchanging the root for the second cut. The three $J$ are disjoint since the lattice has no triangles. Each is admissible. Four crossings for the third would require two opposite leaves on a square without its center vertex $x$. Two leaves diagonal on a square force $x$ on it. Thus
+$\sum_{j\ne i}\|Q_jv_i\|^2\ge3(1-s_*)\|v_i\|^2$.
+Summing the second projection inequality gives the invariant gap $4-3s_*-d_*(1+z_*)$ for $\sum_iQ_i$, again by squaring. Finally
+\[
+ \ip{\psi f}{(H-E_0)\psi f}=\tfrac a4\int|\nabla f|^2\dd\mu
+   \ge\tfrac{a\kappa}4\sum_i\|Q_i f\|^2,\quad
+ \tfrac\kappa4[4-3s_*-d_*(1+z_*)]>2 .
+\]
+
+\medskip
+\includegraphics[width=\linewidth]{cuts.pdf}
+
+\parttitle{12}{Sources, flux and upper bounds}
+Let $S$ be an even set of source vertices. Take vector-valued functions transforming by the tensor product of fundamental vertex representations there. The energy excess is the bottom of $H-E_0$ acting componentwise on this subspace. At a vertex set $A$ meeting $S$ oddly the center rotation $-1$ flips exactly $\partial A$. The function changes sign, so its conditional mean integrating $\partial A$ vanishes. For a normalized transformed vector $f$ in $L^2(\mu)$ this gives
+\[
+ \sum_{i\in\partial A}\int|\nabla_i f|^2\dd\mu\ge\kappa(1-d_*) .
+\]
+Use $s_*$ for admissible boundaries. For two sources take the $l$ disjoint boundaries of balls of radii $0,\ldots,l-1$ about one source. Graph distance is a sum of coordinate distances also on the torus. Its values on an elementary square have equal opposite-corner sums, excluding four crossings of a level. Hence the coefficient is $\kappa(1-s_*)/4>4/7$.
+
+In general divide the link energies by $\kappa(1-d_*)$. The resulting nonnegative vector meets every odd cut with weight at least one. By the Edmonds--Johnson join theorem \cite{join} its sum is at least the smallest number of edges with odd-degree set $S$. Here $\kappa(1-d_*)/4>8/25$. Decompose a minimum join into edge-disjoint paths pairing sources. On each use the product of link matrices with the invariant antisymmetric tensor at one end, normalized to unit Hilbert--Schmidt norm. The tensor product $f$ has pointwise norm one and squared gradient three per used edge. This proves both upper bounds. For one path define
+\[
+ W(l,t)=\ip{\psi f}{\ee^{-t(H-E_0)}\psi f}.
+\]
+It is the two-line correlation in temporal gauge. The sector lower bound and Jensen's inequality give the two rectangle estimates.
+
+\topic{Odd flux}
+On a torus take an invariant function odd under the flip of all axial links through a transverse plane. Each parallel plane gives the same action modulo a vertex center rotation. The law is invariant under these flips by ground-state uniqueness. The planes are disjoint admissible sets. This gives an energy excess at least $4a/7$ times the axial length.
+
+\topic{A physical trial state}
+Use a centered $w_p$. For any unit linear observable the linear tilt has second moment at least $1/(4Z)$ by symmetry and mean of magnitude at most $\xi/4$. The series gives $Z\le\ee^{\xi^2/8}$. Conditioning on one link gives $\Var_\mu(w_p)\ge(1-4\epsilon)(1/4-3(4/9)^2/32)>1/5$. Since $|\nabla w_p|^2=4(1-w_p^2)$, the quotient is at most $4a$.
+
+\parttitle{13}{Spatial locality of the ground state}
+Write $\cL=\Delta+2\nabla V\cdot\nabla$, $S_\tau=\exp(\tau\cL)$, in dimensionless time $\tau=at/4$. This is the ground-state transform of $\ee^{-t(H-E_0)}$. Take the unweighted matrices
+\[
+              J=P^\#+L,\qquad K=3I-2J .
+\]
+By Section~7 the rows of $J$ sum to less than $7/6$ and those of its weighting with $q=51/50$ sum to less than $5/4$. Thus the weighted row norm of the entrywise nonnegative $\ee^{-\tau K}$ is at most $\ee^{-\tau/2}$ by its series. Without weights use $\ee^{-2\tau/3}$. Integrate in time for the corresponding inverse bounds.
+
+\topic{Propagation}
+For a real local smooth function write $\delta f$ for the column of chord seminorms. We have
+\[
+ \delta S_\tau f\le\ee^{-\tau K}\delta f,\qquad
+ |\cov_\mu(f,h)|\le(\delta f)^T K^{-1}\delta h .
+\]
+For the first inequality, at a maximizing pair on $i$ the gradients of $S_\tau f$ in the left frames agree by stationarity under common rotations. Differencing the drift costs only $2\sum_j J_{ij}\delta_j S_\tau f$. Lemma~\ref{max} adds $-3\delta_i S_\tau f$. The upper right derivative of a maximum over the compact pair space is bounded by the largest time derivative at its maximizers, by taking a subsequence of maximizing points. Comparison with the cooperative linear system proves the claim. The second formula follows by integrating $\int\nabla f\cdot\nabla S_\tau h\dd\mu$ in $\tau$. In particular for a correlation at time $\tau$ replace $K^{-1}$ by $K^{-1}\ee^{-\tau K}$.
+
+\topic{Changing a remote coupling}
+Let $\dot W_0$ describe a variation of the plaquette sum along a differentiable family. From \eqref{ric} and normalization,
+\[
+ -\cL\dot V=\dot W_0-\mu(\dot W_0),\quad \mu(\dot V)=0,\qquad
+ \delta\dot V\le K^{-1}\delta\dot W_0 .
+\]
+Use the time integral of $S_\tau$ on centered functions for the last step. Differentiating the measure gives
+\[
+               |\partial\mu(f)|\le 2(\delta f)^T K^{-2}\delta\dot W_0 .
+\]
+These estimates hold throughout any deformation within the stated plaquette bounds.
+
+\parttitle{14}{The spatial infinite-volume process}
+Use open boxes or tori exhausting $\ZZ^3$ locally, with a common set of couplings on every fixed interior region once the box is large. To compare two such boxes, isolate a common inner open cube by linearly turning off the plaquettes meeting both its link set and its exterior. The new Hamiltonian factors, so the inner marginal and the action of the semigroup on inner functions are exactly those for the isolated cube. No boundary gauge fixing is involved.
+
+Let $D$ be the distance from the links of a local smooth real $f$ to all changed links, measured before the change. The componentwise bound $\delta_i\dot W_0\le 8/3$ follows from four squares per link. The change of $\mu(f)$ is therefore at most $\frac{64}3\|\delta f\|_1 q^{-D}$ by Section~13. For the semigroup use
+\[
+ \partial S_\tau f=2\int_0^\tau S_{\tau-s}
+                         (\nabla\dot V\cdot\nabla S_s f)\dd s,\qquad
+ \|\partial S_\tau f\|_\infty
+ \le 2(\delta f)^T\left(\int_0^\tau\ee^{-s K}\dd s\right)K^{-1}
+             \delta\dot W_0 .
+\]
+Duhamel's formula follows by differentiating the smooth parabolic problem on a fixed compact product. We get the same bound uniformly in $\tau$. The distance tends to infinity as the common interior grows.
+
+\topic{Taking the limit}
+The local expectations give a probability law on the compact infinite product. The isolated-cube approximants to $S_\tau f$ converge uniformly there, giving a positive unital contraction on continuous functions by density. Finite tori can be compared by the same inner approximants regardless of how their exterior links are labeled. Uniform convergence, approximation by local functions and contractivity pass the semigroup identity and reversibility to the limit. Strong continuity follows first for smooth local functions from the uniform approximation including time zero and then by density. Hence this is also a strongly continuous symmetric contraction semigroup on the limiting $L^2$.
+
+Gauge averaging carries approximating local functions into the desired invariant or finite-source space, with no increase in approximation error in $L^2$. For local functions in those spaces pass the finite-volume bounds on the time correlation to the limit. By density and the spectral theorem the same lower spectral bounds hold. Jensen lower bounds on time correlations for the path and centered plaquette trial functions pass as well, with plaquette variance uniformly positive. They give the asserted upper bounds. Join lengths for fixed sources stabilize because only bounded-length paths can improve a fixed pairing. This proves Theorem~\ref{results} for this limit.
+
+\parttitle{15}{A thermal trace bound}
+For $m$ spatial links put $Z=\tr_{\rm phys}\exp[-t(H-E_0)]$, $\tau=at/4\ge1$. For $Z_z$ insert a spatial translation preserving the couplings on a torus. Then
+\begin{equation}
+ 0\le\tfrac12(1-Z_z/Z)\le\log Z
+       \le 20000\,m\,\ee^{-2(\tau-1)/3}. \label{thermal}
+\end{equation}
+A spatial gap alone would not specify the dependence on the number of links.
+
+\topic{Uniform smoothing for positive data}
+For any positive smooth $f$, $\delta_i\log S_1 f\le10000$. To prove this write $S_1 f$ as a scalar times $\psi^{-1}\exp(\Delta+W_0)(\psi f)$. In the Feynman--Kac formula fix the paths on all other links. The potential involving link $i$ has modulus at most $c=8/3$. For the time-dependent one-link propagator $U_{s,t}$ with this potential, the kernel for time one is at least $\ee^{-c}/2$. The plain heat kernel has minimum at least $1/2$ at time one and maximum at most three at time $1/2$. Indeed the tail from the constant kernel is bounded by $\sum_{n\ge1}(n+1)^2\ee^{-n(n+2)t}$ by the spherical harmonics addition formula. Successive ratios are below $1/4$ for $t\ge1/2$.
+
+For plain heat $H_s$, $\|\nabla H_s h\|_\infty\le\|h\|_\infty/\sqrt{2s}$. Integrate the heat variance identity using $|\nabla H_s h|^2\le H_s|\nabla h|^2$ from nonnegative Ricci curvature. Duhamel's formula on the first half gives
+\[
+ \|\nabla U_{0,1/2} h\|_\infty
+ \le(1+c\ee^{c/2})\|h\|_\infty
+\]
+since $\int_0^{1/2}(2s)^{-1/2}\dd s=1$. The second half kernel is bounded by $3\ee^{c/2}$. Divide the resulting derivative bound by the kernel lower bound. Passing to chord length costs at most $\pi/2<2$. Positive integration preserves log-ratio bounds, and $\delta_i V\le B+g<1/4$. Using $\ee^{4/3}<4$ gives the claimed constant.
+
+\topic{Logarithmic propagation}
+$\log S_\tau f$ solves the evolution in Section~13 with the additional squared gradient. This disappears at maximizing pairs by Lemma~\ref{max}. Thus its oscillation is at most the right side of \eqref{thermal}. Approximate a point mass in $\mu$ to bound the normalized kernel by the exponential of this oscillation, since each column has mean one. Integrate on the diagonal for the full trace, which dominates $Z$. Translation fixes the ground state and the excited trace has absolute value at most $Z-1$. This proves \eqref{thermal} by $1-1/Z\le\log Z$.
+
+\parttitle{16}{What the finite checks verify}
+\topic{Reproducing the table}
+The input geometry for the enumeration is the infinite cubic lattice. Start with the oriented unit square in the first two positive directions at zero. Each step uses the following operations.
+\begin{enumerate}
+\setlength{\itemsep}{1pt}
+\item Choose the ordered split, a rooted term from each factor and one traversal from each term. Rotate and translate the second term as in Section~3. Keep the other factors, reverse a marked word if needed and rotate both marked words to start at the match.
+\item Form the two joins with coefficient magnitudes equal to half the product weight. Reduce cyclic backtracking. Erase each empty word. Discard a constant.
+\item For each resulting product of length $n$ use the inverse rule from Section~2. Record weight divided by $3n+2m$ at that product. Recur on each strict descendant with the divided weight multiplied by the magnitude of its coefficient in the Laplacian. Signed contributions to the same polynomial may be combined inside a single inversion before taking absolute values.
+\item Use the resulting rooted list for later orders. At each order add the weights by length with multiplier $n$.
+\end{enumerate}
+
+\topic{Independent implementations}
+\texttt{rotor\_loops.py} uses vertex lists, reduces to representatives under cyclic shift and reversal, and computes each Green polynomial over the rationals before taking its absolute coefficients. It combines ordered splits of unequal orders by a factor two, justified by symmetry of the summed contraction. The numbers of collected rooted entries are $1,25,590,28487$.
+
+\texttt{rotor\_replay.rs} uses directed links, keeps both ordered splits and takes the absolute value at every branch. It records $1,40,14656,12762592$ nonconstant visits. For scale $10^{17}$ it rounds every division upwards with checked integer arithmetic. These deliberately larger sums also fit the order-three and order-four rows. For orders one and two the exact entries come from Section~3. Neither program requires interpreting a small residual as zero.
+
+\topic{Scalar checks}
+\texttt{rotor.py} evaluates the estimates using the printed table, with the symbol \texttt{sub} for $v$ and \texttt{off} for $o$. \texttt{RotorBounds.lean} separately checks the four rows with rational arithmetic by kernel reduction. It takes the printed budgets as inputs. It does not formalize the enumeration, sphere calculus, gauge argument or passage to the thermodynamic limit.
+
+\readnote{The companion \texttt{LoopRules.lean} checks the three quaternion contraction identities, the trace under conjugation and the midpoint product formula for rectangular differences after clearing the chord denominators.}
+
+\parttitle{17}{Scope and related work}
+\topic{Comparison}
+The exponential ground-state equation and the use of gauge loops have a long history in Hamiltonian lattice gauge theory \cite{ks,coupled}. Recent research notes \cite{r3,r12,other} give strong-coupling estimates for spectral gaps or charged sectors. Strong coupling is already known to be a gapped regime. We make no priority or optimality claim.
+
+The point here is to separate a finite trial polynomial from a global estimate on its error, and to carry this through to a common set of bounds. The construction uses neither a finite representation cutoff nor a system-size bound on the norm of the magnetic energy. Conditional gauge rotations \cite{cuts} are used after the ground-state transformation. Related uses of gauge symmetry and differential inequalities include \cite{forced,szz}. One should compare normalizations of the Casimir and the plaquette trace before comparing numerical coupling ranges.
+
+\topic{What would still be needed}
+The dimensionless interval $|4b_p/a|\le2/3$ is fixed. The estimates give a spatial thermodynamic limit at fixed lattice spacing and continuous time. The trace calculation also gives a case of the shifted test \cite{shift} with controlled dependence on spatial volume. To use such a test on a refining mesh one needs an estimate in physical units on that trajectory. In particular \eqref{thermal} still contains the number of microscopic links. No control of a weak-coupling renormalization flow or of the relativistic limit follows here.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References and comparisons}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ks} J. Kogut and L. Susskind, \href{https://doi.org/10.1103/PhysRevD.11.395}{Hamiltonian formulation of Wilson's lattice gauge theories}, Phys. Rev. D 11 (1975).
+\bibitem{coupled} D. Sch\"utte, Zheng Weihong and C. J. Hamer, \href{https://arxiv.org/abs/hep-lat/9603026}{The coupled cluster method in Hamiltonian lattice field theory}, Phys. Rev. D 55 (1997).
+\bibitem{cuts} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/gauge-cuts.pdf}{Gauge cuts and the SU(2) Wilson measure}, companion draft, Sections~1--2.
+\bibitem{join} J. Edmonds and E. L. Johnson, join polyhedron theorem (1973), as stated in \href{https://www.dm.uni-bonn.de/tspbook/book.pdf\#page=45}{Theorem 2.19, Polyhedral Descriptions of Connectors and T-Joins}.
+\bibitem{r3} rStation, \href{https://rstation.ai/problems/yang_mills/papers/3}{A volume-uniform spectral gap for SU(2) Kogut--Susskind lattice Yang--Mills theory at strong coupling}, research note 3.
+\bibitem{r12} rStation, \href{https://rstation.ai/problems/yang_mills/papers/12}{Static charges, the static potential and glueball levels in SU(2) Kogut--Susskind lattice Yang--Mills theory at strong coupling}, research note 12.
+\bibitem{other} \href{https://synapsesocial.com/papers/6adeed27ada5930603afebcc}{Explicit strong-coupling spectral gaps for SU(2) and SU(3) lattice Hamiltonians}, preprint and calculation files.
+\bibitem{forced} rStation, \href{https://rstation.ai/problems/yang_mills/papers/11}{A linkwise forced-Hessian bound for gauge-invariant observables in lattice Yang--Mills}, research note 11.
+\bibitem{szz} H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}, arXiv:2204.12737.
+\bibitem{shift} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/translations.pdf}{One spatial translation as a test of a continuum gap}, companion draft.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A gap and static confinement for SU(2) rotors**](papers/rotor.pdf) · [TeX](papers/rotor.tex)
+
+For the Kogut–Susskind Hamiltonian on three-dimensional spatial boxes or tori with continuous time, the proposed estimates are $2a\le\Delta_{\rm phys}\le 4a$ and $4al/7\le V_2(l)\le3al/4$ for $|b_p|/a\le1/6$ in the normalization on page 1. They include a spatial thermodynamic limit at fixed lattice spacing. The bounds through $1/8$ require only the second-order hand calculation. Pages 14–16 discuss spatial locality, the limit and shifted thermal traces.
+
 [**One spatial translation as a test of a continuum gap**](papers/translations.pdf) · [TeX](papers/translations.tex)
 
 The trace inequality relates translated local correlations to a partition function with shifted temporal gluing. It gives a conditional continuum criterion. A solvable anisotropic example rules out replacing a whole seam interpolation by its periodic endpoint. The isotropic simulations are exploratory measurements at finite lattice spacings.
@@ -21,6 +25,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the Hamiltonian estimates
+
+Use Python 3.12 and Rust 1.95.0 with no additional packages. The second implementation takes absolute values on every branch and rounds divisions upwards. The programs check the same upper table by different enumerations. They are expected to produce different intermediate sums. On Windows run `rotor_replay.exe`.
+
+```sh
+python -I -B tests/rotor.py
+rustc --edition=2021 -O -C overflow-checks=yes tests/rotor_replay.rs -o rotor_replay
+./rotor_replay
+```
+
+The Python result should give `PASS` and 28,487 collected fourth-order entries. The Rust result should give `PASS` and 12,762,592 fourth-order visits. The rational barriers conditional on the printed table can also be checked with the standalone command `lean formal/RotorBounds.lean` using Lean 4.32.0. The quaternion and rectangle identities use Mathlib as described below.
 
 ## Check the gauge-cut estimates
 
@@ -92,6 +108,7 @@ lake exe cache get Mathlib/Analysis/MeanInequalities.lean Mathlib/Analysis/Speci
 lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
 lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
 lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
+lake env lean ../yang-mills-spectral-tests/formal/LoopRules.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

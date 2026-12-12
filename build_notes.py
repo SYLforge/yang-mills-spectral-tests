@@ -22,6 +22,7 @@ TITLES = {
     "finite-samples": ("Spectral analysis", "What finite energy-density data can say about a mass gap"),
     "gauge-cuts": ("Lattice gauge theory", "Gauge cuts and the SU(2) Wilson measure"),
     "translations": ("Thermal traces", "One spatial translation as a test of a continuum gap"),
+    "rotor": ("Hamiltonian lattice theory", "A gap and static confinement for SU(2) rotors"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -172,6 +173,62 @@ def seam_diagram(path):
     c.save()
 
 
+def cut_diagram(path):
+    """Planar section of the three disjoint link boundaries."""
+    c = Canvas(str(path), pagesize=(500, 148), invariant=1)
+    c.setTitle("Three gauge cuts")
+    c.setAuthor("")
+    c.setLineCap(1)
+    x, y = (0,0), (1,0)
+    trees = [{x}, {y}, {x,(-1,0),(0,1),(0,-1)}]
+    colors = [SEA, WARM, "#514785"]
+    dashes = [(), (5,2), (1,3)]
+    def pos(p):
+        return 104+p[0]*42, 74+p[1]*32
+
+    def segment(a,b,color,width,dash=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+
+    pts = [(i,j) for i in range(-2,3) for j in range(-2,3)]
+    counts = [0,0,0]
+    for a in pts:
+        for b in ((a[0]+1,a[1]),(a[0],a[1]+1)):
+            if b not in pts:
+                continue
+            segment(pos(a),pos(b),"#CEDADF",.65)
+            if (a,b)==(x,y):
+                segment(pos(a),pos(b),INK,2.7)
+                continue
+            hits = [j for j,s in enumerate(trees) if (a in s)!=(b in s)]
+            if hits:
+                j, = hits
+                counts[j] += 1
+                segment(pos(a),pos(b),colors[j],2.8,dashes[j])
+    if counts != [3,3,9]:
+        raise ValueError("wrong planar cut")
+    for p in pts:
+        c.setFillColor(HexColor(INK if p in trees[2] or p==y else MUTED))
+        c.circle(*pos(p), 2.75 if p in (x,y) else 1.55,stroke=0,fill=1)
+    label(c,94,80,"x",11,INK,"Times-Italic")
+    label(c,151,80,"y",11,INK,"Times-Italic")
+    label(c,122,81,"i",11,INK,"Times-Italic")
+    segment((211,10),(211,137),RULE,.6)
+    label(c,232,124,"THREE CUTS IN A PLANAR SECTION",10,INK,"Helvetica-Bold")
+    names = ["Boundary of x, excluding i", "Boundary of y, excluding i",
+             "Boundary of the tree at x, excluding i"]
+    for j,name in enumerate(names):
+        v = 100-23*j
+        segment((233,v),(266,v),colors[j],2.8,dashes[j])
+        label(c,278,v-3,name,10,INK)
+    label(c,232,24,"The full cubic lattice gives 5, 5 and 25 links.",10,MUTED)
+    label(c,232,10,"The black link i belongs to none of the cuts.",10,MUTED)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -201,6 +258,8 @@ def build(key, scratch, target, cached):
         geometry(work/"diamonds.pdf")
     if key == "translations":
         seam_diagram(work/"seams.pdf")
+    if key == "rotor":
+        cut_diagram(work/"cuts.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
