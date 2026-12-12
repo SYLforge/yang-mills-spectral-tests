@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A logarithmic-time test for a gap in a relativistic limit**](papers/log-time.pdf) · [TeX](papers/log-time.tex)
+
+On a spatial cube of physical period $P$, compare two ordinary partition functions using $R_s=\mathcal Z(s)^2/\mathcal Z(2s)$. With the stated transfer, moment and reconstruction hypotheses, even polynomial growth of $R_s$ at $s=\lceil c\log P\rceil$ suffices for a common gap of at least $3/c$. The argument gives a quantitative lower bound on the count of low states if that gap fails. A massive scalar comparison attains the coefficient three. A [Lean corollary](formal/bridge/AllSeparated.lean) derives the required fixed-grid moment bound for arbitrary orders from named inputs of a Wilson construction. The thermal upper bound at weak coupling is open.
+
 [**A loop bound for four-dimensional SU(2) Wilson theory**](papers/loop-frame.pdf) · [TeX](papers/loop-frame.tex)
 
 For the pure isotropic Wilson action with weight $\exp(\beta\operatorname{Re}\operatorname{Tr}(U_p)/2)$ and $0<\beta\le3/4$, the proposed strong-coupling estimates are a transfer gap of at least $0.15$ on every rectangular spatial torus of minimum side six and a fundamental string tension of at least $0.003$ in the periodic infinite-volume limit. The calculation uses a $4^3$ spatial section, Haar pairings, a bound by closed walks and the propagation lemmas from the next note. It keeps the lattice spacing fixed. The bounds use no Monte Carlo inputs.
@@ -41,6 +45,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the logarithmic-time test
+
+The finite checks use Python 3.12. The first program uses the standard library. The second uses Arb at 166 bits. Both should give `PASS`.
+
+```sh
+python -I -B tests/folded.py
+python -m pip install python-flint==0.9.0
+python -I -B tests/cold_scalar.py
+```
+
+The first program checks 110,136 arrays, 2,040 window inequalities and two negative controls, plus displacements and reflected placements. The second gives 30 estimates for a massive Gaussian field and compares two convergent sums on nine cases. The local Lean checks include the finite real Gram inequality, the column estimates and a Jensen inequality with arbitrary remainder. See [the formal instructions](#check-selected-lean-lemmas) and the [optional Wilson build](#check-the-wilson-moment-implication).
 
 ## Check the four-dimensional loop estimate
 
@@ -175,7 +191,7 @@ python -I -B numerics/endpoint.py
 git clone https://github.com/leanprover-community/mathlib4.git ../spectral-test-mathlib
 git -C ../spectral-test-mathlib checkout 81a5d257c8e410db227a6665ed08f64fea08e997
 cd ../spectral-test-mathlib
-lake exe cache get Mathlib/Analysis/MeanInequalities.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Analysis/Complex/Basic.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
+lake exe cache get Mathlib/Analysis/MeanInequalities.lean Mathlib/Analysis/MeanInequalitiesPow.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Analysis/Complex/Basic.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
 lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
 lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
 lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
@@ -184,9 +200,24 @@ lake env lean ../yang-mills-spectral-tests/formal/AxisBlocks.lean
 lake env lean ../yang-mills-spectral-tests/formal/Exterior.lean
 lake env lean ../yang-mills-spectral-tests/formal/OneBox.lean
 lake env lean ../yang-mills-spectral-tests/formal/LoopFrame.lean
+lake env lean ../yang-mills-spectral-tests/formal/ColdTrace.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
+
+## Check the Wilson moment implication
+
+This optional check imports 108 modules from [Wilson Yang–Mills comparators](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317) and uses the same pinned Mathlib checkout as above. Start again at the root of this repository. Use trusted source trees, LF endings in the Wilson clone, a fresh build directory and a Lean 4.32.0 executable available in all working directories. With elan, use `--lean` followed by the absolute path printed by `elan which lean` in the pinned Mathlib checkout.
+
+```sh
+git -c core.autocrlf=false clone https://github.com/yang-mills-group/OpenAI-YM-20261104.git ../OpenAI-YM-20261104
+git -C ../OpenAI-YM-20261104 -c core.autocrlf=false checkout c1bb5a5566b2bad9d593980d470439f815895317
+python -I -B formal/bridge/check.py --wilson ../OpenAI-YM-20261104 --roots
+python -I -c "import subprocess as sp,sys; a=sp.check_output([sys.executable,'-I','-B','formal/bridge/check.py','--wilson','../OpenAI-YM-20261104','--roots'],text=True).splitlines(); sp.run(['lake','exe','cache','get',*a],cwd='../spectral-test-mathlib',check=True)"
+python -I -B formal/bridge/check.py --wilson ../OpenAI-YM-20261104 --mathlib ../spectral-test-mathlib --scratch ../spectral-wilson-build --jobs 4
+```
+
+The script lists 73 direct Mathlib imports, checks source revisions and Wilson module hashes, builds the subset and elaborates `ColdTrace.allSeparated`, `ColdTrace.finiteMoments` and `ColdTrace.subgrid`. The third statement places the quantifier over arities inside the joint tail of the two regulators. Expect `PASS`. The program checks the implication from `Makes` and `Wcmain`. The upstream comparators and the derivation of those inputs are outside this replay. The upstream source is not bundled.
 
 ## Typeset the manuscripts
 

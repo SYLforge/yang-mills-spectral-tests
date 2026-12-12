@@ -27,6 +27,7 @@ TITLES = {
     "exterior": ("Transfer operators", "Exterior powers and gaps above a finite band"),
     "one-box": ("Information and gauge fields", "An information test on one Wilson torus"),
     "loop-frame": ("Wilson lattice theory", "A loop bound for four-dimensional SU(2) Wilson theory"),
+    "log-time": ("Spectral counting", "A logarithmic-time test for a gap in a relativistic limit"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -431,6 +432,63 @@ def width_change(path):
     c.save()
 
 
+def windows(path):
+    """Four identical windows and a remainder in one spatial projection."""
+    c = Canvas(str(path), pagesize=(500,125),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Independent choices in four equal intervals")
+    label(c,7,112,"SPACE",9,MUTED,"Helvetica-Bold")
+    label(c,484,112,"one choice per window",9,SEA,"Helvetica","right")
+    for i,s in enumerate((-8,10,0,-4)):
+        x=7+108*i
+        c.setFillColor(HexColor("#F2F6F7"))
+        c.setStrokeColor(HexColor(RULE))
+        c.rect(x,65,108,35,stroke=1,fill=1)
+        c.setFillColor(HexColor("#BFDFD8"))
+        c.rect(x+40.5,65.5,27,34,stroke=0,fill=1)
+        c.setStrokeColor(HexColor(SEA))
+        c.setLineWidth(1.)
+        c.line(x+54+s,82,x+54+s,38)
+        c.setFillColor(HexColor(SEA))
+        c.circle(x+54+s,82,3.4,stroke=0,fill=1)
+        c.setFillColor(HexColor(WARM))
+        c.circle(x+54+s,38,3.4,stroke=0,fill=1)
+        label(c,x+54,8,"window "+str(i+1),9,INK,"Helvetica","center")
+    c.setStrokeColor(HexColor(RULE))
+    c.rect(439,65,48,35,stroke=1,fill=0)
+    label(c,463,79,"rest",9,MUTED,"Helvetica","center")
+    c.setDash([2,2])
+    c.line(7,38,487,38)
+    label(c,487,23,"same time slab",9,WARM,"Helvetica","right")
+    c.showPage()
+    c.save()
+
+
+def growing_gaps(path):
+    c = Canvas(str(path),pagesize=(500,110),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Moving two isolated blocks independently")
+    for y,u,v in ((74,0,0),(25,16,-10)):
+        label(c,3,y-3,"before" if y==74 else "after",9,MUTED,"Helvetica-Bold")
+        xl,xr=185+u,330+v
+        c.setStrokeColor(HexColor(RULE))
+        c.line(53,y,486,y)
+        for x,w in ((58,40),(xl,24),(xr,24),(455,29)):
+            c.setFillColor(HexColor(SEA if w==24 else INK))
+            c.rect(x,y-9,w,18,fill=1,stroke=0)
+        for x,t in zip([(98+xl)/2,(xl+24+xr)/2,(xr+24+455)/2],
+                       ["a","b","c"] if y==74 else ["a + u","b + v - u","c - v"]):
+            label(c,x,y+6,t,11,INK,"Times-Italic","center")
+    c.setDash([3,2])
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(1.2)
+    for x,w in ((197,16),(342,-10)):
+        c.line(x,64,x+w,35)
+        label(c,x-12 if w>0 else x+6,47,"u" if w>0 else "v",12,WARM,"Times-Italic")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -471,6 +529,9 @@ def build(key, scratch, target, cached):
     if key == "loop-frame":
         routes(work/"routes.pdf")
         width_change(work/"width-change.pdf")
+    if key == "log-time":
+        windows(work/"windows.pdf")
+        growing_gaps(work/"gaps.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

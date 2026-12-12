@@ -1,0 +1,470 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Wt}{\mathcal W}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\av}{\operatorname{avg}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Osc}{\mathcal X}
+\newcommand{\baseurl}{https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/lean/}
+\newcommand{\source}[2]{\href{\baseurl#1.lean}{\texttt{#2}}}
+\linespread{1.20}
+\begin{document}
+\pdfbookmark[1]{Logarithmic time}{summary}
+\noteheading{A logarithmic-time test for a gap\\in a relativistic limit}
+\synopsis{A low energy in a relativistic sector forces many states in the approximating finite volumes. We quantify the growth using products of translated observables, a reflection argument with a remainder, and simultaneous differences in three spatial directions. This gives a sufficient condition on two ordinary partition functions. The effective number of thermal states in the test may diverge.}
+
+\topic{What to measure}
+Use a four-dimensional periodic lattice of physical side $P$ and spacing $1/D$. Keep the spatial section and couplings fixed. Write $\mathcal Z(s)$ for the partition function with time length $s$ in physical units. Set
+\[
+         R_s=\mathcal Z(s)^2/\mathcal Z(2s),\qquad s_P=\lceil c\log P\rceil .
+\]
+The logarithm is natural. Common bulk factors cancel. The ratio is at least one and is the inverse purity of the thermal state at inverse temperature $s$.
+
+\begin{theorem}\label{main}
+Under the transfer, moment and reconstruction hypotheses of Section~1, let $\Delta$ be the infimum of the positive energy thresholds over all phases. For any $c>0$ and $0\le\alpha<1$,
+\[
+ \boxed{\quad
+ \liminf_{P\to\infty}\liminf_{D\to\infty}
+   \frac{\log(1+\log R_{s_P})}{\log P}\le\alpha
+       \quad\Longrightarrow\quad \Delta\ge\frac{3(1-\alpha)}c .
+ \quad}
+\]
+Use the period and refinement sequences of the same limit on both sides.
+\end{theorem}
+
+For instance $R_{s_P}\le P^{1000}$ along admissible choices suffices for $\Delta\ge3/c$. A single massive free scalar shows that the coefficient three at $\alpha=0$ cannot be raised. We do not establish optimality at positive $\alpha$.
+
+\readnote{AI-assisted mathematical draft for independent review. For the Wilson application a Lean check derives the moment estimate from specified inputs of a pinned construction. The thermal upper bound on the refining weak-coupling trajectory remains open. This is a conditional reduction of the mass-gap problem.}
+
+\parttitle{1}{Precise hypotheses}
+Let $P\to\infty$ through multiples of four. Take $D\to\infty$ through a sequence of positive integers, each dividing its successors. \emph{Eventually} means for every sufficiently large $P$ in the sequence, then for every sufficiently large $D$ at that $P$. A fixed grid has mesh $h=1/D_0$ from a fixed level.
+
+\topic{Torus and transfers}
+Use a translation-invariant Euclidean law with positive self-adjoint transfer on each axis, trace class at one physical unit. An open slab of integer width $l$ with insertions gives a bounded slab operator. A succession of slabs around the period gives the trace of their product divided by the empty trace. Adjoints correspond to complex conjugation and reflection into the reversed slab. The rule works at translated cuts through lattice sites. Empty slabs give powers of the same transfer, also on the auxiliary temporal rectangles. Operators below with insertions are compact and the displayed traces exist at fixed cutoff. Section~12 discusses the Wilson realization.
+
+\topic{Fixed-grid estimate}
+There are point insertions, called tokens, with support shrinking to their anchors. They transform exactly by translation. Allow conjugates and axis reflections in the alphabet, with the same laws eventually for each finite list. For every finite alphabet, at all sufficiently fine \emph{fixed} grids, there is $B\ge1$ such that eventually
+\begin{equation}
+ \left|\EE\prod_{a=1}^n O_{v_a}(x_a)\right|\le B^n
+ \quad\text{for all distinct grid sites and all tokens in the alphabet}.
+ \label{grid}
+\end{equation}
+The quantifier over $n$ is inside the eventual estimate. The modulus is outside the expectation. The base $B$ may depend on the alphabet and grid.
+
+\topic{Limit}
+At each fixed separated configuration on these grids the iterated limit of moments is a probability mixture over phases with full support and continuous phase moments. In each phase, words in distinct strictly ordered positive times give a dense linear span of Euclidean vectors. Spatial translations act covariantly. The correlation of a reflected conjugate word and a word with extra time gap $v\ge0$ is their matrix element of $\ee^{-vH}$ for the phase Hamiltonian. Assume a strongly continuous Poincar\'e representation with forward joint spectrum. Sections~13--14 derive the vector properties from boundary assumptions.
+
+\parttitle{2}{A finite-volume count}
+Divide the one-unit time transfer by its largest eigenvalue and call the result $Q$. Divide each time slab by the corresponding power of the same eigenvalue. Write
+\[
+  1=q_1\ge q_2\ge\cdots\ge0,\quad
+  Z_s=\tr Q^s,\quad R_s=Z_s^2/Z_{2s},\quad
+  N(E)=\#\{i:q_i\ge\ee^{-E}\}.
+\]
+Count multiplicities. Normalizations for spatial transfers are made separately. All constants in the next statement are independent of $P,D,k,s$.
+
+\begin{theorem}\label{packing}
+If some phase has spectral weight in $(0,\gamma)$, then there are $A,c_0,b>0$ such that eventually, simultaneously for every even $2\le k\le c_0P$,
+\begin{equation}
+                N(k\gamma)R_{P/2}\ge (A P/k)^{3k}.
+                \label{many}
+\end{equation}
+Consequently, for all integers $1\le s\le P/2$,
+\begin{equation}
+                \log R_s\ge bP\ee^{-\gamma s/3}-3 .
+                \label{growth}
+\end{equation}
+\end{theorem}
+
+\topic{From counts to the gap}
+One has $Z_s\le R_s$ and $R_{P/2}\le R_s$. The latter follows by convexity of $\log Z_s$ since its increments are nondecreasing. Also $N(k\gamma)\le Z_s\ee^{s k\gamma}$. Hence
+\[
+           2\log R_s\ge3k\log(A P/k)-s k\gamma.
+\]
+Use the largest even integer below or equal to $\min(c_0,A/\ee)P\ee^{-s\gamma/3}$. The right side is at least $3k$ when $k\ge2$. If it rounds to zero, use $R_s\ge1$. This proves \eqref{growth} with $b=\tfrac32\min(c_0,A/\ee)$.
+
+Take $s=s_P$. If $\Delta<3(1-\alpha)/c$, choose $\gamma$ strictly between them. At least one phase has weight in $(0,\gamma)$. The left side of the test on page 1 has lower limit at least $1-c\gamma/3>\alpha$, a contradiction. In particular, when $\Delta=0$, $\log R_{s_P}$ eventually exceeds $P^a$ for every fixed $a<1$.
+
+\topic{Proof strategy}
+We lower bound a diagonal average at positive time, upper bound a sum of squares at time zero, and count how many spectral pairs are required. Only one fixed two-word signal has to survive the two limits.
+
+
+\parttitle{3}{Preserving a low-energy signal}
+Choose a phase with a nonzero spectral projection in $(0,\gamma)$. By density, some single word in the given grids detects this projection. Split the observable into pointwise real and imaginary parts and then into parts even and odd under reflection of the first spatial coordinate about zero. These are operations on the Euclidean representatives. The original vector is a linear combination of the resulting vectors, so one part still detects the projection. Call it $F$. A symmetry action within the chosen phase under this discrete reflection is unnecessary.
+
+\topic{Removing slow spatial variation}
+Write $U_j$ for translation by two physical units on spatial axis $j$. Use the observable
+\[
+                   A_*=\prod_{j=1}^3(2-U_j-U_j^{-1})F .
+\]
+It is real with definite first-axis parity. In the joint momentum representation the multiplier vanishes precisely on the union of the planes $p_j\in\pi\ZZ$. On positive energy this set has zero spectral projection.
+
+Indeed, fix one axis, restrict the union to that axis and exclude zero momentum in spacetime. At each nonzero forward four-momentum, a boost along the axis has spatial coordinate $p_j\cosh u\pm E\sinh u$. It hits $\pi\ZZ$ on a set of rapidities of measure zero. By Poincar\'e covariance and Tonelli, for each vector the squared norm of its boosted projection onto this set integrates to zero on any bounded rapidity interval about zero. Strong continuity gives zero at $u=0$. This applies to all three axes. Thus $A_*$ retains some weight in $(0,\gamma)$.
+
+\topic{Back to the mixture}
+Choose $0<2\delta<\gamma$ so there is weight in $(0,\gamma-2\delta)$. The same is true in the mixture. To see this, test the spectral measure of $\ee^{-H}$ by a nonnegative continuous function supported inside the corresponding interval and with positive integral. Its integral is continuous in the phase by polynomial approximation and continuity of every integer moment, including the norm squared. This argument is local in phase and only needs local boundedness of that norm. Use full support.
+
+Fix an integer $m$ with the entire word in the open time slab $(0,m)$. For integer $t\ge0$ let $G_t$ be the product of the translate of $A_*$ by $t$ in time and its conjugate reflection across time zero. For some $a>0$ independent of $t$ the limiting expectation is at least $2a\ee^{-2t(\gamma-2\delta)}$. For each fixed $t$ we thus have eventually
+\begin{equation}
+                u_t:=\EE G_t\ \ge\ a_t:=a\ee^{-2t(\gamma-2\delta)} .
+                \label{signal}
+\end{equation}
+
+\parttitle{4}{One insertion in each spatial window}
+Fix an even $k$ as in Theorem~\ref{packing} and put
+\[
+ L=4\lfloor P/(4k)\rfloor,\qquad r=P-kL,\qquad M=P/2.
+\]
+On the first spatial axis use $k$ consecutive windows of length $L$, followed by a blank interval of length $r$. In window $i$ choose one spatial center $x_i$ with all coordinates in $2\ZZ$ modulo $P$ and first coordinate within $L/8$ of the midpoint. All $M$ choices on each other axis are available. Choose $c_0\le1/8$ sufficiently small that $L$ always exceeds a fixed large multiple of the diameter of the word including all its shifts. The set $\Osc$ of lists $X=(x_1,\ldots,x_k)$ satisfies
+\begin{equation}
+                    |\Osc|\ge (c_1P^3/k)^k
+                    \label{volume}
+\end{equation}
+for some $c_1>0$, since $L\ge P/(2k)$.
+
+\includegraphics[width=\linewidth]{windows.pdf}
+\legend{The first coordinate has a smaller selection interval inside each equal window. The blank remainder can have length zero. All insertions on one side of the time reflection use exactly the same times.}
+
+Let $J_X$ be the normalized operator in the time slab $(0,m)$ for the product of the $k$ translates of $A_*$ at the selected centers. Define
+\begin{align}
+ K_{XY}(v)&=\frac{\tr(J_X^*Q^v J_Y Q^{P-2m-v})}{Z_P},
+                       \qquad 0\le v\le P-2m, \label{kernel}\\
+ G_X&=\frac{\tr((J_X^*J_X)^2 Q^{P-4m})}{Z_P} . \label{four}
+\end{align}
+Here $v$ is integral and $Q^0=1$. For $P>4m$, \eqref{grid} yields, with $C\ge1$,
+\[
+        0\le K_{XX}(0),\ K_{XX}(P-2m),\ G_X\le C^k .
+\]
+Indeed each open time slab has its own strictly interior points. Within one slab different windows separate the sites and each monomial has distinct anchors. Expanding the fixed linear combination costs at most a constant per copy. The constant is independent of $t$.
+
+\parttitle{5}{Jensen's inequality with unused length}
+\begin{lemma}\label{jensen}
+For every fixed $t$ in \eqref{signal}, eventually
+\[
+                      |\Osc|^{-1}\sum_X K_{XX}(2t)\ \ge\ u_t^k.
+\]
+\end{lemma}
+
+\topic{Changing the transfer direction}
+The diagonal in \eqref{kernel} at $2t$ is the expectation of the product of $k$ translates of $G_t$. Transfer instead along the first spatial axis. Let $S$ be its normalized one-unit transfer and $V$ the normalized operator over one window for the average of a single $G_t$ over all local choices. The operator is the same in each window. It is self-adjoint since $G_t$ is real, the two parity signs cancel, and reflection around the midpoint permutes the choices. The average on the left and the single expectation are therefore
+\[
+       \frac{\tr(V^k S^r)}{\tr S^P}
+       \qquad\text{and}\qquad
+       u_t=\frac{\tr(V S^{P-L})}{\tr S^P}.
+\]
+No assumption that $S$ commutes with $V$ is needed.
+
+\topic{Scalar proof}
+Use eigenvectors $e_i,f_j$ with eigenvalues $s_i,v_j$ of $S,V$ respectively. On pairs with $s_i>0$ use the probability weights
+\[
+                \frac{s_i^P|\ip{e_i}{f_j}|^2}{\tr S^P}.
+\]
+The real random variable $v_j/s_i^L$ has mean $u_t$. Its $k$-th moment is the first trace quotient with any kernel of $S$ omitted. If $r=0$ the omitted part is nonnegative by evenness of $k$. For $r>0$ it vanishes. The moments are finite by the trace assumptions and the nonnegative expansion of the even power. Jensen for $x\mapsto x^k$ proves the lemma. \hfill$\square$
+
+\topic{The next estimate}
+The average at time $2t$ is useful only if changing the locations gives sufficiently many independent states. We will prove the uniform bound
+\begin{equation}
+                 \sum_{X,Y\in\Osc}|K_{XY}(0)|^2\le(C_2 P^3 k)^k .
+                 \label{HS}
+\end{equation}
+A pointwise bound $C^k$ would leave a square of the number of lists in this sum. The spatial differences of Section~3 will remove most of those powers of $P$.
+
+\parttitle{6}{Cutting one axis into short cells}
+Fix $X,Y$ and one spatial direction $j$. Read the corresponding coordinates of all $2k$ centers in units of two, obtaining $z_1,\ldots,z_{2k}$ on the circle $\ZZ/M\ZZ$. Define
+\[
+     d_i=\min_{\ell\ne i}\operatorname{dist}_M(z_i,z_\ell).
+\]
+In particular a tie gives zero. We claim in each of the three directions that
+\begin{equation}
+          |K_{XY}(0)|\le C_3^k\prod_{i=1}^{2k}(1+d_i)^{-2}.
+          \label{differentiate}
+\end{equation}
+
+\topic{Choice of cuts}
+Expand the words, including the two other directions of differencing. In direction $j$ retain one second difference per center. A constant monomial gives zero after differencing and can be omitted. There are fixed finite lists of offsets, token types and their reflected conjugates. Their coefficients have total absolute sum at most an exponential in $k$. All centers are even translates. Refine the fixed grid once so that \eqref{grid} holds and we can choose cuts at a common grid offset modulo two avoiding every anchor. There are only finitely many forbidden residues. The positive margin ensures that for all sufficiently fine $D$ no support crosses a wall.
+
+\topic{A uniform bound on a cell}
+Take the spatial transfer $S$ along this direction and write $W=\tr S^P$. In any one of the $M$ cells of width two, let $J$ be the normalized slab operator for all the elementary insertions of a monomial in the cell. With $d$ tokens we have
+\begin{equation}
+                    \|J\|_{M}\le B^d W^{1/M}
+                    \label{cell}
+\end{equation}
+in the Schatten norm. Indeed, $M$ is even and
+$\tr[(J^*J)^{M/2}]/W$ is the expectation for the whole circle tiled by this cell alternating with its reflected conjugate. The $dM$ anchors are distinct. Within the original cell they are distinct by the open time slabs and first-axis windows, even when the chosen direction is transverse to those windows. Copies in different cells are strictly interior. Reflection in the cuts preserves the fixed grid. Apply \eqref{grid} and take the $M$-th root.
+
+The empty cell gives $S^2$, with equality at $d=0$. This step explains why a bound uniform in the number of sites matters. Even a single occupied cell can cost order $P$ insertions in the reflected configuration.
+
+\parttitle{7}{A separate complex displacement for each isolated center}
+Choose an integer $w\ge2$ so the cells of each center, including any unit displacement in cell coordinates, lie within $w$ of its index. Use $P$ sufficiently large that $M>32(w+1)$. Set $I=\{i:d_i>16(w+1)\}$. Expand the second differences outside $I$ into their three terms. Each $i\in I$ has a disjoint block of cells $[z_i-w,z_i+w]$. Preserve this whole block, including internal empty cells. The other occupied cells remain stationary.
+
+Assign displacement $\xi_i\in\CC$ to each of these blocks, zero to the stationary pieces. In the cyclic product replace each positive exterior gap of $g$ empty cells between consecutive pieces by
+\[
+                   (S^2)^{g+\xi_{\rm right}-\xi_{\rm left}} .
+\]
+Leave adjacent stationary factors unchanged. At integer displacements $0,\pm1$ this gives the actual shifted moments by translation covariance.
+
+\includegraphics[width=\linewidth]{gaps.pdf}
+\legend{A real displacement shown on two blocks. The three modified lengths still add to $a+b+c$. In the proof the displacements vary over independent complex discs.}
+
+If $|\xi_i|\le d_i/8$, every modified exponent has positive real part. To check this, let $\ell$ be the forward distance between the defining center indices of the two facing pieces, taking a center responsible for the facing occupied cell in a stationary piece. Then $g\ge\ell-2w-1$ and each moving endpoint has $d_i\le\ell$. A gap with a moving endpoint thus retains more than half of $\ell$.
+
+The trace divided by $W$ is holomorphic in a neighborhood of the closed polydisc. For $\operatorname{Re}z=u>0$ the spectral power $(S^2)^z$ vanishes on the kernel and its Schatten $M/u$ norm is $W^{u/M}$ for $u\le M$. Analyticity follows by spectral truncation, with uniform convergence for the positive gaps here, whose real parts exceed one. By Schatten H\"older, \eqref{cell} and conservation of the total real length, the normalized trace is bounded by $B^{n}$ where $n$ is the total number of tokens. Indeed each fixed cell uses reciprocal exponent $1/M$ and each external gap uses $u/M$. Their sum is one and the powers of $W$ cancel.
+
+\parttitle{8}{Differences and a sum over forests}
+Apply the second difference at zero in every variable in $I$. In the Taylor expansion only even powers of degree at least two in \emph{each} variable remain. By Cauchy's coefficient estimate their total absolute contribution is at most
+\[
+           B^n\prod_{i\in I}\frac{2}{(d_i/8)^2-1}.
+\]
+The missing factors $(1+d_i)^{-2}$ outside $I$ cost at most a fixed constant per center. Since $n=O(k)$ this proves \eqref{differentiate}, including the case of no isolated centers.
+
+\topic{Three projections}
+Take the geometric mean of the three bounds and square. In each coordinate the weight is now $\prod_i f(d_i)$ with $f(u)=(1+u)^{-4/3}$. Put $C_f=\sum_{z\in\ZZ} f(|z|)<\infty$. The position sums separate by axes.
+
+On the first axis each pair of points in one window is closest to each other. The within-pair distance in physical units is at most $L/4$ and any other window is at least $3L/4$ away, including across the remainder. Each pair therefore costs at most $C_f L$ after summing, by first fixing one point.
+
+On either remaining axis, join each index to one nearest different index, including coincident points, breaking ties by index. Every connected component of the underlying undirected graph has size at least two. Retain a spanning tree in each component, choose a root, and direct edges toward the root. Dropping factors can only increase the weight. Each retained undirected edge carries $f$ of its distance, independently of its new orientation.
+
+For $r'$ roots the $M^{r'}$ choices of root coordinates are free. Each nonroot costs at most $C_f$ on summing from the leaves. Upper bound the number of forests by choosing a root subset, then one of $2k$ parents per nonroot. For $r'\le k\le M$,
+\[
+        M^{r'}(2k)^{2k-r'}\le 4^k(Mk)^k .
+\]
+The root subsets together cost at most $2^{2k}$. Thus either remaining axis costs at most $(C_4Mk)^k$. Multiplication gives
+\[
+           \sum_{X,Y}|K_{XY}(0)|^2
+               \le(C_5 L M^2 k^2)^k\le(C_2 P^3 k)^k .
+\]
+This is \eqref{HS}. In passing to a forest the sum is made only over actual forests. The parent-map count is used after the leaf estimate.
+
+\parttitle{9}{Discarding a small set of thermal columns}
+For fixed $X$ put
+\[
+   p_j=q_j^P/Z_P,\qquad
+   w_{ij}=|(J_X)_{ij}|^2 q_j^{P-2m}/Z_P,\qquad R=R_{P/2}.
+\]
+Then $(\sum_j\sqrt{p_j})^2=R$ and $K_{XX}(0)=\sum w_{ij}$. For any set $I$ of columns,
+\begin{equation}
+              \sum_{j\in I,i}w_{ij}\le \sqrt{p(I)G_X}.
+              \label{columns}
+\end{equation}
+Indeed the column sum is $\sqrt{p_j}(J_X^*J_X)_{jj}q_j^{P/2-2m}/\sqrt{Z_P}$. Apply Cauchy--Schwarz and bound a squared diagonal entry of $J_X^*J_X$ by the corresponding diagonal of its square.
+
+Choose an integer $t\ge1$ so large that $C\ee^{-2t(\gamma-\delta)}\le a_t/4$ with $C$ from Section~4, then take $P$ large so $2t\le(P-2m)/2$. If $R\ge(P/k)^{3k}$ we already have \eqref{many} with $A\le1$. Otherwise choose a constant $c_2>0$ and retain the first
+\[
+                   m'=\lceil\ee^{c_2 k} R\rceil
+\]
+columns in decreasing order of $p_j$, further requiring $q_j\ge\ee^{-\delta k}$. The discarded set $I$ has
+\[
+             p(I)\le \ee^{-c_2 k}+\ee^{-\delta kP/2}R
+                    \le 2\ee^{-c_2 k}
+\]
+for large $P$, uniformly in $k$. Beyond $m'$ each square root is at most $\sqrt R/m'$. On the second discard set each square root is at most $\ee^{-\delta kP/2}$, and $\sqrt R\le R$. Finally $3\log(P/k)\le3\log P$.
+
+For these columns the contribution to $K_{XX}(2t)$ is at most
+\[
+           (p(I)C^k)^{(1-\theta)/2}\,(C^k)^\theta,
+            \qquad \theta=2t/(P-2m).
+\]
+This follows from scalar H\"older between the two endpoint sums, using \eqref{columns} at zero and the full bound at the far end. Since $\theta\le1/2$, fix $c_2$ sufficiently large to make this at most $(a_t/4)^k$. The choice is independent of $P,D,k$.
+
+\parttitle{10}{The low rows must have large rank}
+In the retained columns, each contribution at time $2t$ equals $w_{ij}(q_i/q_j)^{2t}$. For rows with $q_i<\ee^{-\gamma k}$ the ratio is at most $\ee^{-(\gamma-\delta)k}$. Their total is bounded by
+\[
+                C^k\ee^{-2t(\gamma-\delta)k}\le(a_t/4)^k.
+\]
+On all other rows the ratio is at most $\ee^{\delta k}$. Hence Lemma~\ref{jensen}, \eqref{signal} and Section~9 give
+\[
+ \av_{X\in\Osc}\sum_{\substack{i:\ q_i\ge\ee^{-\gamma k}\\j\ {\rm retained}}}
+ w_{ij}
+    \ge\ee^{-2t\delta k}(a_t^k-2(a_t/4)^k)\ge b_0^k,\qquad
+       b_0=\tfrac12 a_t\ee^{-2t\delta}>0 .
+\]
+
+\topic{Gram matrix}
+In \eqref{kernel} at zero the vectors are the lists of entries
+$(J_X)_{ij} q_j^{(P-2m)/2}/\sqrt{Z_P}$. Let $K'$ be the Gram matrix obtained by restricting these vectors to the indicated rows and retained columns. The restriction is identical for every $X$. We have
+\[
+        0\le K'\le K(0),\qquad
+        \tr K'\ge|\Osc| b_0^k,\qquad
+        \operatorname{rank}K'\le N(k\gamma)m' .
+\]
+For positive matrices the order implies $\tr(K'^2)\le\tr(K(0)^2)$ by positivity of the trace of a product of two positive matrices. Cauchy--Schwarz on the nonzero eigenvalues now yields
+\[
+   |\Osc|^2 b_0^{2k}\le N(k\gamma)\,2\ee^{c_2k}R
+                         \sum_{X,Y}|K_{XY}(0)|^2.
+\]
+Substituting \eqref{volume} and \eqref{HS} gives \eqref{many}, for example with
+$A^3=\min(1,c_1^2 b_0^2/(2\ee^{c_2}C_2))$. This finishes both theorems. \hfill$\square$
+
+\topic{Role of the extra factor}
+The effective rank at time $P/2$ pays for the column indices of the thermal ensemble. The proof never assumes a simple ground level, vanishing finite-volume excited weight, asymptotic completeness or the existence of isolated mass shells. For fixed $k$ the power of $P$ in the state count is $3k$ once this extra factor is bounded.
+
+\parttitle{11}{What the bounds detect}
+\topic{The two orders of limits}
+The only lower signal used in the proof concerns a single fixed word and a single fixed $t$. The fixed-grid upper estimate is available simultaneously for arbitrary distinct placements and orders on that grid. Thus optimizing $k$ after the choice of $P$ is legitimate. In contrast, convergence of every fixed order separately would give no such uniformity. The number of words in the Gram matrix can increase extremely quickly with the volume.
+
+If at arbitrarily large periods there are arbitrarily fine refinements with $R_{s_P}\le P^d$ for some fixed $d$, Theorem~\ref{main} applies with $\alpha=0$. No value at a single tested period suffices for this conclusion. If the hypothesis holds on the entire underlying family with upper limits in place of lower limits, the conclusion holds for every reconstructed subsequential limit satisfying Section~1.
+
+\topic{An inverse-temperature threshold}
+As another form, take any fixed $d>0$ and let $\tau_P(D)$ be the first integer $s\ge1$ with $\log R_s\le d\log P$, setting it to infinity when the set is empty. If $\Delta<\infty$, then
+\[
+              \liminf_{P\to\infty}\liminf_{D\to\infty}
+                   \frac{\tau_P(D)}{\log P}\ \ge\ \frac3\Delta .
+\]
+At $\Delta=0$ interpret the right side as infinity. Indeed if a finite $c>0$ exceeds the left side, arbitrarily large periods admit arbitrarily fine samples with $\tau_P(D)\le s_P$. Monotonicity gives the preceding polynomial estimate. The conclusion follows by decreasing $c$.
+
+\topic{Scope}
+The inverse purity used here also occurs in finite-size gap criteria \cite{grover,total}. Those criteria can control every large spatial section at a fixed regulator. The present test concerns the positive spectrum in a specified limit. A large population of states invisible to the local words can prevent the test from succeeding. The conclusion does not bound the number of phases or require the thermal trace to converge at fixed period.
+
+The loss of $k^2$ in the two unrestricted axes of Section~8 comes from allowing nearest neighbors in different coordinate projections to be different indices. This explains why \eqref{growth} only has a single power of $P$ at fixed time. Sections~16--17 give a free example where the actual power is three.
+
+\parttitle{12}{The Wilson lattice input}
+\topic{Transfer}
+For a compact matrix group use probability Haar on links and plaquette weight $\exp(\beta\operatorname{Re}\tr U_p/d)$ in a unitary representation of dimension $d$. A per-plaquette constant has no effect. Take $\beta\ge0$ on the fine lattices. Along any chosen axis, split the spatial plaquette weights on a cut equally between the two sides. At one step the kernel in temporal gauge is convolution on the transverse links by a product of the indicated one-link functions, sandwiched between the two identical multiplication factors. Each one-link function is positive definite by expanding the exponential in characters of tensor powers of the representation and its conjugate. The resulting positive continuous kernel on a compact space is trace class.
+
+Integrating the normal links averages over boundary gauge transformations. This gives an orthogonal projection commuting with the three factors. Equivalently one may change variables successively along the slab, leaving the gauge average at its end. On the gauge-invariant subspace, multiplication of kernels implements gluing and the trace implements the periodic boundary. An interior gauge-invariant continuous insertion gives a bounded continuous kernel by the same integrations, thus a Hilbert--Schmidt operator. Reflecting and conjugating exchanges its arguments and conjugates its values. This is the transfer construction used here \cite{luscher}. Take $D$ steps for a physical unit. On both auxiliary rectangles use exactly the coupling chosen for the original $P^4$ torus.
+
+\topic{Uniformity in the number of insertions}
+For the specific Wilson source in \cite{up}, see \source{YM/Lattice/Scale}{Schedule} for the divisibility and period conventions and \source{YM/Source/Construction}{Family} for the fixed stencils, reflected labels and translations. The estimate \eqref{grid} uses two inputs named \texttt{Makes} and \texttt{Wcmain}. Our file \texttt{formal/bridge/AllSeparated.lean} checks the implication to \eqref{grid} in the notation of the source, returning its original \texttt{finiteMoment}.
+
+The key point is to use the fixed grid itself as cell centers. The centered bound pays for each member of a finite alphabet in every reflected orientation. At an occupied cell use the inverse orientation on the token at the home center. Its reflected copy is exactly the requested insertion. All addresses are distinct. The chessboard inequality for these occupied cells multiplies their individual bounds. Empty cells cost one. This gives $B^n$ without choosing a finer grid depending on $n$. See Section~15 for the dependency and verification boundaries.
+
+\parttitle{13}{Constructing the vectors from boundary data}
+Here are sufficient hypotheses for the last paragraph of Section~1. In each phase take a cyclic Wightman theory with positive energy, translation-invariant vacuum $\Omega$ and the stated Poincar\'e action. Products of smeared fields act on a common domain with the smeared adjoint law. Tokens cover the labels. The token under conjugate time reflection represents the adjoint label. Translation acts trivially on labels.
+
+For each list of labels assume a tempered joint vacuum distribution with the given smeared products on tensor tests. Assume its continuation to complex times with strictly increasing imaginary parts is continuous, holomorphic in the times and equals the separated Euclidean moments at purely imaginary ordered times. On any ray of such imaginary parts require a tempered distributional boundary equal to the vacuum distribution. Require polynomial bounds uniform in the real variables on compact subsets of the allowed heights, also locally for complex time derivatives. The latter derivative bounds follow by Cauchy from bounds uniform on neighborhoods of those subsets.
+
+\topic{Vector distributions}
+For ordered labels $a_1,\ldots,a_n$ first define on tensor tests
+\[
+             \Phi_a(f_1\otimes\cdots\otimes f_n)
+                =\phi_{a_1}(f_1)\cdots\phi_{a_n}(f_n)\Omega .
+\]
+The squared norm of its linear extension on finite sums $f$ equals the $2n$-point distribution on $\overline f$ with reversed slots tensored with $f$, with the reversed adjoint labels on the left. This proves well-definedness and norm continuity in the joint Schwartz topology. Density of finite sums of tensor tests gives a Hilbert-valued tempered distribution.
+
+\topic{Spectrum}
+Use Fourier signs so a translate by $x$ acts by $\ee^{\ii p\cdot x}$, absorbing the spatial sign into the momentum coordinates. The support of $\widehat\Phi_a$ lies where all tail sums $P_j=p_j+\cdots+p_n$ are forward. Indeed, pair against any vector from the common dense field domain, smear with tensor tests and translate the suffix starting at $j$. Moving the smeared prefix to the left gives a matrix element of the translation group. Its spectrum is forward. Smearing the translation variable by a test killing the cone thus annihilates the vector distribution on tensor tests and hence on all joint tests. In frequency this is multiplication by a test of $P_j$. Localization outside the cone gives the assertion for every $j$.
+
+\parttitle{14}{The Euclidean scalar product and density}
+At imaginary time heights $0<h_1<\cdots<h_n$ the multiplier in the inverse Fourier transform is
+\[
+ \exp\!\left(-\sum_{j=1}^n h_j p_j^0\right)
+       =\exp\!\left(-\sum_{j=1}^n(h_j-h_{j-1})P_j^0\right),\qquad h_0=0 .
+\]
+On the support cone it decays exponentially in the full frequency norm. Use a smooth cutoff equal to one near the cone, supported at infinity in a slightly larger cone on which the decay persists locally in the heights. Fourier evaluation therefore gives Hilbert vectors $\Phi_a(z,\bx)$ continuous in all coordinates and holomorphic in the times. Translating the whole list in space acts by the same spatial translation, and raising all heights by $t\ge0$ acts by $\ee^{-tH}$ by the first tail sum. The latter identity also follows by continuing the common real time translation into the upper half-plane. The distributional boundary at heights $rh$, $r\downarrow0$, is $\Phi_a$ by Schwartz convergence of the multiplier on tests with the cutoff.
+
+\topic{Identification}
+Form the inner product of two such vectors, with the left list reversed, its labels adjointed and its complex times conjugated when regarded as arguments of the joint continuation. This is holomorphic with the left heights negative and the right heights positive, each list strictly increasing after reversal on the left. Its joint boundary is the vacuum distribution. Indeed the tensor pairing of the two vector distributions has that boundary by the adjoint law, first on tensor tests and then on all tests by continuity. Equivalently, apply the two decaying Fourier multipliers in the separate groups of variables to that tensor pairing.
+
+Along each fixed admissible ray $r\eta$ of the combined heights, the difference from the supplied continuation is zero. To see uniqueness, Fourier transform in the real variables. The Cauchy--Riemann equations give
+\[
+        \partial_r\widehat F_r=-\Big(\sum_j\eta_j p_j^0\Big)\widehat F_r .
+\]
+On compact frequency tests multiplication by the inverse exponential makes this constant in $r$. The zero boundary gives zero there, hence everywhere by continuity. This proves the required scalar product, including different words.
+
+A vector orthogonal to the grid vectors is orthogonal to all purely imaginary ordered positive points by continuity. Uniqueness of holomorphic functions gives orthogonality at all complex times in this tube. Pass to the boundary and use cyclicity. This proves density.
+
+\parttitle{15}{A map to the pinned Wilson declarations}
+Use the revision in \cite{up} throughout. The following distinguishes a checked implication from the source statements needed to apply it.
+
+\topic{Machine-checked here}
+In the supplied Lean file, \texttt{ColdTrace.subgrid} takes any extraction order and any finite list of tokens. From \texttt{Makes} and \texttt{Wcmain} it returns, for every sufficiently fine fixed level, one base for all later arities, assignments of labels from the list and injective site maps at the fixed level. The maps into the fine lattice are the schedule's embeddings. One may increase the base to one. The outer and inner tails are precisely those of the extraction order.
+
+The proof uses \source{YM/Extraction/Held}{Around.image\_} for the finite list, \source{YM/Cells/OnGrid}{copy\_home} for the center, \source{YM/Cells/Embedded}{planted} for the product, and \source{YangMills/WilsonProof/WilsonBridge}{moment\_eq} to return to the Wilson law. Two further checks, \texttt{allSeparated} and \texttt{finiteMoments}, give the fixed-arity version for placements meeting the source's \texttt{someFine} separation predicate. The latter two bounds alone would be insufficient in Section~6.
+
+\topic{Reading the earlier construction}
+The proof of \source{Comparators/Existence/Solution}{jointExistence} fixes a run $R$ before the volume sequence is chosen. It uses \texttt{R.makes}. For that same run the statement \source{YM/FullVolume/Cross}{Run.again} with the simple-group hypothesis has first component \texttt{Ties}, whose \texttt{control} field supplies \texttt{Wcmain}. The argument uses this extra information about the construction. The abstract public limit type alone does not state \eqref{grid}.
+
+At fixed configurations first use the convergence in \source{YangMills/FiniteVolume}{FixedPointReturns}. Then apply the pointwise clause of \source{YangMills/Existence}{ContinuumLimit} on the selected subsequence. The mixture and its support and continuity are in \source{YangMills/CorrelationHierarchy}{Reconstructed}. Sections~13--14 use \source{YangMills/VacuumReconstruction}{PhaseSource}, \source{YangMills/Wightman}{WightmanTheory} and \source{YangMills/LatticeFields}{AdjointOn}. In particular the boundary there is on joint Schwartz tests, and the slice bound is uniform in real coordinates.
+
+Our check rebuilds the 108 Wilson dependency modules for the small corollaries. We have not replayed either upstream comparator, the proof of \texttt{Run.again}, or the full analytical argument in Lean. No thermal estimate follows from that check.
+
+\parttitle{16}{A sharp comparison at zero exponent}
+Consider the nearest-neighbor real Gaussian scalar of mass $\mu>0$ with action
+\[
+ \frac{D^{-4}}2\sum_x\left[\mu^2\phi_x^2+
+               D^2\sum_{\nu=1}^4(\phi_{x+\hat\nu/D}-\phi_x)^2\right] .
+\]
+A real orthogonal diagonalization of the spatial Laplacian leaves one oscillator per momentum $\bp=2\pi\mathbf n/P$ in the Brillouin zone with multiplicities, and
+\[
+ E_D(\bp)=2D\,\operatorname{arsinh}
+       \left(\frac{\sqrt{\mu^2+4D^2\sum_{j=1}^3\sin^2(p_j/(2D))}}{2D}\right).
+\]
+The one-dimensional periodic Gaussian determinant gives, up to a bulk factor, $(1-\ee^{-s E_D})^{-1}$ per oscillator. Indeed its eigenvalues are proportional to $2\cosh(E_D/D)-2\cos(2\pi l/(sD))$. Multiplying over roots of unity gives $\ee^{sE_D}(1-\ee^{-sE_D})^2$. Each transfer is a Gaussian convolution sandwiched by Gaussian multiplication. Interior polynomial insertions have square-integrable kernels.
+
+\topic{Fixed-grid moments}
+Use $\phi$ itself as token. For two distinct anchors choose an axis of maximal circular separation $u\ge h$. Summing that component of momentum by the geometric series for the one-dimensional Green function gives the covariance as a sum of phases times
+\[
+ \frac{1}{P^3}\frac{\ee^{-uE_D}+\ee^{-(P-u)E_D}}
+                 {2D\sinh(E_D/D)(1-\ee^{-PE_D})}.
+\]
+Uniformly in the zone, $E_D\ge c(\mu+|\bp|)$ with $c>0$ depending on $\mu$. Thus the summed absolute bound is $C_h\ee^{-c\mu u/2}$ uniformly for $P\ge4$, by keeping half the exponential for the momentum sum. The absolute covariance row sum over other grid points is bounded. Pair a first site in Wick's formula and induct on the remaining sites to get \eqref{grid}.
+
+The same bound at positive separation permits the fixed-period limit followed by the Fourier integral limit. This yields the ordinary massive free field with one vacuum. In its Fock representation the energies are sums of $\sqrt{\mu^2+|\bp|^2}$ and the threshold is $\mu$. The point vectors of Section~14 also follow directly by Wick expansion.
+
+\parttitle{17}{Two convergent sums for the scalar}
+After $D\to\infty$ at fixed $P$ the oscillator product gives
+\begin{equation}
+   \log R_s=2\sum_{\mathbf n\in\ZZ^3}\operatorname{artanh}
+          \left(\ee^{-s\sqrt{\mu^2+|2\pi\mathbf n/P|^2}}\right).
+   \label{direct}
+\end{equation}
+The energy lower bound justifies the limit. Expand in positive odd powers $l$. Applying Poisson summation gives, with $d_{l,v}^2=l^2s^2+P^2|v|^2$,
+\begin{equation}
+     \log R_s=\frac{P^3\mu^2 s}{\pi^2}
+          \sum_{\substack{l\ge1\ {\rm odd}\\v\in\ZZ^3}}
+                   \frac{K_2(\mu d_{l,v})}{d_{l,v}^2}.
+     \label{bessel}
+\end{equation}
+For example insert the Gaussian integral
+\[
+   \ee^{-a\sqrt b}=\frac{a}{2\sqrt\pi}
+      \int_0^\infty u^{-3/2}\ee^{-ub-a^2/(4u)}\dd u
+\]
+at $a=ls$, use the Gaussian Fourier transform, then the integral for $K_2$ in \cite{dlmf}. All interchanges after the transform involve nonnegative terms.
+
+\topic{Large periods}
+For $s=\lceil c\log P\rceil$, terms with $l\ge3$ together are bounded relative to the entire first term by $\ee^{-2\mu s}/[3(1-\ee^{-2\mu s})]$ by \eqref{direct}. In the first term the nonzero $v$ are exponentially small in $P$, by $K_2(x)\le\sqrt{\pi/(2x)}\exp(2/x-x)$, obtained by using $\cosh t\ge1+t^2/2$ in the integral with $\cosh(2t)$. The $v=0$ asymptotic \cite{dlmf} gives
+\[
+       \log R_s\sim2P^3\ee^{-\mu s}
+                     \left(\frac{\mu}{2\pi s}\right)^{3/2}.
+\]
+At fixed $s$ the direct sum instead grows proportionally to $P^3$ by Riemann convergence. In particular at $c=3/\mu$ the ratio tends to one in the stated order. For $c<3/\mu$ its logarithm has positive power $3-c\mu$ up to logarithmic factors. This proves sharpness at $\alpha=0$. It also realizes $3/\mu$ in the inverse-temperature statement of Section~11 for every fixed $d>0$.
+
+\parttitle{18}{Interval calculation and reproducibility}
+\topic{Mass $\mu=\log 2$}
+Write $P=2^j$ and $s=rj$, so $c=r/\log2$. The entries are $\log R_s$ after the refinement limit, rounded from Arb enclosures.
+\[
+\begin{array}{rrrr}
+\toprule
+ j&r=2&r=3&r=4\\ \midrule
+ 8 &0.344581&6.95336\cdot10^{-4}&1.71764\cdot10^{-6}\\
+16 &28.8172&2.32942\cdot10^{-4}&2.27719\cdot10^{-9}\\
+32 &640972&8.01194\cdot10^{-5}&1.20323\cdot10^{-14}\\
+128&6.15253\cdot10^{33}&9.80743\cdot10^{-6}&1.86872\cdot10^{-44}\\
+\bottomrule
+\end{array}
+\]
+The program \texttt{tests/cold\_scalar.py} uses 166 bits, with 30 rows from \eqref{bessel} and nine independent comparisons with \eqref{direct}. For \eqref{direct}, at sup norm $h\ge H$ bound each summand by $2q^h/(1-q^{2H})$, $q=\exp(-2\pi s/P)$, and sum with multiplicity $24h^2+2$. In \eqref{bessel}, for each odd $l$ the omitted sum over $\|v\|_\infty\ge H\ge1$ before the prefactor is at most
+\[
+       \frac{26}{P^2}\sqrt{\frac{\pi}{2K}}\,
+          \frac{\exp(2/K-K)}{1-\ee^{-\mu P}},\qquad K=\mu P H .
+\]
+Use $d_{l,v}\ge Ph$ and the Bessel bound. After odd $l=L'$ the remaining contribution relative to $l=1$ is at most $\ee^{-(L'+1)\mu s}/[(L'+2)(1-\ee^{-2\mu s})]$.
+
+\topic{Finite checks}
+The program \texttt{tests/folded.py} tests the forest reduction on 110,136 arrays up to translation, including 65,904 with coincident indices. It checks displacements, cell addresses, 2,040 rational two-by-two window cases including 1,740 with remainder, and failures for an odd power and a nonsymmetric matrix. The Lean file \texttt{formal/ColdTrace.lean} checks finite real Gram identities and bounds, the column inequalities, the scalar Jensen step and counting arithmetic. These tests do not certify the analytical estimates.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{grover} T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400.
+\bibitem{total} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion and arbitrary aspect ratios}, research note 4.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{up} Yang--Mills group, \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317}{Wilson Yang--Mills comparators}, revision \texttt{c1bb5a5566b2}.
+\bibitem{dlmf} NIST, Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.32}{10.32} and \href{https://dlmf.nist.gov/10.40}{10.40}.
+\end{thebibliography}
+\endgroup
+\end{document}
