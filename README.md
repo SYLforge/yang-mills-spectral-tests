@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**One spatial translation as a test of a continuum gap**](papers/translations.pdf) · [TeX](papers/translations.tex)
+
+The trace inequality relates translated local correlations to a partition function with shifted temporal gluing. It gives a conditional continuum criterion. A solvable anisotropic example rules out replacing a whole seam interpolation by its periodic endpoint. The isotropic simulations are exploratory measurements at finite lattice spacings.
+
 [**Gauge cuts and the SU(2) Wilson measure**](papers/gauge-cuts.pdf) · [TeX](papers/gauge-cuts.tex)
 
 The paper proposes volume-uniform heatbath and covariance bounds on four-dimensional rectangular tori of side lengths at least ten, with plaquette strengths up to 0.512 in the convention $w(U)=\operatorname{Re}\operatorname{Tr}(U)/2$. At constant coupling it gives a physical transfer gap of at least $2\log(31/30)$ in lattice units. It also gives a perturbed result up to 0.5. Page 13 identifies the unproved pressure matching needed for the continuum application. Page 14 gives a smaller range by an analytic proof without numerical certificates.
@@ -53,6 +57,29 @@ python -I -B tests/shell_upper.py --help
 
 The sign checker also accepts a JSON file. Supply `times` and `values` as equal-length lists of decimal strings, `lag` as 1 or 2, and `nodes` as the ordered list of a proposed lower bound and auxiliary masses. The tool reports `EXCLUDED` or `INCONCLUSIVE` for the proposed bound. It requires actual enclosures of the continuum correlator at positive times. An uncertain fit or a raw lattice measurement does not meet that hypothesis.
 
+## Check shifted traces and the numerical protocol
+
+The finite rational tests use the standard library. The character sum uses python-flint and the geometry checks use NumPy. No GPU is required for these three checks.
+
+```sh
+python -I -B tests/exact.py
+python -m pip install python-flint==0.9.0 numpy==2.5.5
+python -I -B numerics/stack_exact.py
+python -I -B numerics/lattice.py
+```
+
+The optional simulations used an RTX 4090, Python 3.12, CuPy and CUDA 12 runtime libraries. Start with the small control before running a full table. The quoted errors are sampling diagnostics. Floating-point and sampling outcomes can vary across devices or software versions.
+
+```sh
+python -m pip install scipy==1.18.1 cupy-cuda12x==14.2.0 nvidia-cuda-runtime-cu12==12.9.79 nvidia-cuda-nvrtc-cu12==12.9.86
+python -I -B numerics/device.py
+python -I -B numerics/protocol.py stack_exchange
+python -I -B numerics/protocol.py stack_direct stack_exchange stack_two stack_thermal early_wilson_23 cold_hot_pilot long_warmup seam_4 two_4 thermal_4 null_4 seam_6 --out output/runs
+python -I -B numerics/endpoint.py
+```
+
+[The protocol](numerics/protocol.py) fixes the geometry, coupling, integration path, warmup, observation count and seeds for the table on page 9. Output files are never overwritten. The short pilot deliberately remains in the table because of its hot/cold discrepancy.
+
 ## Check selected Lean lemmas
 
 [`DoubleCone.lean`](formal/DoubleCone.lean) verifies the segment placement and the covering of the closed ball on page 3 of the energy-density paper. [`GaugeWeights.lean`](formal/GaugeWeights.lean) verifies the pair algebra, diagonal comparison, cut summation, weighted summation, two scalar inequalities and two rational margins. The conditional laws, field theory, wave equation and limits are external to these checks. The following commands use Lean 4.32.0 with the indicated Mathlib revision. Use an installation of `elan` or an equivalent matching Lean toolchain. Run in a clean workspace, starting at the repository root.
@@ -61,12 +88,13 @@ The sign checker also accepts a JSON file. Supply `times` and `values` as equal-
 git clone https://github.com/leanprover-community/mathlib4.git ../spectral-test-mathlib
 git -C ../spectral-test-mathlib checkout 81a5d257c8e410db227a6665ed08f64fea08e997
 cd ../spectral-test-mathlib
-lake exe cache get Mathlib/Analysis/MeanInequalities.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
+lake exe cache get Mathlib/Analysis/MeanInequalities.lean Mathlib/Analysis/SpecialFunctions/Pow/Real.lean Mathlib/Analysis/Complex/Basic.lean Mathlib/Data/Real/Basic.lean Mathlib/Tactic/Linarith.lean Mathlib/Tactic/Ring.lean Mathlib/Tactic/Positivity.lean Mathlib/Tactic/NormNum.lean
 lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
 lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
+lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
 ```
 
-The last path assumes the default clone name. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
+The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
 
 ## Typeset the manuscripts
 

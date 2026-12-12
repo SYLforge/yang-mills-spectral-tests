@@ -1,0 +1,301 @@
+\input{layout}
+\newcommand{\cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\de}{\mathrm d}
+\newcommand{\Dx}{\nabla}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\cK}{\mathcal K}
+\linespread{1.09}
+\begin{document}
+\pdfbookmark[1]{A shifted thermal trace}{summary}
+\noteheading{One spatial translation as a test\\of a continuum gap}
+\synopsis{A thermal trace with one end shifted in space has a normalized deficit. We bound shifted local correlation functions by this deficit, using a separated four-word trace to handle large insertions. In a relativistic limit the shift detects even the zero-momentum threshold. We give a local interpolation for the Wilson action, an exact example that rules out replacing the interpolation by a single endpoint, and finite-volume numerical controls. Exponential suppression along the four-dimensional Yang--Mills trajectory remains unproved.}
+
+\topic{Observable}
+Take a finite periodic spatial lattice, with $D$ steps per physical unit. Write $T$ for the transfer through one physical time unit and $P$ for the thermal period in those units. Let $U_z$ shift a spatial slice by $z$ lattice steps in one direction, commuting with $T$. Define
+\[
+     Z=\Tr T^P,\qquad Z_z=\Tr(U_zT^P),\qquad
+     d_z=\tfrac12(1-\Rea(Z_z/Z)).
+\]
+In the Wilson path integral only the gluing in time changes. One spatial end is translated. This differs from multiplying a surface by a center element. The shifted trace gives the thermal characteristic function of momentum \cite{gm}. Symmetry projection and factorization of such traces in lattice gauge theory were developed in \cite{dg1,dg2}.
+
+For a positive transfer with a joint eigenbasis, $d_z$ is a thermal average of $\sin^2(\theta/2)$, where $\ee^{\ii\theta}$ is the translation eigenvalue. The Wilson path integral has positive real weights also for shifted gluing. Thus $0\le d_z\le 1/2$.
+
+\topic{Results}
+For an insertion $J$ of fixed physical length $m$, define the spatial difference $J_\Dx=U_z J U_z^*-J$. Under the trace assumptions on page 2, for $1\le n\le P/4$,
+\[
+   \boxed{\frac{\Tr(J_\Dx^* T^n J_\Dx T^{P-2m-n})}{Z}
+           \le 16\sqrt{\frac{\Tr((J^*J)^2T^{P-4m})}{Z}}\ d_z^{\,n/P}.}
+\]
+With separated correlations converging on the same hierarchy, exponentially small $d_{aD}$ at one fixed nonzero physical displacement $a$ suffices for a common gap under the hypotheses on page 3. A single energy-density insertion suffices at the cost of a factor two in the rate. A separate positive-kernel interpolation reduces $d_1$ to correlations between two opposite seams. Its endpoint alone cannot provide the same bound.
+
+\readnote{AI-assisted draft for independent review. Pages 2--6 are analytical arguments. Pages 7--9 distinguish the exact character-sum test from exploratory Monte Carlo measurements. Neither those measurements nor the finite-dimensional Lean verification constitute a continuum proof.}
+
+\parttitle{1}{The finite trace inequality}
+Let $T\ge0$ be compact self-adjoint, $U$ unitary with a common orthonormal eigenbasis $Te_i=t_i e_i$, $Ue_i=u_i e_i$, and $0<Z=\Tr T^P<\infty$. Take integers $P>4m>0$, $4\mid P$, and a Hilbert--Schmidt insertion $J$. These assumptions hold for a finite Wilson slice with a finite local word, using a continuous kernel and a finite-order translation \cite{luscher}. Set
+\[
+ K_J(n)=Z^{-1}\Tr(J^*T^n JT^{P-2m-n}),\qquad
+ G=Z^{-1}\Tr((J^*J)^2T^{P-4m}).
+\]
+For a word supported strictly inside the time interval, the reflected words in $G$ occupy disjoint open intervals. No product of fields at coincident points is required.
+
+Write $p_j=t_j^P/Z$, $d=\frac14\sum p_j|u_j-1|^2$ and $A=JT^{P/4-m}/Z^{1/4}$. If $a_i$ and $c_j$ are the squared row and column norms of $A$, then
+\begin{equation}
+            \sum_i a_i^2,\ \sum_j c_j^2\le\Tr((A^*A)^2)\le G .
+            \label{four}
+\end{equation}
+For the first bounds keep the diagonal in the squared Hilbert--Schmidt norms of $AA^*$ and $A^*A$. For the second, with $V=J^*J$ and $s=P/2-2m$ expand the middle trace as $Z^{-1}\sum_{ij}|V_{ij}|^2t_i^st_j^s$. Apply $2t_i^st_j^s\le t_i^{2s}+t_j^{2s}$ and use self-adjointness of $V$. All sums are nonnegative.
+
+For $0\le n\le P/2$ put $r=2n/P$. The spectral weights of $K_J(n)$ are
+\[
+                 W_{ij}(r)=|A_{ij}|^2(\sqrt{p_i})^r(\sqrt{p_j})^{1-r}.
+\]
+The formula at $r=1$ is valid also on zero columns since $A$ vanishes there. Set $0^0=1$. Let $I(r)$ and $C(r)$ be the sums with additional factors $|u_i-1|^2$ and $|u_j-1|^2$, respectively. By \eqref{four}, Cauchy--Schwarz and $|u_i-1|^4\le4|u_i-1|^2$,
+\[
+ I(0),C(1)\le4\sqrt G,\qquad I(1),C(0)\le4\sqrt{Gd}.
+\]
+H\"older gives $I(r)\le4\sqrt G\, d^{r/2}$ and $C(r)\le4\sqrt G\,d^{(1-r)/2}$. The triangle inequality in the weighted square sum, with $|u_i\overline{u_j}-1|=|u_i-u_j|$, yields
+\begin{equation}
+       K_{UJU^*-J}(n)\le 4\sqrt G
+            \left(d^{n/(2P)}+d^{1/4-n/(2P)}\right)^2 . \label{trace}
+\end{equation}
+The estimate on page 1 follows from $d\le1$. In particular, for $G>0$,
+\[
+          d\ge\left(\frac{K_{UJU^*-J}(n)}{16\sqrt G}\right)^{P/n},
+                       \qquad 1\le n\le P/4 .
+\]
+Terms with $t_i>t_j$ were retained. Neither a bound on the bare insertion norm uniform in the cutoff nor an estimate on the total number of excited states was used.
+
+\parttitle{2}{Ordered limits and one translation}
+Assume the spatial sides are $PD$. Take refinement $D\to\infty$ along the prescribed meshes at each fixed $P$, then a specified increasing subsequence of periods supporting one hierarchy. For any fixed nonzero integer displacement $a$ put
+\[
+           \Gamma_a=\limsup_P\limsup_D \frac{-\log d_{aD}}{P}.
+\]
+Use $-\log0=+\infty$. The outer limit is restricted to the specified subsequence.
+
+\topic{Continuum assumptions}
+For each test insertion used below, suppose $G$ has finite ordered limit and $K_{J_\Dx}(n)$ has ordered limit for every fixed $n\ge0$ equal to
+\[
+ \int\ip{v'_\chi}{\ee^{-nH_\chi}v'_\chi}\dd\mu(\chi),
+                  \qquad v'_\chi=(U_\chi(a)-1)v_\chi .
+\]
+Here $U_\chi(a)$ is spatial translation in a vacuum phase of a strongly continuous proper orthochronous Poincar\'e representation. The joint translation spectrum lies in the forward cone and the zero-energy subspace is the vacuum line. Assume compact phase space, continuity of these moments and a full-support probability measure. In the single-density case the vectors $v_\chi$ are the positive-time point vectors in \cite{energy}, with its local time-generator hypotheses. This is a conditional use of reconstruction \cite{wilson}.
+
+\begin{theorem}\label{cont}
+If the test vectors span densely at each phase, $\inf_\chi\Delta_\chi\ge\Gamma_a$. With only the single local energy density and the indicated generator assumptions, $\inf_\chi\Delta_\chi\ge\Gamma_a/2$.
+\end{theorem}
+\topic{Proof}
+Take $0<\gamma<\Gamma_a$. For arbitrarily large periods there are arbitrarily fine meshes with $d_{aD}\le\ee^{-\gamma P}$. For each fixed $n\ge1$ take the two limits of the page 1 bound on these sets. The phase average is at most $16\sqrt{G_\infty}\ee^{-\gamma n}$ with a constant independent of $n$. Every $v'_\chi$ has no energies in $(0,\gamma)$. Otherwise a nonnegative continuous test of $\exp(-H_\chi)$ with compact support in $(\ee^{-\gamma},1)$ has positive expectation at one phase, then on a neighborhood by polynomial approximation and moment continuity, including at $n=0$. Full support contradicts the bound for large $n$.
+
+The fixed subspace of $U_\chi(a)$ on positive energies is zero. In fact let $Q$ be the joint spectral projection for $E>0,\ a p_1\in2\pi\ZZ$. For a boost $V_s$ along direction one, the integral of $\|Q V_s w\|^2$ over $-1\le s\le1$ vanishes for every vector $w$. By covariance and Tonelli it suffices at each momentum to integrate the indicator that $a(p_1\cosh s+E\sinh s)\in2\pi\ZZ$. The derivative of the expression in parentheses is at least $E\ee^{-|s|}>0$. Hence the indicator vanishes almost everywhere. Continuity on the vector side gives $Qw=0$. The sign of $s$ is conventional.
+
+As the low-energy projection commutes with the shift, it annihilates $v_\chi$ itself. Apply density or the factor-two theorem of \cite{energy}, then let $\gamma$ increase. \hfill$\square$
+
+\parttitle{3}{Finite alternatives and limitations}
+\topic{From one lattice step}
+For any integer $k$ the geometric sum bound $|1-u^k|\le |k|\,|1-u|$ on the unit circle gives $d_k\le k^2 d_1$. It is enough that $D^2 d_1$ be exponentially suppressed with the ordered rates of page 3. Dropping the factor $D^2$ can give an erroneous rate. For instance the eigenphase $1/D$ gives a vanishing one-step contribution and a fixed nonzero contribution at displacement $D$.
+
+\topic{One mirror-odd sector}
+Let $R$ be a unitary involution commuting with $T$ and satisfying $RU_1R=U_1^{-1}$. Define the odd thermal share
+\[
+                   \pi_-=\Tr(T^P(I-R))/(2Z) .
+\]
+On each positive eigenspace of $T$, the nonreal eigenvalues of $U_1$ occur in inverse pairs exchanged by $R$. Exactly half the dimension of such a pair is odd. The eigenvalues $1,-1$ contribute zero to $d_{2D}$. Consequently
+\[
+                              d_{2D}\le2\pi_- .
+\]
+Exponential suppression of that one share suffices under Theorem \ref{cont}. This is an inference using continuum boosts. A lowest finite-box excitation need not be odd.
+
+\topic{Thermal replicas}
+Let $W$ be the one-step Wilson transfer, $N=PD$ even, and $L(X,Y)$ the kernel of $W^{N/2}$. Let $L_z$ translate the second argument. The $L^2$ norms squared of the two kernels equal $Z$ and their inner product equals $Z_z$. Therefore
+\[
+       \frac{d_z}{1-d_z}
+        =\frac{\int(L-L_z)^2}{\int(L+L_z)^2}
+        =\EE\left[\left(\frac{L-L_z}{L+L_z}\right)^2\right]
+\]
+under the joint density proportional to $(L+L_z)^2$. Conditional on $X,Y$, choose a binary sign with probabilities proportional to $L,L_z$. The last quantity is the squared norm of its conditional mean, equivalently the supremum over real square-integrable tests $f(X,Y)$ of $2\EE[\mathrm{sign}\,f]-\EE[f^2]$. This gives lower tests for the deficit.
+
+\topic{Why this is only sufficient}
+Tensoring with an extra thermally populated factor on which the translation acts trivially leaves $d_z$ unchanged. Thus the criterion does not enforce concentration on a single eigenstate before taking limits. In the other direction many unobserved moving states can spoil thermal suppression without changing the correlations of a specified observed subsystem. Neither example is a model of pure Yang--Mills. They describe what the trace argument can infer.
+
+The exponent in the short trace bound has no uniform improvement in finite matrices. In a two-state model use $T=\operatorname{diag}(1,r)$, $0<r<1$, $U=\operatorname{diag}(1,-1)$ and $J=|2\rangle\langle1|$. Then $d=r^P/(1+r^P)$, $G=1/(1+r^P)$ and $K_{J_\Dx}(n)=4r^n/(1+r^P)$. Taking $n=P/4$ and $P\to\infty$ excludes any uniform replacement of $n/P$ by $(1+\epsilon)n/P$ with a fixed prefactor.
+
+\parttitle{4}{An interpolation by local Wilson plaquettes}
+Let the spatial slice have $V$ sites, and the periodic time length be $N\ge4$ even. Use $\SU(2)$ and $w=\Rea\Tr/2$ in the Wilson exponent $+\beta\sum w$. As usual split the spatial weights equally between neighboring transfers. For two spatial configurations $X,Y$ and site links $g$, set
+\[
+  p_{\mu,x}(X,Y,g;a)=
+       w\!\left(X_\mu(x) g_{x+\hat\mu}
+               Y_\mu(x+a\hat 1)^{-1}g_x^{-1}\right),\qquad
+  P_a(X,Y,g)=\sum_{x,\mu}p_{\mu,x}(X,Y,g;a) .
+\]
+Here $g_x$ goes from the lower site $x$ to the upper site $x+a\hat 1$. In one layer integrate two independent sets of temporal links $g,h$ with product Haar measures. Use the kernel
+\[
+ H_s(X,Y)= B(X)B(Y)\!
+   \int\exp\!\left[\beta(1-s)P_0(X,Y,g)+\beta s P_1(X,Y,h)\right]\dd g\dd h ,
+\]
+where $B(X)$ is the exponential of half the spatial action. All loops are closed under the indicated endpoints. No interpolation of group elements is needed. At $s=0$ one set of time links integrates out with factor one, and $H_0=W$. At $s=1$ the other set integrates out and $H_1=WU_1$ up to the sign convention for the shift. In particular $W$ commutes with $U_1$.
+
+\noindent\includegraphics[width=\linewidth]{seams.pdf}
+\legend{\tagtext{Figure 1.} A spatial section with time increasing upwards. The ordinary and shifted links have independent Haar variables. Periodic wrap links are omitted from the drawing.}
+At the opposite layer use $H_t^*$. As a forward layer it has a second set of temporal links with offset $-1$, by inversion and reindexing. With $r=N/2-1$, define
+\[
+  Z(s,t)=\Tr(H_s W^r H_t^* W^r)
+        =\ip{A_s}{A_t}_{\HS},\qquad
+                A_s=W^{r/2} H_s W^{r/2}.
+\]
+All kernels are real. Positivity of $W$ permits a fractional power. $Z(0,0)=Z(1,1)=Z$ and $Z(1,0)=Z(0,1)=Z_1$ by the endpoint identities. In fact $Z(s,t)=Z(t,s)=Z(1-s,1-t)$. For the second symmetry reflect the first spatial coordinate and translate it by one on the time layers strictly after the first seam up to and including the lower slice of the second. The two temporal link types are exchanged at both seams, preserving product Haar measure.
+
+\topic{Exact covariance identity}
+Let $S_1,S_2$ be the derivatives of the exponent at the two seams. For example $S_1=\beta(P_1-P_0)$ with the respective link sets. The mixed derivative of the exponent vanishes, and compactness permits differentiation. Hence
+\begin{equation}
+ \cK(s,t)=\partial_s\partial_t\log Z(s,t)=\cov_{s,t}(S_1,S_2),
+ \qquad -\log(Z_1/Z)=\tfrac12\int_0^1\!\int_0^1\cK(s,t)\dd s\dd t .
+ \label{mixed}
+\end{equation}
+One should not assume a sign for every off-diagonal entry of this covariance.
+
+\parttitle{5}{A positive diagonal and a local criterion}
+Set $v_s=A_s/\|A_s\|_{\HS}$. Taking the mixed derivative of $\log\langle v_s,v_t\rangle$ on the diagonal and using $\langle v_s,v'_s\rangle=0$ gives
+\[
+        \cK(s,s)=\|v'_s\|_{\HS}^2\ge0.
+\]
+The squared chord length is $2-2Z_1/Z=4d_1$. Therefore
+\begin{equation}
+  4d_1\le\left(\int_0^1\sqrt{\cK(s,s)}\dd s\right)^2
+              \le \int_0^1\cK(s,s)\dd s .
+  \label{chord}
+\end{equation}
+This uses a path of normalized operators. The factors of $Z(s,s)$ in the normalization can vary considerably between the endpoints.
+
+\topic{Reduction to a single matched pair per orientation}
+Give every term $(x,\mu)$ in the first layer an independent interpolation variable and give each term in the adjoint layer its reflected variable. Differentiating before setting all variables equal gives a Gram matrix
+\[
+        \cov_{s,s}(X_i,Y_j)=\langle \partial_i v_s,\partial_j v_s\rangle ,
+\]
+where $X_i$ and $Y_j$ include the factor $\beta$. Here $Y_j$ is the individual derivative in $H_t^*$ obtained by taking the adjoint of the corresponding variation in $H_t$. When written with forward links its shifted plaquette starts one site further along the shift than its ordinary plaquette. These are still local observations.
+
+For $\beta>0$ write $c_\mu(s)=\beta^{-2}\cov_{s,s}(X_{x,\mu},Y_{x,\mu})$. Translation invariance makes this independent of $x$, and the diagonal is nonnegative. The triangle inequality on the Gram vectors gives
+\[
+       \cK(s,s)\le \beta^2 V^2
+                     \Big(\sum_{\mu=1}^3\sqrt{c_\mu(s)}\Big)^2 .
+\]
+With $V=(PD)^3$ in four dimensions, the reduction on page 4 and \eqref{chord} imply
+\begin{equation}
+ d_D\le\frac94\,\beta^2 P^6 D^8
+                 \int_0^1\max_\mu c_\mu(s)\dd s .\label{loc}
+\end{equation}
+At zero coupling the deficit vanishes. The power of $D$ is essential to the present bound. An exponential rate in $P$ for the right-hand side, after the prescribed limit in $D$, would suffice for Theorem \ref{cont}. We have no such bound on the weak-coupling trajectory.
+
+\topic{A tempting shortcut}
+At $s=t=0$ the unused shifted links on opposite layers are independent Haar variables. Each shifted plaquette integrates to zero conditionally on all ordinary links. Thus $\cK(0,0)$ is simply $\beta^2$ times the covariance of the two sums of ordinary temporal plaquettes. This is easier to measure. The next example rules out the proposed shortcut $4d_1\le\cK(0,0)$ even in a Wilson model with nonnegative orientation couplings.
+
+\parttitle{6}{A solvable Wilson family and a counterexample}
+Consider a periodic lattice of shape $n_x\times n_y\times n_z\times N$. Give only $yt$ plaquettes a nonzero coupling $b>0$. Use the same interpolation in the active orientation. In the ordinary model each fixed $(x,z)$ carries an independent two-dimensional Wilson torus. A shift by one in $x$ joins $n_x$ such tori into a single longer torus at each $z$.
+
+\topic{Character sum}
+With $A=n_yN$ set
+\[
+       l_j(b)=I_{j+1}(b)/I_1(b),\quad j\ge0,\qquad
+       F(a)=\sum_{j\ge0} l_j(b)^a .
+\]
+The one-plaquette bulk factor is $2I_1(b)/b$ for $w=\Rea\Tr/2$. Indeed on a conjugacy angle $\theta$ the Haar density is $(2/\pi)\sin^2\theta$ and the character of dimension $j+1$ is $\sin((j+1)\theta)/\sin\theta$. The integral of $\ee^{b\cos\theta}$ against the character is $I_j-I_{j+2}=2(j+1)I_{j+1}/b$. After division by the bulk factor the convolution eigenvalue is $l_j$. On a spatial circle the gauge-invariant functions are class functions of its holonomy. Its character basis has one state per $j$ and one time slice multiplies it by $l_j^{n_y}$, by convolution on all links. These are standard two-dimensional transfer formulas \cite{two}. Bulk factors cancel in
+\[
+             \log(Z_1/Z)=n_z\{\log F(n_x A)-n_x\log F(A)\}.
+\]
+
+\topic{The endpoint}
+Write $\pi_j=l_j^A/F(A)$ and $u_j=\partial_b\log l_j=j/b+I_{j+2}/I_{j+1}-I_2/I_1$. At zero interpolation both shifted sums drop out of the cross covariance, as on page 6. Differentiating the two ordinary layer couplings in the character sum gives
+\[
+ \langle w\rangle=I_2/I_1+\EE_\pi u_j,\qquad
+ \cK(0,0)=n_x n_z (b n_y)^2\Var_\pi u_j .
+\]
+The ordinary layer strengths have derivative $-b$ with respect to the interpolation. Each layer has $n_y$ active plaquettes per torus. The bulk factor has zero mixed log derivative.
+
+At $(n_x,n_y,n_z,N)=(3,2,2,4)$ and $b=6$, interval summation gives
+\[
+    -0.666104<\log(Z_1/Z)<-0.666103,\qquad
+              4d_1>0.972,\qquad \cK(0,0)<0.223 .
+\]
+This disproves the endpoint substitution. It does not contradict \eqref{chord}, and the example is anisotropic. The file \texttt{stack\_exact.py} uses $l_j\le(b/(b+3/2))^j$, $|u_j|\le j/b+1$ to bound the tails by geometric moments. For the first inequality each ratio $I_{\nu+1}/I_\nu$, $\nu\ge1$, starts below the increasing positive root of $1-(2\nu+1)r/b-r^2=0$ and has derivative equal to that expression \cite{bessel}. First contact is impossible, and the root is at most $b/(b+3/2)$.
+
+\parttitle{7}{Computational protocol}
+The simulations below test the implementation on the solvable family and then estimate the same observable on small isotropic Wilson tori. They do not supply enclosures of the continuum quantity on page 3.
+
+\topic{Updates}
+The signed-link geometry includes periodic time links and extra links at the two seams. Each loop uses four distinct links. We color the link dependency graph and check that each loop has four distinct colors. Resampling a color simultaneously is then a product of conditional updates. For a link $q$ that conditional law on $S^3$ has density proportional to $\exp(h\cdot q)$, where $h$ is the sum of the incident weighted staples with orientation accounted for. The code checks this linear dependence against full complex matrix action differences.
+
+For $\kappa=|h|<1$ we use rejection from Haar measure. Otherwise use the scalar component $x$ along $h$. Its law has density proportional to $\ee^{\kappa x}\sqrt{1-x^2}$. With $y=1-x$, draw a gamma variable of shape $3/2$ and rate $\kappa$, retaining it with probability $\sqrt{1-y/2}$ for $0\le y\le2$. Complete the vector by a uniform transverse direction. This is the heatbath construction of \cite{heatbath}. A microcanonical sweep reflects a link about its staple direction. The GPU implementation uses double precision and separate Philox counters \cite{philox} for the seed, sweep, chain and link. It checks a reference vector, conditional moments, unit norms, energy preservation and repeated runs.
+
+\topic{Path statistics}
+Use $\lambda=(\beta,\beta s,\beta t)$ as coefficients of the ordinary sum and two unscaled score differences. Between adjacent ensembles $i,i+1$ let $X$ be the change of exponent at one configuration. With $\sigma(x)=1/(1+\ee^{-x})$, the Bennett equation \cite{bar} reads
+\[
+ \EE_i \sigma(X-c)=\EE_{i+1}\sigma(c-X),\qquad c=\log(Z_{i+1}/Z_i).
+\]
+The population equality follows by substitution. Summing roots along a path has no numerical quadrature bias in the population. Finite sample roots can be biased. We test the direct path $(0,0)$ to $(1,0)$, a two-leg path through $(1/2,1/2)$, and a path through zero coupling changing the gluing there. A null control holds the second seam at $1/2$ and varies the first from zero to one. Its log ratio is exactly zero by symmetry.
+
+\topic{Uncertainty}
+Replicas at adjacent parameters can exchange states by a Metropolis step. Each exchange is within one ladder. Entire ladders with different batch indices remain independent in the sampling design. Half start from Haar links and half from the identity. For each root we divide the difference of the two sigmoid observations by the sample mean of the sum of their two $\sigma(1-\sigma)$ factors. We sum these first-order influences over path steps, average in time within each ladder, then report the sample standard deviation across ladders divided by the square root of their number. This keeps within-ladder correlations. It cannot diagnose all thermalization problems or rare sectors.
+
+\parttitle{8}{Finite-volume measurements}
+\begin{center}\small
+\begin{tabular}{@{}lrrrrr@{}}
+\toprule
+Case & $\log(Z_1/Z)$ & SE & Overlap & Start & Time\\
+\midrule
+\texttt{stack\_direct} & $-0.66730$ & $0.00408$ & .887 & $1.44$ & $-0.36$\\
+\texttt{stack\_exchange} & $-0.67056$ & $0.00733$ & .887 & $0.85$ & $-0.48$\\
+\texttt{stack\_two} & $-0.66614$ & $0.00582$ & .898 & $-0.34$ & $-0.91$\\
+\texttt{stack\_thermal} & $-0.68566$ & $0.00932$ & .840 & $0.00$ & $-0.46$\\
+\midrule
+\texttt{early\_wilson\_23} & $-0.00828$ & $0.02801$ & .789 & $-0.53$ & $0.70$\\
+\texttt{cold\_hot\_pilot} & $-0.06281$ & $0.03476$ & .685 & $-4.06$ & $0.08$\\
+\texttt{long\_warmup} & $-0.06470$ & $0.01690$ & .686 & $-0.31$ & $1.71$\\
+\texttt{seam\_4} & $-0.04697$ & $0.00693$ & .802 & $-1.19$ & $0.05$\\
+\texttt{two\_4} & $-0.05661$ & $0.00983$ & .772 & $-0.61$ & $-2.02$\\
+\texttt{thermal\_4} & $-0.07490$ & $0.03068$ & .794 & $0.18$ & $0.27$\\
+\texttt{null\_4} & $0.00596$ & $0.01355$ & .704 & $0.22$ & $-0.37$\\
+\texttt{seam\_6} & $-0.28433$ & $0.01676$ & .733 & $-0.31$ & $-0.17$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{\tagtext{Table 1.} The null row is the control log ratio, with target zero. SE is the ladder estimate on page 8. Overlap is the smallest sum of the two mean sigmoid factors on an edge. Start and Time are linearized hot-minus-cold and early-minus-late contrasts in estimated standard errors. All named parameters and seeds are in \texttt{protocol.py}.}
+
+The first four rows use the stack on page 7, with exact log ratio about $-0.66610337$. The thermal route is about $2.10$ reported standard errors below it. The remaining rows use isotropic four-dimensional Wilson weights. The first pilot has $\beta=2.3$, and the others have $\beta=2.6$. The last row uses $6^3\times4$. All other isotropic rows use $4^4$. The spatial-volume change at fixed time length is substantial. No infinite-volume extrapolation is made.
+
+The short cold/hot pilot shows a $4.06$ standard-error discrepancy and is unsuitable for inference. Increasing warmup from 256 to 2,048 sweeps, changing the seed, adding a second microcanonical sweep and extending observation reduced the contrast. The later paths use exchange. The two-leg path still has a time contrast of about two standard errors. We report all routes separately and do not pool them.
+
+\topic{Independent measurements at zero interpolation}
+\texttt{endpoint.py} averages ordinary temporal plaquette sums over layers. The mean product in the covariance subtraction uses distinct independent chains. Delete-one-chain jackknife errors give $\cK(0,0)=0.22303\pm0.00516$ for the stack, against the exact $0.22294517\ldots$, and $1.87599\pm0.06947$ on the isotropic $4^4$ lattice at $\beta=2.6$. Corresponding temporal plaquette means are $0.768073\pm0.000015$ and $0.671949\pm0.000011$. These are sampling errors, with no rigorous guarantee on equilibration.
+
+\parttitle{9}{Checks and references}
+\topic{Exact and formal checks}
+The file \texttt{ShiftEstimate.lean} proves the finite complex-matrix estimate on page 1. Its arguments use the square roots of thermal probabilities, with a bound allowing a subprobability sum. The trace identities and passage to infinite-dimensional slices are the analytical argument on page 2. The file \texttt{exact.py} checks 1,035 rational trace inequalities and 324 finite kernel metrics, including zero eigenvalues, degeneracy and a vanishing deficit. These finite controls use small matrices. The \texttt{stack\_exact.py} control uses actual $\SU(2)$ characters for a restricted set of plaquette orientations.
+
+\topic{Sampler checks}
+The script \texttt{lattice.py} checks that all loops close with the chosen link endpoints. It compares the quaternion and complex two-by-two evaluations, random gauge transformations, both seam symmetries and one-link replacement costs. The maximum absolute discrepancy in the run was below $4\cdot10^{-14}$. In \texttt{device.py} the largest absolute standardized differences of the first and second conditional moments over 11 field strengths and four components were 2.66 and 2.49 in 2,883,584 draws. The script also checks the permutation produced by exchange at equal couplings.
+
+\topic{Use of the data}
+The main isotropic runs use 64 to 128 independent ladders. Exchanges are attempted on alternating disjoint neighboring pairs with the Metropolis ratio of the joint product law. The smallest measured exchange probability among the main paths was above 0.37. These diagnostics test internal consistency. A hot/cold comparison with no apparent discrepancy does not prove mixing. The rate on page 3 would require a quantitative estimate over arbitrarily large physical periods and fine meshes. The data here do not approach that standard.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{11}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{gm} L. Giusti and H. B. Meyer, \href{https://arxiv.org/abs/1011.2727}{Thermal momentum distribution from path integrals with shifted boundary conditions}, arXiv:1011.2727.
+\bibitem{dg1} M. Della Morte and L. Giusti, \href{https://arxiv.org/abs/0806.2601}{Symmetries and exponential error reduction in Yang--Mills theories on the lattice}, arXiv:0806.2601.
+\bibitem{dg2} M. Della Morte and L. Giusti, \href{https://arxiv.org/abs/1012.2562}{A novel approach for computing glueball masses and matrix elements in Yang--Mills theories on the lattice}, arXiv:1012.2562.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{energy} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/energy-density.pdf}{A sharp mass-gap test using the local energy density}, companion review manuscript.
+\bibitem{wilson} Yang--Mills group, \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills}{Wilson reconstruction declarations}, revision \texttt{c1bb5a5566b2}.
+\bibitem{two} N. Karthik and R. Narayanan, \href{https://arxiv.org/abs/1411.2477}{The equation of state of two dimensional Yang--Mills theory}, arXiv:1411.2477.
+\bibitem{bessel} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.29}{10.29}, \href{https://dlmf.nist.gov/10.30}{10.30} and \href{https://dlmf.nist.gov/10.32}{10.32}.
+\bibitem{heatbath} A. D. Kennedy and B. J. Pendleton, \href{https://doi.org/10.1016/0370-2693(85)91632-6}{Improved heatbath method for Monte Carlo calculations in lattice gauge theories}, Phys. Lett. B 156 (1985).
+\bibitem{philox} J. K. Salmon et al., \href{https://thesalmons.org/john/random123/papers/random123sc11.pdf}{Parallel Random Numbers: As Easy as 1, 2, 3}, SC 2011.
+\bibitem{bar} C. H. Bennett, \href{https://doi.org/10.1016/0021-9991(76)90078-4}{Efficient estimation of free energy differences from Monte Carlo data}, J. Comput. Phys. 22 (1976).
+\end{thebibliography}
+\endgroup
+\end{document}

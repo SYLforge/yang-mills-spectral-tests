@@ -21,6 +21,7 @@ TITLES = {
     "energy-density": ("Relativistic field theory", "A sharp mass-gap test using the local energy density"),
     "finite-samples": ("Spectral analysis", "What finite energy-density data can say about a mass gap"),
     "gauge-cuts": ("Lattice gauge theory", "Gauge cuts and the SU(2) Wilson measure"),
+    "translations": ("Thermal traces", "One spatial translation as a test of a continuum gap"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -136,6 +137,41 @@ def geometry(path):
     c.save()
 
 
+def seam_diagram(path):
+    """A one-dimensional spatial section of both temporal seams."""
+    c = Canvas(str(path), pagesize=(500, 138), invariant=1)
+    c.setTitle("Oppositely shifted temporal links")
+    c.setAuthor("")
+    c.setLineCap(1)
+    def stroke(x,y,u,v,color,width,dash=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(x,y,u,v)
+    for i,(start,direction) in enumerate(((16,1),(274,-1))):
+        label(c,start,124,("FIRST SEAM    /    +1","REFLECTED SEAM    /    -1")[i],
+              9,SEA,"Helvetica-Bold")
+        points=[start+j*51 for j in range(5)]
+        for y in (36,96):
+            stroke(points[0],y,points[-1],y,RULE,.8)
+        for j,x in enumerate(points):
+            stroke(x,36,x,96,MUTED,1.3,(3,2))
+            target=j+direction
+            if 0<=target<len(points):
+                stroke(x,36,points[target],96,WARM,1.5)
+            for y in (36,96):
+                c.setFillColor(HexColor(INK))
+                c.circle(x,y,2.4,fill=1,stroke=0)
+            label(c,x,22,["x-2","x-1","x","x+1","x+2"][j],8,MUTED,anchor="center")
+    stroke(250,21,250,132,RULE,.6)
+    stroke(74,5,98,5,MUTED,1.25,(3,2))
+    label(c,106,2,"Ordinary temporal link",9,MUTED)
+    stroke(288,5,312,5,WARM,1.55)
+    label(c,320,2,"Shifted temporal link",9,MUTED)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -163,6 +199,8 @@ def build(key, scratch, target, cached):
         copyfile(HERE/"papers"/inp, work/inp)
     if key == "energy-density":
         geometry(work/"diamonds.pdf")
+    if key == "translations":
+        seam_diagram(work/"seams.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
