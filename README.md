@@ -2,13 +2,17 @@
 
 This repository contains AI-assisted mathematical manuscripts for independent review and the code needed to check their examples and selected lemmas. **The four-dimensional Yang–Mills mass gap remains open in this work.** No peer review or machine verification of the full arguments is claimed.
 
-## Manuscript
+## Manuscripts
 
 [**A sharp mass-gap test using the local energy density**](papers/energy-density.pdf) · [TeX](papers/energy-density.tex)
 
 The proposed theorem compares the full positive energy threshold $\Delta$ with the threshold $M$ seen by a locally smeared energy density. Under the spectral, locality, domain and translation-generator hypotheses on page 1 it gives $\Delta\le M\le 2\Delta$. Pages 5–6 give the single-point Euclidean test and specify the input from the [Wilson reconstruction statements](https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills). A uniform long-time estimate for that density is still needed.
 
 Pages 7–9 give free-field examples with exactly matching finite stress data and different gaps. These examples illustrate an obstruction to inference from finite data in a general class of theories. They say nothing against the conjectured gap in pure Yang–Mills theory.
+
+[**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
+
+With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
 
 ## Reproduce the finite examples
 
@@ -19,6 +23,16 @@ python -I -B tests/stress_rational.py
 python -m pip install python-flint==0.9.0
 python -I -B tests/stress_match.py
 ```
+
+With the same python-flint installation, reproduce the ten quadrature rows and the direct sign checks on page 9 of the finite-samples note.
+
+```sh
+python -I -B tests/shell_bounds.py
+python -I -B tests/shell_upper.py
+python -I -B tests/shell_upper.py --help
+```
+
+The sign checker also accepts a JSON file. Supply `times` and `values` as equal-length lists of decimal strings, `lag` as 1 or 2, and `nodes` as the ordered list of a proposed lower bound and auxiliary masses. The tool reports `EXCLUDED` or `INCONCLUSIVE` for the proposed bound. It requires actual enclosures of the continuum correlator at positive times. An uncertain fit or a raw lattice measurement does not meet that hypothesis.
 
 ## Check the geometric lemma
 
@@ -34,9 +48,9 @@ lake env lean ../yang-mills-spectral-tests/formal/DoubleCone.lean
 
 The last path assumes the default clone name. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
 
-## Typeset the manuscript
+## Typeset the manuscripts
 
-The [build script](build_notes.py) uses Tectonic 0.17.0, ReportLab and pypdf. Run the following from the repository root. The first TeX run may fetch package resources. Generated copies go to `output/pdf` and scratch files to `tmp/pdfs`. The expected page count is 9 for the energy-density manuscript. Font and PDF metadata may vary between installations.
+The [build script](build_notes.py) uses Tectonic 0.17.0, ReportLab and pypdf. Run the following from the repository root. The first TeX run may fetch package resources. Generated copies go to `output/pdf` and scratch files to `tmp/pdfs`. Each of the two manuscripts on energy density has 9 pages. Font and PDF metadata may vary between installations.
 
 ```sh
 python -m pip install reportlab==5.1.3 pypdf==7.3.1 fonttools==4.69.1

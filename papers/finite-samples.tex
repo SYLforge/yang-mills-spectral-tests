@@ -1,0 +1,277 @@
+\input{layout}
+\newcommand{\Ph}{\Phi}
+\newcommand{\sP}{\mathsf P}
+\newcommand{\sM}{\mathsf M}
+\newcommand{\Mpt}{M_{\!00}}
+\newcommand{\relint}{\operatorname{relint}}
+\newcommand{\conv}{\operatorname{conv}}
+\newcommand{\cH}{\mathcal H}
+\newcommand{\Lag}{\ell}
+\begin{document}
+\pdfbookmark[1]{Finite samples and an optimal upper bound}{summary}
+\noteheading{What finite energy-density data\\can say about a mass gap}
+\synopsis{In four spacetime dimensions, normalized differences of a finite number of energy-density correlators give an optimal upper endpoint for the gap. We describe it by a small positive quadrature rule. Across a class of local theories that permits conserved improvements of the stress tensor, every smaller nonnegative gap is attained with exactly the same ratios. This gives a way to reject proposed gaps and a precise obstruction to certifying positivity with these data alone.}
+
+\topic{Data}
+Use the nontrivial positive-metric vacuum theories specified on page 2. At a single spatial point let $K(t)$ be the Euclidean energy-density two-point function at time separation $t>0$. Choose ordered times $0<t_0<\cdots<t_{n+\ell-1}$ and a lag $\ell=1$ or $2$, with $n\ge2$. Retain
+\[
+ D_i=K(t_i)-K(t_{i+\ell}),\qquad
+ r=(D_i/D_0)_{i=0}^{n-1}.
+\]
+This discards an overall scale and the vacuum constant. Define a mass kernel, a vector of increments and its normalization by
+\begin{align*}
+ \Ph_m(t)&=\int_m^\infty \ee^{-tE}(E^2-m^2)^{5/2}\dd E,\\
+ h_i(m)&=\Ph_m(t_i)-\Ph_m(t_{i+\ell}),\qquad
+ v(m)=h(m)/h_0(m),\qquad v(\infty)=(1,0,\dots,0).
+\end{align*}
+
+\begin{theorem}\label{optimal}
+For any such data from this class there is a unique positive quadrature
+\[
+ r=\sum_{j=1}^{k}\alpha_j v(m_j)+\alpha_\infty v(\infty),
+ \qquad k=\lfloor n/2\rfloor,\quad 0<m_1<\cdots<m_k<\infty
+\]
+with $\alpha_j>0$, $\alpha_\infty=0$ for even $n$, $\alpha_\infty>0$ for odd $n$. The coefficients sum to one. The set of possible full gaps $\Delta$ for the same $r$ is precisely
+\[
+                               \boxed{[0,m_1).}
+\]
+The endpoint bounds the positive energy threshold $\Mpt$ of the density as well, with $\Delta\le\Mpt<m_1$. For a fixed lag and successively longer prefixes at unit-spaced times, $m_1$ decreases weakly to $\Mpt$.
+\end{theorem}
+
+\topic{Scope}
+The realization of all smaller gaps uses different theories. It preserves these ratios with a correctly normalized translation charge. It need not preserve amplitudes, particle content, ultraviolet data or any prescribed microscopic action. In pure Yang--Mills theory only the necessary upper bound is asserted under the field-theory hypotheses. We give no proof of a positive Yang--Mills gap.
+
+\readnote{AI-assisted mathematical draft for independent review. The proofs use classical spectral and moment methods. The supplied interval checks cover concrete examples, with no assertion of peer review, priority or formal verification of the field-theoretic argument.}
+
+\parttitle{1}{Fields and invariant shells}
+Take a vacuum Hilbert space with a cyclic unit vector $\Omega$, strongly continuous Poincar\'e symmetry, positive energy in the closed forward cone and a one-dimensional zero-energy space. Use local bosonic Wightman fields on a common invariant domain with adjoints, joint tempered vacuum distributions and a Hermitian symmetric conserved tensor $T_{\mu\nu}$ transforming as a Lorentz tensor. The metric has signs $(+---)$. Use the usual Euclidean continuation at positive separation. Its density correlator equals the Laplace transform of the $00,00$ two-point measure, as in \cite{first}. Require local implementation of time translations by $J=T_{00}(f\otimes g)$ with real compact smooth tests of unit integral,
+\begin{equation}
+ \int[J(t,\bx),A]\Omega\dd\bx=H A\Omega\quad(t\in\RR),
+ \label{gen}
+\end{equation}
+for each compactly smeared word $A$. Locality gives compact spatial support for each $t$. Products of fields smear continuously on the vacuum by temperedness and the adjoint identity.
+
+\begin{lemma}\label{representation}
+There is a positive measure $\rho$ on $[0,\infty)$, with infinite support, such that
+\begin{equation}
+             K(t)-|\langle T_{00}\rangle|^2
+                 =\int\Ph_m(t)\dd\rho(m),\qquad t>0 .
+ \label{rep}
+\end{equation}
+Its support infimum is $\Mpt$, the positive threshold seen at a spatial point. The full gap $\Delta=\inf(\spec H\cap(0,\infty))$ is at most $\Mpt$.
+\end{lemma}
+
+\topic{Spectral measure}
+Here are details of the K\"all\'en--Lehmann argument for the tensor \cite{karateev}, including what is needed at null momentum. Center $T$ and use a single index $I$ for a symmetric pair. Let $\sP$ be the joint translation spectral measure of the states. With $U(X)=\int\exp(\ii p\cdot X)\sP(\dd p)$ put $\tilde a(p)=\int a(X)\exp(\ii p\cdot X)\dd X$. The positive matrix measure $\Pi$ is characterized by
+\[
+ \ip{T_I(a)\Omega}{\sP(\dd p) T_J(b)\Omega}
+           =\overline{\tilde a(p)}\,\tilde b(p)\,\Pi_{IJ}(\dd p).
+\]
+Indeed on any compact momentum set choose an approximate identity whose transform is nonzero there. The formula follows by dividing out that transform, using $T_I(a*b)\Omega=\tilde a(P) T_I(b)\Omega=\tilde b(P) T_I(a)\Omega$ in joint functional calculus. These local definitions agree. The measure has no atom at zero after centering. Conservation makes it transverse on either tensor index pair.
+
+\topic{Disintegration}
+Use tensor coordinates in which $\Pi(gB)=D(g)\Pi(B)D(g)^*$ for the Lorentz action $D$ on symmetric tensors, as follows from field covariance. Indices can be raised throughout with the fixed metric. On the timelike part use the reference point $k_m=(m,0,0,0)$ and a continuous boost $B_p k_m=p$. Lift to $(m,g)$ by setting $g=B_p h$, $h$ in the rotation stabilizer of $k_m$, and integrating
+\[
+           D(g^{-1})\Pi(\dd p)D(g^{-1})^* \dd h
+\]
+with Haar measure on the stabilizer. This lift is independent of the choice of section and is left invariant in $g$ by covariance.
+
+\parttitle{2}{Tensor weights and the null orbit}
+\topic{Timelike contribution}
+By uniqueness of left Haar measure applied to each compact mass interval and matrix element, the lift is $\sM(\dd m)\dd g$ with $\sM$ positive and $\dd g$ left Haar. Right multiplication by a rotation shows $\sM$ is rotation invariant by congruence. Transversality leaves only spatial index pairs at $k_m$. The contraction of $\sM$ against $u\otimes u$ on both sides is independent of the spatial unit vector $u$ and is a positive scalar measure. It detects all of $\sM$, since the $u\otimes u$ span the symmetric spatial tensors and the matrix measure is positive.
+
+Pushing down after restoring $D(g)$ gives the invariant orbit measure proportional to $\dd^3\bp/p^0$. Indeed this is the restriction of $2\one_{p^0>0}\delta(p^2-m^2)\dd^4p$, unique up to scale on the orbit. The spatial part of the time row of the boost has norm $|\bp|/m$. Thus the $00,00$ component contains $|\bp|^4$ times this orbit measure, with all positive mass-dependent factors absorbed into $\rho$.
+
+\topic{Null contribution}
+Use the same lift on the punctured null cone with $k=(1,0,0,1)$. Its stabilizer consists of transverse rotations and null rotations and is isomorphic to the orientation-preserving Euclidean motion group in two dimensions. Both the stabilizer and the proper orthochronous Lorentz group are unimodular. For precision, use locally bounded sections on patches. Integrating a compactly supported test in $g$ involves a compact set on the orbit and a bounded Haar integral in the fiber. Changes of section are left multiplications within the fiber. Hence the lifted measure is locally finite and left invariant. The usual quotient integration formula recovers the orbit measure with the fiber Haar measure divided out.
+
+The reference matrix $N\ge0$ satisfies $D(h)ND(h)^*=N$ for every stabilizer element. Each null rotation is unipotent. Its action on $\operatorname{ran}N$ is similar to a unitary map by the positive square root there, hence is the identity. Transversality places the range in $\operatorname{Sym}^2(k^\perp)$. To see what is fixed, complete $k$ by two transverse unit spacelike vectors $e_1,e_2$ in $k^\perp$. Null rotations send $e_j$ to $e_j+a_jk$ for independent real parameters. These maps extend to Lorentz transformations by sending the complementary null vector $l$ with $k\cdot l=1$ to $l+\sum a_j e_j+\tfrac12 |a|^2 k$. Expanding the action on symmetric tensors shows that only the span of $k\otimes k$ is fixed by all of them.
+
+Consequently the null contribution has tensor factor $(p\otimes p)(p\otimes p)^*$ times a nonnegative coefficient and the invariant cone measure. Its $00,00$ component also carries the factor $|\bp|^4$. This accounts for a possible atom of $\rho$ at zero.
+
+\topic{At a fixed spatial point}
+With $s=|\bp|$ and $E=\sqrt{m^2+s^2}$ the radial measure is proportional to
+\[
+               s^4\frac{s^2\dd s}{E}=(E^2-m^2)^{5/2}\dd E .
+\]
+Laplace transformation gives \eqref{rep}, with the angular constant absorbed. Positive-time finiteness makes $\rho$ locally finite, since $\Ph_m(t)$ is continuous and strictly positive on compact mass intervals. Every interval just above a mass in its support has positive energy weight. This proves the threshold statements in Lemma \ref{representation}.
+
+\parttitle{3}{Why a local generator needs infinitely many masses}
+\topic{A locality observation}
+If a compactly smeared local field combination $L$ annihilates the vacuum, then $[L,A]\Omega=0$ for every compactly smeared word $A$. Here is the needed argument. For any domain vector $v$, the function
+\[
+                 X\longmapsto\ip{L^*v}{U(X)A\Omega}
+\]
+vanishes on an open set of spacelike translations of the whole word, by locality and $L\Omega=0$. On every line of future timelike direction it extends continuously to the closed upper half-plane in the line parameter and holomorphically to its interior, by the forward spectrum condition. A zero interval on the line gives identically zero boundary values by reflection. The function therefore vanishes in the chronological future of the open set. That open future meets a timelike line through the origin in an interval. The same argument gives zero at the origin. Density proves the observation. It applies also to constant-coefficient derivatives of centered tensor components.
+
+\topic{Filtering a finite list}
+Suppose the support of $\rho$ were finite and let $m_j$ be all of its strictly positive masses. For the centered tensor use the local field
+\[
+       S_{\mu\nu}=\prod_j\big(1+\Box/m_j^2\big)T_{\mu\nu},
+       \qquad \Box=\partial_0^2-\sum_i\partial_i^2 .
+\]
+This retains \eqref{gen}. Spatial derivatives integrate to zero in a commutator. Time derivatives act on the constant right-hand side. The integrations and derivatives are legitimate after smearing, since on compact time intervals the causal supports fit in one spatial ball.
+
+The spectral measure of $S$ on the vacuum remains only on the punctured null cone, or is zero. Indeed the contraction giving $\rho$ detects every timelike tensor contribution, and the polynomial vanishes on every listed timelike orbit. By the null-orbit calculation, the following combinations annihilate the vacuum after every compact smearing,
+\[
+              S_{00}-\sum_i S_{ii},\qquad
+              \partial_k S_{ij}-\partial_i S_{kj}.
+\]
+For the spatial indices here use one consistent placement, all down. The first relation is the vanishing null trace, the second follows from the tensor $p\otimes p$. The locality observation transfers both to the commutators on the vacuum.
+
+Let $F_{\mu\nu}(t,\bx)$ be $[S_{\mu\nu}(f\otimes g)(t,\bx),A]\Omega$. For any $i$ choose $k\ne i$. Smearing makes $F$ smooth and spatially compact at fixed time. Thus
+\[
+ \int F_{ii}\dd\bx=-\int x_k\partial_kF_{ii}\dd\bx
+    =-\int x_k\partial_i F_{ki}\dd\bx=0 .
+\]
+The trace relation now gives $\int F_{00}\dd\bx=0$. By \eqref{gen} this forces $HA\Omega=0$ on a dense set, contradicting nontriviality and vacuum uniqueness. This proves the remaining assertion of Lemma \ref{representation}. \hfill$\square$
+
+\readnote{The infinite support here concerns invariant masses in the total tensor measure. It does not postulate infinitely many isolated particles. A continuum of invariant masses suffices.}
+
+\parttitle{4}{A determinant with a fixed sign}
+The quadrature argument uses the theory of Chebyshev systems \cite{huybrechs}. We prove the properties required here. The integral representations of the modified Bessel function \cite{dlmf} give, for $m>0$,
+\[
+ \Ph_m(t)=15m^3t^{-3}K_3(mt)
+         =60\int_0^\infty x^2\exp[-t^2 x-m^2/(4x)]\dd x .
+\]
+The integral also holds at $m=0$ and gives $120/t^6$. The large-argument asymptotic $K_3(z)\sim\sqrt{\pi/(2z)}\ee^{-z}$ gives the indicated continuous extension $v(\infty)$. Since $h_0>0$, $r$ is a barycenter of $v$ under $h_0\dd\rho/D_0$.
+
+\begin{lemma}\label{cheby}
+In any ordered selection of $j$ rows of $h$, the determinant at $j$ increasing finite masses has sign $(-1)^{j(j-1)/2}$ and is nonzero. Repeated strictly positive masses may be included by using derivatives of consecutive orders starting with zero. The same statements hold for $v$. In the first $j$ rows of $v$ one may also use $\infty$ as one simple final node.
+\end{lemma}
+
+\topic{Proof}
+For lag one, set $I_i=[t_i^2,t_{i+1}^2]$. Then
+\[
+ h_i(m)=60\int_0^\infty x^3
+         \left(\int_{I_i}\ee^{-s x}\dd s\right)\ee^{-m^2/(4x)}\dd x.
+\]
+By expanding the determinant and permuting integration variables, it is the integral over $0<x_1<\cdots<x_j$ of the product
+\[
+ \det\!\left[\int_{I_i}\ee^{-s x_a}\dd s\right]_{i,a}
+ \det\!\left[\ee^{-m_b^2/(4x_a)}\right]_{a,b}
+                 \prod_a 60x_a^3\dd x_a .
+\]
+The first determinant has sign $(-1)^{j(j-1)/2}$ by integrating over the ordered, disjoint interiors of $I_i$. The second is positive since $-1/(4x_a)$ increases. Both statements use strict positivity of $\det[\exp(u_i v_j)]$ for strictly increasing arguments. For fixed ordered $u_i$ a nonzero sum of these exponentials has at most $j-1$ zeros with multiplicities, by dividing by the first exponential and applying Rolle's theorem inductively. The sign follows by coalescing the $v_j$ in order and using the positive Vandermonde determinant in $u_i$. The same argument gives strictness for confluent columns. Derivatives in $m^2$ transfer to $m>0$ with positive diagonal factors. Differentiation under the integral there is justified by exponential decay at both ends.
+
+For lag two each row is the sum of two consecutive lag-one rows. Multilinearity gives ordered selections with the same sign or a repeated row giving zero, and the all-first selection is strict. Dividing the columns by $h_0$ preserves the sign, also by a triangular operation on confluent columns. At $\infty$ expand along the column $(1,0,\ldots,0)$ in the initial rows. The remaining rows form a strict minor. \hfill$\square$
+
+It follows that a nonzero combination of the first $j$ normalized rows has at most $j-1$ zeros. Count positive finite zeros with multiplicity and the endpoints $0,\infty$ at most once each.
+
+\parttitle{5}{Finding the largest possible lower support edge}
+For $u\ge0$ put $C_u=\conv\{v(m):u\le m\le\infty\}$ in the affine hyperplane of first coordinate one. This is compact by continuity and finite-dimensional convexity. By Lemma \ref{cheby} its dimension is $n-1$. We use interiors relative to that hyperplane.
+
+\topic{Interior}
+With $a=\inf\supp\rho=\Mpt$ we have $r\in\relint C_a$. Otherwise a nonzero supporting affine functional is nonnegative on $C_a$ and vanishes at $r$. Evaluated on $v(m)$ it is a linear combination of the normalized rows, and vanishes on the infinite support of $h_0\dd\rho$. Lemma \ref{cheby} excludes this. The same reasoning works for a positive mixture of such data whenever all phases have support above $a$ and at least one nontrivial phase contributes with positive total measure.
+
+If $r\in\relint C_u$, a finite polytope of points on the curve contains a neighborhood of $r$. For example, express a small cross-polytope about $r$ by finite convex combinations. Its containment of $r$ in the interior persists under small perturbations of the vertices, by the positive minimum of the support function about $r$ over unit directions. Thus one can use strictly larger finite masses only, and $r\in\relint C_{u+\epsilon}$ for some $\epsilon>0$.
+
+\topic{Extremum}
+Define $b=\max\{u:r\in C_u\}$. It is finite since $r_1>0$ and $v_1(m)\to0$. The maximum exists by taking convergent subsequences of at most $n$ nodes and weights in the compactified parameter interval. By the preceding observation $b>a$ and $r$ is a boundary point of $C_b$.
+
+Take a representation in $C_b$ by distinct positive-weight nodes, with $l$ finite nodes and $e\in\{0,1\}$ recording use of $\infty$. It must include $b$, by maximality. A supporting functional at $r$ vanishes at every node, with at least double zeros at all finite nodes strictly above $b$. By the zero count,
+\[
+                           2l-1+e\le n-1 .
+\]
+Conversely $2l+e\ge n$. If $2l+e<n$, take a nonzero combination of the first $2l+e+1$ normalized rows vanishing twice at each finite node and once at infinity if used. Such a combination exists by linear algebra. It has exactly the prescribed zeros and multiplicities by Lemma \ref{cheby}. All finite nodes are strictly positive. After a possible sign change the combination is nonnegative on $[0,\infty]$ and vanishes on the representation, contradicting $r\in\relint C_0$.
+
+Therefore $2l+e=n$, the parity rule of Theorem \ref{optimal}. Any two representations of this shape together use at most $n$ distinct nodes, including the shared infinity node in the odd case. Independence by Lemma \ref{cheby} proves uniqueness. Thus $b=m_1$. For every $0\le u<b$ the same representation makes $r$ interior to $C_u$, since a supporting functional would need at least $2l+e=n$ zeros. In particular $\Delta\le\Mpt<m_1$ for each actual theory.
+
+\parttitle{6}{Realizing every smaller gap}
+\topic{The freedom used}
+Consider independent real free scalar fields on the full product Fock space with the canonical, normal-ordered total tensor. For a field $\phi$ of mass $m$ one may add the local Hermitian tensor
+\[
+                     c(\partial_\mu\partial_\nu-\eta_{\mu\nu}\Box)\phi,
+                     \qquad c\in\RR.
+\]
+It is symmetric, covariant and identically conserved. Its time-time component is $c\nabla^2\phi$, whose spatial integral in any local commutator vanishes by integration by parts. The full coefficient of the translation generator in \eqref{gen} is unchanged. These are admissible Wightman fields on the free-field domain together with the elementary scalar fields. The latter ensure cyclicity in the full space.
+
+The additional vacuum vector is in the one-particle subspace. It is orthogonal, also after time translation, to the pair created by the canonical tensor. The extra density contribution to $K(t)$ is a positive constant times $c^2\Ph_m(t)$, by the one-particle measure $\dd^3\bp/(2p^0)$ and two factors of $|\bp|^2$. Thus each such mass gives an independently adjustable nonnegative coefficient of the vector $h(m)$. The coefficients of the original energy generators have not been adjusted.
+
+\topic{Interior realization}
+Fix $0\le u<m_1$. By page 6 there are finitely many finite masses $s_j>u$ with $r$ interior to their normalized convex hull. Equivalently, $r$ is interior in $\RR^n$ to the cone of the $h(s_j)$, since the positive first coordinate is a radial parameter. Include one canonical scalar of mass $u$ and one of each mass $s_j$. Write $d$ for their total canonical vector of differences. For sufficiently large $\lambda>0$ one has
+\[
+                    \lambda r-d=\sum_j w_j h(s_j),\qquad w_j\ge0 .
+\]
+Indeed $r-d/\lambda$ remains inside the cone. Choose improvements of the heavy fields to realize the $w_j$. The final differences are exactly $\lambda r$ and the full gap is $u$. For $u=0$ the massless field is well defined in $3+1$ dimensions and has positive energies down to zero. This completes the realization part of Theorem \ref{optimal}.
+
+\topic{Infinite prefixes}
+For unit-spaced times with fixed lag $\ell$, extending a prefix can only shrink the set of possible gaps. Let $Y_j=K(t_0+j)-K(t_0+j+\ell)$ for the actual theory. It is a positive Laplace sequence of energy threshold $\Mpt$, because the factor $1-\ee^{-\ell E}$ removes the constant and is strictly positive on $E>0$. For any theory with gap $u$ fitting the $n$ normalized differences,
+\[
+                  Y_{n-1}/Y_0\le\exp[-(n-1)u] .
+\]
+Taking the supremum over $u$ shows $m_1(n)\le-\log(Y_{n-1}/Y_0)/(n-1)$. The latter converges to $\Mpt$ by the Laplace principle, while $m_1(n)>\Mpt$ for every finite $n$. This proves the claimed limit. \hfill$\square$
+
+\readnote{The upper endpoints converge to the threshold seen by the density, which can be twice the full gap. In the limit the accompanying Ward argument \cite{first} gives $\Mpt/2\le\Delta\le\Mpt$. At every finite stage the lower endpoint in this class is zero.}
+
+\parttitle{7}{A direct test for an upper bound}
+\topic{Two times for the differences}
+Write $D(t)=K(t)-K(t+h)$ for fixed $h>0$. In the mass integral change variables to $y=t(E-m)$. Then the shell contribution is
+\[
+ t^{-7/2}\ee^{-mt}\int_0^\infty
+    \ee^{-y}y^{5/2}(2m+y/t)^{5/2}
+            \big(1-\ee^{-h(m+y/t)}\big)\dd y .
+\]
+The integral decreases with $t$. For $s>0$ this immediately improves the uncorrected logarithmic ratio by a universal term,
+\[
+ \Delta\le\Mpt\le
+     -\frac1s\log\frac{D(t+s)}{D(t)}
+     -\frac7{2s}\log\left(1+\frac{s}{t}\right).
+\]
+For adjacent intervals the optimal endpoint is given instead by Theorem \ref{optimal} with $n=2$. The same one-node formula holds for any two distinct starting times at equal widths, including overlapping intervals. Indeed the probability on $E$ proportional to
+\[
+             \ee^{-tE}(1-\ee^{-hE})(E^2-m^2)_+^{5/2}\dd E
+\]
+increases strictly in the likelihood-ratio order with $m$. For $b>a$ the quotient of densities on $E>b$ is proportional to $[(E^2-b^2)/(E^2-a^2)]^{5/2}$, strictly increasing. Its expectation of the decreasing function $\ee^{-sE}$ thus strictly decreases, by the covariance inequality with oppositely ordered functions. The mixture ratio lies strictly inside the available one-dimensional interval. Page 7 realizes every smaller gap.
+
+\topic{Direct exclusion from intervals}
+Suppose first $n=2k$. Choose a proposed lower bound $a>0$ and $k-1$ auxiliary masses $a<s_2<\cdots<s_k$. Find $c$ such that
+\[
+ L(m)=\sum_{i=0}^{n-1} c_i h_i(m),\qquad c_0=1,\qquad
+ L(a)=0,\qquad L(s_j)=L'(s_j)=0\quad(2\le j\le k).
+\]
+The system is nonsingular by Lemma \ref{cheby} on the remaining rows. The function $L/h_0$ tends to one at infinity and has already used up its $n-1$ allowed zeros. Thus $L$ is nonnegative on $[a,\infty)$ and positive there except at the selected nodes. A theory with $\Delta\ge a$ would have $\sum c_iD_i>0$, since its tensor measure has infinite support. A rigorously negative upper endpoint for this linear form therefore excludes that hypothesis. With odd $n$ discard the first increment and use the remaining even system.
+
+The auxiliary masses may be rough guesses. Their role is to improve separation. The sign proof covers the full mass interval without a sampling grid. The implementation combines repeated coefficients on the original $K$ samples before applying the input intervals. An inconclusive sign gives no bound. These statements require true enclosures of the continuum values and do not turn a statistical confidence interval into a proof.
+
+\parttitle{8}{A reproducible finite example}
+Use $K(1),\ldots,K(12)$ of the 13-field example in \cite{first}. The same twelve numbers arise from one theory with gap zero and another with gap $0.03$. Both use canonical stress tensors. In common units the benchmarks below describe the larger class on page 2, which also permits improvements.
+
+\begin{center}
+\begin{tabular}{@{}rcc@{}}\toprule
+Last time used & Lag one & Lag two \\
+\midrule
+4  & $1.75729831$ & $2.81823798$\\
+6  & $0.88848636$ & $1.16727695$\\
+8  & $0.55226263$ & $0.66702660$\\
+10 & $0.38132079$ & $0.44055393$\\
+12 & $0.28080313$ & $0.31578861$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{\tagtext{Table 1.} Upper endpoints $m_1$, rounded for display. For each row the first sample is at time one. The lag-one column uses all adjacent differences. The lag-two differences sum consecutive pairs of those differences and discard information.}
+
+\topic{Enclosing the quadrature}
+The script \texttt{shell\_bounds.py} scales away $3/(2\pi^4)$ from the free-field correlator. For even $n=2k$ it solves $D_i=\sum_{j=1}^k w_j h_i(m_j)$, using unnormalized positive weights. For odd $n$ the last $n-1$ equations determine the finite nodes, after which the positive residual in the first equation divided by $D_0$ gives the weight at infinity. The derivative used is $\partial_m\Ph_m(t)=-15m^3 t^{-2}K_2(mt)$.
+
+After Newton iteration for initial centers, the script evaluates the full Jacobian $J(X)$ over a closed box $X=x+[-r,r]^{2k}$ in ball arithmetic. With $f$ the residual and $R$ an invertible point preconditioner, it checks
+\[
+         -Rf(x)+(I-RJ(X))[-r,r]^{2k}
+                      \ \subset\ (-r,r)^{2k}.
+\]
+The integral mean-value formula and Brouwer's theorem give a root. Strict positivity and node ordering on the box then identify the unique quadrature. This check uses $360$ bits and $r$ approximately $10^{-30}$. Uniqueness of the quadrature follows from the determinant argument independently of the solver.
+
+\topic{Enclosing the sign}
+For lag two at 12 times, the uncorrected last effective rate is about $0.94703$. The power correction gives $0.57827$. The independent sign check in \texttt{shell\_upper.py} excludes $0.32$ using the auxiliary nodes $0.765,1.435,2.516,4.724$. For lag one it excludes $0.29$ using $0.672,1.232,2.081,3.551$. Each exclusion persists for a relative error of $10^{-6}$ per sample in this example. This sensitivity depends on the chosen functional. All numbers refer to free-field controls.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{first} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/energy-density.pdf}{A sharp mass-gap test using the local energy density}, companion review manuscript.
+\bibitem{karateev} D. Karateev, \href{https://arxiv.org/abs/2012.08538}{Two-point Functions and Bootstrap Applications in Quantum Field Theories}, arXiv:2012.08538.
+\bibitem{huybrechs} D. Huybrechs, \href{https://arxiv.org/abs/1710.11244}{On the computation of Gaussian quadrature rules for Chebyshev sets of linearly independent functions}, arXiv:1710.11244.
+\bibitem{dlmf} NIST, Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/10.29}{10.29}, \href{https://dlmf.nist.gov/10.32}{10.32} and \href{https://dlmf.nist.gov/10.40}{10.40}.
+\end{thebibliography}
+\endgroup
+\end{document}
