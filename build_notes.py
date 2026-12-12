@@ -24,6 +24,7 @@ TITLES = {
     "translations": ("Thermal traces", "One spatial translation as a test of a continuum gap"),
     "rotor": ("Hamiltonian lattice theory", "A gap and static confinement for SU(2) rotors"),
     "entropy": ("Statistical mechanics", "A transfer gap with residual entropy"),
+    "exterior": ("Transfer operators", "Exterior powers and gaps above a finite band"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -255,6 +256,51 @@ def stripes(path):
     c.save()
 
 
+def bands(path):
+    """Two-dimensional section used by the rank-two extension lemma."""
+    c = Canvas(str(path), pagesize=(500, 136), invariant=1)
+    c.setTitle("Extending a rank-two test")
+    c.setAuthor("")
+    c.setLineCap(1)
+    def line(a,b,u,v,color,width=.8,pattern=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(pattern))
+        c.line(a,b,u,v)
+    def point(x,y,sym):
+        c.setFillColor(HexColor(SEA if sym==0 else WARM))
+        if sym==0:
+            c.circle(x,y,3.5,stroke=0,fill=1)
+        else:
+            c.rect(x-3,y-3,6,6,stroke=0,fill=1)
+
+    label(c,3,123,"RANK TWO    /    ONE DOUBLING STEP",10,INK,"Helvetica-Bold")
+    line(250,6,250,129,RULE,.6)
+    for row in (1,2,3):
+        y=12+29*row
+        label(c,15,y-3,("s","2s","3s")[row-1],9,INK,anchor="right")
+        line(25,y,238,y,RULE,.5)
+        point(39,y,1)
+    for j in range(10):
+        point(67+56*j/9,41,0)
+    line(128,41,235,41,SEA,1.4,(4,2))
+    line(230,45,235,41,SEA,1.4)
+    line(230,37,235,41,SEA,1.4)
+    for x,t in ((39,"s"),(67,"2s"),(123,"4s"),(235,"8s")):
+        label(c,x,21,t,9,INK,anchor="center")
+    label(c,134,6,"Length on axis j",9,MUTED,anchor="center")
+    label(c,269,117,"All other lengths stay fixed.",10,INK,"Helvetica-Bold")
+    point(274,94,0)
+    label(c,285,91,"Ten samples along axis j",10,INK)
+    point(274,73,1)
+    label(c,285,70,"Three transverse checks with j as time",10,INK)
+    label(c,269,43,"Horizontal coordinates are the side lengths on j.",9.4,MUTED)
+    label(c,269,29,"Vertical coordinates give the lengths on i.",9.4,MUTED)
+    label(c,269,15,"The estimate extends from 4s to 8s.",9.4,MUTED)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -288,6 +334,8 @@ def build(key, scratch, target, cached):
         cut_diagram(work/"cuts.pdf")
     if key == "entropy":
         stripes(work/"stripes.pdf")
+    if key == "exterior":
+        bands(work/"bands.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

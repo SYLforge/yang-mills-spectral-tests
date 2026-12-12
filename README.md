@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Exterior powers and gaps above a finite band**](papers/exterior.pdf) · [TeX](papers/exterior.tex)
+
+For a positive trace family on rectangular tori, a finite set of partition functions can certify a gap above at most $k$ exceptional states without identifying a symmetry relating those states. The draft also gives an integer limit for the bulk-normalized partition function, an aspect-ratio growth alternative and a conditional implication for relativistic limits. A check in the ordered Ising model resolves the change of a sufficient test between lengths 112 and 113. The required input for the refining Wilson trajectory remains open.
+
 [**A transfer gap with residual entropy**](papers/entropy.pdf) · [TeX](papers/entropy.tex)
 
 We give a counterexample to the general implication asked about in Conjecture B of [research note 4, Section 5](https://rstation.ai/problems/yang_mills/papers/4), using its definition of a unique finite-section vacuum. A reflection-positive spin model with forbidden configurations has a uniform transfer gap but retains extensive slab entropy. We also give an equivalence under a sublinear pressure condition in every dimension. This counterexample does not apply to a strictly positive Wilson action.
@@ -29,6 +33,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the finite-band test
+
+Use Python 3.12. The first program uses standard-library rational arithmetic. The second uses 384-bit Arb enclosures and independently checks 32 small periodic spin matrices.
+
+```sh
+python -I -B tests/exterior.py
+python -m pip install python-flint==0.9.0
+python -I -B tests/ising.py
+```
+
+Both programs should give `PASS`. The Ising test at rank two should fail for widths 1,120 and 1,232 at base length 112, then pass at all eleven tested widths for both 113 and 128. The finite algebra in `formal/Exterior.lean` covers the order-two and order-three identities, the rank-two tail estimate, the largest-weight bound and the square comparison.
 
 ## Check the entropy example
 
@@ -118,6 +134,7 @@ lake env lean ../yang-mills-spectral-tests/formal/GaugeWeights.lean
 lake env lean ../yang-mills-spectral-tests/formal/ShiftEstimate.lean
 lake env lean ../yang-mills-spectral-tests/formal/LoopRules.lean
 lake env lean ../yang-mills-spectral-tests/formal/AxisBlocks.lean
+lake env lean ../yang-mills-spectral-tests/formal/Exterior.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

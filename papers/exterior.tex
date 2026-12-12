@@ -1,0 +1,450 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\Vol}{\operatorname{vol}}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\NNr}{\mathcal N}
+\newcommand{\bb}{\boldsymbol}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\specgap}{\Gamma}
+\linespread{1.10}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{Exterior powers and gaps\\above a finite band}
+\synopsis{Consider periodic boxes admitting positive trace powers along every axis. We give a finite list of sizes and a test for a gap above at most $k$ exceptional states. No symmetry identifying the exceptional states is needed. The test uses the probability that $k+1$ independent thermal samples all have different eigenstate indices. The main step extends control in one direction by interpolating a signed exponential sum in another.}
+
+\topic{Trace family}
+Let $d\ge2$ count all axes. Assume $0<Z(x)<\infty$ for all positive integer side lengths $x$. For each axis $i$ and fixed transverse section $\widehat x$ suppose there are numbers $\lambda_1\ge\lambda_2\ge\ldots\ge0$ with multiplicity such that
+\[
+             Z_i(t\,|\,\widehat x)=Z(x)=\sum_j\lambda_j^{\,t},
+              \qquad x_i=t .
+\]
+The spectrum may depend on $i,\widehat x$ but is the same for every $t$. Append zeros as needed. One common length unit may be a block, for example two steps for signed self-adjoint transfers. No rotational symmetry of $Z$ is necessary.
+
+\topic{Principal results}
+\begin{itemize}
+\setlength{\itemsep}{3pt}
+\item A finite test bounds $\sum_{j=1}^{k+1}\log(\lambda_1/\lambda_j)$ from below on every sufficiently large section, including arbitrarily elongated ones.
+\item Success for some finite $k$ forces an integer $1\le g\le k$ with
+\[
+                Z(x)=\ee^{f\Vol(x)}\big(g+O(\ee^{-c\min x})\big)
+\]
+at every fixed bounded aspect ratio. There is a uniform gap above $g$ states. Their splittings are exponentially small at bounded aspect ratio.
+\item Without any successful test the effective number of thermal states must grow at least logarithmically in the aspect-ratio search of Section~9.
+\item In a relativistic limit a bounded exceptional rank suffices for a full gap under the reconstruction and convergence assumptions in Sections~10--11.
+\end{itemize}
+
+\readnote{AI-assisted mathematical draft for independent review. The finite test is proved below. Its required input on a refining four-dimensional Wilson trajectory remains open. Examples include a periodic Ising calculation and a strong-coupling application. We make no claim to have solved the Yang--Mills mass-gap problem.}
+
+\parttitle{1}{The finite test}
+Fix $k\ge1$ and put $p=k+1$. With the section understood set
+\[
+ E_i(t)=e_p((\lambda_j^t)_j),\qquad
+ F_i(t)=E_i(t)/Z_i(t)^p,\qquad B_i(t)=E_i(t)/\lambda_1^{pt}.
+\]
+Here $e_p$ sums the products on unordered $p$-subsets of distinct indices. Thus $p!F_i$ is the probability on page 1. The cycle formula of Section~2 computes it from $Z_i(t),\ldots,Z_i(pt)$. Write
+\[
+ R=\#\left\{(n_{aj})\in\NN_0^{p\times k}:
+            \sum_{a=1}^p\sum_{j=1}^k a n_{aj}=p\right\}.
+\]
+We use $\NN_0=\{0,1,\ldots\}$. In the default test take an integer length $L\ge1$, $b=k+R-1$ and $h=L$. More generally use positive integers $b,h$ with $b\ge p$ and $(R-1)h\le(b-k)L$. Define
+\begin{align*}
+ \GG&=\{L,2L,\ldots,pL\}\cup\{kL+jh:0\le j<R\},\\
+ W&=\max\{\lceil (4kb-k)L/h\rceil,6(R-1)\},\quad
+ C=\sum_{\ell=0}^{R-1}2^\ell\binom W\ell,\quad H=p^p,\\
+ M&=H^2[(1+k!)C+k!],\qquad D=M^{d-1}.
+\end{align*}
+
+\begin{theorem}\label{seed}
+Suppose for some $0<\theta<1$, at every axis $i$ and every $\widehat x\in\GG^{d-1}$,
+\[
+              \boxed{F_i(L\,|\,\widehat x)\le\theta/(H D^2)} .
+\]
+One may instead check $B_i(L\,|\,\widehat x)\le\theta/D^2$. Put $s_n=2^n bL$. Whenever all transverse sides are in $[bL,4k s_n]$,
+\[
+                   B_i(s_n\,|\,\widehat x)\le D^{-1}\theta^{s_n/L}.
+\]
+On \emph{every} section with all transverse lengths at least $bL$,
+\[
+  \sum_{j=1}^{p}\log(\lambda_1/\lambda_j)\ge \frac{-\log\theta}{L},
+  \qquad
+  \log(\lambda_1/\lambda_{k+1})\ge\frac{-\log\theta}{kL}.
+\]
+\end{theorem}
+Zero modes give $+\infty$ in these logarithmic gaps. The conclusion permits the first $k$ levels to cross or coalesce. No gap between levels $k$ and $k+1$ is asserted by this test alone.
+
+\parttitle{2}{Why the exterior power is useful}
+The purity bootstrap \cite{grover,total} exploits the behavior of a trace under doubling. Nearly degenerate low levels complicate a test for concentration on one state. Grover uses symmetry twists in examples with a known symmetry \cite{grover}. Our substitute is the trace on an exterior power. In the present argument the elementary symmetric functions are used even when no Hilbert space identifications between slices are given.
+
+\topic{A trace formula}
+For the cycles $c$ of a permutation $\pi$,
+\begin{equation}
+ E_i(t)=\frac1{p!}\sum_{\pi\in S_p}\operatorname{sgn}(\pi)
+                              \prod_{c\in\pi} Z_i(|c|t).
+ \label{cycles}
+\end{equation}
+Expand the product as a sum over ordered assignments of eigenstate indices to the $p$ positions, constant around each cycle. For a fixed assignment the signed sum over its stabilizer vanishes if any index repeats, by multiplication by a transposition. Otherwise just the identity survives. Each unordered choice contributes $p!$ times. All products are summable. In particular, at $k=2$,
+\[
+ F_i(t)=\tfrac16\left[1-3 Z_i(2t)/Z_i(t)^2+2 Z_i(3t)/Z_i(t)^3\right].
+\]
+
+\topic{Three estimates}
+Write $u_j=(\lambda_j/\lambda_1)^t$, $S=\sum u_j$ and $\eta=\sum_{j>k}u_j$. First, if $F_i(t)<1/H$, then $S<p$. Otherwise each thermal probability is at most $1/p$, and the chance of $p$ distinct indices is at least $\prod_{j=0}^{p-1}(1-j/p)=p!/H$. Thus $B_i(t)\le H F_i(t)$ whenever $F_i(t)<1/H$.
+
+Second, keep index one and sum over ordered choices of $k$ further distinct indices. At each choice the available weight is at least $\eta$ because at most $k$ indices are excluded. Hence
+\begin{equation}
+                         \eta^k\le k! B_i(t).
+ \label{tail}
+\end{equation}
+In particular $B_i(t)\le1/k!$ implies $S\le k+1$.
+
+Third, for any $a\ge1$ with $at$ admissible,
+\begin{equation}
+     B_i(at)\le B_i(t)^a,\qquad
+     \sum_{j>k}u_j^a\le\eta^a .
+ \label{power}
+\end{equation}
+Both assertions follow from the power-sum inequality on nonnegative numbers. The first uses all exterior products as the list of numbers.
+
+\parttitle{3}{A one-axis extension lemma}
+Write $Z(s,r)$ for the two varying lengths on axes $i,j$ in that order. All other lengths are fixed. A subscript on $B$ specifies the transfer direction, so for example $B_j(ms,s)$ uses the power $s$ on axis $j$.
+
+\begin{lemma}\label{extend}
+Assume $M\delta<1$. With $r_0\ge ks$, step $h'>0$, suppose
+\[
+ B_i(s,r_0+\ell h')\le\delta\quad(0\le\ell<R),\qquad
+ B_j(ms,s)\le\delta\quad(1\le m\le p).
+\]
+For any target $r$ with $R-1\le (r-r_0)/h'\le W$, one has $B_i(s,r)\le M\delta$. All sample and target lengths must be admissible.
+\end{lemma}
+
+\topic{Proof}
+Let $\gamma_{m,\nu}$ be the $j$-spectrum at $i$-length $ms$, with $w_m=\gamma_{m,1}$. For any $r$ the power-sum inequality gives $Z(ms,r)\le Z(s,r)^m$. Taking $r$-th roots and letting $r\to\infty$ gives $w_m\le w_1^m$. The limit follows by bounding a power sum by its largest term times the normalized sum at a fixed earlier length.
+
+Normalize $Z(ms,r)$ by $w_1^{mr}$. It becomes a sum of powers of numbers in $[0,1]$,
+\[
+                   Z(ms,r)/w_1^{mr}=\sum_\nu(\gamma_{m,\nu}/w_1^m)^r .
+\]
+For $r\ge ks$ the part beyond the first $k$ is bounded by $(k!\delta)^{r/(ks)}\le k!\delta$ by \eqref{tail}--\eqref{power}. The full sum is at most $p$.
+
+Normalize \eqref{cycles} by $w_1^{pr}$. Keep the first $k$ terms in each of the normalized cycle factors. Telescoping a product of at most $p$ factors bounded by $p$ costs at most $H k!\delta$. The average of the absolute permutation weights is one. The remaining function is a signed sum
+\[
+                        f(r)=\sum_{a=1}^{R'} c_a z_a^r,\quad
+                       R'\le R,\quad 0\le z_a\le1 .
+\]
+Indeed each base is specified by the number of cycles of each length using each index $\nu\le k$. These counts obey precisely the constraint defining $R$.
+
+At the $R$ sample lengths the normalized exterior trace is at most $H\delta$, since $\lambda_1(i;r)^s\le Z(s,r)\le p w_1^r$ where $\lambda_1(i;r)$ is the top eigenvalue on axis $i$ at transverse length $r$. Thus $|f|\le H(1+k!)\delta$ at every sample.
+
+\parttitle{4}{Extrapolation without root separation}
+Set $\alpha=(r-r_0)/h'$. Interpolate $x^\alpha$ at the distinct nodes $z_a^{h'}$ using a polynomial $P$ of degree at most $R-1$. Because $R-1\le\alpha\le W$, its divided differences of order $\ell\le R-1$ are bounded by $\binom W\ell$. This follows from the derivative formula and Rolle's theorem, including endpoint zero by continuity. In Newton form \cite{boor} the product of $\ell$ linear factors has coefficient absolute sum at most $2^\ell$. Thus
+\[
+                  P(x)=\sum_{\ell=0}^{R-1}P_\ell x^\ell,\qquad
+                    \sum_\ell |P_\ell|\le C .
+\]
+Multiply the interpolation identities by $c_a z_a^{r_0}$ and sum. This gives
+\[
+ f(r)=\sum_{\ell=0}^{R-1}P_\ell f(r_0+\ell h'),\qquad
+               |f(r)|\le C H(1+k!)\delta.
+\]
+Repeated roots cause no difficulty. No separation of the top levels is required and the target need not lie on the sampling progression.
+
+Restore the omitted part, and use $Z(s,r)\ge w_1^r$ to get
+\[
+ F_i(s,r)\le E_i(s,r)/w_1^{pr}
+           \le H[(1+k!)C+k!]\delta=M\delta/H .
+\]
+Since $M\delta<1$, Section~2 proves $B_i(s,r)\le M\delta$. \hfill$\square$
+
+\topic{Why a signed sum is harmless here}
+Directly comparing the separate positive terms of \eqref{cycles} would cost their full sizes, even when the exterior trace is tiny. Here the approximation is made on the transverse spectra. It leaves the cancellation between permutations intact. The extrapolation uses the number of possible bases, without recovering their positions or coefficients from measured data.
+
+\topic{Size of the calculation}
+For $k=1,2,3,4$ the values of $R$ are $2,10,51,252$. In the two-level case $p=3$ and $R=10$ counts four choices of multiplicities on three one-cycles, four choices on one two-cycle and one one-cycle, and two choices on one three-cycle. For the default grid this gives
+\[
+ b=11,\quad W=86,\quad C=249748959008025,\quad
+ M=546200973350552133 .
+\]
+These are conservative bounds. A different test in Section~8 trades elongated boxes for less stringent probability thresholds.
+
+\parttitle{5}{Growing the boxes}
+\topic{Proof of Theorem~\ref{seed}}
+The first input implies the second by Section~2. Start with the second. In every direction $i$ keep length $L$. Allow the transverse sides either to lie in $\GG$ or to be arbitrary integers in $[bL,4kbL]$. Induct on the number outside $\GG$. For a new such side $j$ use Lemma~\ref{extend} with
+\[
+                         s=L,\qquad r_0=kL,\qquad h'=h .
+\]
+The first group of samples puts the $j$-length back in $\GG$. The second group puts $j$ at length $L$ as the transfer direction, and puts $i$ at a length $mL\in\GG$. Both use one fewer exceptional transverse side. The target exponent lies in $[R-1,W]$. After at most $d-1$ steps the bound is $D\theta/D^2=\theta/D$. Raise the distinguished length to $bL$ using \eqref{power}. This proves the initial estimate $D^{-1}\theta^b$.
+
+\topic{Doubling}
+Suppose the asserted bound holds at $s_n$, and put $s=2s_n$. For transverse lengths in $[bL,2ks]$ we may square the bound at $s_n$. Extend up to $4ks$ by induction on the number larger than $2ks$. For a new long side use
+\[
+              r_0=ks,\qquad h'=\lfloor ks/(R-1)\rfloor .
+\]
+Since $(R-1)h\le(b-k)L$, the step is positive and $h'\ge ks/[2(R-1)]$. The $R$ samples lie in $[ks,2ks]$. The auxiliary lengths $ms$ are at most $2ks$ as well. Both sets of inputs to the lemma therefore use one fewer long side. For $2ks<r\le4ks$ the interpolation exponent is between $R-1$ and $6(R-1)$. The total cost after squaring is at most $D$, giving $D^{-1}\theta^{s/L}$. At every use of the lemma the enlarged bound $M\delta$ is strictly below one, including the last step.
+
+\topic{Freezing shorter sides}
+The lower endpoint for the transverse lengths has stayed at $bL$ throughout, as in the freezing argument in \cite{total}. Every fixed section above that minimum is eventually included. Keeping just the product of the top $p$ entries in $B_i(s_n)$ gives the cumulative gap assertion. The first of its $p$ summands is zero and each other one is at most $\log(\lambda_1/\lambda_{k+1})$. This finishes the proof. \hfill$\square$
+
+\smallskip
+\includegraphics[width=\linewidth]{bands.pdf}
+\legend{An illustration for $k=2$ when $s$ is divisible by nine. Shorter sides can remain fixed while the longest sides are extended.}
+
+\parttitle{6}{A quantized pressure limit}
+Call a test successful if Theorem~\ref{seed} applies at some $L,k$ with $\theta<1$. Comparable boxes below means that $\max x/\min x$ is bounded by any fixed constant. Put $u=\min x$ and $V(x)=\prod_i x_i$.
+\begin{theorem}\label{integer}
+A successful test implies that $f=\inf_x\log Z(x)/V(x)$ is finite and that, on comparable boxes, $Y(x)=\exp(-fV(x))Z(x)$ tends to one integer $g\in[1,k]$.
+\end{theorem}
+\topic{Extending the tail bound}
+First the conclusion at $s_n$ extends to transverse lengths up to $A s_n$ for any fixed $A>4k$, with a fixed extra factor depending on $A$. Repeat the long-side induction with the same progression and a larger $W$, for example $\max(W,\lceil 2 A (R-1)\rceil)$. Apply this once at each scale to the already established bounds. There is no accumulation of the extra cost. For all sufficiently large $n$ the lemma's smallness condition holds. Now choose $s_n\le t<2s_n$ and use \eqref{power}. On comparable boxes the relative tail past $k$ at any axis is $O(\ee^{-c u})$ by \eqref{tail}, for some $c>0$.
+
+\topic{Pressure}
+At any such box the directional log loss $2\log Z_i(t)-\log Z_i(2t)$ is nonnegative and at most $\log k+O(\ee^{-c u})$ by Cauchy--Schwarz on the first $k$ terms. Hence
+\[
+   0\le 2^d\log Z(x)-\log Z(2x)
+                   \le (2^d-1)\log k+O(\ee^{-c u}).
+\]
+The pressure per site is nonincreasing in each length by the power-sum inequality. Telescoping along dyadic boxes gives a finite limit equal to its infimum and
+\[
+                              1\le Y(x)\le k+O(\ee^{-c u}).
+\]
+
+\topic{A one-sided comparison}
+With the section fixed write $Y_i(t)=\sum_j y_j$, $y_j=\lambda_j^t\ee^{-fV(x)}$. The unnormalized tail past $k$ is exponentially small too. On any sequence of comparable boxes with $u\to\infty$, extract convergent subsequences of the first $k$ terms. Each limit is at most one, since for every fixed integer $m$ one has $\sum y_j^m=Y_i(mt)\le k+o(1)$. Thus increasing one side by any bounded factor $a\ge1$ gives $Y_i(at)\le Y_i(t)+o(1)$. If $a=2$ and the change tends to zero, all limiting $y_j$ are zero or one because $\sum(y_j-y_j^2)$ tends to zero.
+
+\parttitle{7}{Integer selection and exponential splitting}
+\topic{Proof of Theorem~\ref{integer}, continued}
+Consider $a_n=Y(s_n,\ldots,s_n)$. By changing one side at a time, $a_{n+1}\le a_n+o(1)$. Whenever adjacent values converge along a subsequence to a common number, every intermediate change tends to zero by the same one-sided bounds. Section~6 then shows that the common number is an integer. In particular the lower limit is an integer because the next term along a subsequence attaining it must have the same limit.
+
+If the upper limit were larger, the sequence would cross some noninteger level between them infinitely often from below. At those crossings the two adjacent values would tend to that level, a contradiction. Hence $a_n\to g$ for an integer $1\le g\le k$. Sandwich arbitrary comparable boxes between two dyadic cubes with bounded side ratios and use the one-sided comparison in both directions. This proves the theorem. \hfill$\square$
+
+\begin{theorem}\label{split}
+There is a uniform positive gap $\log(\lambda_1/\lambda_{g+1})$ on all sections of sufficiently large minimum side. On comparable boxes, for some $c>0$,
+\[
+                         Y(x)=g+O(\ee^{-c u}),\qquad
+           \log(\lambda_1/\lambda_g)=O(\ee^{-c u}) .
+\]
+\end{theorem}
+
+\topic{Proof}
+At any fixed shape the normalized power sums $Z_i(mt)/Z_i(t)^m$ tend to $g^{1-m}$. By \eqref{cycles} the normalized exterior trace of order $g+1$ tends to zero, as it does for the uniform distribution on $g$ points. There are only finitely many shapes in the default test at $k=g$. Apply that test at a sufficiently large length. This gives the gap and an exponentially small tail past $g$. In Section~6 the first $g$ numbers $y_j$ must now all tend to one.
+
+Fix an aspect bound $A\ge4$. Let $r_u$ be the supremum of $|Y-g|$ on these boxes with minimum side at least $u$. Choose a shortest side $t$. Replacing it with $2t$ or $4t$ keeps the box in range. For $y\ge.95$ use
+\[
+       y-1=\frac{y^2-1}2-\frac{(y^2-1)^2}{2(y+1)^2},\qquad
+                      \frac1{2(y+1)^2}<.14 .
+\]
+The square sum on the first $g$ terms is $Y_i(4t)-2Y_i(2t)+g+O(\ee^{-c u})$. Thus $r_u\le(.5+3\cdot.14)r_u+O(\ee^{-c u})$. This gives exponential convergence. On any axis $Y_i(2t)-2Y_i(t)+g$ similarly bounds the squared deviations from one up to an exponentially small error. Decrease $c$ for the square root. \hfill$\square$
+
+\parttitle{8}{A test using ordinary purities}
+At a shorter time $l$ define the effective count
+\[
+      N_i(l\,|\,\widehat x)=\frac{Z_i(l\,|\,\widehat x)^2}{Z_i(2l\,|\,\widehat x)} .
+\]
+This is the inverse purity, at least one. We give a version of the test requiring no subtraction of nearly equal partition functions.
+
+\begin{cor}\label{count}
+Choose the grid of Section~1 with $L=ml$ for an integer $m\ge2$. On every one of its transverse sections suppose $N_i(l\,|\,\widehat x)\le N<k+1$. If
+\[
+           \left(\frac{N-1}{k}\right)^{m-1}\frac{N^{k+1}}{(k+1)!}
+                             \le \frac{\theta}{D^2},
+\]
+then the conclusions of Theorem~\ref{seed} hold with this $L,\theta$.
+\end{cor}
+Indeed, with $u_j=(\lambda_j/\lambda_1)^l$ we have $\sum u_j\le N$ since $\sum u_j^2\le\sum u_j$. Thus $u_{k+1}\le(N-1)/k$. Every exterior product of order $p=k+1$ contains at least one such small factor. Keep one power of each product, sum using $e_p(u)\le(\sum u_j)^p/p!$ and bound the remaining $m-1$ powers by the displayed factor. This is precisely the second input in Theorem~\ref{seed}.
+
+\topic{An explicit four-dimensional choice}
+At $k=2,d=4$ use $b=4$, $h=2L/9$ and $\theta=1/4$. It suffices to use the following $m$, divisible by nine.
+\[
+  \begin{array}{c|rr}
+   \toprule
+      N& m & \text{largest transverse side in units of }l\\ \midrule
+      2&396&1584\\
+      5/2&954&3816\\
+      29/10&5328&21312\\
+   \bottomrule
+  \end{array}
+\]
+Each transverse side is selected from $\{L,2L,3L\}$ and the ten values $2L+jh$, $0\le j\le9$. Only time lengths $l$ and $2l$ are measured. The price for the relaxed bound is the large aspect ratio. The cumulative gap is at least $\log 4/(ml)$.
+
+\readnote{The upper bound on $N_i$ is part of the hypothesis. A large spatial volume at fixed time can itself generate a large thermal population. The table is a tradeoff, without an assertion that the measurements are easy.}
+
+\parttitle{9}{Growth forced by failure of all finite tests}
+For real $X\ge1$ set
+\[
+ \NNr(X)=\liminf_{l\to\infty}\ \max_{\substack{i\\\widehat x\in[l,Xl]^{d-1}}}
+                    N_i(l\,|\,\widehat x),\qquad
+ \chi=\inf_{0<z<1}\chi(z),\quad
+ \chi(z)=z^{-1}\prod_{a\ge1}(1-z^a)^{-1}.
+\]
+Each maximum ranges over integer lengths. The ratios in this definition need only individual trace powers and their doubles.
+
+\begin{theorem}\label{growth}
+Either a finite test succeeds, in which case $\NNr(X)=g$ for every fixed $X$, or
+\[
+             \liminf_{X\to\infty}\frac{\NNr(X)}{\log X}
+                           \ge\frac1{\log\chi}.
+\]
+\end{theorem}
+
+\topic{Proof}
+In the first case apply Theorem~\ref{split} to the numerator and denominator. For the second, fix $0<z<1$ and $0<\delta<1$. The integer $R$ from Section~1 is the coefficient of degree $k+1$ in $\prod_{a\ge1}(1-z^a)^{-k}$ as a power series. Positivity gives $R\le z^{-1}\chi(z)^k$. For instance $\chi(1/3)\le729/136$, by keeping two factors in the reciprocal product and using $\prod_{a\ge3}(1-3^{-a})\ge1-1/18$.
+
+Take $b=2k$, $m$ a multiple of $R-1$ and $h=km l/(R-1)$. Then $W\le16k R$, $C\le3^W$ and $\log D=O_d(kR+k\log(k+1))$. For $N\le(1-\delta)k$ the base $(N-1)/k$ in Corollary~\ref{count} is at most $1-\delta$. Hence it suffices to choose
+\[
+             m=O_{d,\delta}(kR+k\log(k+1))
+\]
+to meet the condition at $\theta=1/4$, rounding upwards to a multiple of $R-1$. This choice is independent of $l$.
+
+For any $0<c<1/\log\chi(z)$ choose $k=\lfloor c\log X\rfloor$. For all sufficiently large $X$ we have $2km\le X$. Thus every required shape is in the search range. If all tests fail, the maximum effective count there exceeds $(1-\delta)k$ for every $l$. Take the two lower limits in order, then optimize over $c,\delta,z$. \hfill$\square$
+
+\readnote{Success here includes tests with arbitrary admissible strides $h$. Success on any such grid gives success on a default grid by Theorem~\ref{split}. This is a statement about a fixed family of traces. Sections~10--11 address families that change with the cutoff.}
+
+\parttitle{10}{Passing a finite band to a relativistic limit}
+Consider four-dimensional Wilson tori at a fixed bare coupling per test, with physical period $P$ a multiple of four and resolution $a$ lattice steps per physical unit. The target side is $S=Pa$. The letter $a$ here is an inverse spacing. Use auxiliary tori with the same action and coupling. The coupling can depend on $P,a$. Write $T$ for the one-step transfer raised to the power $a$ and $t_i=\lambda_i^a$. The positive transfer description of Wilson theory is the required trace input \cite{luscher,total}.
+
+\topic{Assumptions}
+Take the limit in resolution first and then a specified sequence of periods defining one hierarchy. For each test insertion $J$ inside an interval of fixed length $m$ write
+\[
+  Z=\tr T^P,\quad
+  K(n)=Z^{-1}\tr(J^*T^n J T^{P-2m-n}),\quad
+  G=Z^{-1}\tr((J^*J)^2 T^{P-4m}).
+\]
+Assume that at each finite slice $J$ is Hilbert--Schmidt, and $K(0)$, $K(P-2m)$, $G$ and every fixed $K(n)$ have finite ordered limits. The four-word trace uses disjoint interiors. The limiting $K(n)$ is assumed to be a full-support probability mixture of $\ip{v}{\ee^{-nH}v}$, continuous in the phase at each $n\ge0$ on a compact phase space. Each phase has a strongly continuous positive-energy Poincar\'e representation, with the forward spectrum and a unique vacuum. The test vectors have dense linear span in each phase. These are reconstruction inputs, as in \cite{shift,wilson}.
+
+\begin{theorem}\label{rel}
+Suppose that for arbitrarily large periods on this sequence and, at each, arbitrarily fine resolutions, the test holds with fixed integers $k,b$, fixed $0<\theta<1$, and $L\le A_0 a$ for a constant $0<A_0<\infty$. Then every phase has a gap at least
+\[
+                              \gamma=\frac{-\log\theta}{kA_0}.
+\]
+\end{theorem}
+Here $h$ may vary if the stated test with its own constants holds. For $P$ large choose $s_n\le S<2s_n$. By the theorem and \eqref{tail}--\eqref{power}, since $D\ge k!$,
+\[
+ \frac{t_{k+1}}{t_1}\le\ee^{-\gamma},\qquad
+ \sum_{j>k} p_j\le\ee^{-\gamma P},\qquad
+ p_j=t_j^P/Z .
+\]
+The first estimate alone would not control the total thermal weight.
+
+\parttitle{11}{The exceptional levels cannot produce atoms}
+For $t_j>0$ put $w_{ij}=|J_{ij}|^2t_j^{P-2m}/Z$, $x_{ij}=t_i/t_j$. For $n<P-2m$, $K(n)=\sum w_{ij}x_{ij}^n$. Replace $x_{ij}$ by $\min(1,x_{ij})$ to form a measure on $[0,1]$. At fixed $n$ the loss in its moment is at most $n K(P-2m)/(P-2m)$ by concavity of $y^{n/(P-2m)}$ at one. Hence the measures converge weakly to the indicated mixture of spectral measures of $\ee^{-H}$. More precisely one can take a diagonal sequence of successful tests approaching the ordered limits of successively longer prefixes of the moments of one insertion and its endpoint bounds. No interchange of limits is needed.
+
+For a set of columns $I$ the four-word estimate gives
+\[
+                     \sum_{j\in I,i}w_{ij}\le\sqrt{G\sum_{j\in I}p_j}.
+\]
+Indeed take $A=JT^{P/4-m}/Z^{1/4}$. The column sums are $\sqrt{p_j}(A^*A)_{jj}$. Their auxiliary diagonal satisfies $\sum_j (A^*A)_{jj}^2\le\tr((A^*A)^2)\le G$, the last step by $2t_i^s t_j^s\le t_i^{2s}+t_j^{2s}$ for $s=P/2-2m$ after expanding the trace.
+
+Discard $j>k$ and the columns $j\le k$ with $t_j/t_1<\ee^{-1/\sqrt P}$. Their thermal weight is at most $\ee^{-\gamma P}+k\ee^{-\sqrt P}$. In the remaining columns $t_j/t_1\to1$ uniformly. On each compact subset of $(\ee^{-\gamma},1)$ only the first $k$ rows can contribute eventually. Passing to a subsequence where the first $k$ ratios $t_i/t_1$ converge shows that the limiting measure on this interval is supported on at most $k$ points.
+
+In a relativistic vacuum representation each positive energy has zero spectral projection. Indeed average the squared norm of the projection of a boosted vector over a bounded rapidity interval about zero. At each forward momentum the function $E\cosh s+p_1\sinh s$ hits a prescribed positive energy on a set of measure zero. Tonelli's theorem and strong continuity prove the assertion. The mixture too has no such atoms. Thus the interval is empty of spectral weight. By polynomial approximation and full support this holds at every phase. Density proves Theorem~\ref{rel}. \hfill$\square$
+
+\readnote{With only the local energy-density vector, the same argument excludes its positive spectrum below $\gamma$. Under the time-generator hypotheses of \cite{energy} it gives a common full gap at least $\gamma/2$.}
+
+\parttitle{12}{A necessary growth law and a sharp rate}
+\topic{If the continuum has no common gap}
+Fix $\tau>0$ in physical units, set $l=\max(1,\lfloor\tau a\rfloor)$ and define
+\[
+  \NNr_\tau(X)=
+   \liminf_{P\to\infty}\liminf_{a\to\infty}
+     \ \max_{\substack{i\\\widehat x\in[l,Xl]^{d-1}}}
+                  \frac{Z_i(l\,|\,\widehat x)^2}{Z_i(2l\,|\,\widehat x)} .
+\]
+Use the resolution and period sets of Section~10. At each resolution and period the auxiliary actions use the target coupling. If the phase gaps have infimum zero under the hypotheses there, then
+\[
+        \liminf_{X\to\infty}\frac{\NNr_\tau(X)}{\log X}
+                       \ge 1/\log\chi .
+\]
+Indeed repeat the proof of Theorem~\ref{growth}. At a fixed sufficiently large $X$, the chosen $k,b,m$ are fixed before taking either limit. If the iterated lower limit were below $(1-\delta)k$, the effective-count test would hold along admissible choices with $L=ml\le m(\tau+1)a$. This contradicts Theorem~\ref{rel}. No convergence of the auxiliary partition functions themselves was invoked.
+
+\topic{Optimal cumulative gap for a fixed family}
+Return to a fixed trace family with at least one successful finite test. For \emph{any} $k\ge1$ use the default grid for that $k$ and put
+\[
+  a_k(L)=\frac{\big[-\log(HD^2\max_{i,\widehat x\in\GG^{d-1}}
+                         F_i(L\,|\,\widehat x))\big]_+}{L},
+ \qquad
+ \Gamma_k=\lim_{n\to\infty}
+   \inf_{\substack{i\\\min\widehat x\ge n}}
+                   \sum_{j=1}^{k+1}\log(\lambda_1/\lambda_j).
+\]
+Here the maximum is over axes and sections. Allow $+\infty$. Then
+\[
+                  \Gamma_k=\sup_L a_k(L)=\lim_{L\to\infty}a_k(L).
+\]
+Each value is a lower bound by Theorem~\ref{seed}. Conversely, if $0<m<\Gamma_k$, each term of $B_i(L)$ at a large tested section is a product of $p$ relative weights. Split the length at $s=\lfloor\alpha L\rfloor$, with $0<\alpha<1$. The last $L-s$ powers of the product give at most $\ee^{-m(L-s)}$. The sum at $s$ is bounded since Theorem~\ref{split} and the tail estimate bound $\sum_j(\lambda_j/\lambda_1)^s$ on the finitely many shapes. Use $F_i\le B_i$ and let $\alpha\downarrow0$ and $m\uparrow\Gamma_k$. This proves the identity, including the trivial case $\Gamma_k=0$.
+
+\parttitle{13}{The periodic Ising model}
+As a control where a simple-vacuum test is ill suited, take the two-dimensional isotropic ferromagnetic Ising model on the torus at zero field, with $\exp(2K)=3$. The symmetric transfer is a tensor product of positive definite two-spin matrices conjugated by a positive diagonal. Its largest eigenvalue is simple at every finite width. The ordered regime has two leading contributions.
+
+\topic{Finite test}
+Use $k=2$, the default grid, $d=2$ and $\theta=1/4$. With $n$ spins per row and $m$ rows we use the periodic product of Kastening \cite{ising}, Eq.~(146). Write
+\[
+ \cosh\gamma_j=\sinh(2K)+\frac1{\sinh(2K)}-\cos(j\pi/n),\qquad
+ \gamma_0=\log(2/3),\quad \gamma_j>0\quad (0<j<2n).
+\]
+Define $C_a$ and $S_a$ by multiplying $2\cosh(m\gamma_j/2)$ and $2\sinh(m\gamma_j/2)$ respectively over $0\le j<2n$ of parity $a$. Then
+\[
+    Z(m,n)=\tfrac12(2\sinh(2K))^{mn/2}(C_1+S_1+C_0-S_0).
+\]
+The sign of the zero mode matters. The code divides by $3^{mn}$, a volume factor that cancels. For each $n=jL$, $1\le j\le11$, use $m=L,2L,3L$. The scaled values in the table are interval calculations rounded for display.
+\[
+\begin{array}{crrc}
+ \toprule
+ L & \text{failing widths} & 4HD^2 F_i(L\,|\,11L)&\text{test}\\\midrule
+ 112 &1120,\ 1232 &1.29390&\text{fails}\\
+ 113 &\text{none} &0.58017&\text{passes}\\
+ 128 &\text{none} &3.425\cdot10^{-6}&\text{passes}\\
+ \bottomrule
+\end{array}
+\]
+At $L=113$ the resulting bound on $\log(\lambda_1/\lambda_3)$ is $\log4/226$ for every width at least $1243$. The change of test outcome is a property of this sufficient inequality.
+
+\topic{Checking the number two}
+The positive branch of $\gamma(\theta)=\operatorname{arcosh}(25/12-\cos\theta)$ is periodic and analytic in a strip and bounded away from zero on the real axis. Its Fourier coefficients decay exponentially by contour shift. Both even and odd grid averages therefore equal the circle average up to exponentially small errors. Factoring the leading exponentials out of the four products leaves factors $1\pm\ee^{-m|\gamma_j|}$. For comparable sizes the products of those factors tend to one. The negative zero mode reverses the last sign. Thus $Y\to2$ independently of our test.
+
+\parttitle{14}{A Wilson control and the missing estimate}
+\topic{A model with a tunable pair of leading contributions}
+Take $Z_W$ from the strong-coupling $\SU(2)$ Wilson model of \cite{cuts} in four dimensions, with $0\le\beta\le64/125$ multiplying half the real trace of each square. Use the family
+\[
+                     Z_h(x)=Z_W(x)\big(1+\ee^{-hV(x)}\big),\qquad h\ge0 .
+\]
+Here $h$ is a new parameter, unrelated to the sample stride. This appends a two-valued constant label to the model. In each direction the original spectrum is accompanied by a copy multiplied by $\exp[-hV(\widehat x)]$. At $h=0$ the top level is exactly double. For $h>0$ arbitrarily small a finite set of boxes can look nearly the same, while the second copy eventually loses its weight. Thus a finite upper bound on the number of exceptional levels has a use even when the final integer is unknown.
+
+\topic{Checking a uniform seed}
+Use the default grid at $k=2$, $L=10000$. The estimate on page 14 of \cite{cuts} for the ordinary Wilson transfer gives at every tested section
+\[
+ \log\frac{Z_W(L\,|\,\widehat x)}{\lambda_{1,W}^L}
+ \le \frac{21(64/125)^2(11L)^3}{2/4000}
+                        (30/31)^{L-2}<10^{-120}.
+\]
+The last comparison is rational. The first uses the strong-coupling analysis of that companion manuscript. It is a control conditional on the correctness of that analysis. The probability of being outside the two copies of the Wilson top state is at most $10^{-120}$ for every $h$. Three distinct samples must hit the complement. Hence $6F_i\le3\cdot10^{-120}$, below the required tolerance after conversion to $F_i$. At $h=0$ the ordinary purity cannot exceed $1/2$. This example tests compatibility with another method and gives no new coupling range.
+
+\topic{The four-dimensional target}
+The actual fine Wilson lattice has no extra constant label. At weak bare coupling we lack both the small exterior trace on the finite grid and the alternative effective-count bound. A numerical estimate on a few small tori cannot supply the ordered quantifiers in Theorem~\ref{rel}. The advantage of the reduction is that it permits an unknown finite number of slow modes, with neither a supplied symmetry action nor an a priori tunneling estimate. The price is the number and aspect ratios of the auxiliary boxes and, for the direct exterior test, severe cancellation.
+
+\parttitle{15}{Reproducibility and references}
+\topic{Exact tests}
+The standard-library program \texttt{tests/exterior.py} computes the constants, the effective-count examples and the rational Wilson comparison. It checks the elementary functions, Newton identities, largest-weight test, tail inequality and squaring on 836 combinations of a small distribution and a rank. A divided-difference check uses ten rational nodes, nine very near one, and six exponents. These checks exercise the constants and some algebraic cases. The extrapolation for all real target exponents is the argument in Sections~3--4.
+
+\topic{Intervals}
+The code \texttt{tests/ising.py} uses Arb with 384-bit precision. It first computes 32 small partition functions by integer matrix multiplication and compares them with the product formula on both sides of the transition. It then reports interval enclosures for all 33 tests in Section~13. The displayed decisions compare intervals against one after rescaling. The thermal purity on these 33 rows differs from $1/2$ by less than $10^{-33}$.
+
+\topic{Formal checks}
+The file \texttt{formal/Exterior.lean} verifies the second and third cycle identities for real lists, the rank-two tail and head estimates, a finite nonnegative square comparison and the rank-two multiplication constant. It takes the weights as inputs. The extrapolation lemma, the induction on spatial lengths and the infinite-volume analysis are mathematical arguments for review. No Monte Carlo estimates enter any proof in this note.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{grover} T. Grover, \href{https://arxiv.org/abs/2611.07400}{Extensions of the Haldane gap proof}, arXiv:2611.07400, Sections III--IV.
+\bibitem{total} rStation, \href{https://rstation.ai/problems/yang_mills/papers/4}{Total-purity recursion, arbitrary aspect ratios, a conditional third-law converse and gauge-invariant Wilson transfer matrices}, research note 4, version 1. See also \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/entropy.pdf}{A transfer gap with residual entropy}, companion draft on the role of the entropy hypothesis.
+\bibitem{boor} C. de Boor, \href{https://arxiv.org/abs/math/0502036}{Divided Differences}, arXiv:math/0502036.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{shift} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/translations.pdf}{One spatial translation as a test of a continuum gap}, companion draft, four-word estimate.
+\bibitem{wilson} Yang--Mills group, \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317/lean/YangMills}{Wilson reconstruction declarations}, revision \texttt{c1bb5a5566b2}.
+\bibitem{energy} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/energy-density.pdf}{A sharp mass-gap test using the local energy density}, companion draft.
+\bibitem{ising} B. Kastening, \href{https://arxiv.org/abs/cond-mat/0104398v6}{Pedestrian Solution of the Two-Dimensional Ising Model}, Eqs.~(91), (93) and (146).
+\bibitem{cuts} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/gauge-cuts.pdf}{Gauge cuts and the SU(2) Wilson measure}, companion draft.
+\end{thebibliography}
+\endgroup
+\end{document}
