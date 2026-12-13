@@ -52,6 +52,7 @@ TITLES = {
     "grid-law": ("Wilson grids", "Joint holonomies on a Wilson grid and the leading perimeter coefficient"),
     "grid-information": ("Information", "A plaquette approximation and a sharp test for sparse Wilson observations"),
     "tube-response": ("Conditional variance", "A sign change in the first correction to conditional Wilson link fluctuations"),
+    "magnetic-rank": ("Magnetic fields", "Unit-length spin fields in a magnetic flux and the cost of a finite component count"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1912,6 +1913,48 @@ def conditional_sign(path):
     c.save()
 
 
+def landau_density(path):
+    import math
+    c=Canvas(str(path),pagesize=(500,208),invariant=1)
+    c.setTitle("Density of one and two triangular sections")
+    c.setAuthor("")
+
+    def color(v):
+        stops=((24,44,69),(39,104,131),(77,163,160),(240,232,188),(220,127,66),(142,59,55))
+        s=max(0,min(5,v*3))
+        j=min(4,int(s))
+        return [(x+(y-x)*(s-j))/255 for x,y in zip(stops[j],stops[j+1])]
+
+    for k,x0 in [(1,22),(2,270)]:
+        Q=4*math.pi*k/math.sqrt(3)
+        label(c,x0,194,"One component" if k==1 else "Two components",11,INK,"Helvetica-Bold")
+        terms=[]
+        for p in range(-3,4):
+            for q in range(-3,4):
+                terms.append(((-1)**(k*p*q)*math.exp(-Q*(p*p+p*q+q*q)/4),
+                              2*math.pi*(p+q/2),-math.pi*math.sqrt(3)*q))
+        for i in range(104):
+            x=3*(i+.5)/104
+            for j in range(72):
+                y=3*(j+.5)/104
+                v=sum(h*math.cos(a*x+b*y) for h,a,b in terms)
+                c.setFillColorRGB(*color(v))
+                c.rect(x0+i*2,43+j*2,2.05,2.05,stroke=0,fill=1)
+        for i in range(4):
+            label(c,x0+208*i/3,31,str(i),9,MUTED,anchor="center")
+        for j in range(3):
+            label(c,x0-6,40+208*j/3,str(j),9,MUTED,anchor="right")
+    label(c,53,8,"Density",10,INK,"Helvetica-Bold")
+    for i in range(150):
+        c.setFillColorRGB(*color((i+.5)/90))
+        c.rect(133+2*i,8,2.1,7,stroke=0,fill=1)
+    for i in range(4):
+        x=133+90*i
+        label(c,x,18,("%g"%(i/2)),8,MUTED,anchor="center")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2076,6 +2119,8 @@ def build(key, scratch, target, cached):
         information_curve(work/"signal.pdf")
     if key == "tube-response":
         conditional_sign(work/"signs.pdf")
+    if key == "magnetic-rank":
+        landau_density(work/"densities.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Unit-length spin fields in a magnetic flux and the cost of a finite component count**](papers/magnetic-rank.pdf) · [TeX](papers/magnetic-rank.tex) · [Lean](formal/LandauRank.lean) · [Rational lower bounds](tests/rank_minorant.py) · [Interval upper bound](tests/triangular_spin.py)
+
+For constant abelian flux on an open square, optimizing over SU(2) vertex frames gives a unit spin in two complex components. In the weak-flux limit on large squares we obtain the proposed coefficient bounds $1.00243<e_2<1.013641$. The analytic argument uses rational sign certificates for the lower bound and an interval calculation on a triangular cell for the upper bound. It concerns a prescribed connection in two dimensions.
+
+With $k$ components we give exponential bounds requiring no sharp external certificate. Under the two Fourier inputs stated in Section 4 we obtain a sharp vector Abrikosov comparison and a response formula for $e_k-1$ with exponentially small relative error at large $k$. The explicit values of that response at small $k$ carry no such error guarantee.
+
 [**A sign change in the first correction to conditional Wilson link fluctuations**](papers/tube-response.pdf) · [TeX](papers/tube-response.tex) · [Lean](formal/TubeResponse.lean) · [Intervals](tests/tube_trace.py) · [Sampling](numerics/tube_replica.py)
 
 Freeze all links except a spatial cube of parallel links in one time step. For compact connected matrix groups we propose a formula for the first correction to the scaled conditional variance of the center link. Its large-radius term is negative for nonabelian groups and vanishes for tori, whose correction stays positive. In the defining SU(2) case the first negative coefficient is at radius 10 for one link and 17 for attenuation along a line. These statements use a [local Maxwell estimate](papers/perimeter.pdf) and address a short-distance fluctuation.
@@ -175,6 +181,19 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the fixed-flux calculations
+
+Use Python 3.12, NumPy 2.5.5 and python-flint 0.9.0. The first command checks three rational certificates. The second integrates a normalized trial with bounds on the omitted modes and grid error. The third computes independent magnetic-link differences and the fourth encloses the two explicit series.
+
+```sh
+python -I -B tests/rank_minorant.py
+python -I -B tests/triangular_spin.py
+python -I -B tests/landau_links.py
+python -I -B tests/rank_response.py
+```
+
+The two external hypotheses are stated in full. For comparison see the pinned [Gaussian minorant](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Analysis/Triangular/GaussianMinorants.lean) and [packing](https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Analysis/PlanarPacking/Main.lean) developments. Neither is required to run these checks.
 
 ## Check conditional variances
 
@@ -666,6 +685,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/LandauRank.lean
 lake env lean ../yang-mills-spectral-tests/formal/TubeResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/GridInformation.lean
 lake env lean ../yang-mills-spectral-tests/formal/GridHeat.lean
