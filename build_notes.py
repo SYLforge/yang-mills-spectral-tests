@@ -42,6 +42,7 @@ TITLES = {
     "log-rank": ("Mass-gap criteria", "Spatial rank at logarithmic time and a relativistic mass gap"),
     "neutral": ("Weak coupling", "Local neutral excitations at weak coupling in Wilson lattice gauge theory"),
     "periodic": ("Periodic gauge fields", "The low spectrum of a periodic Wilson lattice at fixed spatial size"),
+    "electric": ("Electric flux", "The electric-flux exponent and sector ratios in a periodic Wilson box"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1451,6 +1452,38 @@ def periodic_coefficient(path):
     c.save()
 
 
+def electric_actions(path):
+    """Midpoints rounded to eight decimals from tests/electric_action.py."""
+    c=Canvas(str(path),pagesize=(500,166),invariant=1)
+    c.setTitle("Coefficient of inverse bare coupling for SU(2)")
+    c.setAuthor("")
+    data=(13.75081533,13.29402814,12.91569038,12.71811254,12.62143524,
+          12.57107169,12.54208703,12.52380326,12.51142527,12.50259921,12.49605757)
+    X=lambda i:43+39*(i-2)
+    Y=lambda z:26+78*(z-12.46372455)
+    label(c,2,151,"ELECTRIC ACTION",9,MUTED,"Helvetica-Bold")
+    label(c,494,151,"SPATIAL PERIOD",8,MUTED,"Helvetica-Bold","right")
+    for z in (12.8,13.2,13.6):
+        c.setLineWidth(.4)
+        c.setStrokeColor(HexColor(RULE))
+        c.line(39,Y(z),486,Y(z))
+        label(c,34,Y(z)-3,str(z),9,MUTED,anchor="right")
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(.8)
+    c.setDash(3.4,2)
+    c.line(39,26,445,26)
+    c.setDash()
+    label(c,448,23,"12.46372",9,WARM)
+    for i,b in enumerate(data,2):
+        c.setFillColor(HexColor(SEA))
+        c.circle(X(i),Y(b),3,fill=1,stroke=0)
+        label(c,X(i),6,str(i),9,INK,anchor="center")
+    for i in [2,4,6,12]:
+        label(c,X(i)+6,Y(data[i-2])+5,f"{data[i-2]:.5f}",9,SEA)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1528,6 +1561,8 @@ def build(key, scratch, target, cached):
         coupled_axes(work/"coupled-axes.pdf")
     if key == "periodic":
         periodic_coefficient(work/"coefficient.pdf")
+    if key == "electric":
+        electric_actions(work/"actions.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

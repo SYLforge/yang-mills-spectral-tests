@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**The electric-flux exponent and sector ratios in a periodic Wilson box**](papers/electric.pdf) · [TeX](papers/electric.tex) · [Lean](formal/ElectricPath.lean) · [Action integrals](tests/electric_action.py) · [Center process](tests/electric_chain.py)
+
+For a fixed periodic spatial lattice and isotropic SU(N) Wilson transfer, the proposed result gives the limit of $-\beta^{-1/2}\log E_k$ for every nontrivial electric ground energy. It also bounds the error in $E_k/E_{(1,0,0)}$ relative to $\sum_i\sin^2(\pi k_i/N)/\sin^2(\pi/N)$ by an exponentially small quantity. On the corresponding time scale the winding holonomies have a finite-state random walk limit.
+
+The proof uses the [fixed-size reduction](papers/periodic.pdf). The leading dependence is a known semiclassical prediction. We give estimates on the regulated transfer and a separate calculation of the coefficient. In the convention $\beta=4/g_0^2$ the SU(2) coefficient decreases strictly with spatial size and tends to $12.46372455483056\ldots$ after taking the weak-coupling exponent first. No exchange of limits is claimed.
+
 [**The low spectrum of a periodic Wilson lattice at fixed spatial size**](papers/periodic.pdf) · [TeX](papers/periodic.tex) · [Lean](formal/SlowModes.lean) · [Quotient metric](tests/periodic_curl.py) · [Correction](tests/periodic_coefficient.py)
 
 For the exact isotropic transfer of a compact connected semisimple matrix group on a fixed periodic $L^3$ section, put $\varepsilon=\beta^{-1/3}/L$. We propose an error bound $C_L(\varepsilon e_j)^2$ for the approximation of the energy in each electric sector by $\varepsilon(e_j-e_0)$. Here $e_j$ are the invariant levels of the constant-mode matrix Hamiltonian, and the estimate applies throughout a low band. For fixed indices the paper gives an asymptotic expansion to all orders, the first correction and two-sided exponential bounds for nontrivial electric ground energies.
@@ -109,6 +115,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the electric exponent and the center process
+
+Use Python 3.12, `python-flint==0.9.0` and `numpy==2.5.5` from the repository root.
+
+```sh
+python -I -B tests/electric_action.py
+python -I -B tests/electric_action.py --large
+python -I -B tests/electric_chain.py
+```
+
+The first two commands enclose the limiting Bessel integral and the finite momentum integrals. The large option extends the finite table from period 9 through 12. The third program tests integer windings, the finite group generator through 512 states and a Schur complement on a separate block family. [ElectricPath.lean](formal/ElectricPath.lean) includes the winding lower bound for arbitrary integer lists. None of the finite programs computes a four-dimensional mass gap.
 
 ## Check the spectrum at fixed spatial size
 
@@ -439,6 +457,7 @@ lake env lean ../yang-mills-spectral-tests/formal/RankPressure.lean
 lake exe cache get Mathlib/Data/Nat/Choose/Basic.lean Mathlib/Data/Nat/Factorial/Basic.lean Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean
 lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
+lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

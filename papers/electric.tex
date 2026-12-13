@@ -1,0 +1,618 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.43}
+\setlength{\parskip}{.5em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\X}{\mathcal X}
+\newcommand{\N}{\mathcal N}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\la}{\lambda}
+\newcommand{\asinh}{\operatorname{arsinh}}
+\newcommand{\Hess}{\operatorname{Hess}}
+\newcommand{\sinc}{\operatorname{sinc}}
+\newcommand{\w}{\omega}
+\newcommand{\id}{\mathbf 1}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\begin{document}
+\pdfbookmark[1]{The exponent and the ratios}{intro}
+{\linespread{1.14}\noteheading{The electric-flux exponent and sector\\ratios in a periodic Wilson box}}
+\synopsis{We give a proposed derivation of the leading tunneling exponent for the exact isotropic transfer at fixed spatial period. Ratios of electric energies have exponentially small relative errors. On the corresponding long time scale, winding holonomies have a finite-state Markov limit.}
+
+Use $\SU(N)$, $N\ge2$, with weight $\exp(\beta\,\Rea\tr U_p/N)$ in four dimensions. Fix an integer spatial period $L\ge2$ in the three directions, and set $h=\beta^{-1/2}$. For $k\in(\ZZ/N)^3$ let $E_k$ be the bottom energy in the sector of electric flux $k$, measured from the absolute vacuum in lattice units. Write $E_{\rm f}=E_{(1,0,0)}$.
+
+\begin{theorem}\label{main}
+For every nonzero $k$,
+\[
+ \boxed{\displaystyle\lim_{h\downarrow0} -h\log E_k
+                = S_{N,L}=\frac{2(N-1)}{N} I_L .}
+\]
+The positive integral $I_L$ is given in Section~1. For a constant $c>0$ depending on $N,L$,
+\[
+     \frac{E_k}{E_{\rm f}}=
+            \sum_{i=1}^3\frac{\sin^2(\pi k_i/N)}{\sin^2(\pi/N)}
+                               +O(\ee^{-c/h}).
+\]
+\end{theorem}
+The proof uses the fixed-size neutral gap estimate of the companion manuscript \cite{base}. It gives no individual prefactor for $E_{\rm f}$. The ratio estimate does not require one.
+
+\readnote{AI-assisted research draft for independent review. Both the tunneling picture and the leading trigonometric dependence are known physical predictions. The estimates are for the regulated transfer. They do not establish a continuum mass gap.}
+
+\parttitle{1}{The action at a fixed regulator}
+Use $n\in\{0,\ldots,L-1\}^3$, $\theta\in\RR^3$, and put
+\[
+ \begin{split}
+    f(x)&=2\asinh(\sqrt{x}/2),\\
+    \w_n(\theta)^2&=4\sum_{i=1}^3\sin^2((2\pi n_i+\theta_i)/(2L)),\\
+    D_L(s)&=\sum_n\big(f(\w_n(s,0,0)^2)-f(\w_n(0)^2)\big),\\
+    I_L&=\int_0^{2\pi}\sqrt{L D_L(s)}\dd s .
+ \end{split}                                                     \tag{1}
+\]
+The frequency sum includes zero momentum. The cusp at the endpoints will be integrable.
+
+\begin{theorem}\label{limit}
+The sequence $I_L$ is strictly decreasing for $L\ge2$ and
+\[
+   |2I_\infty-12.46372455483056371526387136836713698|<10^{-35}.
+\]
+Moreover $I_L=I_\infty+c_2/L^2+O(L^{-4})$ for a positive $c_2$.
+\end{theorem}
+
+\includegraphics[width=\linewidth]{actions.pdf}
+\legend{Values of $2I_L$ for periods 2 through 12, with the limiting value indicated. With $\beta=2N/g_0^2$ the coefficient in front of $1/g_0$ is $\sqrt{2N}\,S_{N,L}$, equal to $2I_L$ for $\SU(2)$.}
+
+This limit takes the weak-coupling exponent at each fixed spatial period first. It is a limit of coefficients only. No estimate on the uniformity in $L$ of Theorem~\ref{main} is assumed.
+
+\parttitle{2}{A stochastic limit for winding holonomies}
+Write $\Gamma=(\ZZ/N)^3$ and identify its entries with the central phases $z^a$, $z=\exp(2\pi\ii/N)$. Let $\mathcal L$ act on functions on $\Gamma$ by
+\[
+ \mathcal L f(a)=
+  \frac{1}{4\sin^2(\pi/N)}\sum_{i=1}^3
+   \big(f(a+\hat i)+f(a-\hat i)-2 f(a)\big) .                    \tag{2}
+\]
+For $N=2$ both occurrences of the same neighbor count. Let $Y_s$ be this continuous-time random walk started uniformly.
+
+\begin{theorem}\label{process}
+For each $h$ use the temporal vacuum law at fixed spatial size. At times $\lfloor s/E_{\rm f}\rfloor$ observe any finite list of bounded continuous gauge-invariant functions of one spatial slice. Their joint laws at finitely many times converge to the corresponding functions of the flat central configurations indexed by $Y_s$.
+\end{theorem}
+
+For instance, the normalized trace of a fundamental winding line in direction $i$ converges in this sense to $z^{(Y_s)_i}$. The limiting correlation with its conjugate at time zero is $\exp(-s)$. The result concerns finite-dimensional distributions. It requires no pathwise claim about behavior during the brief transitions between center regions.
+
+\topic{History and scope}
+Van Baal and Koller \cite{vk} derived the semiclassical prediction for $\SU(2)$ and the dependence on $k$ and $N$ in Appendix D. Their number $12.4637$ is recovered in Theorem~\ref{limit}. L\"uscher \cite{lus} and van Baal \cite{vb} studied the constant modes and lattice effects. We seek a direct proof using the positive Wilson kernel, including paths where the dimension of the fast space changes. The proof of Theorem~\ref{process} will also yield convergence of the normalized transfer powers in trace norm after identifying the center states.
+
+\parttitle{3}{The precise inputs from fixed-size analysis}
+Here is what we use from \cite{base}. On $\X=\SU(N)^{3L^3}$ take the product metric induced by $\Rea\tr(A^*B)/N$. Write $Q$ for the smooth Riemannian quotient by all site transformations equal to the identity at the origin. We work in Riemannian volume on $Q$, after the unitary density change for the orbit volume. Retain global conjugation as a symmetry. Its invariant space is the physical Hilbert space.
+
+Let
+\[
+ V=\tfrac12\sum_p|U_p-I|^2,\qquad A=A_h=\ee^{-V/(2h^2)}C_h\ee^{-V/(2h^2)}
+\]
+with spatial plaquettes $p$ and the descended probability convolution of the link densities proportional to $\exp(-|U-I|^2/(2h^2))$. Write $q=\dim Q$. The cut translations by $\Gamma$ commute with $A$. The central flat configurations, one for each triple of central holonomies, are points $\xi_a\in Q$, $a\in\Gamma$.
+
+By \cite[Sections 4--6]{base}, $A$ is compact, positive, with strictly positive kernel and simple positive vacuum. For $r=\dist_Q(\xi,\xi')$,
+\[
+ \begin{split}
+ C_h(\xi,\xi')&\le Ch^{-q}\ee^{-cr^2/h^2},\\
+ C_h(\xi,\xi')&=(2\pi h^2)^{-q/2}
+       \exp(-(r^2+O(r^4))/(2h^2))(1+O(r^2+h^2))
+ \end{split}                                         \tag{3}
+\]
+with the second formula near the diagonal. The centered Gaussian has unit covariance after rescaling by $h$. In particular an approximation with an additive small operator-norm error would be insufficient for the exponentially small energies considered here.
+
+\parttitle{4}{Spectral separation and concentration}
+For flat $\xi$ let $\theta^\alpha$ list the simultaneous phases of the three adjoint holonomies with multiplicity. Use
+\[
+ F(\xi)=\sum_{\alpha,n} f(\w_n(\theta^\alpha)^2),\qquad
+ F_*=(N^2-1)\sum_n f(\w_n(0)^2),\qquad
+ U(\xi)=F(\xi)-F_* .
+\]
+Write $\la_*=\exp(-F_*)$. The norm of the frozen oscillator with Hessian $D=\Hess_\xi V$ is $\exp(-F(\xi))$. More explicitly, in orthonormal tangent coordinates its kernel is
+\[
+   (2\pi)^{-q/2}\exp\big(-|w-w'|^2/2
+                       -(w^TDw+w'^TDw')/4\big).              \tag{4}
+\]
+Free directions are included. The function $U$ is continuous on the flat set, nonnegative, and zero precisely at the central points \cite[Sections 7--9]{base}. Outside any fixed neighborhoods of these points the compression of $A$ has norm at most $\la_*-\delta$ for some $\delta>0$ at small $h$.
+
+Write $\la_k$ for the first eigenvalue of $A$ in physical sector $k$, with $\la_0$ the absolute maximum. By \cite[Sections 16--20 and 29--30]{base} we use the following facts.
+\begin{enumerate}
+\item $\la_k\to\la_*$ and the next eigenvalue in each sector is at most $\la_k-c h^{2/3}$. Here $E_k=-\log(\la_k/\la_0)$.
+\item A normalized sector ground state has exponentially small $L^2$ norm $O(\exp(-c/h))$ outside fixed balls at the centers. Its root mean squared distance from this set of centers is $O(h^{2/3})$.
+\item Its squared mass is at least $1/2$ in the union of the cores in Section~15 below, with fixed sufficiently large core constant.
+\end{enumerate}
+Only the leading estimates in the companion argument are used.
+
+\parttitle{5}{The cost of one holonomy}
+For $H\in\SU(N)$ with eigenangles $\theta_1,\ldots,\theta_N$ define
+\[
+             U_1(H)=2\sum_{a<b}D_L(\theta_a-\theta_b).
+\]
+On the flat set, for every spatial direction $i$ and its holonomy $H_i$,
+\[
+                U\ge U_1(H_i)\ge0 .                           \tag{5}
+\]
+There is equality in the first comparison if the other two holonomies are central. In fact the three commuting unitaries are simultaneously diagonalizable. The adjoint phases are their ordered eigenangle differences and zero phases. Each root contribution to the frequency sum can only decrease upon setting two of its three phases to zero. To see this, $f'(x)=(x(x+4))^{-1/2}$ is a Laplace transform of a positive density. In the heat representation of $f$ the sum of $\exp(-v\w_n^2)$ is a product of three positive one-dimensional sums. Each factor is maximal at phase zero, strictly so for $v>0$ modulo $2\pi$, by the positive Fourier coefficients of $\exp(2v\cos x)$. This gives (5) and strict positivity of $D_L(s)$ for $0<s<2\pi$.
+
+Consider the length distance $d_1$ on $\SU(N)$ obtained by assigning to piecewise smooth paths the cost
+\[
+                        \int \sqrt{2U_1(H)}\,|\dot H|\dd t .
+\]
+The density is continuous and vanishes exactly on the finite center, so distinct points have positive distance. The distance is invariant under conjugation and simultaneous central translation. Distance from a fixed point is Lipschitz in the ordinary metric, with local slope at $H$ at most $\sqrt{2U_1(H)}$, by using a short ordinary geodesic.
+
+\parttitle{6}{An exact distance between centers}
+For $p=0,\ldots,N-1$,
+\[
+     \sqrt L\,d_1(I,z^p I)=S_p,\qquad
+       S_p=\frac{2p(N-p)}{N} I_L .                            \tag{6}
+\]
+In particular $S_1=S_{N-1}=S_{N,L}$, abbreviated $S$.
+
+Lift eigenangles continuously from zero along a piecewise smooth path. They can be chosen absolutely continuous with $\sum_a\theta_a=0$ and
+\[
+                  \sum_a|\dot\theta_a|^2\le N|\dot H|^2
+\]
+almost everywhere. For detail, take local branches by ordering eigenvalues of a Hermitian logarithm away from a cut in the circle. The ordered values are locally Lipschitz by min--max, and branches can be matched and lifted across the finitely many chart joins. At differentiability points the squared eigenvalue speed bound follows by matching the eigenvalues of $H(t+\delta)$ to those of $H(t)$ with minimum squared chord distance. This sum is bounded by the squared Frobenius distance of the matrices. Indeed the latter is the average matching cost for the doubly stochastic matrix of squared overlaps of their eigenbases, which is a convex combination of permutations. For small $\delta$ distinct clusters match within themselves. Within a coincident cluster every matching has the same base value. Divide by $\delta^2$ and pass to the limit.
+
+Now $\sum_{a<b}(\dot\theta_a-\dot\theta_b)^2=N\sum_a\dot\theta_a^2$. Cauchy's inequality gives the pointwise bound
+\[
+ \sqrt{2U_1(H)}|\dot H|\ge
+        \frac2N\sum_{a<b}\sqrt{D_L(\theta_a-\theta_b)}
+                              |\dot\theta_a-\dot\theta_b|.
+\]
+The integral for each pair counts at least its absolute winding number times $I_L/\sqrt L$, by the primitive of the periodic square root.
+
+\parttitle{7}{The minimizing straight path}
+At the endpoint write $\theta_a=2\pi(p/N-m_a)$ with $m_a\in\ZZ$ and $\sum m_a=p$. The required count is
+\[
+ \begin{split}
+  2\sum_{a<b}|m_a-m_b|&\ge\sum_a |Nm_a-p|\\
+       &\ge\sum_a\big(p+(N-2p)m_a\big)=2p(N-p).
+ \end{split}
+\]
+The first inequality is the triangle inequality row by row. The second follows by separating the two possibilities $m_a\le0$ and $m_a\ge1$. Take $p$ of the $m_a$ equal to one and the rest zero. On the diagonal path
+\[
+             H(s)=\diag\big(\exp(\ii s(p/N-m_a))\big)_{a=1}^N,
+                       \qquad 0\le s\le2\pi ,
+\]
+all moving differences have the same absolute speed and the same value of $D_L$. The preceding inequalities are equalities. This proves (6).
+
+\topic{Realization on the full lattice}
+In one direction take every link equal to $H(s/L)$, and take the other directions to have identity links. The configurations are flat with holonomy $H(s)$ in the chosen direction. The path is horizontal for the quotient map, since its left variation is constant, commutes with the background and has zero covariant divergence. Its speed in $Q$ is $\sqrt L$ times that of $H(s)$ by counting $L^3$ links. It is a projected product geodesic. By (5) its weighted length for density $\sqrt{2U}$ is exactly $S_p$.
+
+The path need not have a constant-rank normal Hessian. For $N>2$ some eigenangles stay together throughout the motion. The proof of the lower bound will integrate over a tube in the full smooth quotient and will not require a transverse eigenspace bundle of fixed rank.
+
+\parttitle{8}{Extending the distance to arbitrary fields}
+A bound only along flat paths would not control the integral kernel. We construct scalar weights on $Q$ that both separate the centers and obey a differential inequality on the flat set.
+
+For each direction $i$ and center $a\in\Gamma$ use the $L^2$ parallel positive winding lines $\ell$ in direction $i$, based at coordinate zero in that direction. Set
+\[
+       v_{a,i}=\frac{\sqrt L}{L^2}\sum_{\ell\parallel i}
+                       d_1(z^{a_i}I,H_\ell),\qquad
+       b_i^2=\frac1{L^2}\sum_{\ell\parallel i}2U_1(H_\ell).
+\]
+Here $H_\ell$ is the ordered product along the line. These are gauge-invariant continuous functions. Along a smooth path the speed of $H_\ell$ is at most $\sqrt L$ times the Euclidean sum-of-squares norm of the link speeds on that line, by bi-invariance. Using the slope bound in Section~5, Cauchy's inequality and disjointness of the lines shows
+\[
+             |\dot v_{a,i}|\le b_i
+                  \Big(\sum_{e\parallel i}|\dot U_e|^2\Big)^{1/2}
+\]
+almost everywhere. For nonnegative weights $\alpha_i$ with $\sum_i\alpha_i^2=1$, the sum $v=\sum_i\alpha_i v_{a,i}$ therefore has local slope at most the continuous function $b=(\sum_i\alpha_i^2 b_i^2)^{1/2}$ on $Q$. Use horizontal lifts of short geodesics for this last conclusion. On the flat set all parallel holonomies are conjugate, and $b\le\sqrt{2U}$ by (5).
+
+At $\xi_a$ all three distances vanish. At $\xi_{a'}$ choose $\alpha_i$ proportional to $S_{p_i}$ with $p_i=a'_i-a_i$ reduced modulo $N$, provided the centers differ. Then
+\[
+       v(\xi_{a'})-v(\xi_a)=\Big(\sum_i S_{p_i}^2\Big)^{1/2}
+                                      =:D(a,a').             \tag{7}
+\]
+
+\parttitle{9}{One-step estimates with a smooth weight}
+For a smooth real function $\phi$ set $A_\phi=\exp(\phi/h)A\exp(-\phi/h)$. Its global operator norm is bounded uniformly as $h\downarrow0$ for fixed $\phi$ by (3) and the Lipschitz bound. We claim that on any closed subset $B\subset Q$,
+\[
+ \limsup_{h\downarrow0}\norm{\id_B A_\phi\id_B}
+ \le \sup_{\xi\in B,\ V(\xi)=0}
+             \exp(-F(\xi)+|\nabla\phi(\xi)|^2/2),             \tag{8}
+\]
+with right side zero if there are no flat points in $B$.
+
+First consider a Euclidean Gaussian of covariance $\sigma^2h^2 I$, with identical nonnegative bounded multipliers $M$ on each side. Multiplying its kernel by $\exp(g\cdot(x-y)/h)$ shifts the Gaussian by $\sigma^2 h g$ and introduces the scalar $\exp(\sigma^2|g|^2/2)$. Let $G$ be the original Gaussian convolution and $\tau$ that translation. The shifted convolution is $G^{1/2}\tau G^{1/2}$. Hence
+\[
+                \norm{M G^{1/2}\tau G^{1/2} M}
+                  \le \norm{M G^{1/2}}^2=\norm{MGM}.
+\]
+In particular no tangency condition on the applied tilt is necessary.
+
+Next consider a flat point of $B$. Use the defect coordinates from \cite[Section 9]{base}, formed by projecting the plaquette defects on the left singular vectors of the differential and dividing by the positive singular values. Complete to a chart orthonormal at the point. This gives
+$V\ge\sum_j\w_j^2 y_j^2/2$ throughout the chart, with $\w_j$ the positive singular values at its center. Thus the same quadratic multipliers can be used in an upper kernel comparison even when some other frequencies are zero.
+
+\parttitle{10}{The local bound on the exterior}
+On a sufficiently small patch in Section~9, pass to Lebesgue half-densities. The kernel in (3) is bounded by a Euclidean Gaussian with $\sigma$ as close to one as desired and prefactor $1+o(1)$ as the patch shrinks and $h$ becomes small. The weight difference is its affine part at the patch center plus an error bounded by $\eta |x-y|$, with $\eta$ arbitrarily small. The latter error changes the resulting operator bound by $O(\eta)$ by the Gaussian Schur estimate with extra factor
+\[
+                (\eta |x-y|/h)\exp((|g|+\eta)|x-y|/h).
+\]
+Apply the shifted Gaussian estimate and let $\sigma\to1$ in the oscillator norm (4). This gives the required local bound up to an arbitrary tolerance. At a nonflat point the action multipliers are exponentially small on a sufficiently small neighborhood.
+
+Cover the compact set by finitely many such patches. For a smooth squared partition of unity, the kernel difference between $\id_B A_\phi\id_B$ and the sum of its doubly localized pieces is bounded in norm by $O(h^2)$, using (3) with the tilt and a squared distance. For the sum use Cauchy's inequality on the local pairings of two unit vectors and the identity $\sum_\nu\norm{\varphi_\nu u}^2=\norm u^2$. This proves (8), including for the nonsymmetric tilted kernel.
+
+\topic{Smoothing the weights}
+For any $\eta>0$ the function $v$ of Section~8 has a smooth approximation $v_\eta$ with $\norm{v_\eta-v}_\infty<\eta$ and $|\nabla v_\eta|\le b+\eta$. In small coordinates compare the metric to its value at the center, and use continuity of $b$ to bound the ordinary Lipschitz constant there. Convolution on smaller charts preserves this bound. Combine finitely many approximants with a fixed smooth partition of unity. The derivatives of the partition multiply the approximation errors since their sum is zero. Choosing the chart distortion and then the convolution radii small gives the assertion.
+
+\parttitle{11}{Eliminating the exterior}
+Take small equal open balls $W_a$ about $\xi_a$ with disjoint closures. Write $W=\bigcup W_a$, $B=Q\setminus W$, and use subscripts for operator blocks. For $\la$ near $\la_*$ define the Schur complement in transfer form
+\[
+             K(\la)=A_{WW}
+                  +A_{WB}(\la-A_{BB})^{-1}A_{BW} .
+\]
+Here $\norm{A_{BB}}\le\la_*-\delta$ by Section~4. For every fixed $\epsilon>0$ we may choose the balls sufficiently small and then fix an interval about $\la_*$ such that for distinct $a,a'$ and all sufficiently small $h$,
+\[
+       \norm{K_{a'a}(\la)}
+             \le C_\epsilon\exp(-(D(a,a')-\epsilon)/h) .       \tag{9}
+\]
+This is a bound on the whole based quotient, before restricting to residual invariants.
+
+Indeed choose $\phi=(1-\tau)v_\eta$ with $0<\tau<1$ first small enough, then choose the balls small enough for the desired difference between the weights on them. After fixing the balls the flat points in $B$ have $U$ bounded away from zero, if there are any. By (5), Section~8 and (8), for small enough $\eta$ the compression of $A_\phi$ to $B$ has norm bounded strictly below $\la_*$. Its resolvent near $\la_*$ is uniformly bounded by the Neumann series. The other tilted blocks are bounded as well. Thus the conjugated $K(\la)$ has bounded norm. Removing the weights gives (9) since $\inf_{W_{a'}}\phi-\sup_{W_a}\phi\ge D(a,a')-\epsilon$. There are only finitely many pairs.
+
+The nearest neighbors are the distinct increments in $\N=\{\pm\hat i\}\subset\Gamma$. Their cost in (7) is $S$. Every other nonzero increment has cost at least $S+\delta_1$ for some $\delta_1>0$, by (6)--(7). Indeed either at least two axes change or $2\le p\le N-2$ on one axis.
+
+\parttitle{12}{The top root in a sector}
+All blocks with both indices in $\{W,B\}$ commute or intertwine the sector projections. Write $K_k(\la)$ for the physical sector block and $\tau_k(\la)$ for its largest eigenvalue. The latter is nonincreasing for real $\la$ above $\norm{A_{BB}}$. At $\la=\la_k$ the eigenvalue equation on $B$ gives
+\[
+           \tau_k(\la_k)=\la_k,\qquad
+        u_B=(\la_k-A_{BB})^{-1}A_{BW}u_W
+\]
+for a top eigenfunction $u$ of that sector. Indeed completing the square in the $B$ component of the form of $\la_k-A$ leaves the nonnegative form of $\la_k-K_k(\la_k)$ on $W$.
+
+Identify the sector on $W$ unitarily with the residual invariants on $W_0$. A function there is copied by the cuts, multiplied by $\chi_k(a)=\exp(2\pi\ii k\cdot a/N)$ and divided by $\sqrt{|\Gamma|}$. A reversal of character convention just replaces $k$ by $-k$. In this identification
+\[
+ K_k(\la)=\sum_{a\in\Gamma}\chi_k(a)B_a(\la),\qquad
+ B_a(\la)=K_{0a}(\la)\,\mathcal T_a ,                         \tag{10}
+\]
+where $\mathcal T_a$ carries the origin ball unitarily to $W_a$. In (10) the two lower indices $0a$ denote the geometric block from $a$ to $0$. The individual $B_a$ preserve nonnegativity by the positive kernel and the resolvent Neumann series. Equation (9) bounds all nonidentity terms.
+
+Since $\tau_k(\la_0)\le\la_k$, it follows already that
+\[
+     0\le \la_0-\la_k\le \la_0-\tau_k(\la_0)
+                \le C_\epsilon\ee^{-(S-\epsilon)/h} .          \tag{11}
+\]
+The estimate holds for every $\epsilon>0$, with different choices of fixed balls allowed.
+
+\parttitle{13}{The leading Fourier coefficient}
+Fix $\epsilon$ with $0<4\epsilon<\min(S,\delta_1)$. Use the balls for this choice. At $\la_0$ the top eigenvalue of $K_0$ is simple with gap at least $c h^{2/3}$. To see this, lift every vector $u$ in the neutral $W$ space to
+\[
+                Ju=\big(u,(\la_0-A_{BB})^{-1}A_{BW}u\big).
+\]
+Then $\ip u{(\la_0-K_0)u}=\ip{Ju}{(\la_0-A)Ju}$ and $\norm{Ju}\ge\norm u$. Every two-dimensional subspace has a vector whose lift is orthogonal to the vacuum. Apply the neutral-sector gap from Section~4 and min--max. The unit positive top vector $v$ of $K_0$ is the restriction of the vacuum, normalized and identified with a vector on $W_0$.
+
+Spatial permutations and reflections send the nearest center increments into each other. They fix the origin ball and the vacuum, and intertwine the cuts on the based quotient. For example a displaced central cut differs by a site gauge with value one at the origin, by multiplying by a constant center element if necessary. Thus
+\[
+             J_h=\ip v{B_a(\la_0)v}\ge0\qquad(a\in\N)
+\]
+is independent of the neighbor. Suppress the argument $\la_0$ and set $Y=K_k-K_0$. Equation (9) gives $\norm Y\le C\exp(-(S-\epsilon)/h)$.
+
+For a self-adjoint perturbation of norm $b$ smaller than a quarter of a simple top gap $g$, the top eigenvalue shift differs from the expectation in the unperturbed vector by at most $2b^2/g$. Indeed for a unit trial with perpendicular norm $s$ the excess is at most $2bs-(g-2b)s^2$. Apply this with $g\ge c h^{2/3}$ and (10) to get, for some $\delta_2>0$,
+\[
+ \la_0-\tau_k(\la_0)
+   = J_h\sum_{a\in\N}(1-\chi_k(a))+O(\ee^{-(S+\delta_2)/h}).
+                                                               \tag{12}
+\]
+
+\parttitle{14}{Evaluating the root at the vacuum}
+We must compare the left side of (12) with the actual splitting. Let $u$ be the normalized restriction of a ground vector of sector $k$ to $W$. The resolvent identity and Section~4 give
+\[
+ \begin{split}
+ 0&\le\la_k-\tau_k(\la_0)\\
+  &\le\ip u{(K_k(\la_k)-K_k(\la_0))u}\\
+  &\le(\la_0-\la_k)\norm{(\la_k-A_{BB})^{-1}A_{BW}u}^2\\
+  &\le C(\la_0-\la_k)\exp(-c/h).
+ \end{split}                                                   \tag{13}
+\]
+The norm in the third line is the exterior norm of the actual eigenvector divided by its norm on $W$. This is why the change of the spectral parameter in the Schur complement does not alter the ratios.
+
+We prove next that for each nonzero $k$ and every $\epsilon'>0$,
+\[
+                  \la_0-\la_k\ge\exp(-(S+\epsilon')/h)
+                          \quad\text{for small }h.             \tag{14}
+\]
+It is essential that $\epsilon'$ here can be arbitrarily small after the balls in (12) have been fixed. The proof uses the full positive kernel, independently of those balls.
+
+\topic{Road map for the lower bound}
+We follow a prescribed flat path in small time steps, retaining fluctuations of size $h$ about its successive points. The cost from a segment has two parts. The first is ordinary Gaussian displacement. The second is the largest eigenvalue of the truncated oscillator (4), relative to the corresponding value at a center. Keeping the latter term avoids paying a fixed entropy cost at every step, which would change the exponent.
+
+\parttitle{15}{Cores and a path of prescribed duration}
+The cores $D_a$ in Section~4 are measured in the central normal charts of \cite[Section 10]{base}. Their slow (constant) coordinates have norm at most $K h^{2/3}$, and their remaining coordinates have norm at most $Kh$, with $K$ a large fixed constant. Thus their distance to $\xi_a$ is $O(h^{2/3})$ and $V\le Ch^2$ there, by the quartic constant action and positive fast Hessian expansion.
+
+Choose a nearest center $a$ with $\chi_k(a)\ne1$. Given any $\eta>0$, parametrize the straight path of Section~7 from $\xi_0$ to $\xi_a$ by a piecewise constant speed over a finite time $T$ so that
+\[
+          \int_0^T\left(\tfrac12|\dot\gamma|^2+U(\gamma)\right)
+                      \dd t \le S+\eta .                      \tag{15}
+\]
+Indeed in arclength variables the integrand is $v/2+U/v$ for positive speed $v$. Take $v=\sqrt{2(U+\delta)}$ and then a positive step approximation. Dominated convergence gives the infimum $\int\sqrt{2U}\dd s=S$, including at the two endpoints. Duration may depend on $\eta$ and is held fixed in the limit in $h$.
+
+The assertion needed about the kernel is the following. For every prescribed $\epsilon'>0$ there are integers $m=O(1/h)$ such that for all small $h$,
+\[
+       A^m(\xi,\xi')\ge h^{-q}\la_*^m
+                  \exp(-(S+\epsilon')/h),
+                  \qquad \xi\in D_0,\quad \xi'\in D_a .        \tag{16}
+\]
+We work in parallel orthonormal frames along the geodesic path. The frame is continuous through all speed changes. The estimate is on the based quotient, where the dimension $q$ stays fixed even when Hessian eigenvalues vanish.
+
+\parttitle{16}{The truncated oscillator along the path}
+In the frame at $\gamma(s)$ let $D_s$ be the positive semidefinite Hessian in (4). This matrix varies continuously. On $|w|\le R$ compress the kernel (4) with $D=D_s$ to the ball and denote it by $Q_{s,R}$, with largest eigenvalue $\nu_{s,R}$.
+
+For each $\delta>0$ one can fix $R$ large enough for
+\[
+           \nu_{s,R}\ge\exp(-F(\gamma(s))-\delta)
+                             \qquad (0\le s\le T) .             \tag{17}
+\]
+Indeed the norms tend increasingly to the full oscillator norm by density of compactly supported functions in the Rayleigh principle. For each finite $R$ the kernels vary continuously in Hilbert--Schmidt norm. The limiting norm is continuous by (4) and the frequency formula, even at changes of rank. Uniform convergence follows by monotone convergence of continuous functions on a compact interval.
+
+With $R$ fixed, there is $b_R>0$ such that for any $n\ge2$ and any endpoints in the ball,
+\[
+                  Q_{s,R}^n(w,w')\ge b_R\,\nu_{s,R}^n .        \tag{18}
+\]
+For detail, the kernel on the compact ball has a common strictly positive minimum $a_R$ over the path. Bound the two end factors below by this minimum. The intervening integral is $\ip{\id}{Q_{s,R}^{n-2}\id}$ and is at least $\nu_{s,R}^{n-2}|\ip{\id}{u_{s,R}}|^2$ for the normalized positive ground eigenfunction. This uses operator positivity of the compression. That overlap is uniformly positive since the eigenvalue is bounded below and the eigenfunction is uniformly bounded by its integral equation and Cauchy's inequality. Since $\nu_{s,R}\le1$, (18) follows. This argument also works for $n=2$.
+
+\parttitle{17}{One moving step}
+Subdivide the time intervals in (15) into finitely many pieces, keeping the velocity constant on each. A piece of length $\ell$ is divided into $n=\lceil\ell/h\rceil$ equal spatial steps on the path. Denote its rescaled velocity vector in the parallel frames by $v_h$, so the displacement along the geodesic per step is $h v_h$ in the exponential map and $v_h\to v$ for the velocity of the piece. Use coordinates
+\[
+             \xi_j(w)=\exp_{\gamma(s_j)}(h w),\qquad |w|\le R
+\]
+at step $j$, with $s_j$ the corresponding path time.
+
+Uniformly on these balls,
+\[
+ \begin{split}
+  \dist_Q(\xi_j(w),\xi_{j+1}(w'))^2/h^2
+                   &=|v_h+w'-w|^2+O_R(h),\\
+ V(\xi_j(w))/h^2&=\tfrac12 w^T D_{s_j}w+O_R(h).
+ \end{split}
+\]
+The first identity is the first differential of the exponential map and parallel frame in normal coordinates, with a bounded second derivative remainder. For the second use $V=0$ and $\nabla V=0$ on the path. The volume element is $h^q(1+O_R(h^2))\dd w$.
+
+Refine the fixed pieces after choosing $R$ so that replacing either Hessian by the value at the start $s$ of the piece changes the total exponent of the multipliers by at most $\delta$ per step. Then (3) bounds the one-step kernel from below by
+\[
+ h^{-q}\exp\!\left(-\delta-C_R h-\tfrac12|v_h|^2
+                       -v_h\cdot(w'-w)\right) Q_{s,R}(w,w').
+                                                               \tag{19}
+\]
+The scalar product in the exponent telescopes within each piece and contributes a bounded endpoint cost since $R$ and the velocities are fixed. No estimate growing linearly in the number of steps is lost from this term.
+
+\parttitle{18}{Accumulating the action}
+Use (19) on each piece and integrate only in the stated balls. The factors $h^q$ cancel all except one $h^{-q}$. Apply (18) within each piece, including up to the join points, then integrate over the balls at the joins. For $n_{\rm tot}$ steps the logarithm of the kernel divided by $h^{-q}\la_*^{n_{\rm tot}}$ is bounded below by
+\[
+   -\sum_{\rm pieces} n\big(|v_h|^2/2+U(\gamma(s))+2\delta\big)
+                 -O_R(h n_{\rm tot})-O(1).
+\]
+All constants here are allowed to depend on the fixed subdivision and $R$. The factors $b_R$ and the join and telescoping costs occur only a fixed number of times. By continuity of $U$ we may refine the pieces so its variation on each is at most $\delta$. Multiplying by $h$ and taking a lower limit gives at least $-S-\eta-3\delta T$ by (15).
+
+Add one step from the starting core to the starting ball and one from the ending ball to the ending core. Each kernel is at least $c_R h^{-q}\exp(-C_R h^{-2/3})$ by (3), the core action bound and the distance $O(h^{2/3})$. Integrate over the two additional ball variables. The extra logarithmic cost times $h$ tends to zero. First choose $\eta$ small relative to $\epsilon'$, then $\delta$ small relative to $\epsilon'/T$ before choosing $R$ and the final mesh. We obtain (16) for $m=n_{\rm tot}+2$.
+
+\topic{A point about positivity}
+All restrictions of the integrals to moving balls have been made in the pointwise kernel on $Q$. The character projection has not yet been applied. A character-projected kernel can change sign and would not allow these restrictions.
+
+\parttitle{19}{Turning a transition into an energy difference}
+Let $\psi$ be a normalized sector ground vector for nonzero $k$. By Section~4 and the character law, $\int_{D_0}|\psi|^2\ge1/(2|\Gamma|)$. The row $L^2$ bound from (3) and the eigenvalue equation give $\norm\psi_\infty\le C h^{-q/2}$. Thus $b=\int_{D_0}|\psi|\ge c h^{q/2}$. Put $u=\int_{D_0}\psi$.
+
+The difference
+\[
+ \la_0^m-\la_k^m\ \ge\
+        \ip{|\psi|}{A^m|\psi|}-\ip\psi{A^m\psi}
+\]
+integrates $A^m(\xi,\xi')$ against a factor with nonnegative real part. Restrict to $D_0\times D_a$ in (16). After taking out its kernel lower bound the remaining integral has real part
+\[
+          b^2-\Rea(\chi_k(a))|u|^2
+               \ge (1-\max(0,\Rea\chi_k(a)))b^2>0 .
+\]
+Since $m=O(1/h)$ and $\la_0\to\la_*$, division by $m\la_0^{m-1}$ loses only a subexponential factor relative to $\la_*^m$. Arbitrarily reducing the tolerance in (16) proves (14). With (11) and $\la_0\to\la_*>0$ this proves the asserted logarithmic limit for $E_k$.
+
+\topic{Ratios}
+By (14), (12)--(13) have exponentially small relative error for all nonzero $k$. Taking ratios cancels $J_h$, also showing that it is strictly positive for small $h$. Passing from $\la_0-\la_k$ to $E_k$ divides by $\la_0$ up to exponentially small relative error. Each direction contributes $4\sin^2(\pi k_i/N)$ to the sum in (12) if $N>2$, and $2\sin^2(\pi k_i/2)$ when $N=2$. Dividing by the single-coordinate value proves Theorem~\ref{main}. \hfill$\square$
+
+\parttitle{20}{The center subspace approximates all sector vacua}
+Let $\Omega$ denote the unit positive physical vacuum in $L^2(Q)$. Embed $\ell^2(\Gamma)$ with counting measure isometrically by
+\[
+                 J\delta_a=\id_{W_a}\Omega/\norm{\id_{W_a}\Omega}.
+\]
+All denominators agree. With $v_k(a)=|\Gamma|^{-1/2}\chi_k(a)$ one can choose the phase of each ground vector $\psi_k$ so that
+\[
+                       \norm{\psi_k-Jv_k}\le C\ee^{-c/h} .       \tag{20}
+\]
+In fact the normalized restriction of $\psi_k$ to $W$ corresponds to a top vector for $K_k(\la_k)$. In the ball identification of Section~12 this operator differs from $K_0(\la_0)$ by $O(\exp(-c/h))$. Use (9), (11) and the resolvent identity with bounded inverse norm. By the gap in Section~13 the squared norm of its top vector perpendicular to $v$ is at most twice the perturbation norm divided by the gap. Taking square roots and decreasing $c$ still gives exponential accuracy. The exterior norm is exponentially small by Section~4. This proves (20).
+
+Write $P_h=A_h/\la_0$ restricted to the physical space. For integers $m$ with $s_h=m E_{\rm f}$ in a compact subinterval of $(0,\infty)$, we have the trace norm bound
+\[
+        \norm{P_h^m-J\exp(s_h\mathcal L)J^*}_1\le C\ee^{-c/h}.
+                                                               \tag{21}
+\]
+Indeed each $v_k$ has eigenvalue $-\sum_i\sin^2(\pi k_i/N)/\sin^2(\pi/N)$ for (2). Use Theorem~\ref{main} and (20) on the finitely many sector vacua. Every remaining eigenvalue of $P_h$ is at most $1-c h^{2/3}$. By (3), $\tr P_h^2\le Ch^{-q}$, so their total trace after $m$ steps is at most $Ch^{-q}\exp(-c(m-2)h^{2/3})$. This is smaller than any fixed exponential in $1/h$ by the positive exponent of $E_{\rm f}$.
+
+\parttitle{21}{Observations at several times}
+For a bounded continuous gauge-invariant function $b$ on one slice, $J^* b J$ is diagonal with entries given by the conditional vacuum means on $W_a$. These tend to $b(\xi_a)$ by concentration. For Lipschitz $b$ the errors are $O_b(h^{2/3})$ by the root mean square estimate of Section~4. For indicators of the $W_a$ the identification is exact.
+
+At increasing integer times with successive differences $m_i$, the joint vacuum expectation of the product of functions $b_j$ is
+\[
+               \ip{\Omega}{b_1P_h^{m_1}b_2\cdots
+                                     P_h^{m_{r-1}} b_r\Omega}.
+\]
+This is the transfer identity for separately invariant observations. Replace $\Omega$ by $Jv_0$ and the powers by (21). For finitely many bounded insertions the total error is exponentially small if the rescaled time differences stay in the stated compact set. With times $\lfloor s_j/E_{\rm f}\rfloor$, the difference from the target rescaled times is at most $2E_{\rm f}$. Equal-time insertions can first be multiplied together. The resulting expression converges to the finite-state expectation from the uniform initial distribution for (2). Products of continuous tests determine weak convergence here, by compactness and uniform approximation. This proves Theorem~\ref{process}. \hfill$\square$
+
+\topic{The thermal trace}
+If $mE_{\rm f}\to s>0$, taking traces in (21) yields
+\[
+      \lim_{h\downarrow0}\tr P_h^m=
+      \left[\sum_{j=0}^{N-1}
+             \exp\!\left(-s\frac{\sin^2(\pi j/N)}{\sin^2(\pi/N)}\right)
+                                                        \right]^3 .
+\]
+For $\SU(2)$ the expression is $(1+\ee^{-s})^3$. Its multiplicities are $1,3,3,1$. The same count at the shorter constant-mode time scale does not resolve the electric splittings.
+
+\parttitle{22}{A positive integral for the barrier}
+We now prove Theorem~\ref{limit}. Write $J_L(t)=L D_L(t)$, $z_t=1-\cos t$. Use the two transverse indices $n=(n_1,n_2)$ with $-L/2<n_i\le L/2$. Include $n=0$. Define
+\[
+ \begin{split}
+ R_L(n,v)&=2L\asinh\sqrt{\sin^2(\pi n_1/L)
+               +\sin^2(\pi n_2/L)+\sin^2(\pi v/(2L))},\\
+ \ell_t(r)&=\log\left(1+\frac{z_t}{\cosh r-1}\right).
+ \end{split}
+\]
+Then
+\[
+               J_L(t)=\sum_n\int_0^L \ell_t(R_L(n,v))\dd v .
+                                                               \tag{22}
+\]
+Indeed $f(u)$ is the mean of $\log(u+2-2\cos s)$ in the auxiliary angle $s$. Multiply the $L$ factors for the first momentum coordinate using
+\[
+       \prod_{j=0}^{L-1}(u+2-2\cos((2\pi j+t)/L))
+                   =2(\cosh(L f(u))-\cos t).
+\]
+Both identities follow from $u+2=2\cosh f(u)$ and factorization on the unit circle. Subtract the zero phase and change the auxiliary angle to $\pi v/L$ using symmetry. This gives (22). At $n=0$ the logarithmic singularity in $v$ is integrable.
+
+Write $p=(2\pi n_1,2\pi n_2,\pi v)$ and $r=|p|$. On the domain of (22), $c r\le R_L\le r$ with an absolute $c>0$ from the sine chord and $\asinh$ on a bounded interval. Thus the integrands have an integrable majorant uniform in $t,L$, logarithmic at zero and exponentially decreasing at infinity. As $L\to\infty$, $J_L(t)$ tends to $J_\infty(t)$ given by the same sum on $\ZZ^2$ with $v\ge0$ and argument $r$.
+
+\parttitle{23}{The limiting integral and its normalization}
+The contribution of $n=0$ in $J_\infty(t)$ for $0\le t\le2\pi$ is
+\[
+       \frac2\pi\sum_{m\ge1}\frac{1-\cos(mt)}{m^2}
+                                 =t-t^2/(2\pi).
+\]
+Use the logarithmic expansion
+$\ell_t(r)=2\sum_{m\ge1}(1-\cos(mt))\exp(-mr)/m$
+and the Fourier series of the periodic quadratic, obtained by integrating by parts twice. For $n\ne0$ set $\pi v=2\pi |n|\sinh u$. Integration gives
+\[
+ \begin{split}
+ J_\infty(t)&=t-t^2/(2\pi)
+             +2\sum_{m\ge1}\frac{A_m}{m^2}(1-\cos(mt)),\\
+ A_m&=\sum_{n\in\ZZ^2\setminus\{0\}} x_{n,m}K_1(x_{n,m})/\pi,\qquad
+                  x_{n,m}=2\pi m|n|.
+ \end{split}                                                   \tag{23}
+\]
+Here $K_1(x)=\int_0^\infty\exp(-x\cosh u)\cosh u\dd u$. All exchanges in these expansions use nonnegative terms. In particular $J_\infty(t)\ge t/2$ on $[0,\pi]$, and $J_\infty(2\pi-t)=J_\infty(t)$.
+
+Dominated convergence and symmetry give
+\[
+     I_\infty=2\int_0^\pi\sqrt{J_\infty(t)}\dd t.
+\]
+The limiting coefficient $b_\infty$ in \cite[Section 36]{base} equals $-1/(2\pi)+\sum_m A_m$, the quadratic term in the expansion of (23) from the right at zero. The factor $1/2$ in $t^2/(2\pi)$ and the contribution from both signs of each root are significant when comparing electric exponents in different coupling conventions.
+
+\parttitle{24}{The first lattice correction is positive}
+For $r>0$ put
+\[
+    b(p)=\frac1{24}\left(r^3+\frac{\sum_{i=1}^3p_i^4}{r}\right),
+ \qquad B(t)=\sum_{n\in\ZZ^2}\int_0^\infty
+                     b(p)(-\ell_t'(r))\dd v .
+\]
+Then, uniformly for $0\le t\le\pi$,
+\[
+       J_L(t)=J_\infty(t)+\frac{B(t)}{L^2}+O(z_t/L^4),
+                    \qquad 0\le B(t)\le C z_t .               \tag{24}
+\]
+In fact for $r\le\delta L$ and small fixed $\delta>0$, Taylor expansion with bounded remainder of the sine, square root around the normalized radius, and $\asinh$ gives
+\[
+       R_L=r-b(p)/L^2+O(r^5/L^4).
+\]
+For example, writing $p=r\omega$ with $|\omega|=1$ makes the normalized expansion smooth uniformly in the angular variable near $r/L=0$.
+
+For $0<r\le1$ one has $|\ell_t'(r)|\le C z_t/r^3$ and $|\ell_t''(r)|\le C z_t/r^4$, by differentiating the two logarithms together. For $r\ge1$ both are bounded by $C z_t\exp(-r)$. On the Taylor region $R_L\ge cr$, so the integrated second-order error is bounded by $C z_t/L^4$ using $r^5|\ell_t'|+r^6|\ell_t''|$ at comparable radii. This is integrable even for the zero transverse mode. On the complement, both original integrands and the correction have tails at most $C z_t\exp(-c'L)$, including terms outside the finite sum. This proves (24).
+
+\parttitle{25}{A strict comparison for successive periods}
+Expanding the square root in (24), using $J_\infty(t)\ge t/2$ and $z_t\le t^2/2$ on $[0,\pi]$, gives
+\[
+          I_L=I_\infty+\frac{c_2}{L^2}+O(L^{-4}),\qquad
+          c_2=\int_0^\pi\frac{B(t)}{\sqrt{J_\infty(t)}}\dd t>0.
+\]
+The errors are integrable at zero. Strict positivity follows from $-\ell_t'(r)>0$ for $0<t\le\pi$ and $r>0$.
+
+To get a small explicit threshold for monotonicity, set $M=L+1$. On the old domain of (22), $R_M\ge R_L$. Indeed each $L|\sin(p_i/(2L))|$ increases in $L$ on this domain, and $L\asinh(a/L)$ is increasing for $a\ge0$. The cost $\ell_t$ decreases there. We bound its decrease just on the axial interval $n=0$, $1\le r=\pi v\le3$.
+
+Treating the size $l\in[L,M]$ as real, let $s=r/(2l)$ and $g(s)=\asinh(\sin s)$. For $L\ge3$ we have $0<s\le1/2$ and
+\[
+  \frac{\rd}{\rd l}(2l g(s))
+   =2(g(s)-sg'(s))=\int_0^s
+            \frac{4u\sin u}{(1+\sin^2 u)^{3/2}}\dd u
+       \ge \tfrac23 s^3=\frac{r^3}{12l^3}.
+\]
+Use $\sin u\ge(9/10)u$ and $(1+\sin^2u)^{3/2}\le(5/4)^{3/2}$. For $0<R\le3$,
+\[
+         -\ell_t'(R)=\frac{z_t\coth(R/2)}{\cosh R-\cos t}\ge z_t/12.
+\]
+Integrating with $\dd v=\dd r/\pi$, the decrease on this interval is at least $20z_t/(144\pi M^3)>z_t/(25M^3)$ for $z_t>0$.
+
+\parttitle{26}{Bounding the new modes}
+The centered integer intervals in (22) are nested. On the newly added region at period $M$ either a transverse index has absolute value at least $(M-1)/2$ or $v\ge M-1$. Therefore
+\[
+    R_M\ge2M\asinh(\cos(\pi/(2M)))>\tfrac{17}{10}M
+                                              \qquad(M\ge10).
+\]
+The measure of the new region in counting measure times $\dd v$ is $M^3-(M-1)^3\le3M^2$. For $R\ge17$ we have $\ell_t(R)\le3z_t\exp(-R)$. The gain from the new modes is at most
+\[
+                  9 M^2\ee^{-17M/10}z_t
+                                   < z_t/(25M^3)
+\]
+for $M\ge10$ and $z_t>0$. Check $M=10$ first and then use $(11/10)^5<\exp(17/10)$. Thus $J_L(t)>J_{L+1}(t)$ for $L\ge9$ at every interior angle.
+
+For smaller periods we need only an integral comparison. The certified intervals in Sections~27--28 give the following values with absolute error below $10^{-8}$.
+\[
+\begin{array}{r@{\quad}r|r@{\quad}r}
+ L& 2I_L & L&2I_L\\\hline
+ 2&13.75081533&6&12.62143524\\
+ 3&13.29402814&7&12.57107169\\
+ 4&12.91569038&8&12.54208703\\
+ 5&12.71811254&9&12.52380326
+\end{array}
+\]
+This proves strict decrease at all periods. No monotonicity assertion for the unscaled exact energies at fixed positive $h$ follows from this comparison of exponents.
+
+\parttitle{27}{Certified quadrature for the finite sizes}
+The program \cod{electric\_action.py} uses Arb and its complex integration routine \cite{arb} at 220-bit precision. Here we justify the complex bounds supplied to the integrator. Put $t=\pi u^2$ for $0\le u\le1$. The integral to compute is
+\[
+                      I_L=\int_0^1 4\pi u\sqrt{J_L(\pi u^2)}\dd u .
+\]
+In (1) the frequency $\w_n$ is Lipschitz in $t$ with constant $1/L$ by the Euclidean norm formula, and $2\asinh(\w/2)$ is 1-Lipschitz for nonnegative $\w$. Thus $0\le J_L(t)\le L^3t$. The omitted part $0\le u\le a=2^{-40}$ is at most $4\pi^{3/2}L^{3/2}a^3/3$.
+
+On real intervals the code evaluates (1) directly by
+$f(x)=\log(1+x/2+\sqrt{x(x+4)}/2)$. For a requested analytic bound on a complex ball, form $z=2\sin^2(\pi u^2/2)$. If $\Rea z>0$ cannot be certified, return an indeterminate ball. Otherwise (22) defines a holomorphic function of $z$ with positive real part, since each $\log(1+z/b)$ for $b>0$ has this property and the endpoint logarithm is locally uniformly integrable. Its square root is holomorphic.
+
+For $x=\Rea z>0$, integrating along the radial segment gives
+\[
+ |\log(1+z/b)|\le\frac{|z|}{x}\log(1+x/b)
+      \le\frac{|z|}{x}(1+x/2)\log(1+2/b).
+\]
+Thus $|J_L|\le(|z|/x)(1+x/2)\pi L^3$ by the real bound at $t=\pi$. The code returns a rectangle containing the resulting disk for the entire integrand. This avoids interval cancellation over many shifted frequencies.
+
+\parttitle{28}{Certified quadrature for the limit}
+For (23) truncate both $\norm n_\infty$ and $m$ at $J=32$. The sum of all omitted positive weights from $\sum_m A_m$ is at most
+\[
+          \delta=\frac{8q_0^{J+1}((J+1)-Jq_0+1)}{(1-q_0)^3},
+                     \qquad q_0=\exp(-\pi).
+\]
+Indeed for $x\ge2\pi$, $xK_1(x)/\pi\le\exp(-x/2)$. Use $\cosh u\ge1+u^2/2$ in the exponent of $K_1$ and $\cosh u\le\exp u$ in the prefactor. The Gaussian bound is $\sqrt{2x/\pi}\exp(-x+1/(2x))\le\exp(-x/2)$. Sum using $km\ge k+m-1$ with $8k$ points on shell $k=\norm n_\infty$, then add the two tails.
+
+With $\sinc y=(\sin y)/y$ extended at zero, the integral is
+\[
+  I_\infty=4\pi^{3/2}\int_0^1 u^2
+   \sqrt{1-u^2/2+\pi u^2\sum_{m\ge1}A_m
+                      \sinc^2(m\pi u^2/2)}\dd u .
+\]
+Inside the root the truncated and full real expressions are at least $1/2$. The omitted part of the integral is bounded by $4\pi^{5/2}\delta/5$, since the square root is 1-Lipschitz here. The truncated integrand is evaluated with entire sine quotients and an analytic branch check on the square root. The program also checks the quadratic coefficient from \cite{base} by summing the weights.
+
+Together with the finite integrals and their separate endpoint bound, the resulting intervals certify Theorem~\ref{limit}. This calculation checks the action defined by (1). It does not approximate the spectrum of a transfer on the whole link space by numerical diagonalization. \hfill$\square$
+
+\parttitle{29}{Checks and interpretation}
+The program \cod{electric\_chain.py} checks 55,656 sorted integer lists for the count in Section~7. The proof covers arbitrary lists. It diagonalizes the generator on the full center groups for $2\le N\le8$, through 512 states, and compares two- and three-time observations and heat traces with Fourier calculations. A separate finite block family checks the Schur root, second-order error and the relative estimate in (13) at four perturbation sizes. This family is an algebraic example.
+
+The accompanying \cod{ElectricPath.lean} checks 12 declarations. They include the integer winding lower bound and its attainment, the sum of squared pair speeds, a resolvent identity, the Gaussian displacement identity and its telescoping sum, and the scalar perturbation estimate. The spectral and path arguments and the interval quadrature remain outside this formal check.
+
+\topic{Interpretation}
+The energy $E_{\rm f}$ sets the unit of time in (21). The residual center process can be identified without knowing subleading terms in $\log E_{\rm f}$. The leading exponent alone would not allow replacement of $1/E_{\rm f}$ by $\exp(S/h)$ there. Subexponential factors can be important. No uniformity in volume, lower bound for local glueball energies in physical units, or conclusion for the continuum problem is claimed.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{base} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/eba3f23894dcf46d8f2472dc9c853384a420443c/papers/periodic.pdf}{The low spectrum of a periodic Wilson lattice at fixed spatial size}, companion review draft.
+\bibitem{vk} P. van Baal and J. Koller, \href{https://doi.org/10.1016/0003-4916(87)90032-7}{QCD on a torus, and electric flux energies from tunneling}, Ann. Phys. 174 (1987), 299--371. See (8.51) and Appendix D.
+\bibitem{lus} M. L\"uscher, \href{https://doi.org/10.1016/0550-3213(83)90436-4}{Some analytic results concerning the mass spectrum of Yang--Mills gauge theories on a torus}, Nucl. Phys. B 219 (1983), 233--261.
+\bibitem{vb} P. van Baal, \href{https://doi.org/10.1016/0370-2693(89)91467-6}{The size of SU(2) lattice artifacts}, Phys. Lett. B 224 (1989), 397.
+\bibitem{arb} F. Johansson (2018), \href{https://arxiv.org/abs/1802.07942}{Numerical integration in arbitrary-precision ball arithmetic}, arXiv:1802.07942.
+\end{thebibliography}
+\endgroup
+\end{document}
