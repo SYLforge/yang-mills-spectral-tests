@@ -62,6 +62,7 @@ TITLES = {
     "color-schedule": ("Conditional dynamics", "Scheduling heatbaths and reflections on a conditional Wilson layer"),
     "random-gap": ("Randomized updates", "Random reflection counts for two-color Gaussian sampling"),
     "ward-flow": ("Neutral excitations", "A field-dependent variation for low neutral energies in Wilson theory"),
+    "finite-range": ("Weak coupling", "Local Maxwell fields and neutral energies on growing Wilson boxes"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2379,6 +2380,64 @@ def ward_curve(path):
     c.save()
 
 
+def frame_comparison(path):
+    """Short SU(2) windows at t=4. Recreate with coarse_faces.py."""
+    import math
+    c=Canvas(str(path),pagesize=(500,194),invariant=1)
+    c.setTitle("Frame averaging and a dependence on the initial state")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    d=[[1.0786570669,0.4228242918,0.1205865095,0.0311997821],[0.4078105444,0.0989195658,0.0249856852,0.006205269]]
+    y=[[[0.50806694,0.008978643],[0.506927153,0.008837206]],[[0.506544326,0.010117488],[0.511870018,0.010080417]],[[0.750511606,0.066588834],[1.140245265,0.429839846]]]
+    colors=[SEA,"#6556A6",WARM]
+    def ln(a,b,col,w,dash=()):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(w)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+    label(c,2,180,"A    MEAN SQUARED DIFFERENCE",9,MUTED,"Helvetica-Bold")
+    label(c,258,180,"B    FACE SECOND MOMENT",9,MUTED,"Helvetica-Bold")
+    def p(i,v):
+        return 35+62*i,23+48*(math.log10(v)+2.3)
+    for v in [1,.1,.01]:
+        a=p(0,v)
+        ln(a,p(3,v),RULE,.6)
+        label(c,29,a[1]-2.8,("%g"%v),8.4,INK,"Helvetica","right")
+    for i,v in enumerate([12,48,192,768]):
+        label(c,p(i,0.01)[0],7,str(v),8.4,INK,"Helvetica","center")
+    for j,values in enumerate(d):
+        col=[WARM,SEA][j]
+        pts=[p(i,v) for i,v in enumerate(values)]
+        for u,v in zip(pts,pts[1:]):
+            ln(u,v,col,1.6)
+        c.setFillColor(HexColor(col))
+        for a,b in pts:
+            c.circle(a,b,2.5,fill=1,stroke=0)
+        label(c,22+j*97,157,["Ordered","Averaged"][j],8.8,col,"Helvetica-Bold")
+    def pos(i,g,v):
+        return 346+101*i+(g-1)*22,23+95*(v-.4)
+    for v in [.5,1,1.5]:
+        a=pos(0,1,v)[1]
+        ln((297,a),(493,a),INK if v==.5 else RULE,.75,(3,3) if v==.5 else ())
+        label(c,289,a-2.8,("%.1f"%v),8.4,INK,"Helvetica","right")
+    for i,beta in enumerate([48,192]):
+        label(c,pos(i,1,.5)[0],7,str(beta),8.4,INK,"Helvetica","center")
+    for j,values in enumerate(y):
+        col=colors[j]
+        label(c,[299,361,441][j],157,["Identity","Commuting","Haar"][j],8.8,col,"Helvetica-Bold")
+        for k,(m,e) in enumerate(values):
+            a,b=pos(k,j,m)
+            ln(pos(k,j,m-e),pos(k,j,m+e),col,1.1)
+            for u in [m-e,m+e]:
+                y0=pos(k,j,u)[1]
+                ln((a-3,y0),(a+3,y0),col,.9)
+            c.setFillColor(HexColor(col))
+            c.circle(a,b,2.7,fill=1,stroke=0)
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2568,6 +2627,8 @@ def build(key, scratch, target, cached):
     if key == "ward-flow":
         ward_support(work/"ward-support.pdf")
         ward_curve(work/"ward-check.pdf")
+    if key == "finite-range":
+        frame_comparison(work/"frame-comparison.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

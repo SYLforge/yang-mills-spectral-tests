@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Local Maxwell fields and neutral energies on growing Wilson boxes**](papers/finite-range.pdf) · [TeX](papers/finite-range.tex) · [Lean](formal/FiniteRange.lean) · [Frame derivatives](tests/curvature_derivative.py) · [SU(2) measurements](numerics/coarse_faces.py)
+
+For the usual four-dimensional Wilson lattice the paper gives a proposed upper estimate $\Delta_{\rm n}\le C\beta^{-3/4}(\log\beta)^A$ at spatial sides at least $C\beta^{3/4}/(\log\beta)^A$. It also compares smoothly smeared curvature in a common path frame with the Maxwell projection for growing test sizes $t\le\beta^{1/3-\eta}$. Section 41 gives a total variation argument for a fixed nondegenerate list of tests. The estimates use the preceding field-dependent variation paper. Sections 14–17, 23–31 and 44–49 are particularly important to review.
+
+The bound concerns **upper energies in lattice units**. The two-form limit is at mesoscopic distances. Neither yields a positive physical mass gap. Sections 58–60 report small finite-volume diagnostics, including substantial start dependence on the larger of two lattices.
+
 [**A field-dependent variation for low neutral energies in Wilson theory**](papers/ward-flow.pdf) · [TeX](papers/ward-flow.tex) · [Lean identities](formal/WardFlow.lean) · [Symbol](tests/ward_symbol.py) · [Score](tests/ward_score.py) · [Face action](tests/ward_face.py) · [Walk moments](tests/ward_moments.py) · [Frames](tests/ward_paths.py)
 
 The draft proposes $\Delta_{\rm n}\le C\beta^{-2/3}$ for the ordinary four-dimensional Wilson transfer on an even spatial torus of side at least $C\beta^{2/3}$. It uses a local neutral trial, a field-dependent rotation in all four dimensions and an estimate of the averaged nonlinear part of the force. Sections 23–26 and 37–42 contain the principal estimates for review. Sections 53–56 discuss the transfer, state counting and weight away from the invariant component.
@@ -233,6 +239,27 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the finite-range comparison
+
+```sh
+python -I -B tests/finite_filter.py
+python -I -B tests/visit_identity.py
+python -I -B tests/frame_trace.py
+python -I -B tests/curvature_derivative.py
+python -I -B tests/maxwell_block.py
+```
+
+These use NumPy and python-flint. The tests cover exact Chebyshev polynomials, signed path visits, frame derivatives, three curvature tests and the free periodic covariance. The formal file checks seventeen auxiliary declarations. The probability estimates require separate mathematical review.
+
+```sh
+python -I -B numerics/coarse_faces.py --check
+python -I -B numerics/coarse_faces.py --pilot
+python -I -B numerics/coarse_faces.py --scan
+python -I -B numerics/coarse_faces.py --repeat
+```
+
+The optional GPU check requires CuPy with CUDA and the other numerical sources in this repository. The first mode compares the CUDA implementation with complex matrices. The pilot is a short smoke test. The scan and repeat use 16 and 32 sites per side, respectively. The output gives second moments, fourth ratios, linear curl comparisons and separate starts. PASS means that calculation checks finished. The samples on the larger grid exhibit **initial-state dependence**, so the pooled moments cannot be relied on as equilibrium benchmarks.
 
 ## Check the field-dependent variation
 
@@ -892,6 +919,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/FiniteRange.lean
 lake env lean ../yang-mills-spectral-tests/formal/WardFlow.lean
 lake env lean ../yang-mills-spectral-tests/formal/RandomGap.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColorSchedule.lean
