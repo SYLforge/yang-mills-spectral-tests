@@ -1,0 +1,626 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.56}
+\setlength{\parskip}{.65em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathrm d}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\Ca}{c_\rho}
+\newcommand{\CE}{\E_{\rm in}}
+\newcommand{\as}{a_h}
+\newcommand{\sqm}{\sqrt{\beta}}
+\begin{document}
+\pdfbookmark[1]{The Coulomb force}{intro}
+{\linespread{1.15}\noteheading{A Coulomb force limit from the\\four-dimensional Wilson measure}}
+\synopsis{We propose two-sided control of the static potential, including the dependence on separation. Concavity then gives the Coulomb force on distances that grow more slowly than the square root of the bare inverse coupling. A finite rectangle version exhibits the time and volume requirements.}
+
+For a fixed compact matrix group $G\subset{\rm U}(N)$, use the periodic Wilson measure proportional to
+\[
+            \exp\!\left(\beta\sum_p\Rea\tr U_p/N\right)\dd U
+\]
+on four-dimensional lattices of even periods at least four. The measure $\dd U$ is product Haar probability on links, with one plaquette per site and axis pair. For a fixed unitary irreducible representation $\rho$ let $W(s,t)$ be the expected normalized real character of the coordinate rectangle of sides $s,t$.
+
+\begin{theorem}\label{force}
+In any periodic infinite-volume limit put $V(s)=\lim_{t\to\infty}-t^{-1}\log W(s,t)$. As $\beta\to\infty$ with $s\to\infty$ and $s=o(\sqrt\beta)$,
+\[
+     \boxed{\quad\beta s^2\big(V(s+1)-V(s)\big)
+                                  \ \longrightarrow\ \frac{\Ca}{4\pi}.\quad}
+\]
+Here $\Ca$ is the quadratic Casimir for the real inner product $\Rea\tr(X^*Y)/N$ on the Lie algebra.
+\end{theorem}
+
+In particular the proposed coefficient is $3/(4\pi)$ for the fundamental representation of $\SU(2)$. The choice of periodic limit can vary with the coupling.
+
+\readnote{AI-assisted review draft. The proof depends on the accompanying perimeter, concentration and current estimates. It concerns the short-distance side of lattice weak coupling and gives no positive vacuum mass gap.}
+
+\parttitle{1}{The potential before differencing}
+Write $D$ for the shortest period and $L=\min(D,\sqrt\beta)$. Use spatial sites $o=0$ and $o'=h\in\ZZ^3$ with $1\le s=|h|_\infty\le L/2$. Join them by a direct coordinate path, taking the axes in a fixed order. The second path in the loop is the translated reverse at time $t$, with straight temporal sides. Write $F_h(t)$ for minus the logarithm of its expected normalized real character. Define
+\[
+ g(x)=\int_{[-\pi,\pi]^3}
+       \frac{\ee^{\ii p\cdot x}}{4\sum_{i=1}^3 \sin^2(p_i/2)}
+                              \frac{\dd^3 p}{(2\pi)^3},
+               \qquad \as=\Ca\big(g(0)-g(h)\big).
+\]
+For an orthonormal basis $(T_i)$ in $\Lie$ the normalization is $\sum_i\D\rho(T_i)^*\D\rho(T_i)=\Ca I$.
+
+\begin{theorem}\label{pot}
+For sufficiently large $\beta$ and every integer $1\le t$ up to the time period put $B_t=\min(L,\sqrt t)$. The expectation defining $F_h(t)$ is positive and
+\[
+  -\frac{C}{L}
+     \le\frac{\beta}{t}F_h(t)-\as
+                  \le C\left(\frac{s}{t}+\frac{1}{B_t}\right).  \tag{1}
+\]
+The constants are uniform in $h,t$ and the periods.
+\end{theorem}
+
+At fixed spatial periods the estimate also gives
+\[
+           |\beta V_{\rm sec}(h)-\as|\le C/L_{\rm space},       \tag{2}
+\]
+where $L_{\rm space}$ is the smaller of $\sqrt\beta$ and the shortest spatial period. Here $V_{\rm sec}$ is the lowest transfer energy with two external indices in $\rho,\bar\rho$, relative to the vacuum. The same distance condition uses $L_{\rm space}$.
+
+\parttitle{2}{A finite rectangle measures the force}
+With $h=s\hat1$ set $A_t(s)=-(\beta/t)\log W(s,t)$. For $t=\infty$ use $\beta V(s)$ and $B_\infty=\sqrt\beta$ in infinite volume. We prove, for $s\le B_t/8$,
+\[
+  \left|s^2\big(A_t(s+1)-A_t(s)\big)-\frac{\Ca}{4\pi}\right|
+                       \le C\left(\frac1s+\sqrt{\frac{s}{B_t}}\right).
+                                                               \tag{3}
+\]
+Thus growing separations can be tested with finite loops under the three conditions
+\[
+                 s\ll D,\qquad s^2\ll\beta,\qquad s^2\ll t ,
+\]
+where $\ll$ here denotes a ratio tending to zero. The power of $t$ is a sufficient condition. We do not know if it is necessary.
+
+\topic{Why the accuracy in (1) is enough}
+Directly subtracting estimates with error $C/B_t$ in the potential would cost $C s^2/B_t$ in (3). Concavity allows a longer difference, involving an integer length much smaller than $s$ but much larger than one when the potential error requires it. This works because we have estimates at all those nearby separations in the same measure.
+
+\topic{The fixed-distance limit}
+For any fixed $h\ne0$, (1) identifies the limit $\beta F_h(t)/t\to\as$ as $\beta,D,t\to\infty$ in any relative order consistent with the geometry. On an axis the limiting normalized force is the lattice difference $\Ca(g(s\hat1)-g((s+1)\hat1))$. Sections~22--25 analyze its deviation from the inverse square formula.
+
+\parttitle{3}{Where the separation term comes from}
+The lattice Coulomb coefficient and its use in analyzing force data are classical \cite{bali,sommer}. We claim no priority for this coefficient or for Green function asymptotics \cite{rodin}. The question addressed here is whether a comparison with the Wilson measure has a small enough remainder when the separation grows.
+
+An earlier bound in \cite{static} resolves the common self energy $c_\rho g(0)$ with an error of order $1/s$ in the scaled potential for $s\le\sqrt\beta$. This loses the interaction term itself. We make two changes.
+\begin{enumerate}
+\item In the lower energy bound we integrate a single region containing both charges. A mixed term in the second variation has a coefficient involving the determinant of the values of two profiles on each edge. Its absolute sum will be bounded independently of the separation. Estimating the two products separately is too expensive.
+\item In the upper energy bound we allow the two families of trial paths to intersect. A reversed occurrence is kept with its sign in the first derivative. This permits cancellation down to a dipole current, including when the two outward flows overlap substantially.
+\end{enumerate}
+
+The inputs from the companion arguments are the mean perimeter and polynomial derivative bounds \cite{per}, exponential moments for a stack of errors \cite{stack}, and a specific distribution of outward paths \cite{static}. We state the versions used here and supply the necessary extensions. The new estimates require the same link measure throughout.
+
+\parttitle{4}{Transfer notation}
+Give a spatial slice its internal Wilson weight times Haar measure, normalized to probability $\mu$. The unprojected transfer kernel on it is
+\[
+              K(U,V)=\exp\left(-\tfrac\beta2
+                                      \sum_e |U_e-V_e|^2\right).
+\]
+Use $|X|^2=\tr(X^*X)/N$ on group matrices and the corresponding normalization by $\dim\rho$ on representation matrices. Restrict $K$ to gauge-invariant scalar functions to get $T$. Its componentwise action restricted to functions satisfying
+\[
+               A(U^k)=\rho(k_o) A(U)\rho(k_{o'})^*
+\]
+is denoted by $Q$. With $J_A$ multiplication by $A$ and $M$ the temporal period set
+\[
+           C_t(A)=\frac{\tr(T^{M-t}J_A^* Q^t J_A)}{\tr T^M}.
+\]
+This is a positive semidefinite quadratic form for bounded $A$, by positivity of the Gaussian kernel and the trace. Expanding the gauge projectors gives the real matrix inner product of the initial and final values of $A$, averaged after transport by the two temporal lines. Write $\pi$ for the periodic slice law and $\norm A_p$ for the $L^p(\pi)$ norm of its pointwise size. Then $C_0(A)=\norm A_2^2$, and for the chosen direct path $J$ in representation $\rho$ one has $C_t(J)=\exp(-F_h(t))$ whenever positive.
+
+The spectral sum is log convex in $t$, including the endpoints. In particular $C_t(A)\ge C_0(A)(C_1(A)/C_0(A))^t$ when $C_0(A)>0$. For a straight path, the same argument with axes exchanged gives concavity of $-\log W(s,t)$ in $s$ \cite{bachas,per}. All transfer statements use both projections appropriate to the open endpoints.
+
+\parttitle{5}{The path estimates we use}
+For a product of a bounded number of coordinate segments of length at most $r\le D$ closing in the cover, the root mean square defect in any fixed representation is at most $C\sqrt{r/\beta}$ \cite[Section 25]{per}. It follows by the perimeter estimate and sorting segments by axis. The same holds for the difference between two open paths that close upon reversal of one. When a length is bounded by $C_0 r$ one may subdivide it into a bounded number of segments.
+
+We use the one-step inequality
+\[
+  2\left(\norm A_2^2-C_1(A)\right)
+        \le \sum_{k\ge1}\frac{\beta^{-k}}{k!}
+                          \E_\pi\norm{\nabla^k A}^2              \tag{4}
+\]
+from \cite[Sections 19--20]{per}. The derivatives are of any polynomial extension in the real ambient link coordinates orthonormal for the given metric. We take a link polynomial agreeing with $\rho$ whose first derivative vanishes in the normal directions to $G$. Such a polynomial exists by equivariant approximation of the first jet of the tubular projection, as proved in \cite[Section 19]{static}. Reverse traversals use adjoints.
+
+\topic{A lower cutoff in length}
+Most of the proof treats large $L$. For bounded $L$ the direct path has bounded length and (4) gives $C_1(J)\ge1-C/\beta$. Log convexity now gives positivity and $0\le F_h(t)\le C t/\beta$ for large $\beta$, which proves (1) in this range with a change of constants. The upper estimate on $C_t(J)$ by one follows from the unitary products. This argument also handles bounded $s$ when $B_t$ is bounded and a trial radius in Section~14 would be too small.
+
+\parttitle{6}{A size-uniform consequence of the stack estimates}
+Write $\nabla_U n(e)=n_x-\Ad(U_e)n_y$ on a spatial edge $e=(x,y)$. Use the contractions $N_x$ from \cite[Sections 15--17]{stack}, averages of adjoint transports from $x$ to a chosen anchor, with identity value at the anchor. For a cube about the anchor of radius $r\le L/32$ and a fixed edge in it, write $Z_{e,j}=\norm{\nabla_U N(e)}_\op^2$ in layer $j$. Then for any $t$ distinct layers,
+\[
+     \E\exp\left(c L^2\sum_j Z_{e,j}\right)\le\ee^t,\qquad
+     \E\exp\left(c L^2\sum_j |P_{e,j}-I|^2\right)\le\ee^t .     \tag{5}
+\]
+Here $P_{e,j}$ is the temporal plaquette on $e$ at step $j$. The second inequality follows from \cite[Eq.~(20)]{stack} since $L^2\le\beta$.
+
+For the first, keep the period cost at each scale in the proof of \cite[Eq.~(18)]{stack}. The norm of the list of errors, defined as the least radius $a$ with exponential moment of its squared size divided by $a^2$ at most $\ee^t$, is at most
+\[
+   \frac{C}{\sqm}\sum_{2^k\le 2r}
+        (k+1)^2 2^{-k/4}\sqrt{1+2^k\log(2\beta)/D}.
+\]
+Indeed the coupling still differs at the preceding grid with probability at most $C 2^{-k}$, and each of $O((k+1)^2)$ swaps uses the stack bound at size at most $2^{k+1}$ with index one. The norm is at most
+\[
+        \frac C{\sqm}\left(1+
+          (1+\log L)^2 L^{-1/4}\sqrt{\log(2\beta)}\right)\le C'/L,
+\]
+using $D\ge L$ and $L\le\sqm$. This proves (5) even when the volume is the limiting parameter.
+
+\parttitle{7}{Two scalar potentials}
+First suppose $s\le L/1024$ and let $R_0=\lfloor L/256\rfloor$. Take a common real cutoff $\chi$ equal to one on the cube of radius $R_0$ about zero, zero beyond $2R_0$, with first and second differences bounded by $C/R_0$ and $C/R_0^2$. Use a rescaled smooth function with $0\le\chi\le1$. Set
+\[
+         p_x=\chi_x g(x),\qquad q_x=\chi_x g(x-h).
+\]
+We write $\Delta$ for the positive combinatorial Laplacian and $d$ for ordinary edge differences. The Green function has
+\[
+     |d^k g(x)|\le C_k(1+|x|)^{-1-k},\qquad k=0,1,2.
+\]
+These estimates follow by the dyadic Fourier argument of \cite[Section 5]{static}, adding the second difference multiplier. Consequently
+\[
+ \begin{split}
+       \Delta p&=\Id_o+e_p,\qquad \Delta q=\Id_{o'}+e_q,\\
+       |e_p|+|e_q|&\le C L^{-3},\qquad
+       \sum_x (p_x+q_x)^2\le C L .
+ \end{split}                                         \tag{6}
+\]
+The errors are supported on an enlarged cutoff annulus where both profiles are $O(1/L)$. Thus when paired with either profile and any bounded function they contribute $O(1/L)$.
+
+The determinants
+\[
+                      w_e=p_x q_y-p_y q_x
+\]
+obey
+\[
+                            \sum_e |w_e|\le C .                \tag{7}
+\]
+The two individual products in $w_e$ can have sums of order $L$. It is their difference that will multiply a first power of an angular or plaquette error.
+
+\parttitle{8}{Bounding the determinant}
+In (7) the common cutoff contributes only a factor $\chi_x\chi_y$. We can work with the uncut functions $p=g(\cdot)$ and $q=g(\cdot-h)$. First take edges with an endpoint within distance $4s+4$ in maximum norm of one of the sources. Bound the determinant by $|p_x|\,|d q(e)|+|q_x|\,|d p(e)|$.
+
+On a ball of radius $s/4$ about zero, $q=O(1/s)$ and $d q=O(1/s^2)$, up to a change of constant for bounded $s$. The sums of $|d p|$ and $p$ there are at most $C s$ and $C s^2$. The opposite ball is identical with the roles exchanged. In the rest of the indicated near region the bound is $C s^{-3}$ per edge and there are $O(s^3)$ edges.
+
+At distances $r$ larger than this region, measured from zero, use
+\[
+  p_x q_y-p_y q_x =
+             p_x\big((q_y-p_y)-(q_x-p_x)\big)
+                         +(p_x-p_y)(q_x-p_x).
+\]
+By moving the pole one lattice step at a time, $q-p=O(s/r^2)$ and $d(q-p)=O(s/r^3)$. Thus the cost is $C s/r^4$ per edge. The radial sum is bounded. This proves (7).
+
+\topic{Spatial directions}
+Use (5) for both anchors on cubes containing the support of the profiles and its neighboring sites. Write $N_x$ for the contraction anchored at zero and $M_x$ for the one anchored at $h$. They are functions only of the spatial slice immediately before the time links to be integrated. In particular $N_o=M_{o'}=I$. We impose no equality between $N_{o'}$ and $M_o^*$.
+
+\parttitle{9}{The mixed edge identity}
+For unit Lie algebra vectors $A,B$ take $n_x=N_x A$ and $m_x=M_x B$. At an edge abbreviate $p=p_x$, $q=p_y$, $r=q_x$, $s'=q_y$ on this page only. Write $u=n_x$, $v=\Ad(U_e)n_y$, $w=m_x$, $z=\Ad(U_e)m_y$. In the real inner product,
+\[
+ \begin{split}
+ 2\ip{pu-qv}{rw-s'z}
+  ={}&(p-q)\big(r\ip u w-s'\ip v z\big)\\
+   &+(r-s')\big(p\ip u w-q\ip v z\big)\\
+   &+(ps'+qr)\ip{u-v}{w-z}\\
+   &+(ps'-qr)\big(\ip v w-\ip u z\big).
+ \end{split}                                         \tag{8}
+\]
+This follows by expansion. Omitting the last term need not preserve the equality. Its inner product factor is bounded by $|v-u|+|w-z|$.
+
+Return to global notation and put
+\[
+      z_e=\norm{\nabla_U N(e)}_\op+\norm{\nabla_U M(e)}_\op,
+      \qquad b_e=(p_x+q_x)(p_y+q_y).
+\]
+In the first two lines on the right of (8), sum by parts against $\Delta p,\Delta q$. Relations (6) and (8) give
+\[
+ \begin{split}
+   2\sum_e\ip{\nabla_U(p n)}{\nabla_U(q m)}_e
+       ={}&g(h)\big(\ip{N_{o'} A}B+\ip A{M_o B}\big)\\
+          &+O\left(L^{-1}+\sum_e(b_e z_e^2+|w_e| z_e)\right).
+ \end{split}                                         \tag{9}
+\]
+The corresponding single-profile sum of squared differences is $g(0)$ up to the same error. For that assertion use (8) with equal profiles and equal directions, so the determinant vanishes.
+
+\parttitle{10}{A two-charge Fisher estimate}
+Freeze all spatial links. In one temporal layer integrate the time links $k_x$ in the support region, freezing the others. Use the entire cube of radius $2R_0+1$. Let $\CE$ denote this conditional expectation and set
+\[
+  P_e=U_e k_y V_e^* k_x^*,\qquad
+  S=\sum_e(1-\Rea\tr P_e/N),
+\]
+where $U,V$ are the two spatial slices. The conditional density is proportional to $\exp(-\beta S)$. For arbitrary $A,B\in\Lie$ vary
+\[
+          k_x\longmapsto\exp(\tau H_x)k_x,\qquad
+                       H_x=p_x N_x A+q_x M_x B .
+\]
+The score $Z(A,B)=\beta\dot S$ is linear, has mean zero and obeys $\CE Z(A,B)^2=\beta\CE\ddot S$ by invariance of product Haar. For every smooth test $f$ also $\CE(f Z)=\CE\dot f$.
+
+In a face trace the second derivative inserts
+\[
+      (H_x-\Ad(U_e)H_y)^2+[\Ad(U_e)H_y,H_x]
+\]
+before $P_e$. The contribution from the square to $\ddot S$ is at most the squared norm of the difference. The commutator pairs only with $P_e-I$. For $|A|^2+|B|^2\le1$ its norm is bounded by
+\[
+                          C\big(b_e z_e+|w_e|\big).
+\]
+Indeed, replace the two transported directions at $y$ by their values at $x$, losing at most $C b_e z_e$. In the residual commutator the terms in each direction alone vanish, and the mixed terms have the determinant as coefficient. This second use of (7) controls the noncommutative part of the Hessian.
+
+\parttitle{11}{The error across layers}
+Set
+\[
+ \begin{split}
+  X=C\sum_e \big[&b_e(z_e^2+\CE |P_e-I|^2)\\
+                 &+|w_e|(z_e+\CE |P_e-I|)\big].
+ \end{split}
+\]
+All matrix directions needed in this expression are within the cubes of Section~8. Equations (9) and the single-profile estimate now imply the quadratic form bound
+\[
+ \begin{split}
+ \beta^{-1}\CE Z(A,B)^2 \le{}&
+       \big(g(0)+C/L+X\big)(|A|^2+|B|^2)\\
+     &+g(h)\big(\ip{N_{o'} A}B+\ip A{M_o B}\big).
+ \end{split}                                         \tag{10}
+\]
+The constants are common to all $A,B$ by the operator norms in $z_e$. Discrete sums count geometric edges once.
+
+For the sequence $X_j$ over $t$ layers,
+\[
+                      \E\exp\left(cL\sum_j X_j\right)\le\ee^{Ct}.
+                                                               \tag{11}
+\]
+For terms weighted by $b_e$ use $\sum b_e\le C L$ by (6) and apply Jensen over edges to (5). For the linear terms use (7), Jensen, and $L u\le1+L^2 u^2$ for $u\ge0$. For conditional averages apply Jensen with the common exterior of the chosen regions. Their conditional distributions factor over temporal layers once the spatial links are fixed. Combine the resulting finitely many bounds by H\"older.
+
+In particular the accumulation cost in a moment of $\exp((C/\beta)\sum_j X_j)$ is at most $\exp(C't/(\beta L))$, also at any fixed positive moment order after adjusting the constant. The variables in the different layers need not be independent under the original measure.
+
+\parttitle{12}{Recovering the interaction coefficient}
+For a deterministic representation matrix $D_0$ take $f=\rho(k_o)D_0\rho(k_{o'})^*$ and $Y=\CE f$. Define real-linear maps
+\[
+              U(A)=\D\rho(A)Y,\qquad V(B)=-Y\D\rho(B)
+\]
+in the real Hilbert space of matrices. Here $U,V$ denote maps only within this argument. Put $U_i=U(T_i)$ and $V_i=V(T_i)$. Then
+\[
+            \sum_i |U_i|^2=\sum_i |V_i|^2=\Ca |Y|^2.
+\]
+Form the random matrix $Z_*=\sum_i(U_i Z(T_i,0)+V_i Z(0,T_i))$. Integration by parts gives
+\[
+ \begin{split}
+    \CE\ip{f-Y}{Z_*}={}&2g(0)\Ca |Y|^2 + g(h)\,\mathcal B=:J_*,\\
+    \mathcal B={}&\sum_i\big(\ip{U_i}{V(N_{o'}T_i)}
+                                     +\ip{V_i}{U(M_o T_i)}\big).
+ \end{split}                                         \tag{12}
+\]
+Indeed a variation at either anchor also acts at the other site through its profile and the transported direction there. By Cauchy and the contraction property $\mathcal B\ge-2\Ca|Y|^2$. Thus $J_*\ge2\as |Y|^2$.
+
+Apply (10) separately to each real output coordinate of $Z_*$. In that coordinate take $A,B$ with components the corresponding coordinates of $U_i,V_i$. Summing gives exactly the same mixed expression,
+\[
+                 \CE |Z_*|^2\le\beta\left(J_*
+                             +2\Ca(C/L+X)|Y|^2\right).        \tag{13}
+\]
+The two cross coefficients have not been replaced by absolute values before this step. Doing so would lose the cancellation in the next inequality.
+
+\parttitle{13}{A contraction in the matrix norm}
+Expand $\CE|f-Y-\beta^{-1} Z_*|^2\ge0$. Equations (12)--(13) imply
+\[
+ \begin{split}
+ |D_0|^2-|Y|^2
+     &\ge 2\beta^{-1}J_*-\beta^{-2}\CE|Z_*|^2\\
+     &\ge\beta^{-1}\left(2\as-C/L-C X\right)|Y|^2 .
+ \end{split}                                         \tag{14}
+\]
+Here $X$ is independent of $D_0$ and is bounded by $C L$ pointwise. Use $\log(1+v)\ge v-C v^2$ for $|v|\le1/2$ and $L\le\sqm$. The conditional map $D_0\mapsto Y$ has operator norm on the matrix Hilbert space at most
+\[
+              \exp(-\as/\beta+C/(\beta L)+C X/\beta).
+\]
+The quadratic logarithm error is absorbed since $(1+X)^2/\beta^2\le C(1/\beta^2+X/\beta)$.
+
+Compose these maps over the layers conditional on the common exterior. By (11), for bounded covariant $A$ we obtain
+\[
+ \begin{split}
+ C_t(A)&\le\exp(-\as t/\beta+Ct/(\beta L))\norm A_4^2,\\
+ C_t(A)&\le\ee^{-\as t/\beta}\left(\norm A_2^2+
+           \big(\ee^{Ct/(\beta L)}-1\big)\norm A_\infty^2\right).
+ \end{split}                                         \tag{15}
+\]
+Use H\"older for the first line and separate the constant part of the nonnegative error exponential for the second.
+
+For $L/1024<s\le L/2$ integrate two disjoint cubes with radii $\lfloor L/8192\rfloor$ by \cite[Sections 6--10]{static}, using (5) here for the moment estimate. The resulting rate uses $\Ca g(0)$, which differs from $\as$ by at most $C/L$. This proves (15) in the full range.
+
+\parttitle{14}{A trial path with intersecting currents}
+Take a large dyadic $R\le L/512$ with $s\le 2048 R$. Constants below may depend on the fixed number 2048. From each source independently sample the outward walk of \cite[Sections 12--16]{static} with radius $R$. We recall its properties.
+\begin{itemize}
+\item Each walk is monotone in each coordinate. Its endpoint is within maximum distance $2R$ and each site has probability at most $C/R^3$.
+\item With a common orientation on all edges, the expected signed count of a walk from $x$ differs from $d g(\cdot-x)$ by at most $C/\sqrt R$ in $\ell^2$.
+\item Its transport differs from that of a direct connector in $L^2(\pi)$ by $C\sqrt{R/\beta}$, uniformly in the sampled path. The same assertion holds for any prefix.
+\end{itemize}
+
+For the last extension, the construction first follows unit steps up to radius $O(R^{2/5})$, then $O((R/r)^{2/3})$ coordinate connectors on each dyadic shell $r$ of length at most $C r/(R/r)^{2/3}$ per connector. The binary straightening proof works unchanged on any truncated last shell, padding by stationary steps. Earlier shells contribute the same geometric sum. A suffix can be compared using the prefix and the whole walk followed by a bounded number of segment swaps.
+
+Join the two independently sampled endpoints by a direct coordinate connector, then return by the second walk reversed. Denote the transport of this entire path by $P_\gamma$ and its mean by $P$. All paths lie in a single box in the cover with coordinate widths at most $s+4R<D$. We allow repeated edges, including opposite traversals.
+
+\parttitle{15}{The net current is close to a gradient}
+Orient every link in its positive coordinate direction. Let $F_e$ be the expected signed count on the complete walk and $b_e'$ its expected absolute traversal count, counting both directions positively in the latter. Put
+\[
+                    D_e^*=d(g(\cdot)-g(\cdot-h))(e).
+\]
+For the middle connector the largest expected count per link is $C/R^2$, using the two transverse coordinates from the independent endpoint laws as in \cite[Section 18]{static}. Its length is $O(R)$. Thus its contribution to the squared $\ell^2$ norm is $O(1/R)$. By the outward walk estimates
+\[
+             \sum_e(F_e-D_e^*)^2\le C/R,\qquad
+                           \sum_e (b_e')^2\le C .              \tag{16}
+\]
+For the second bound use that all traversals of a given edge from a given source on its outward walk have the same sign. This property need not hold for the entire path.
+
+The dipole gradient has squared norm $2(g(0)-g(h))$ by the Fourier transform. Summing this gradient on any complete walk telescopes to precisely the same number. Thus
+\[
+       \sum_e F_e D_e^*=\sum_e (D_e^*)^2,\qquad
+       \sum_e F_e^2=2(g(0)-g(h))+O(1/R).                      \tag{17}
+\]
+Here the finite path currents are extended by zero to the covering lattice. It is important that the total divergence is fixed at the two original sites, even though the endpoints of the two sampled parts are random.
+
+By Section~14 applied to prefixes and suffixes, every prefix of a complete path differs in root mean square from a direct connector by $C\sqrt{R/\beta}$. This also gives
+\[
+              \norm{P-J}_2^2\le C R/\beta,\qquad
+                       1-C R/\beta\le\norm P_2^2\le1,          \tag{18}
+\]
+using the variance identity for an average of unitaries.
+
+\parttitle{16}{An exact identity for signed occurrences}
+Fix an edge $e$ and index the occurrences on all paths by $i$. For the moment regard the distribution as a finite list, merging identical paths. Write $a_i$ for the path probability times the orientation sign of occurrence $i$. Let $v_i$ be its derivative array with the sign taken out, in the real Hilbert space obtained by summing input coordinates and taking the $L^2(\pi)$ norm of the resulting matrices.
+
+At the group configuration use the orthonormal tangent coordinates obtained by varying $U_e$ as $\exp(\tau T_j)U_e$. The normal coordinates give zero in (4). In these tangent coordinates
+\[
+        (v_i)_j=\D\rho\big(\Ad(K_i) T_j\big) P_{\gamma_i},
+                                \qquad \norm{v_i}^2=\Ca.       \tag{19}
+\]
+Here $K_i$ is the prefix to the positive tail of the edge, including the reversed traversal for a negative occurrence. In fact the derivative of $U_e^{-1}$ is $-U_e^{-1}T_j$, placing the insertion after that traversal. The same tangent frame is used for all occurrences on this edge at each configuration.
+
+For a finite family of vectors of common squared norm $\Ca$ and arbitrary real coefficients one has the identity
+\[
+ \left\|\sum_i a_i v_i\right\|^2
+       =\Ca\left(\sum_i a_i\right)^2
+                  -\tfrac12\sum_{i,j} a_i a_j\norm{v_i-v_j}^2.  \tag{20}
+\]
+Expand all squared distances. The last term can have either sign. Retaining the signed sum in the first term permits the use of (17). A first-order estimate on the differences of arrays would give a larger error than the square in (20).
+
+\parttitle{17}{Testing the signed identity in SU(2)}
+The script \cod{tests/coulomb\_paths.py} uses 15 paths from zero to $(1,0,0)$ via five intermediate sites, with three choices of the two coordinate orders per site. Some paths retrace an edge. On 41 geometric links it sets noncommuting unit quaternions with rational entries. It compares (19) with an independent variation of the whole word.
+
+On a link with $m$ occurrences, vary by left multiplication with
+\[
+                  \frac{(1-z^2) I+2z T}{1+z^2}
+\]
+for an imaginary unit quaternion $T$. The word times $(1+z^2)^m$ is a polynomial of degree at most $2m$. Interpolation at $-m,\ldots,m$ gives its derivative at zero, which must be divided by two. All 246 comparisons are exact rational equalities. The table shows the three distinct quantities.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Quantity & Value\\
+\midrule
+$3\sum_e(b_e')^2$ & $97/25$\\
+$3\sum_e F_e^2$ & $53/25$\\
+Squared norm of actual gradient & $1.65594901\ldots$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The correction in (20) is nonzero and gives the last value exactly before rounding. These are deterministic transports at one configuration. There is no Wilson sampling in this check.
+
+In a separate part the program checks (8) and the agreement of the two mixed coefficients in (12)--(13) for 120 rational choices of adjoint averages and output matrices. This tests the contractions in the presence of distinct frames.
+
+\parttitle{18}{The energy of the trial line}
+Prefixes to the same positive tail have $L^2$ distance at most $C\sqrt{R/\beta}$ since both can be compared to one direct connector. The corresponding complete words also have this distance. Smoothness on the compact group and (19) now give
+\[
+                  \norm{v_i-v_j}^2\le C R/\beta
+\]
+for every two occurrences on an edge, including opposite traversals. Thus (16)--(20) yield
+\[
+ \left|\E_\pi\norm{\nabla P}^2-\Ca\sum_e F_e^2\right|
+                    \le \frac{C R}{\beta}\sum_e(b_e')^2,
+ \qquad
+        \E_\pi\norm{\nabla P}^2\le 2\as+C/R .                  \tag{21}
+\]
+We used $R^2\le\beta$.
+
+All walks have length $O(R)$ and multiplicity at most three on each edge. For any order $k\ge2$, assigning the ordered derivatives to occurrences costs at most $C^k$ per assignment for the fixed polynomial of Section~5, even with repeated assignments to one occurrence. Squaring and summing yields the expected $k$th power of the overlap of two independent paths, up to a factor $C^k$. The overlap is at most $C R$ and its mean is $\sum_e(b_e')^2\le C$. Hence
+\[
+        \sum_{k\ge2}\frac{\beta^{-k}}{k!}\E_\pi\norm{\nabla^k P}^2
+                                           \le C R/\beta^2 .
+\]
+Use (4), (18) and (21) to get
+\[
+          C_1(P)\ge\norm P_2^2
+                          \left(1-\as/\beta-C/(\beta R)\right). \tag{22}
+\]
+In this range replacing the leading constant by that constant times $\norm P_2^2$ costs only $O(R/\beta^2)$ in (22).
+
+\parttitle{19}{Returning to the original line}
+By log convexity, (22) gives
+\[
+                C_t(P)\ge\norm P_2^2
+                        \exp\big(-\as t/\beta-Ct/(\beta R)\big).
+\]
+As in \cite[Section 23]{static}, put $D_t(A)=\norm A_2^2-\ee^{\as t/\beta} C_t(A)$. Equation (15) gives the lower bound
+\[
+               D_t(A)\ge-(\ee^{Ct/(\beta L)}-1)\norm A_\infty^2.
+\]
+Apply the parallelogram identity to $P$ and $E=J-P$. The preceding two bounds and $D_t(E)\le\norm E_2^2$ give
+\[
+                   D_t(J)\le C\big(R/\beta+t/(\beta R)\big)
+                                               \quad(t\le\beta R).
+\]
+For $t\le c\beta R$ and sufficiently large $\beta$ the right side is at most $1/2$, uniformly since $R\le\sqm$. Thus
+\[
+            F_h(t)\le \as t/\beta+C\left(R/\beta+t/(\beta R)\right).
+                                                               \tag{23}
+\]
+For $t$ beyond $\lfloor c\beta R\rfloor$ use concavity at zero and that cutoff time. The scaled contribution of $R/\beta$ is at most $C t/\beta^2$, absorbed by the second error. Log convexity ensures positivity throughout the period since $C_1(J)>0$.
+
+Choose $R$ the largest dyadic integer at most $\max(s,B_t)/512$. Then $R\le L/512$, $s\le1024 R$, and $R/t\le C(s/t+1/B_t)$ since $B_t^2\le t$. If this choice is too small for the construction, both $s,B_t$ are bounded and Section~5 applies. Now (15) for $J$ and (23) prove Theorem~\ref{pot}.
+
+\parttitle{20}{Static limits and the complete charge space}
+Take fixed spatial periods and send the temporal period $M$ to infinity at fixed $\beta$. The positive continuous scalar kernel has a simple top eigenvalue $\lambda_0$ with a strictly positive normalized eigenfunction $\psi$, invariant under gauge transformations. By the trace expansion
+\[
+        C_t(A)\longrightarrow
+              \ip{A\psi}{(Q/\lambda_0)^t A\psi}
+\]
+for each fixed $t$. Put $V_{\rm sec}(h)=-\log(\norm Q_\op/\lambda_0)$. After the temporal limit take $t$th roots in (15). Each bounded covariant $A$ has its vector $A\psi$ supported spectrally below $\exp(-\as/\beta+C/(\beta L_{\rm space}))$ for $Q/\lambda_0$. Such vectors are dense. For bounded $L_{\rm space}$ use contraction directly and enlarge $C$. This proves the lower energy estimate of (2). The upper estimate follows from the rate for $J$ given by (1), since that rate is at least $V_{\rm sec}$. A ground-state overlap assumption is unnecessary.
+
+For periodic infinite-volume limits, take all periods to infinity first at fixed $\beta$. The rectangle bound of \cite[Theorem 1]{static} gives positivity for every fixed rectangle. Concavity and nonnegativity imply existence of $V(s)$ and its concavity. In particular
+\[
+   |\beta V(s)-c_\rho(g(0)-g(s\hat1))|\le C/\sqm
+                            \qquad (1\le s\le\sqm/2).           \tag{24}
+\]
+Combining with \cite[Theorem 2]{static} beyond this range, using $g(s\hat1)=O(1/s)$, gives for every $s\ge1$
+\[
+   |\beta V(s)-c_\rho(g(0)-g(s\hat1))|
+                                  \le C(1/\sqm+s/\beta^{3/2}).
+\]
+
+\parttitle{21}{The discrete derivative}
+For positive integers $s\le B_t/2$, (1) gives
+\[
+                |A_t(s)-c_\rho(g(0)-g(s\hat1))|\le C/B_t
+\]
+since $B_t^2\le t$. For infinite time use (24). Let $s\ge4$, $s\le B_t/8$, and choose $k=\lceil s\sqrt{s/B_t}\rceil$, so $1\le k\le 3s/4$. By concavity,
+\[
+    \frac{A_t(s+k)-A_t(s)}{k}
+     \le A_t(s+1)-A_t(s)\le \frac{A_t(s)-A_t(s-k)}{k}.          \tag{25}
+\]
+On the two outer quantities the potential error is at most $2C/(k B_t)$. For $j$ between $s-k$ and $s+k$ we have
+\[
+   g(j\hat1)-g((j+1)\hat1)
+                   =\frac{1}{4\pi s^2}+O((k+1)/s^3).
+\]
+This follows from the face estimate \cite[Eq.~(8)]{static} or the expansion below. Thus the error after multiplying (25) by $s^2$ is bounded by
+\[
+                   C\left((k+1)/s+s^2/(k B_t)\right),
+\]
+which proves (3). Bounded $s$ can be absorbed by increasing the constant. Theorem~\ref{force} follows.
+
+\topic{What concavity contributes}
+For $s$ comparable to a small positive power of $\beta$, the chord lengths in (25) can grow while $k/s$ tends to zero. For a sequence of fixed separations, direct subtraction suffices. The estimates do not prove Coulomb behavior for separations larger than order $\sqrt\beta$.
+
+\parttitle{22}{Corrections to the inverse square formula}
+For the remainder of the paper write $g_s=g(s\hat1)$, $u=s+1/2$, and
+\[
+           B(u)=4\pi u^2(g_s-g_{s+1}),\qquad
+           R_j(u)=u^{2j}\left(B(u)-\sum_{k<j} c_k u^{-2k}\right).
+\]
+Here the $c_k$ are scalar expansion coefficients, distinct from the representation Casimir $\Ca$. The first ones are
+\[
+   c_0=1,\quad c_1=1,\quad c_2=137/32,\quad
+   c_3=2689/64,\quad c_4=1529483/2048 .
+\]
+We give an analytic estimate supplemented by finite interval checks.
+
+\begin{prop}\label{axis}
+On integers $s\ge1$, $B(s+1/2)$ is strictly decreasing to one. The maximum of $R_1$ is at $s=3$, that of $R_2$ at $s=4$ and that of $R_3$ at $s=6$. In particular
+\[
+ \begin{split}
+  1+0.49/u^2 &< B(u) < 1+1.44/u^2,\\
+   -16 &<u^6\left(B(u)-1-u^{-2}-\frac{137}{32}u^{-4}\right)<71 .
+ \end{split}                                                    \tag{26}
+\]
+\end{prop}
+
+For comparison to actual Wilson data in a periodic infinite-volume limit, direct subtraction in (24) gives
+\[
+      4\pi u^2\beta(V(s+1)-V(s))=\Ca B(u)+O(u^2/\sqrt\beta)
+                                                               \tag{27}
+\]
+if $s+1\le\sqm/2$. Thus the first lattice correction survives with a smaller remainder when $s\to\infty$ and $s=o(\beta^{1/8})$. The second survives for $s=o(\beta^{1/12})$. Formula (3) has a wider range for the leading term.
+
+\parttitle{23}{A positive Laplace representation}
+For the transverse angles $p,q$ put $\cosh\omega=3-\cos p-\cos q$. Integrating out the axial angle in the Green function gives
+\[
+           g_s=\int_{[-\pi,\pi]^2}\frac{\ee^{-s\omega}}{2\sinh\omega}
+                                       \frac{\dd p\dd q}{(2\pi)^2}.
+\]
+This follows by the geometric Fourier series of $1/(2\cosh\omega-2\cos k)$ at $\omega>0$. Use the right side to extend $s$ to positive reals. Thus
+\[
+                B(u)=u^2\int \ee^{-u x}\dd\nu(x)
+\]
+for a finite positive measure supported on $[0,\operatorname{arcosh}5]$, using $x=\omega$ and the factor $2\sinh(x/2)$ from the difference.
+
+Set $b=3/2$. On $0\le x\le b$, the measure has density $x H(x)$ with
+\[
+  H(x)=\frac{2\sinh(x/2)}x\,\E_{\theta}
+       \frac{1}{\sqrt{1-z\cos^2\theta}\sqrt{1-z\sin^2\theta}},
+                  \quad z=\sinh^2(x/2).                        \tag{28}
+\]
+Here $\theta$ is a uniform angle. Indeed, change variables to $y=(2\sin(p/2),2\sin(q/2))$. The radius is $2\sinh(x/2)$ and the radial area element is $\sinh x\dd x$. The full angular circle is available since $\sinh(b/2)<1$. The two square roots are the inverse Jacobian factors.
+
+The power series $H(x)=\sum_{k\ge0} h_k x^{2k}$ has strictly positive coefficients and converges uniformly on this interval. Integrating any fixed truncation and bounding its Taylor remainder there gives
+\[
+    B(u)=\sum_{k=0}^j c_k u^{-2k}+O_j(u^{-2j-2}),\qquad
+                                  c_k=(2k+1)!\,h_k.             \tag{29}
+\]
+The region above $b$ contributes an exponentially small term.
+
+\parttitle{24}{An eventual sign without fitting}
+For $0\le j\le3$ write $m=2j+2$, $a=bu$ and $u_0=31/2$. We show $R_j'(u)<0$ for $u\ge u_0$. The derivative of $u^m\exp(-u x)$ is negative for $x\ge b$ here. Thus the outer positive measure can be dropped for an upper bound.
+
+On the inner interval first keep the terms $0\le k\le j+1$ of $H$. If integrated over the full half-line instead, after subtracting the defining polynomial of $R_j$, these would have derivative $-2c_{j+1}/u^3$. Truncation at $b$ increases this derivative by at most $E_j(u)/u^3$ with
+\[
+  E_j(u)=\ee^{-a}\sum_{k=0}^{j+1}
+       h_k u^{m-2k}(2k+2)!\sum_{l=0}^{2k+2}\frac{a^l}{l!}.
+                                                               \tag{30}
+\]
+Indeed the substituted derivative integrand on the omitted tail has factor $m-y$ at $y=ux$, and $y-m\le y$. Integrate $y^{2k+2}\ee^{-y}$ from $a$ to infinity. The polynomial multiplying the exponential has degree at most $m+2\le10<a$, so $E_j(u)\le E_j(u_0)$.
+
+Section~25 verifies $E_j(u_0)<2c_{j+1}$ in all four cases. In particular the derivative from the single inner term $k=j+1$ is already negative, since its own tail error is included in (30). Each higher term is also negative after differentiation and integration. Indeed multiply the integrand of that single term by a positive constant times a positive power of $y$. This increases the weight to the right of $m$ relative to that on the left. The integrand changes sign from positive to negative at $m$. Summing proves the claimed sign.
+
+\parttitle{25}{Finite bounds for the axis calculation}
+In (30) at $u_0$ each truncated exponential is at most twice its last term since the backward ratios are at most $10/(93/4)<1/2$. Also $\exp(93/4)>(27/10)^{23}>2^{32}$ from the first five terms of $\exp(1)$. Thus
+\[
+           E_j(u_0)\le
+              \frac{2u_0^{m+2}}{2^{32}}\sum_{k=0}^{j+1} h_k b^{2k+2}
+                                                    <2c_{j+1}.
+\]
+The four rational comparisons are checked in \cod{formal/CoulombForce.lean}. It also checks identities including (8), the square completion for the score, the gradient projection and the signed sum (20).
+
+To get the coefficients of (28) the script \cod{tests/coulomb\_axis.py} uses the binomial expansion and
+\[
+       \E_\theta\cos^{2p}\theta\sin^{2q}\theta
+                    =\frac{(2p)!(2q)!}{4^{p+q}p!q!(p+q)!}.
+\]
+Using Arb with the Green integral enclosures of \cite{per} it checks $1\le s\le15$. The four columns below are rounded for display.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$s$ & $B$ & $R_1$ & $R_2$ & $R_3$\\
+\midrule
+1 &1.220745&0.49668&$-1.13248$&$-12.18089$\\
+2 &1.205129&1.28206&1.76287&$-15.73989$\\
+3 &1.117015&1.43343&5.30955&12.59663\\
+4 &1.065663&1.32968&6.67604&48.49441\\
+6 &1.027004&1.14090&5.95314&70.63755\\
+15&1.004240&1.01861&4.47096&45.57880\\
+\bottomrule
+\end{tabular}
+\end{center}
+All successive comparisons use enclosures before rounding. With the eventual signs beginning at $s=15$ and the limits in (29), these finite comparisons prove Proposition~\ref{axis}.
+
+\parttitle{26}{What the lattice correction measures}
+\includegraphics[width=\linewidth]{midpoint.pdf}
+\legend{The correction after removing the leading inverse square dependence. The scale at the middle of a lattice edge is used throughout. The points are computed from the lattice Green function.}
+
+The first residual $R_1$ increases up to $s=3$ and then decreases to one. A single value computed at a small separation need not bound later corrections. The figure refers to the $\beta\to\infty$ coefficient at each distance. A test at finite $\beta$ must also account for (27), the time dependence in (1), and any finite-volume and sampling errors.
+
+The leading coefficient in Theorem~\ref{force} is compatible with perturbation theory. Its derivation here uses a sandwich of two conditional and variational estimates in the unexpanded Wilson measure. The size range is polynomial in the bare coupling parameter. It does not control separations on a scale exponential in that parameter. In particular, the result allows a crossover to a constant force at much greater distances.
+
+\parttitle{27}{Review dependencies and references}
+The central mathematical checks for the potential are the mixed profile identity (8), its use in the matrix score (13), the signed first derivative (20), and the construction of the early paths in \cite{static}. Neither the potential estimate nor the force theorem has been fully machine-checked. The finite checks in Sections~17 and 25 address distinct calculations.
+
+Static charge measurements involve sources inserted into a gauge theory. The vacuum mass-gap problem \cite{clay} requires control of a different spectrum. The expansion of a lattice Green function alone does not establish a statement about that spectrum.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript. See Sections 3--6 and 19--26.
+\bibitem{stack} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2c4935c0dfc7f0e321630b1dc4ed37d4f92d322/papers/stacks.pdf}{Simultaneous fluctuations of parallel rectangles in Wilson lattice theory}, companion review manuscript. See Sections 15--19.
+\bibitem{static} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2d9e76270dc031b3ff394f90ae072a79b351c81/papers/static.pdf}{Static charge energies and an upper bound on the Wilson area coefficient}, companion review manuscript. See Sections 5--26.
+\bibitem{rodin} P.-G. Martinsson and G. Rodin, \href{https://doi.org/10.1098/rspa.2002.0985}{Asymptotic expansions of lattice Green's functions}, Proc. R. Soc. A 458 (2002).
+\bibitem{sommer} R. Sommer, \href{https://arxiv.org/abs/hep-lat/9310022}{A new way to set the energy scale in lattice gauge theories and its application to the static force and $\alpha_s$ in SU(2) Yang--Mills theory}, arXiv:hep-lat/9310022.
+\bibitem{bachas} C. Bachas, \href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of the quarkonium potential}, Phys. Rev. D 33 (1986) 2723.
+\bibitem{bali} G. S. Bali, \href{https://arxiv.org/abs/hep-ph/0001312}{QCD forces and heavy quark bound states}, Phys. Rep. 343 (2001) 1--136. See in particular Eq.~(4.53).
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

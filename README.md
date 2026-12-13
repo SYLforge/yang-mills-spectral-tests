@@ -4,6 +4,16 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A Coulomb force limit from the four-dimensional Wilson measure**](papers/coulomb.pdf) · [TeX](papers/coulomb.tex) · [Lean](formal/CoulombForce.lean) · [Overlaps](tests/coulomb_paths.py) · [Axis corrections](tests/coulomb_axis.py)
+
+Let $V(s)$ be the long-time rate of a rectangular Wilson loop in a periodic infinite-volume limit. For $1\ll s\ll\sqrt\beta$ the proposed result is
+
+$$
+\beta s^2\big(V(s+1)-V(s)\big)\longrightarrow c_\rho/(4\pi).
+$$
+
+The Casimir uses the normalized real matrix metric. For SU(2) in the fundamental representation it is 3. The calculation retains the interaction in a two-source conditional estimate and in a trial state with intersecting paths. There is a version with finite time and volume errors. The earlier [path](papers/static.pdf), [concentration](papers/stacks.pdf) and [perimeter](papers/perimeter.pdf) arguments are dependencies. The Wilson result concerns short physical distances along an exponentially fine lattice trajectory.
+
 [**Static charge energies and an upper bound on the Wilson area coefficient**](papers/static.pdf) · [TeX](papers/static.tex) · [Lean](formal/StaticSlope.lean) · [Exit flux](tests/exit_flux.py) · [Split rays](tests/ray_current.py)
 
 For the four-dimensional periodic Wilson law at large $\beta$ with even periods at least $\beta$, we propose
@@ -141,6 +151,15 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the Coulomb force calculations
+
+```sh
+python -I -B tests/coulomb_paths.py
+python -I -B tests/coulomb_axis.py
+```
+
+The first command tests mixed profiles and signed derivatives with exact rational SU(2) inputs. The second uses `python-flint==0.9.0` to enclose differences of the lattice Green function and checks rational coefficients and tail estimates. [CoulombForce.lean](formal/CoulombForce.lean) includes the signed polarization identity and four tail comparisons.
 
 ## Check the two-source construction
 
@@ -552,6 +571,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/CoulombForce.lean
 lake env lean ../yang-mills-spectral-tests/formal/StaticSlope.lean
 lake env lean ../yang-mills-spectral-tests/formal/StackTilt.lean
 lake env lean ../yang-mills-spectral-tests/formal/ToronMoments.lean

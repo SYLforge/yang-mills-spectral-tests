@@ -47,6 +47,7 @@ TITLES = {
     "torons": ("Finite volume", "Logarithmic corrections and the law of a full-period loop in SU(2) lattice theory"),
     "stacks": ("Concentration", "Simultaneous fluctuations of parallel rectangles in Wilson lattice theory"),
     "static": ("Static charges", "Static charge energies and an upper bound on the Wilson area coefficient"),
+    "coulomb": ("Lattice force", "A Coulomb force limit from the four-dimensional Wilson measure"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1620,6 +1621,45 @@ def source_paths(path):
     c.save()
 
 
+def midpoint_force(path):
+    # R_1 at s=1,...,15 from tests/coulomb_axis.py, rounded to eight decimals.
+    points=[0.49667664,1.28205889,1.43343237,1.32968078,1.21564221,
+            1.14090283,1.09694212,1.07074489,1.05421376,1.04309797,
+            1.03520841,1.02936887,1.02490562,1.02140749,1.01860963]
+    c=Canvas(str(path),pagesize=(500,226),invariant=1)
+    c.setTitle("First correction to the midpoint force")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    x=lambda i: 46+(i-1)*29
+    y=lambda v: 36+131*(v-.4)
+    label(c,16,208,"First residual",11,INK,"Helvetica-Bold")
+    label(c,480,208,"Infinite cubic lattice",9,MUTED,anchor="right")
+    for v in [.5,.75,1,1.25,1.5]:
+        if v==1:
+            c.setDash(4,3)
+        c.setLineWidth(.9 if v==1 else .45)
+        c.setStrokeColor(HexColor(MUTED if v==1 else RULE))
+        c.line(40,y(v),464,y(v))
+        c.setDash()
+        label(c,32,y(v)-3,f"{v:.2f}",8,MUTED,anchor="right")
+    for i in range(1,16):
+        label(c,x(i),23,str(i),8,MUTED,anchor="center")
+    label(c,248,5,"separation in lattice units",9,INK,anchor="center")
+    c.setLineWidth(1.55)
+    c.setStrokeColor(HexColor(SEA))
+    for i,(a,b) in enumerate(zip(points, points[1:]),1):
+        c.line(x(i),y(a),x(i+1),y(b))
+    for i,v in enumerate(points,1):
+        c.setFillColor(HexColor(WARM if i==3 else SEA))
+        c.circle(x(i),y(v),3.4 if i==3 else 2.4,fill=1,stroke=0)
+    label(c,x(3)+4,y(points[2])+13,"1.43343",9,WARM,"Helvetica-Bold")
+    label(c,x(1)+8,y(points[0])+5,"0.49668",9,SEA,"Helvetica-Bold")
+    label(c,461,y(1)-13,"limit 1",9,MUTED,anchor="right")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -1772,6 +1812,8 @@ def build(key, scratch, target, cached):
         corner_paths(work/"corners.pdf")
     if key == "static":
         source_paths(work/"currents.pdf")
+    if key == "coulomb":
+        midpoint_force(work/"midpoint.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
