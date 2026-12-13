@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A conditional diffusion limit for Wilson lines and a threshold for continuous paths**](papers/columns.pdf) · [TeX](papers/columns.tex) · [Lean](formal/ColumnProcess.lean) · [Time reversal](tests/antisymmetric_links.py) · [Two rates](tests/column_rates.py)
+
+Consider several time lines with straight coordinate connectors to a common root in four-dimensional periodic Wilson theory. Observe $\lfloor\beta t\rfloor$ time steps. We propose a conditional approximation by relative group Brownian motions with spatial covariance given by the cubic lattice Green function. For maximum spatial reach $d=o(\beta)$ the approximation holds at any fixed number of times. The proposed condition for tightness of the entire interpolated path is $d\log\beta=o(\beta)$, with the volume and group assumptions in the paper.
+
+The proof uses the [perimeter](papers/perimeter.pdf) and [transfer concentration](papers/stacks.pdf) estimates. In an SU(2) sampling diagnostic a small total clover charge initially concealed opposite local contributions. Sections 32–37 retain separate chain groups and a later window of the same runs.
+
 [**A Coulomb force limit from the four-dimensional Wilson measure**](papers/coulomb.pdf) · [TeX](papers/coulomb.tex) · [Lean](formal/CoulombForce.lean) · [Overlaps](tests/coulomb_paths.py) · [Axis corrections](tests/coulomb_axis.py)
 
 Let $V(s)$ be the long-time rate of a rectangular Wilson loop in a periodic infinite-volume limit. For $1\ll s\ll\sqrt\beta$ the proposed result is
@@ -151,6 +157,29 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check conditional propagation and SU(2) moments
+
+With Python 3.12, `numpy==2.5.5` and `python-flint==0.9.0`, run
+
+```sh
+python -I -B tests/antisymmetric_links.py
+python -I -B tests/column_rates.py
+```
+
+The first command checks reversal and conditional drift exactly on a noncommuting finite example and includes a counterexample without spectral positivity. The second checks two invariant channels by integer matrices and encloses the limiting moments. [ColumnProcess.lean](formal/ColumnProcess.lean) checks ten algebraic and Hilbert space statements.
+
+Optional GPU diagnostics use the CUDA packages listed below for periodic sampling. The two checks compare against independent complex matrix products and quantized fluxes. The last two commands repeat the longer ensembles with cooling diagnostics on copies and additional cycles. Allow time for these runs. Output is JSON and can differ between hardware or library versions.
+
+```sh
+python -I -B numerics/columns.py --check
+python -I -B numerics/column_cooling.py --check
+python -I -B numerics/columns.py --quick
+python -I -B numerics/columns.py --series
+python -I -B numerics/columns.py --long
+python -I -B numerics/column_cooling.py --audit
+python -I -B numerics/column_cooling.py --audit-long
+```
 
 ## Check the Coulomb force calculations
 
@@ -571,6 +600,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/ColumnProcess.lean
 lake env lean ../yang-mills-spectral-tests/formal/CoulombForce.lean
 lake env lean ../yang-mills-spectral-tests/formal/StaticSlope.lean
 lake env lean ../yang-mills-spectral-tests/formal/StackTilt.lean

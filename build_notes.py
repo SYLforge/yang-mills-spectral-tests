@@ -48,6 +48,7 @@ TITLES = {
     "stacks": ("Concentration", "Simultaneous fluctuations of parallel rectangles in Wilson lattice theory"),
     "static": ("Static charges", "Static charge energies and an upper bound on the Wilson area coefficient"),
     "coulomb": ("Lattice force", "A Coulomb force limit from the four-dimensional Wilson measure"),
+    "columns": ("Joint diffusion", "A conditional diffusion limit for Wilson lines and a threshold for continuous paths"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1660,6 +1661,100 @@ def midpoint_force(path):
     c.save()
 
 
+def column_window(path):
+    # Individual initialization groups from columns.py and column_cooling.py.
+    from math import exp
+    groups=[[[0.6034354,0.000139],[0.6040534,0.0001844],[0.599454,0.0037642]],
+            [[0.6036485,0.0002139],[0.6037858,0.0001679],[0.6035639,0.0001076]],
+            [[0.6051642,0.0001199],[0.6051389,0.0001736],[0.5995359,0.0026248]],
+            [[0.6048558,0.0001591],[0.6053704,0.0001039],[0.6049938,0.000122]]]
+    c=Canvas(str(path),pagesize=(500,224),invariant=1)
+    c.setTitle("First and later observation windows at two inverse couplings")
+    c.setAuthor("")
+    c.setLineWidth(.6)
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    y=lambda v: 40+10500*(v-.594)
+    label(c,13,208,"Single trace",10,INK,"Helvetica-Bold")
+    for i,(col,title) in enumerate([(SEA,"Identity"),(INK,"Commuting"),(WARM,"Haar")]):
+        c.setFillColor(HexColor(col))
+        c.circle(214+96*i,211,2.7,stroke=0,fill=1)
+        label(c,222+96*i,208,title,9,col,"Helvetica-Bold")
+    for v in [.594,.597,.600,.603,.606]:
+        c.setStrokeColor(HexColor(RULE))
+        c.line(51,y(v),469,y(v))
+        label(c,44,y(v)-3,f"{v:.3f}",9,MUTED,anchor="right")
+    c.setStrokeColor(HexColor(MUTED))
+    c.setDash(3,3)
+    c.setLineWidth(1.1)
+    c.line(51,y(exp(-.5)),469,y(exp(-.5)))
+    c.setDash()
+    label(c,469,y(exp(-.5))+6,"diffusion limit",9,MUTED,anchor="right")
+    for g,group in enumerate(groups):
+        mid=102+101*g
+        label(c,mid,25,"First" if g%2==0 else "Later",9,INK,anchor="center")
+        for i,(v,e) in enumerate(group):
+            x=mid+18*(i-1)
+            col=[SEA,INK,WARM][i]
+            c.setStrokeColor(HexColor(col))
+            c.setFillColor(HexColor(col))
+            c.setLineWidth(1.2)
+            c.line(x,y(v-e),x,y(v+e))
+            for h in [-e,e]:
+                c.line(x-3.3,y(v+h),x+3.3,y(v+h))
+            c.circle(x,y(v),2.7,stroke=0,fill=1)
+    label(c,152,7,"beta = 128",10,INK,"Helvetica-Bold","center")
+    label(c,355,7,"beta = 256",10,INK,"Helvetica-Bold","center")
+    c.showPage()
+    c.save()
+
+
+def three_walks(path):
+    c=Canvas(str(path),pagesize=(500,205),invariant=1)
+    c.setTitle("Matching three spatial transports at a common random site")
+    c.setAuthor("")
+    c.setLineWidth(.5)
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for a,b in [(67,70),(257,113),(394,40)]:
+        for r,fill in [(34,"#EFF6F5"),(16,"#D9EDE9")]:
+            c.setFillColor(HexColor(fill))
+            c.setStrokeColor(HexColor(RULE))
+            c.rect(a-r,b-r,r*2,r*2,stroke=1,fill=1)
+    def draw(points,col,lw=1.6):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(lw)
+        for (a,b),(e,f) in zip(points,points[1:]):
+            c.line(a,b,e,f)
+    def node(a,b,col,r):
+        c.setFillColor(HexColor(col))
+        c.circle(a,b,r,stroke=0,fill=1)
+    # Root is at (67,70), common displacement (49,46).
+    c.setDash(4,2)
+    draw([(67,70),(67,113),(257,113)],MUTED,.95)
+    draw([(67,70),(394,70),(394,40)],MUTED,.95)
+    c.setDash()
+    draw([(67,70),(72,70),(72,64),(80,64),(80,91),(116,91),(116,116)],SEA)
+    draw([(257,113),(254,113),(254,105),(248,105),(248,136),(306,136),(306,159)],SEA)
+    draw([(394,40),(397,40),(397,46),(405,46),(405,25),(443,25),(443,86)],SEA)
+    draw([(306,159),(116,159),(116,116)],WARM,2.)
+    draw([(443,86),(443,116),(116,116)],WARM,2.)
+    for x,y in [(67,70),(257,113),(394,40)]:
+        node(x,y,INK,3.6)
+    for x,y in [(306,159),(443,86)]:
+        node(x,y,WARM,3.3)
+    node(116,116,INK,4.6)
+    label(c,62,54,"root",9,INK,"Helvetica-Bold","right")
+    label(c,261,100,"site 1",9,INK)
+    label(c,385,33,"site 2",9,INK,anchor="right")
+    label(c,108,129,"meeting site",9,INK,"Helvetica-Bold","right")
+    label(c,208,175,"translated return",10,WARM,"Helvetica-Bold","center")
+    label(c,196,33,"sampled walks",10,SEA,"Helvetica-Bold","center")
+    label(c,196,16,"original connectors in grey",9,MUTED,anchor="center")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -1814,6 +1909,9 @@ def build(key, scratch, target, cached):
         source_paths(work/"currents.pdf")
     if key == "coulomb":
         midpoint_force(work/"midpoint.pdf")
+    if key == "columns":
+        three_walks(work/"meeting.pdf")
+        column_window(work/"column-window.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
