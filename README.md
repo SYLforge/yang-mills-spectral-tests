@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Entry of magnetic flux in a symmetric multicomponent condensate**](papers/flux-entry.pdf) · [TeX](papers/flux-entry.tex) · [Lean](formal/FluxEntry.lean) · [Rational comparison](tests/branch_variance.py) · [Curvature trial](tests/projective_trial.py) · [Elliptic equation](tests/flux_entry.py)
+
+At any fixed finite number of components $k\ge2$ we propose a lower critical field and a linear induction law for the planar model on page one. Its slope involves an infimum of curvature variance over translation-invariant laws of projective maps. We give a one-sided estimate on the cubic correction to the energy and bounds $0.0401<V_2<0.214586020080265$ for the two-component variance.
+
+These main arguments do not use the external Fourier certificate hypotheses. The model assumes a common abelian gauge field, equal kinetic coefficients and an exactly symmetric potential. No microscopic fit or transition temperature for a material is asserted.
+
 [**From imposed flux to a variable magnetic field in the large-component limit**](papers/flux-crossover.pdf) · [TeX](papers/flux-crossover.tex) · [Lean](formal/FluxCrossover.lean) · [Gaussian implication](formal/flux/MagneticShell.lean) · [Rational checks](tests/flux_oscillator.py) · [Field trial](tests/flux_cell.py)
 
 A finite expansion of a magnetic inverse gives a proposed large-component formula for the minimum of a planar Ginzburg–Landau model. The estimate is uniform in two stiffness parameters. It includes prescribed flux, flexible induction and a bound on the variation of curvature for holomorphic projective maps. The sharp formula uses two external Fourier hypotheses. The paper gives a separate exponential bracket using a finite certificate.
@@ -193,6 +199,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check magnetic flux entry
+
+Use Python 3.12, NumPy 2.5.5 and python-flint 0.9.0.
+
+```sh
+python -I -B tests/branch_variance.py
+python -I -B tests/projective_trial.py
+python -I -B tests/flux_entry.py
+```
+
+The first program verifies rational constants for the lower bound, including a tangent estimate for a disk multiplier. The second uses ball arithmetic to bound the variance of a particular triangular texture with a controlled Fourier tail and grid error. The third is a floating-point check of the nonlinear trial on two meshes. It does not minimize over textures.
 
 ## Check the crossover calculations
 
@@ -728,6 +746,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/FluxEntry.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxCrossover.lean
 lake env lean ../yang-mills-spectral-tests/formal/GLResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/LandauRank.lean

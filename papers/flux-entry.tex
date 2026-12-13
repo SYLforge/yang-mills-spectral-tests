@@ -1,0 +1,787 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.60}
+\setlength{\parskip}{.59em plus .08em minus .04em}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\Eav}[1]{\left\langle #1\right\rangle}
+\begin{document}
+\pdfbookmark[1]{Entry of magnetic flux}{intro}
+{\linespread{1.14}\noteheading{Entry of magnetic flux in a symmetric\\multicomponent condensate}}
+\synopsis{We study a planar Ginzburg--Landau model with a common gauge field and $k\ge2$ complex components. In the bulk limit the initial slope of the induction is determined by a variational problem for holomorphic maps of the plane.}
+
+For $a,g,\lambda>0$ with $g\lambda>1$ write
+\[
+       m=\frac ag,\qquad d=\lambda-\frac1g,\qquad
+                    H_1=\frac m\lambda,\qquad H_2=a .
+\]
+Take applied field $H\ge0$. Denote by $G_k(H)$ the limiting minimum per area on free squares of the energy with density
+\[
+  |(\nabla+\ii A)\psi|^2-a|\psi|^2+\tfrac g2|\psi|^4+
+                                \tfrac\lambda2(B-H)^2 ,
+                       \qquad B=\operatorname{curl}A .
+\]
+Both $\psi$ and $A$ vary. Write $G_M(H)=\lambda H^2/2-a^2/(2g)$.
+\begin{theorem}\label{entry}
+The bulk energy equals $G_M$ for $H\le H_1$ and zero for $H\ge H_2$. Between the two fields it is strictly below both values. As $H\downarrow H_1$ from above,
+\[
+ \begin{split}
+            G_M(H)-G_k(H)&=\tfrac{\lambda A_k}{2}(H-H_1)^2
+                                             +o((H-H_1)^2),\\
+                \Eav B&=A_k(H-H_1)+o(H-H_1),\\
+                    A_k&=\frac{\lambda}{d(1+V_k)} .
+ \end{split}
+\]
+Here $V_k$ is defined in Section~2 and $\Eav B$ refers to bulk minimizing sequences in the sense of Section~1.
+\end{theorem}
+\readnote{AI-assisted mathematical draft for independent review. We assume exact internal symmetry. No specific material or transition temperature has been fitted.}
+
+\parttitle{1}{How to read the onset law}
+We take first the free-square limit at fixed applied field and fixed $k$. A bulk mean is any subsequential limit of the spatial means along a sequence whose energy per area tends to the infimum. The little-oh estimate for $\Eav B$ holds for every choice of such means. It does not require differentiability of the bulk energy or uniqueness of the minimizer at a positive distance from $H_1$.
+
+At $H\le H_1$, zero induction and constant $|\psi|^2=m$ give the Meissner value. For $H\ge H_2$ the normal state $\psi=0$, $B=H$ has zero energy. The assertion between these fields concerns an infimum over unrestricted spatial patterns. No lattice shape is assumed.
+
+\begin{theorem}\label{numerical}
+For two components the constant governing flux entry satisfies
+\[
+      0.0401<V_2<0.214586020080265 .
+\]
+In particular
+\[
+                       0.82332<\frac d\lambda A_2<0.96145 .
+\]
+\end{theorem}
+The lower estimate uses a curvature equation with integer branch multiplicities. The upper estimate uses a periodic trial. The interval for $V_2$ leaves open the optimality of the trial.
+
+The two main theorems use neither of the sharp planar Fourier certificate hypotheses discussed in \cite{mag,cross}. There is a further one-sided estimate at cubic order in the induction. It comes from solving a nonlinear scalar equation on stationary fields, as described in Sections~16--21.
+
+The symmetry assumption is essential to our construction. The kinetic coefficient is the same in every component and the potential depends only on total length.
+
+\parttitle{2}{A stationary variational constant}
+Write $D_A=\nabla+\ii A$ and $\LLL_A=D_{A,1}-\ii D_{A,2}$. An admissible plane field is a smooth rank-one Hermitian projector $P$ in $\CC^k$ together with real curvature $B$ admitting local smooth lifts
+\[
+    P=u u^*,\quad |u|=1,\quad \LLL_A u=0,\quad
+                           \operatorname{curl}A=B.             \tag{1}
+\]
+The lift is defined up to a common phase. The equation and the unit length force $u^*D_Au=0$ in both directions, so the connection is the one induced by the projector. Local lifts can be chosen over any disk or square. Indeed the corresponding complex line bundle is trivial on a contractible domain.
+
+A stationary law is a translation-invariant probability law of the pair $(P,B)$ on the whole plane. Denote expectation by $\E$. Define
+\[
+        V_k=\inf\big\{\E(B(0)-1)^2:\ \text{stationary laws of (1)}
+                                          \text{ with }\E B(0)=1\big\}.
+                                                               \tag{2}
+\]
+Only finite second moments need be considered. A periodic pair with a uniform random origin is an example. We do not require ergodicity. We prove below that $0<V_k<\infty$ for every finite $k\ge2$ and the infimum is attained.
+
+To see the complex geometry, choose locally $A=J\nabla\phi$ where $J(v_1,v_2)=(-v_2,v_1)$ and $\Delta\phi=B$. A gradient difference is absorbed in the phase. In $z=x_1+\ii x_2$ the equation reads
+\[
+                 2\partial_z(\ee^\phi u)=0 .
+\]
+Hence $u=\exp(-\phi)f(\bar z)$ for a locally analytic vector without a common zero, and $2\phi=\log|f|^2$. Reversing the complex orientation gives the usual holomorphic description.
+
+\parttitle{3}{Relation to prior models}
+The two critical fields and the role of the magnetic length are discussed in Abrikosov's lecture \cite{abr}. A symmetric extension with several order parameters is studied by Moore and coauthors \cite{moore}. A common local circle symmetry with a global symmetry rotating the components is also familiar from the semilocal model, see \cite{hind}. In particular, local gauge transformations in the functional on page one are abelian even at $k=2$.
+
+Holomorphic multicomponent textures and triangular Skyrmion lattices have been studied in quantum Hall ferromagnets \cite{sky}. The curvature in (1) is also related to the geometry of projective bands \cite{mera}. The present variational coefficient involves all planar stationary laws with the given intensity. It allows both very large periods and nonperiodic limits.
+
+The weak-condensate analysis of \cite{gl} concerns the other end of the mixed interval, near $H_2$. The large-component estimates of \cite{cross} address a different order of limits. Here $k$ is fixed, the induction is small and the condensate has a nonzero limiting length. The leading excess over the linear entry cost then involves curvature rather than the fourth moment of a lowest-level density.
+
+This proof does not transfer to a general triplet or multiband superconductor without checking its order-parameter manifold and potential. For example, a model with a different internal symmetry and an analysis of weak-field skyrmions are discussed in \cite{triplet}. The assumptions in (1) are consequences of the specific energy in this manuscript.
+
+\parttitle{4}{Prescribing the mean induction}
+Write $K_k(z)$ for the bulk infimum at prescribed mean $\Eav B=z$ of the spatial average of
+\[
+           |D_A\psi|^2+\tfrac g2(|\psi|^2-m)^2+\tfrac\lambda2 B^2 .
+\]
+We use $z$ as the mean field variable from now on. Set $p=|\psi|^2$. For an individual competitor denote that last mean energy by $K$. The original mean energy is exactly
+\[
+                         G_M(H)+K-\lambda H z.                  \tag{3}
+\]
+
+Both bulk infima are limits on increasing squares. One may take $H^1$ fields or smooth approximations, with an affine correction of the potential in case the mean must be adjusted. Clipping to $|\psi|\le\sqrt m$ cannot increase either energy. The radial projection commutes with phase rotations and is contractive, so parallel differences give the kinetic assertion. The potential decreases pointwise.
+
+At cost $O(1/L)$ per area on a square of side $L$, one may set $\psi$ to zero in a boundary collar of fixed width after clipping. Choose a cutoff $\theta$ with $|\nabla\theta|^2\le C(1-\theta^2)$, and use
+\[
+        |D_A(\theta\psi)|^2\le |D_A\psi|^2+
+                         |\nabla\theta|^2|\psi|^2/(1-\theta^2)
+\]
+on the transition set. For sequences approaching either infimum, clipping changes $p$ by $o(1)$ in normalized $L^2$, since the potential alone saves $g/2$ times the mean square of the removed part. The collar change also tends to zero in this norm. Neither operation changes $B$.
+
+We use area-normalized $L^p$ norms on the full square. Local norms on fixed disks and ordinary integrals without a mean symbol are unnormalized.
+
+\parttitle{5}{Tiling and the free-field infimum}
+After the collar change, repeat a near-minimizing square as often as possible in a larger square. Give any unused strip induction $z$ in the fixed case, or $H$ in the free case, and put $\psi=0$ there. A global potential exists for the assembled induction by solving a scalar Dirichlet Poisson problem. Its difference on each square from the old potential is a gradient. Correct the phase independently there. The zero collars permit the sections to meet, and the mean constraint is preserved. Thus the upper limit is bounded by the lower limit.
+
+The same argument mixes different inductions. Use large blocks of two kinds occupying prescribed fractions to within a vanishing area discrepancy. For instance in a square of side $L$ divide into two strips of the exact desired widths. In each strip repeat near-minimizing square tiles and fill the remainder with the corresponding induction and zero section. This proves convexity of $K_k$. It is finite everywhere, continuous, and even by conjugation. It is bounded below by $\lambda z^2/2$.
+
+It follows that
+\[
+           G_k(H)=G_M(H)+\min_{z\in\RR}\{K_k(z)-\lambda H z\}.
+                                                                 \tag{4}
+\]
+The upper estimate is obtained by prescribing $z$. In the reverse direction a finite-square competitor with a zero collar can be repeated to give $K_k(z)\le K$ at its actual mean $z$. Use (3) and the vanishing cost of the collar. Any limiting mean along a minimizing sequence minimizes (4), since bounded energies control the means and $K_k$ is continuous.
+
+In particular it suffices to minimize over $z\ge0$ for $H\ge0$. The same construction works for nonidentical tiles with rational frequencies of occurrence and a common side. We use this fact to realize expectations of stationary trial costs.
+
+\parttitle{6}{The completed energy}
+For $z\ge0$ integration by parts in the collar convention gives
+\[
+ \begin{split}
+     K-mz=\Eav{|\LLL_A\psi|^2
+              +\tfrac g2(p-m+B/g)^2+\tfrac d2 B^2}.
+ \end{split}                                         \tag{5}
+\]
+Indeed $[\!D_{A,1},D_{A,2}\!]=\ii B$ and the kinetic mean equals the mean of $|\LLL_A\psi|^2+Bp$. Consequently $K_k(z)\ge mz+dz^2/2$.
+
+When $z\ge a=gm$, Jensen's inequality gives the extra lower bound $g(z/g-m)^2/2$ from the middle term alone. The resulting expression is
+\[
+               K_k(z)=g m^2/2+\lambda z^2/2,\qquad z\ge a,
+\]
+achieved by the normal trial in the bulk. This also shows $G_k(H)=0$ at $H\ge a$. Alternatively, the general bound $mz+dz^2/2$ has slope $\lambda a$ at $z=a$ and touches the normal energy there. Its supporting line suffices for the part $z<a$.
+
+At $0<z<a$ a nonzero lowest-level section of the constant field $z$, scaled to small amplitude, strictly improves the normal trial. The change of canonical energy is $(z-a)\Eav p+g\Eav{p^2}/2$ in that section. Use an integer-flux square torus and restrict to increasing squares, cutting off at the outer edge. At $z=0$ the constant section of squared length $m$ gives $K_k(0)=0$.
+
+To identify the other endpoint it remains to determine $K_k(z)-mz$ as $z$ tends to zero. In particular a simple estimate of order $z$ without the coefficient would be insufficient.
+
+\parttitle{7}{The canonical entry coefficient}
+\begin{theorem}\label{canon}
+For every fixed $k\ge2$,
+\[
+              \lim_{z\downarrow0}\frac{K_k(z)-mz}{z^2}
+                                     =\frac d2(1+V_k).          \tag{6}
+\]
+Along sequences attaining this cost to $o(z^2)$ in the bulk, the normalized variances satisfy $\var(B)/z^2\to V_k$ and
+\[
+       \norm{p-m+B/g}_2=o(z),\qquad \norm{\LLL_A\psi}_2=o(z).
+\]
+\end{theorem}
+Here the two norm conclusions apply to the collar convention. The density conclusion also holds in the free convention by approximation at each fixed $z$. In taking joint sequences of squares and inductions the collar cost must be $o(z^2)$, ensured for clipped competitors by $L z^2\to\infty$.
+
+Use coordinates $y=\sqrt z\,x$, write $\psi(x)=\sqrt m\,u(y)$ and $A(x)=\sqrt z\,A'(y)$. The new induction is $B'=B/z$ with mean one. Put $T=m/z$. The exact right side of (5) divided by $z^2$ is
+\[
+     \Eav{T|\LLL_{A'}u|^2+
+      \tfrac g2\big(T(|u|^2-1)+B'/g\big)^2+\tfrac d2(B')^2}.     \tag{7}
+\]
+Primes will be omitted when working in these coordinates. Boundedness of (7) implies
+\[
+     \norm{\LLL_Au}_2=O(T^{-1/2}),\qquad
+     \norm{|u|^2-1}_2=O(T^{-1}),\qquad \norm B_2=O(1).
+\]
+These estimates produce a stationary limit satisfying (1). We first justify this compactness step, including the treatment of arbitrary gauge choices.
+
+\parttitle{8}{Compactness of local gauge-invariant data}
+Suppose on squares of increasing side in the rescaled coordinates, with sections zero near the boundary, that
+\[
+    \norm{|u|^2-1}_2+\norm{\LLL_Au}_2\longrightarrow0,\quad
+            \norm B_2\le C,\quad \Eav B\longrightarrow1.         \tag{8}
+\]
+The kinetic completion and Cauchy's inequality imply $\norm{D_Au}_2\le C'$. Form the two quantities $P=u u^*$ and $B$ and extend them periodically. Only the matrix and the induction are extended. The potentials need not have consistent periods.
+
+Translate both by a uniform point of the square. This produces a stationary random pair. The matrix has a locally bounded expected $W^{1,1}$ norm, since its ordinary derivatives have norm at most $2|u|\,|D_Au|$ pointwise and the collar prevents a jump. The induction has bounded expected local squared $L^2$ norm.
+
+Use the space $L^1_{\rm loc}$ for the matrix and $H^{-1}_{\rm loc}$ for the induction. On bounded disks the embedding $W^{1,1}\to L^1$ is compact and the $L^2$ ball is precompact in $H^{-1}$ by duality. Markov's inequality with an increasing sequence of bounds on a countable exhaustion of disks gives tightness on the product of these local spaces. They carry their usual complete separable topologies. Thus a subsequence converges weakly in law to a stationary pair.
+
+For the induction, averaging against a fixed nonnegative unit-integral smooth compactly supported weight passes the mean to the limit by uniform integrability, from the second moment bound. The weighted integral of $B^2$ is lower semicontinuous in distributions, by its supremum representation using smooth tests. Taking expectations preserves this lower bound.
+
+\parttitle{9}{Identifying the limit on a disk}
+On a fixed disk suppose the unnormalized integrals of $|D_Au|^2+|u|^4+B^2$ stay bounded while the local integrals of $|\LLL_Au|^2+(|u|^2-1)^2$ tend to zero. Solve $\Delta\phi=B$ with zero boundary values there and pass to the gauge $A=J\nabla\phi$. The $H^2$ bound on $\phi$ gives a bounded $H^1$ family of potentials, compact in $L^4$. The transformed sections are bounded in $H^1$ since $Au$ is bounded in $L^2$.
+
+Extracting subsequences gives strong $L^4$ convergence of both potentials and sections and weak convergence of first derivatives in $L^2$. Thus $|u|=1$ and $\LLL_Au=0$ in the limit. In this gauge $\ee^\phi u$ is antiholomorphic in distributions and hence smooth inside the disk. The function $\phi$ is continuous by the Sobolev embedding. The equality of its exponential to the length of the analytic vector now gives smoothness of $\phi$, $B$ and the local projector, with the representation (1).
+
+To apply this deterministic argument to the laws of Section~8, fix a disk, a bound $K$ on the local integrals and a defect tolerance $1/n$. Take the closure, in the local topology on a smaller disk, of pairs admitting such a representative on the original disk. For fixed $n$ the probability of this closed set has lower limit at least $1-C_{\rm disk}/K$. Indeed the chance of crossing a seam tends to zero and the expected defect off the seams tends to zero by (8).
+
+The limiting law therefore gives this closed set at least the same probability. Intersect the decreasing sets over $n$ and use a diagonal choice of representatives. The deterministic argument applies. Send $K$ to infinity and exhaust the plane. This identifies the limiting fields without choosing random gauges measurably.
+
+\parttitle{10}{Positivity, existence and the intensity constraint}
+The argument just given proves
+\[
+             \liminf\Eav{B^2}\ \ge\ 1+V_k                      \tag{9}
+\]
+under (8). It also applies to sequences already given by stationary smooth fields of (1), with bounded second moments and intensity one. Indeed for such fields
+\[
+                      B=|D_Au|^2\quad\text{pointwise}.           \tag{10}
+\]
+Use $\LLL_A^*\LLL_A=D_A^*D_A-B$ and the Laplacian of the constant squared length. This gives the required local kinetic bound in expectation.
+
+Admissible laws exist for $k\ge2$. For instance a nonconstant elliptic function defines a smooth projective map to the projective line, using the reciprocal chart at poles. Conjugate the orientation to satisfy (1), normalize the positive mean curvature by rescaling and randomize the origin. Append zero components when necessary. Section~31 gives a concrete alternative. Thus compactness gives an attaining law in (2).
+
+If $V_k=0$, continuity would give $B=1$ everywhere almost surely. In a disk take $\phi=|z|^2/4$. The analytic vector in Section~2 would have squared length $\exp(|z|^2/2)$. Comparing powers of $z,\bar z$ gives an infinite sequence of nonzero pairwise orthogonal Taylor coefficients in $\CC^k$, impossible at finite $k$. This proves strict positivity.
+
+For any stationary law of intensity $s=\E B(0)>0$, rescaling coordinates by $\sqrt s$ gives
+\[
+                  \E B(0)^2\ge (1+V_k)s^2 .
+\]
+The same inequality holds at zero since $B\ge0$. Under an attaining law of intensity one, every invariant event of positive probability has conditional intensity one. Apply this inequality on the event and its complement and use strict convexity of the square. This fact will be useful for the nonlinear construction below.
+
+\parttitle{11}{Realizing a stationary trial at fixed mean}
+Consider a stationary law of smooth local data with a compatible section on each square, finite expected costs in (7), intensity one and bounded section length. The expected cost in (7) gives an upper bound on the bulk infimum there at fixed $T$. We detail the passage from expected to exactly prescribed mean.
+
+Take large square patches from independent samples. First cut off the section near the edges, leaving the induction unchanged. The expected cost increase tends to zero with increasing side at fixed $T$. The derivative of the cutoff is bounded, the collar has vanishing area fraction and the product rule for $\LLL_A$ gives the estimate by Cauchy's inequality. The height can be taken bounded uniformly for the fixed trial. The relevant means, squares and energies on a patch are integrable.
+
+By finite sampling one can make the empirical averages of this finite list arbitrarily close to their expectations. For instance use the law of large numbers for the patch integrals. Choose representatives on the finitely many selected patches. In the applications all local costs are measurable functions of the projector, induction and scalar multipliers.
+
+If the aggregate mean induction is $s$ close to one, dilate every patch by the common factor $\sqrt s$ and divide its potential by $\sqrt s$ in the new coordinates. The mean is now exactly one. The induction is divided by $s$, the derivative cost by $s$ and the length is unchanged. By the moment bounds, the resulting change in average cost tends to zero as $s\to1$.
+
+Tile using these equal-size patches in their chosen frequencies. The construction of Section~5 applies, with any vanishing unused strip at induction one. This proves the asserted upper-bound principle. In particular it does not require that the stationary law be a single ergodic law.
+
+\parttitle{12}{Recovering the limiting coefficient}
+Take an attaining law in (2) with unit section $u_0$ and induction $B_0$. In this and later expectations we suppress evaluation at the origin. Approximate $B_0$ in mean square by a stationary smooth scalar $f$ bounded with bounded first derivatives. First truncate, then convolve with a smooth compactly supported kernel of small radius. Continuity of $B_0$, bounded convergence for the truncated field and the finite second moment justify this.
+
+Keep the same connection and set, for $T$ sufficiently large,
+\[
+                       u_T=\sqrt{1-f/(gT)}\,u_0 .
+\]
+The derivative term in (7) tends to zero, since $u_0$ solves the lowest-level equation and the derivative of its multiplier is $O_f(1/T)$. The middle term in expectation equals $\E|B_0-f|^2/(2g)$. The last is $d(1+V_k)/2$. Use Section~11 for each fixed $T$, then send $T$ to infinity and the approximation error to zero.
+
+This proves the upper bound of (6). Conversely, bounded values of (7) imply (8). The lower bound follows directly from (9) since the first two terms are nonnegative. For sequences attaining (6), both nonnegative terms must vanish in mean and $\Eav{B^2}\to1+V_k$ in the rescaled variables. This proves Theorem~\ref{canon}.
+
+The same lower bound applies to any sequence of unit sections on magnetic tori with mean curvature one, vanishing mean square lowest-level derivative and bounded curvature variance. Translate the lifted sections by a uniform origin. There are no seams for the gauge-invariant quantities and the same local argument works regardless of aspect ratio or degree. Thus exact holomorphicity of a competing sequence is unnecessary.
+
+\parttitle{13}{Consequences across the mixed interval}
+For every $0<z<a$ we have
+\[
+ \begin{split}
+    0<K_k(z)-mz-\frac d2 z^2
+     \le \min\left\{\frac\lambda2 V_k z^2,\
+                \frac g2(m-z/g)^2(\Gamma_k-1)\right\}.
+ \end{split}                                         \tag{11}
+\]
+Here $\Gamma_k$ is the lowest-level total-density ratio in \cite[Section 7]{gl}, defined using constant-field square tori. The upper estimates do not require identifying either variational constant.
+
+For the first trial take the attaining law from Section~12 at spatial scale giving mean induction $z$, and set the squared length of the section to the constant $m-z/g$. The covariant first-order equation is unchanged by constant multiplication. In (5) the middle term becomes the induction variance divided by $2g$. Section~11, with the same common dilation, gives the first bound. For the second take constant induction $z$ and a sequence of lowest-level sections of mean density $m-z/g$ with ratios tending to $\Gamma_k$.
+
+For strict positivity, equality in the lower bound would give a sequence with $B\to z$, $p\to m-z/g$ in mean square, and vanishing first-order derivative by (5). Normalize the lengths by $\sqrt{m-z/g}$ and the coordinates by $\sqrt z$. This contradicts (9). Sections~16--21 will improve the first upper estimate of (11).
+
+When $k=1$, a unit solution of (1) has zero curvature by horizontality. Thus (8) is impossible and the quotient on the left of (6) diverges as $z\downarrow0$. We do not infer the precise scalar lower critical field from this observation.
+
+\parttitle{14}{From the prescribed induction to the applied field}
+For $H\le H_1$, equations (4)--(5) give $G_k(H)=G_M(H)$ with mean induction tending to zero. If $H>H_1$, a small positive $z$ in (6) makes $K_k(z)-\lambda H z$ strictly negative. When $H<a$, setting $z=H$ and using the strict improvement of Section~6 also gives $G_k(H)<0$. Together with the normal bound, this proves the plateau and strict inequalities of Theorem~\ref{entry}.
+
+For $H=H_1+h$, $h>0$, let $z_h$ minimize the right side in (4). It must be positive. Using the competitor $z=0$ gives
+\[
+             -\lambda h z_h+\frac d2 z_h^2\le0,\qquad
+                               z_h\le 2\lambda h/d .
+\]
+For $z$ in this last interval, (6) gives uniformly
+\[
+          K_k(z)-\lambda H z
+               =-\lambda h z+\tfrac d2(1+V_k) z^2+o(h^2).
+\]
+The quadratic is minimized at $z=A_k h$, with minimum $-\lambda A_k h^2/2$. Its difference from the minimum is $d(1+V_k)(z-A_k h)^2/2$. This proves both conclusions of Theorem~\ref{entry} including uniformity over the minimizing means.
+
+The induction variance on the same sequences obeys
+\[
+         \frac{\var(B)}{\Eav{B}^2}\longrightarrow V_k
+                               \qquad(H\downarrow H_1).
+\]
+Indeed at fixed $H$ the excess of the canonical cost over $K_k(z)$ at its actual mean tends to zero along bulk minimizers, by (3)--(4) and the collar comparison. A diagonal sequence with these errors $o(h^2)$ is therefore covered by Theorem~\ref{canon}.
+
+\parttitle{15}{A comparison of the two critical scales}
+\includegraphics[width=\linewidth]{entry-law.pdf}
+\legend{The two-component model at $a=1,g=2,\lambda=1$. The shaded region shows bounds for the initial tangent of the mean induction extrapolated from $H_1$. The plot does not enclose the induction curve at finite distance from the threshold.}
+
+The coefficient in (6) uses nearly unit fields after rescaling to a fixed mean induction. Near $H_2$ the order parameter is small instead. From \cite[Theorem 1]{gl}, rescaling a positive applied field to one gives for free mean
+\[
+                 G_k(H)=-\frac{(a-H)^2}
+                  {2(g-1/\lambda)\Gamma_k}+O((a-H)^3)
+                                   \qquad(H\uparrow a).
+\]
+Use coordinates $\sqrt H\,x$, amplitude factor $\sqrt H$ and parameter $\eps=a/H-1$. This last formula is included to compare the two regimes. The proof of (6) and the onset law uses no estimate near $H_2$.
+
+A finite number of components enters at the two ends through different statistics. The cost of changing the total length near one end involves its fourth moment. Near the other end a unit-length constraint persists to first order, and the variance in (2) is that of the resulting connection.
+
+\parttitle{16}{A one-sided estimate at cubic order}
+Fix an attaining law in (2) and denote its curvature by $B_0$.
+\begin{theorem}\label{cubic}
+For $0<z<a$ the quotient $(K_k(z)-mz)/z^2$ is strictly less than $d(1+V_k)/2$. Moreover
+\[
+ \begin{split}
+   \limsup_{z\downarrow0}
+       \frac{K_k(z)-mz-\tfrac d2(1+V_k)z^2}{z^3}
+                  \le-\frac{d(1+g\lambda)}{4a}\E|\nabla B_0|^2<0.
+ \end{split}                                                     \tag{12}
+\]
+An infinite expectation means a limit superior of $-\infty$. For $k=2$ the expectation is at least $2(1+V_2)^2$.
+\end{theorem}
+
+The upper bound in (12) is a trial improvement. We do not prove a matching third-order term. Its use of a stationary minimizer requires some care. There is no assumption that the minimizing curvature has a bounded supremum or even a finite third moment.
+
+Take $R=a/z=gT>1$ and a positive constant $\alpha$. The construction turns $B_0$ into a new curvature $B_R$ by solving
+\[
+        -\alpha\Delta Y+R(1-\ee^{-2Y})=B_0,\qquad
+               Y\ge0,\qquad B_R=R(1-\ee^{-2Y}).                  \tag{13}
+\]
+The modified length is $\exp(-Y)$. The scalar equation then cancels the middle square of (7) exactly. The kinetic price is adjustable because the curvature change and the derivative of the amplitude enter the lowered section with different coefficients.
+
+\parttitle{17}{A stationary solution of the scalar equation}
+For each sample solve (13) with zero boundary values in a disk. Zero is a subsolution and the Dirichlet solution of $-\alpha\Delta U=B_0$ is a nonnegative supersolution. Existence follows by monotone iteration between them, for example by inverting $-\alpha\Delta+2R$ with the increasing right side $B_0+2RY-R(1-\exp(-2Y))$. The maximum principle gives uniqueness and monotonicity under enlargement of the disk.
+
+On exhaustion the limit $Y$ is independent of the exhaustion by comparison and is translation covariant. The construction is measurable by the Dirichlet iterations. For each sample either $Y$ is finite everywhere and solves the equation smoothly, or the limit is infinite everywhere. Indeed on each compact disk the Laplacians are bounded by the local bound for $B_0$ and $R$. Subtract bounded Poisson solutions and apply the interior Harnack inequality to the harmonic remainders shifted by a constant. Boundedness at a single point yields uniform local bounds by a chain of disks. Interior regularity then gives the smooth limit.
+
+To exclude divergence, write $Y_L$ for the centered Dirichlet solution on a disk of radius $L$ and $B_L^{\rm disk}=R(1-\exp(-2Y_L))$. On this disk,
+\[
+           \int B_L^{\rm disk}
+                  =\int B_0+\alpha\int_{\partial D_L}\partial_n Y_L
+                  \le\int B_0 .
+\]
+For $L>n$ and $|x|\le L-n$ the solution at $x$ dominates that for the radius-$n$ disk centered at $x$. By stationarity and nonnegativity,
+\[
+                 (L-n)^2\,\E B_n^{\rm disk}(0)\le L^2 .
+\]
+Here $n$ is fixed while $L$ increases. We only used the unit mean of $B_0$.
+
+\parttitle{18}{Preserving the mean without a bound on the potential}
+By the preceding inequality and monotone convergence, $\E B_R\le1$, assigning $B_R=R$ on the event of divergence. This event is translation invariant. If it had positive probability the same proof would hold conditionally on it, by the conditional intensity statement of Section~10. This would imply $R\le1$, which is excluded. Thus $Y$ is finite almost surely.
+
+The reverse inequality can be obtained without assuming $\E Y<\infty$. Take a bounded smooth concave truncation $p_N$ on the nonnegative ray with derivative in $[0,1]$ and $p_N'=1$ on $[0,N]$. Stationarity and the chain rule give
+\[
+              0=\E\Delta p_N(Y)\le
+                         \alpha^{-1}\E p_N'(Y)(B_R-B_0).
+\]
+More precisely test the distributional identity against a smooth nonnegative unit-integral weight and take expectation. The Laplacian term integrates to zero by stationarity and boundedness of $p_N$. The nonpositive second-derivative term can be dropped before taking expectations. Dominated convergence gives $\E B_R\ge1$.
+
+Using instead the bounded primitive $p(Y)=R\exp(-2Y)/2$, whose derivative is $B_R-R$, gives
+\[
+ \begin{split}
+     L_R:=\E B_R(B_0-B_R)
+       &=2\alpha\,\E (R-B_R)|\nabla Y|^2\\
+       &=\frac\alpha2\,\E\frac{|\nabla B_R|^2}{R-B_R}\ge0 .
+ \end{split}                                                     \tag{14}
+\]
+The nonnegative gradient term can be integrated by Tonelli, and the other terms are integrable since $B_R$ is bounded. We used equality of the two means to remove the factor $R$ from the first derivative. In particular $\E B_R^2\le\E B_0^2$.
+
+\parttitle{19}{The nonlinear trial}
+Take a local unit lift $u_0$ with connection $A_0$ of the attaining law. In the rescaled variables of (7) put
+\[
+             u=\ee^{-Y}u_0,\qquad A=A_0+\alpha J\nabla Y .
+\]
+Equation (13) gives $\operatorname{curl} A=B_R$. Also
+\[
+ \LLL_A u=(\alpha-1)\ee^{-Y}(\partial_1-\ii\partial_2)Y\,u_0,
+              \qquad T(|u|^2-1)+B_R/g=0 .
+\]
+The mean transformed cost is finite by (14). Use Section~11 to obtain
+\[
+             \frac{K_k(z)-mz}{z^2}
+                 \le\frac d2\E B_R^2+\frac{(\alpha-1)^2}{2g\alpha} L_R .
+\]
+Subtract this expression from $d\E B_0^2/2$. We obtain a gain of at least
+\[
+       \frac d2\E(B_0-B_R)^2+
+                          \left(d-\frac{(\alpha-1)^2}{2g\alpha}\right)L_R .
+                                                                 \tag{15}
+\]
+At $\alpha=g\lambda$ the coefficient of $L_R$ is positive. The gain cannot vanish. Otherwise $B_0=B_R$ by the first term, so $Y$ would be a nonnegative harmonic function on the plane and therefore constant. Then $B_0$ would be spatially constant. A positive spatial constant is excluded by rescaling the Taylor argument of Section~10. A law supported only at zero intensity contradicts the prescribed mean.
+
+This proves the strict finite-induction inequality in Theorem~\ref{cubic}. It also gives a finite-$R$ comparison that can be evaluated on a specific periodic law without knowing that the law is optimal, using its own second moment in place of $1+V_k$.
+
+\parttitle{20}{Passage to cubic order}
+As $R$ increases the nonnegative solution $Y$ constructed by exhaustion decreases, by comparison on every Dirichlet disk. Along any sequence $R\to\infty$ the solution tends to zero in $L^1_{\rm loc}$ almost surely. Indeed $\E(1-\exp(-2Y))=1/R$. Use a countable increasing sequence of radii in the parameter $R$, stationarity and monotonicity to obtain a zero limit almost everywhere. A finite smooth solution at any smaller fixed parameter above one bounds the sequence on each compact set.
+
+Therefore $B_R=B_0+\alpha\Delta Y$ tends to $B_0$ distributionally on each sample. For the limit inferior of the expected gradient energy, test on a compactly supported nonnegative spatial weight of mass one. Lower semicontinuity for distributional convergence, Fatou's lemma and stationarity yield
+\[
+               \liminf_{R\to\infty}\E|\nabla B_R|^2
+                                         \ge\E|\nabla B_0|^2 .
+\]
+For any sequence realizing the lower limit one may pass to an increasing subsequence of parameters and apply the preceding argument.
+
+Now $R L_R\ge(\alpha/2)\E|\nabla B_R|^2$ by (14). As $R=a/z$, the coefficient multiplying $\E|\nabla B_0|^2/a$ in the lower bound on the gain divided by $z$ is
+\[
+           \frac{d\alpha}2-\frac{(\alpha-1)^2}{4g}
+             =\frac{d(1+g\lambda)}4-\frac{(\alpha-g\lambda)^2}{4g}.
+\]
+Choose $\alpha=g\lambda$ to obtain (12). The expected gradient square is positive by the same exclusion of spatially constant curvature. This completes the general part of the theorem.
+
+\parttitle{21}{Consequences for the energy at fixed applied field}
+With $h=H-H_1>0$, substitute $z=A_k h$ in (4). The preceding estimate gives the one-sided result
+\[
+ \begin{split}
+ \liminf_{h\downarrow0}
+ \frac{G_M(H_1+h)-G_k(H_1+h)-\lambda A_k h^2/2}{h^3}\\
+        \ge \frac{d(1+g\lambda)}{4a} A_k^3\E|\nabla B_0|^2 .
+ \end{split}
+\]
+This comparison uses only one trial value of the induction. In particular the inequality cannot be differentiated to obtain a second term of the induction law.
+
+\topic{Use with a known texture}
+For a stationary trial of intensity one, (13)--(15) also apply if each invariant subevent has conditional mean one. A periodic texture with uniformly random origin has this property. This gives a finite-parameter numerical procedure. One solves an equation for a single real function, instead of optimizing the full vector and connection. The accuracy of such a trial relative to the unknown minimum still depends on the texture initially chosen.
+
+\topic{Scope of the limiting argument}
+The use of stationary laws in (2) permits a limit even if minimizing patterns change periods or fail to repeat at a single scale. No rate in an ergodic theorem or uniqueness of a stationary minimizer is used. The right side in (12) may depend on the chosen minimizing law, and the inequality holds for every one of them.
+
+We next bound the variational constant directly for the projective line. The lower bound uses a separate local equation which is special to two complex components.
+
+\parttitle{22}{The curvature equation in two components}
+Take $k=2$ and a stationary law of (1) with mean one and finite variance
+\[
+                              V=\E(B-1)^2 .
+\]
+On a chart let $w$ be the ratio of the two local analytic components. By Section~2,
+\[
+    B=\tfrac12\Delta\log(1+|w|^2)
+                  =\frac{2|w'|^2}{(1+|w|^2)^2}.
+\]
+The logarithm of the squared length of the nonzero denominator contributes a harmonic term. One can use the reciprocal chart near a pole. Except on samples with constant projective map, zeros of $B$ are isolated branch points. With multiplicities $n_j$ equal to the vanishing orders of the derivative,
+\[
+                \Delta\log B=4\pi\sum_j n_j\delta_{x_j}-4B .     \tag{16}
+\]
+On constant samples take the branch measure to be zero.
+
+The expected number of branch points per area counting multiplicities is at most $1/\pi$. To justify this without a moment condition on $\log B$, for $\xi>0$ use the nonnegative measures
+\[
+                        \Delta\log(B+\xi)+4B .
+\]
+They are nonnegative away from the zeros by (16) and the chain rule, hence everywhere by smoothness. The regularized logarithm has finite first moment, so the expectation on a nonnegative test of integral one equals four. On a nonconstant sample the logarithm converges locally in $L^1$ to $\log B$ as $\xi\to0$, by the finite vanishing orders. On constant samples the measures are zero. Testing and using Fatou proves the stated intensity bound.
+
+The inequality on the intensity is enough. No negative moment estimate on $B$ will be needed.
+
+\parttitle{23}{A weighted gradient identity}
+For nondecreasing $p$ on the nonnegative ray, first smooth and zero near zero and constant at large arguments, we have
+\[
+                \E\frac{p'(B)}B|\nabla B|^2=4\E Bp(B).         \tag{17}
+\]
+Use a primitive with derivative $p(s)/s$. Its Laplacian off the zeros is $-4Bp(B)+p'(B)|\nabla B|^2/B$ by (16). It is constant near the zeros and grows at most logarithmically at infinity. Test in space and use stationarity, as in Section~18. This also proves (17) for bounded piecewise smooth $p$ of the stated shape, by approximation or the chain rule for locally Lipschitz first derivatives. Derivatives on a level set can be assigned either one-sided value since the spatial gradient vanishes almost everywhere on it.
+
+In particular,
+\[
+                   \E|\nabla B|^2=2\E B^3\ge 2(1+V)^2.          \tag{18}
+\]
+For the equality take $p(s)=\min(s,N)^2$. Its primitive is smooth at zero, and the same formula holds by continuity there or by approximation from below of the derivative on $s>0$. Send $N$ to infinity by monotone convergence. The inequality follows by Cauchy's inequality and $\E B=1$. Infinite expectations are allowed in (18). This proves the last assertion of Theorem~\ref{cubic}.
+
+The next use of (17) gives a finite estimate on the variation of a cutoff selecting where the curvature is small. We will bound the area of all disk centers for which an unregularized logarithm might be difficult to estimate on the circle.
+
+\parttitle{24}{A cutoff adapted to the logarithm}
+Put $I=10/3$, $h(s)=s-1-\log s$ and
+\[
+         F(s)=
+         \begin{cases}
+             1,&s=0,\\
+             \min(1,(h(s)-(1-s)^2/2)/I),&0<s<1,\\
+             0,&s\ge1 .
+         \end{cases}
+\]
+The cutoff decreases from one to zero. If $s_0$ denotes the endpoint of its initial constant interval, the weight $w=-F'$ satisfies
+\[
+          w(s)=\frac{(1-s)^2}{I s}\one_{\{s_0<s<1\}},\qquad
+                        \int_{s_0}^1\frac{(1-s)^2}s\dd s=I .
+\]
+In particular it is a probability density on the ray. Choose $p(0)=0$, $p'(s)=s w(s)^2/(1-s)^2$ with zero outside the indicated interval. Then $\sup p=1/I$ and (17) gives
+\[
+ \begin{split}
+       \E|\nabla F(B)|
+          &\le \sqrt{V}
+             \left(\E\frac{w(B)^2}{(1-B)^2}|\nabla B|^2\right)^{1/2}\\
+          &\le 2\sqrt{V/I} .
+ \end{split}                                                     \tag{19}
+\]
+Fractions supported in this interval are set to zero on its complement.
+
+For the rest of the two-component proof take a disk radius $R$ with $R^2=2/5$, independent of the parameter in Section~16. We will use the scalar estimate
+\[
+                R^2 F(s)+h(s)(1-F(s))\le 1.41(s-1)^2           \tag{20}
+\]
+for $s\ge0$, where the logarithmic term is zero if $F=1$. Section~29 verifies it by rational arithmetic.
+
+\parttitle{25}{Centers of disks meeting a sublevel set}
+For a center $x$ put
+\[
+             W(x)=1-F\left(\min_{|y-x|\le R} B(y)\right).
+\]
+This takes values between zero and one. We claim that
+\[
+               \E W\ge 1-R^2-\E F(B)-R\,\E|\nabla F(B)|.       \tag{21}
+\]
+Use the planar parallel set theorem of Sz.-Nagy stated in \cite[p. 365]{stacho}. For a compact set $E$ with $n$ connected components and piecewise smooth regular boundary,
+\[
+               |E+D_R|\le |E|+R\,\operatorname{Per}(E)+\pi R^2 n .
+\]
+Indeed $|E+D_r|-\pi n r^2$ is concave and its right derivative at zero for these sets is the perimeter. Here $D_R$ is the closed radius-$R$ disk.
+
+In a large square $C_L$ intersect $\{B\le t\}$ with the closed square. For almost every $t\in(s_0,1)$ the level is regular in the interior and on the sides and avoids the corners. Use Sard's theorem for each sample. The resulting sets have finite component count and the stated boundary regularity, with the full and empty cases understood separately.
+
+Each component disjoint from the boundary contains a zero of $B$. Otherwise $\log B$ would attain an interior minimum although $\Delta\log B=-4B<0$. On a constant sample the whole square is covered. Components touching the boundary are bounded in number by four plus the number of intersections of the level with the sides. This is the reason for using the full sublevel sets and counting only interior components by branch points.
+
+\parttitle{26}{Passing to stationary mean area}
+Apply the preceding area bound to each regular level, integrate against $w(t)\dd t$ and take expectation. The contribution of the original sets is $L^2\E F(B)$. The expected weighted perimeter inside the square equals $L^2\E|\nabla F(B)|$ by the coarea formula. The sides add at most $4L$.
+
+The expected weighted number of components not meeting the sides is at most $L^2/\pi$ by Section~22. The remaining count contributes at most
+\[
+                  4+4L\,\E|\nabla F(B)|
+\]
+by one-dimensional coarea along the sides, since the length of the tangential derivative is at most that of the full gradient. The finiteness proved in (19) justifies all these uses of coarea in expectation.
+
+For centers at distance greater than $R$ from the edge the weighted sum of the parallel-set indicators is exactly $1-W(x)$. Thus the expected integral over the smaller square is $(L-2R)^2(1-\E W)$. Divide the bound by $L^2$ and let $L\to\infty$. This proves (21).
+
+We emphasize two distinctions in this argument. First the count of branch points can be taken with multiplicity, so higher branching does not cost an extra constant. Second we only need an integrated bound in the level parameter. No assertion about a finite expected perimeter at every specified level is required. The weighted choice in (19) is used both for the perimeter and for the number of cut components on the sides.
+
+\parttitle{27}{A mean-value identity away from branching}
+Write $\mathcal T$ for the average over the circle of radius $R$. Write $\mathcal K$ for convolution with
+\[
+             \frac{2}{\pi R^2}\log(R/|y|)\one_{\{|y|<R\}},
+\]
+a kernel of mass one. At a center where $W>0$, the whole disk has strictly positive curvature. By Green's formula and (16),
+\[
+                  \log B-\mathcal T\log B=R^2\mathcal K B .
+\]
+Put $f=B-1$ and $U=1-\mathcal T-R^2\mathcal K$. Since $\log B=f-h(B)$,
+\[
+                         R^2\le U f+\mathcal T h(B)
+\]
+at those centers. On a circle about $x$ every value $B(y)$ satisfies $W(x)\le1-F(B(y))$. Multiply by $W$, defining the product to vanish at all centers with $W=0$. By stationarity this gives
+\[
+                R^2\E W\le \E[W U f]+\E[(1-F(B))h(B)] .
+\]
+The last term is finite by (20). No regularity of the boundaries of the zero-curvature set is needed in this step.
+
+Section~28 gives the $L^2$ operator norm bound $51/40$ for $U$ in stationary mean. Since $\E U f=0$ and $\var(W)\le1/4$, Cauchy's inequality yields
+\[
+                    \E[W U f]\le(51/80)\sqrt V .
+\]
+Together with (19)--(21), this proves
+\[
+            R^2(1-R^2)\le
+                \left(\frac{51}{80}+\frac{2R^3}{\sqrt I}\right)\sqrt V
+                                        +1.41 V .               \tag{22}
+\]
+
+\parttitle{28}{The disk multiplier}
+For angular frequency $\xi$ and $s=R|\xi|$, the multiplier of $\mathcal T$ is $J_0(s)$, the ordinary Bessel function. Applying the mean-value formula to a plane wave gives the multiplier of $U$ as
+\[
+             (1-J_0(s))(1-4R^2/s^2)
+\]
+with the continuous convention at zero. The inequality $0\le1-J_0(s)\le s^2/4$ follows by averaging $1-\cos(s\cos\theta)$. This suffices on $0\le s\le2$.
+
+For $s\ge2$ let $y=\sqrt{s}J_0(s)$. The Bessel equation gives
+\[
+    y''+(1+1/(4s^2))y=0,\qquad
+    \frac{\dd}{\dd s}\left(y'^2+(1+1/(4s^2))y^2\right)
+                                        =-\frac{y^2}{2s^3}.
+\]
+The energy in parentheses at two is less than $0.65$. Indeed $J_0(2)$ and $-J_0'(2)$ have alternating terms of magnitude $1/(n!)^2$ and $1/(n!(n+1)!)$ from $n=0$. Use the two successive partial sums of ten and eleven terms for each.
+
+With $u=1/\sqrt s$ the modulus of the multiplier is therefore bounded by
+\[
+                   (1+0.807u)(1-1.6u^4)\le 51/40 .
+\]
+On $[0,0.71]$ this polynomial is concave. Its tangent at $0.443$ has positive slope and is below $51/40$ at $0.71$. All numbers in this comparison are rational. Plancherel yields the operator bound on the plane. To pass to stationary mean, truncate the input on a square and measure the output only at centers at distance greater than $R$ from its edge. Take expectation, divide by area and send the side to infinity.
+
+\parttitle{29}{Checking the scalar majorant}
+For $s\ge1$, $h(s)\le(s-1)^2/2$ and (20) follows. For $s=1-u$ with $0<u<1$, put
+\[
+           P(u)=\frac{-u-\log(1-u)}{u^2}
+                   =\sum_{n\ge0}\frac{u^n}{n+2}.
+\]
+Where $F<1$, the ratio of the left side of (20) to $u^2$ equals
+\[
+               P+(P-1/2)(R^2-u^2P)/I .                         \tag{23}
+\]
+For $0<u\le0.8$, replacing $P$ by $P(0.8)$ and dropping the negative term gives an upper bound below $1.41$. Also $F<1$ through $u=0.96$ by monotonicity of the series for $u^2(P-1/2)$.
+
+For $u\ge0.96$ and $F<1$ use $h=u^2/2+I F$ and maximize the quadratic in $F$ without constraints. The ratio is at most
+\[
+                    \frac12+\frac{(I+R^2-u^2/2)^2}{4Iu^2}.
+\]
+This decreases on the interval and is below $1.41$ at its left endpoint. If $F=1$, the ratio is $R^2/u^2$ and the same bound holds.
+
+For the middle interval, \cod{branch\_variance.py} recursively bisects $[0.8,0.96]$. On each subinterval $[x,y]$, replace $u$ by $x$ only in the negative term of (23). Maximize the resulting concave quadratic on $1/2\le P\le P_{\rm upper}(y)$ by using the smaller of its vertex and the upper endpoint. Fourteen terminal intervals certify the bound.
+
+\parttitle{30}{The rational lower threshold}
+For clarity, the rational upper endpoint for $P(y)$ used in Section~29 comes from
+\[
+  -\log(1-y)\le
+      2v\left(\sum_{j=0}^{63}\frac{v^{2j}}{2j+1}
+                   +\frac{v^{128}}{129(1-v^2)}\right),
+                       \qquad v=\frac y{2-y}.
+\]
+This is the power series for twice the inverse hyperbolic tangent with a geometric tail. No values of logarithms or Bessel functions from a numerical library enter the proof.
+
+To finish, $R^2(1-R^2)=6/25$ and $2R^3/\sqrt I<278/1000$. If $V\le401/10000$, then $\sqrt V\le801/4000$. The right side of (22) is at most
+\[
+           (51/80+278/1000)\frac{801}{4000}
+                     +\frac{141}{100}\frac{401}{10000}<\frac6{25}.
+\]
+This proves the desired strict inequality for every permitted law. The infimum $V_2$ is attained by Section~10, so it too satisfies the strict bound.
+
+The argument treats arbitrary stationary mixtures, including samples with identically zero curvature. The last two sections supply explicit rational constants. The geometric argument preceding them uses the curvature equation, the planar parallel set inequality and a Fourier multiplier on ordinary Euclidean disks. It requires no classification of periodic maps or their branch configurations.
+
+\topic{Approximate first-order solutions}
+By (9), even a sequence with vanishing mean square defect in the first-order equation must have limiting lower variance at least $V_2$ when (8) holds. In particular small deviations from holomorphicity cannot make the normalized curvature variance tend to zero at this component count.
+
+\parttitle{31}{A triangular upper trial}
+We specify a periodic trial from which the upper bound in Theorem~\ref{numerical} can be computed directly. Use
+\[
+            Q=4\pi k/\sqrt3,\quad U=\sqrt Q,\quad D=2\pi/U .
+\]
+With $j=0,\ldots,k-1$ let
+\[
+       f_j(x,y)=\left(\frac{D}{\sqrt\pi}\right)^{1/2}
+           \sum_{n\equiv j\ (\mathrm{mod}\ k)}
+                   \ee^{-(x-nD)^2/2-\ii nD y+\ii\pi n^2/(2k)} .
+\]
+This vector solves the lowest-level equation at $A=(0,x)$. The periods $(0,U)$ and $(kD,U/2)$ act by common phases, by shifting the summation index. Write $q_{ij}=i^2+ij+j^2$. Squaring and applying one-dimensional Poisson summation gives \cite[Section 12]{mag}
+\[
+ R=|f|^2=\sum_{i,j\in\ZZ}(-1)^{kij}\ee^{-Q q_{ij}/4}
+                       \ee^{\ii U[(i+j/2)x-\sqrt3\,j y/2]} .
+\]
+Indeed the two indices in one component differ by a multiple of $k$. Completing the square in their Gaussian factors produces the sum at half that displacement, which gives the displayed sign.
+
+For $k\ge2$ the oscillation about one is below $0.17$ by the first six terms and a Gaussian tail. The normalized section $u_0=f/\sqrt R$ solves (1) for the potential $(0,x)+J\nabla\log R/2$. Its curvature is
+\[
+          B_0=1+\tfrac12\Delta\log R,\qquad
+                   \Eav{(B_0-1)^2}=\tfrac14\Eav{(\Delta\log R)^2}.
+                                                                 \tag{24}
+\]
+The uniform random translate has intensity one. Thus (24) gives an upper bound on $V_k$.
+
+\parttitle{32}{Controlling the curvature integral}
+For scalar Fourier series in the two independent density angles use the norm
+\[
+        \norm p_*=\sum_{i,j}|p_{ij}|(3/2)^{\max(|i|,|j|)} .
+\]
+It bounds the supremum and is submultiplicative. Let $x,d_1,d_2,y$ be upper bounds in this norm for $R-1$, the two first derivatives divided by $\sqrt Q$ and the Laplacian divided by $Q$, respectively. Then $x<1$ gives
+\[
+         \norm{B_0-1}_*
+              \le\frac Q2\left(\frac y{1-x}
+                            +\frac{d_1^2+d_2^2}{(1-x)^2}\right)=C_0 .
+\]
+Here the norm of $1/R$ follows by the geometric series.
+
+In \cod{projective\_trial.py} the index square of radius six is retained. On the shell of index radius $n$ there are $8n$ terms with $3n^2/4\le q_{ij}\le3n^2$. Each of the four omitted norms is bounded by the sum, for $n\ge7$, of
+\[
+                  24 n^3(3/2)^n\exp(-3Qn^2/16).
+\]
+The ratio decreases and is below $1/2$ at the first step. The code widens each sampled scalar by twice the first omitted bound, and checks $x<1/4$.
+
+The difference between the continuous integral in (24) and its equally spaced $128$ by $128$ mean in the two angles is at most $C_0^2(2/3)^{128}$. Only frequencies at nonzero indices in $(128\ZZ)^2$ can contribute to that difference. This argument includes the reciprocals in (24). It uses the full norm after widening for the Gaussian tails.
+
+\parttitle{33}{What is known about the constant}
+The program uses real and complex ball arithmetic at 200 bits. At $k=2$ it gives
+\[
+         0.214586020080264<\Eav{(B_0-1)^2}<0.214586020080265 .
+\]
+In particular this proves the upper half of Theorem~\ref{numerical}. No assumption of optimality was made about the texture in (24).
+
+\begin{center}
+\small
+\begin{tabular}{rrr}
+\toprule
+ $k$ & Trial variance & Ratio to $(3/2)Q^2\exp(-Q/2)$\\
+\midrule
+ 2 & $2.14586020\cdot10^{-1}$ & $0.96170954$\\
+ 3 & $1.34660537\cdot10^{-2}$ & $1.00912840$\\
+ 4 & $6.29674894\cdot10^{-4}$ & $0.99859895$\\
+ 5 & $2.61938516\cdot10^{-5}$ & $1.00023068$\\
+ 6 & $1.00230354\cdot10^{-6}$ & $0.99996245$\\
+ 8 & $1.25892654\cdot10^{-9}$ & $0.99999900$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{Rounded values for the periodic construction, giving upper estimates on the variational constants. The ratio in the last column concerns this trial only.}
+
+One may append zero components, hence $V_{k+1}\le V_k$. The triangular trial gives $V_k\le C k^2\exp(-2\pi k/\sqrt3)$ directly by differentiating the first six modes and bounding the remainder. Consequently the onset slope tends to $\lambda/d$ as $k$ grows. For more information one can combine (6) with a uniform large-component estimate, as described next.
+
+\parttitle{34}{Connection to the large-component estimate}
+The fixed-mean model of \cite{cross} at $\ell=1$ and $c=g\lambda-1$ is related to the canonical problem here by an exact identity. For $0<z<a$ its parameter and energy satisfy
+\[
+       t=\frac{a-z}{g\lambda z},\qquad
+         \frac{K_k(z)-mz}{z^2}=\frac d2+\lambda t^2 M.
+                                                                 \tag{25}
+\]
+To see this take coordinates $\sqrt z\,x$ and squared amplitude scale $m-z/g=\lambda z t$. In (5) let $r$ be the new density minus one and $b$ the rescaled induction minus one. The derivative cost after division by $z^2$ is $\lambda t\norm{\LLL u}_2^2$. The potential and induction terms after subtracting $d/2$ are
+\[
+          \frac g2\Eav{(\lambda t r+b/g)^2}+\frac d2\Eav{b^2}
+            =\frac\lambda2\Eav{(g\lambda-1)t^2r^2+(b+t r)^2}.
+\]
+This proves (25). The extra constant on the left of (6) therefore satisfies $\lambda\lim_{t\to\infty}t^2 M=dV_k/2$.
+
+Theorem 1 of \cite{cross}, under the two Fourier hypotheses stated there, now yields for some $\eta>0$
+\[
+        V_k=\tfrac32 Q^2\ee^{-Q/2}(1+O(\ee^{-\eta Q})).
+\]
+Its uniform relative error permits sending $t$ to infinity first. This is an additional conditional conclusion. Theorem 2 of that manuscript instead gives a lower bound $c_1 k^2\exp(-b_* k)$ with $b_*<3.627598735$ by a finite polynomial test. Neither of these implications is used in the direct estimates for $k=2$.
+
+\parttitle{35}{A numerical check of the scalar equation}
+On a triangular cell take $a=1,g=2,\lambda=1$ and $\alpha=g\lambda$. Use the texture (24) in place of an unknown minimizing law. Let $R=a/z>1$ as in Section~16. To enforce the correct mean in (13) write
+\[
+         p=\ee^{-2Y}=(1-1/R)\frac{\ee^{-2v}}{\Eav{\ee^{-2v}}},
+                       \qquad \Eav v=0 .
+\]
+In the numerical method only, use Fourier iteration for $v$. Given the current scalar, let $q=\exp(-2v)/\Eav{\exp(-2v)}$ and solve
+\[
+        (-\alpha\Delta+2(R-1))v_{\rm new}
+                  = B_0-1+(R-1)(q-1+2v).
+\]
+Drop the constant mode. At a fixed point $B_0+\alpha\Delta v=R(1-p)$, as required. This iteration is separate from the Dirichlet construction proving existence.
+
+The script \cod{flux\_entry.py} compares two evaluations on grids in the density angles of sides 48 and 96. It computes the full sum of the three terms of (7), including the residual of the middle square. It also uses the gain expression (15) calculated with the trial's own second moment.
+
+Across 30 cases, for $k=2,3,4$ and ten values of $R$, the largest sampled equation residual on the finer grid was below $4\cdot10^{-12}$. The mean energies from the two grids differed by less than $10^{-12}$ and the two energy formulas agreed within $10^{-10}$. These comparisons are floating-point diagnostics and do not enclose the nonlinear solution or the ground state.
+
+\parttitle{36}{How the cubic trial improvement appears}
+For a smooth periodic starting texture the large-$R$ limit of the gain times $R$ is
+\[
+                        C_{\rm trial}=\frac{d(1+g\lambda)}4
+                                                   \Eav{|\nabla B_0|^2}.
+\]
+Here equality in the trial expansion follows by comparing $Y$ to $B_0/(2R)$ in (13). More explicitly, the residual of this approximation is uniformly $O(1/R)$ and the maximum principle gives $0\le Y\le C/R$ for fixed bounded $B_0$. The scalar derivative of the nonlinearity is bounded below by $R$ for large $R$ in this range. Thus $Y=B_0/(2R)+O(R^{-2})$ uniformly.
+
+In particular $B_R=B_0+O(1/R)$. Furthermore
+\[
+    \Eav{B_0(B_0-B_R)}=-\alpha\Eav{Y\Delta B_0}
+         =\frac{\alpha}{2R}\Eav{|\nabla B_0|^2}+O(R^{-2}).
+\]
+Subtracting $\Eav{(B_0-B_R)^2}$ gives the same leading term for $L_R$. Equation (15) gives the displayed trial coefficient.
+
+\begin{center}
+\small
+\begin{tabular}{rrrr}
+\toprule
+ $R$ & $k=2$ & $k=3$ & $k=4$\\
+\midrule
+ 2 & 0.08708 & 0.05982 & 0.04515\\
+ 8 & 0.28290 & 0.20791 & 0.16244\\
+ 128 & 0.86734 & 0.81847 & 0.76949\\
+ 8192 & 0.99760 & 0.99659 & 0.99542\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{Measured gain times $R$, divided by $C_{\rm trial}$. The baseline in each column is the limiting cost of that same periodic texture. For $k=2$ the baseline is approximately $0.303646505$ and $C_{\rm trial}$ approximately $1.18969113$.}
+
+\parttitle{37}{Reproduction and open questions}
+Run the following from the reproduction directory with the pinned Python environment.
+\begin{quote}
+\small\ttfamily
+python -I -B tests/branch\_variance.py\\
+python -I -B tests/projective\_trial.py\\
+python -I -B tests/flux\_entry.py
+\end{quote}
+The first uses standard-library fractions for Sections~28--30. The second uses Python-FLINT for the Fourier enclosure of Section~32. The last uses NumPy for the numerical scalar equation. Its approximations are independent of the first two certificates.
+
+The Lean module \cod{FluxEntry.lean} proves twelve scalar statements. They include magnetic completion, the conversion of an energy error to a mean-induction estimate, the algebra of the improvement in Section~20, the rational polynomial tangent in the disk multiplier, and the last implication from (22). The stationary compactness, elliptic analysis and branch estimate as a whole have not been formalized.
+
+\topic{What remains}
+The exact value of $V_2$ is unknown in this argument. It is also unclear whether the optimal stationary law can be approximated in both intensity and second moment by ideal periodic maps. Pasting in Sections~5 and 11 constructs competitors for the magnetic functional. The pasted fields need not be exactly unit or exactly holomorphic.
+
+A matching lower estimate at cubic order would require control of departures from (1) at first order in the induction. The compactness argument gives convergence without that rate. None of the results determines a critical temperature for a material or the spectral gap of a four-dimensional gauge theory.
+
+\parttitle{38}{References}
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize Models, geometry and companion estimates}
+\begin{thebibliography}{10}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{abr} A. A. Abrikosov, \href{https://www.nobelprize.org/uploads/2018/06/abrikosov-lecture.pdf}{Type II superconductors and the vortex lattice}, Nobel lecture, 2003.
+\bibitem{moore} M. A. Moore, T. J. Newman, A. J. Bray and S.-K. Chin, \href{https://arxiv.org/abs/cond-mat/9707297}{Mixed phases in $U(N)$ superconductivity}, arXiv:cond-mat/9707297.
+\bibitem{hind} M. Hindmarsh, \href{https://doi.org/10.1103/PhysRevLett.68.1263}{Existence and stability of semilocal strings}, Phys. Rev. Lett. 68 (1992), 1263.
+\bibitem{triplet} A. Knigavko, B. Rosenstein and Y. F. Chen, \href{https://arxiv.org/abs/cond-mat/9901249}{Magnetic skyrmions and their lattices in triplet superconductors}, arXiv:cond-mat/9901249.
+\bibitem{sky} D. L. Kovrizhin, B. Dou\c{c}ot and R. Moessner, \href{https://arxiv.org/abs/1207.4021}{Multicomponent Skyrmion lattices and their excitations}, arXiv:1207.4021.
+\bibitem{mera} B. Mera and T. Ozawa, \href{https://arxiv.org/abs/2107.09039}{Engineering geometrically flat Chern bands with Fubini--Study K\"ahler structure}, arXiv:2107.09039.
+\bibitem{stacho} L. L. Stach\'o, \href{https://www.math.u-szeged.hu/tagok/stacho/CIT/CITPDF/acta76.pdf}{On the volume function of parallel sets}, Acta Sci. Math. 38 (1976), 365--374. See the statement of Sz.-Nagy's theorem on the first page.
+\bibitem{mag} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/b33de3825cd13b90d2756314cb00e2b6b5ffa62d/papers/magnetic-rank.pdf}{Unit-length spin fields in a magnetic flux and the cost of a finite component count}, companion review manuscript.
+\bibitem{gl} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2d6d75dd4293593a052091f41e72694562047c86/papers/gl-response.pdf}{Magnetic response of a multicomponent Ginzburg--Landau condensate}, companion review manuscript.
+\bibitem{cross} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e4bcb80dd2d15b0eca19433ea88831e34da5c507/papers/flux-crossover.pdf}{From imposed flux to a variable magnetic field in the large-component limit}, companion review manuscript.
+\end{thebibliography}
+\endgroup
+\end{document}

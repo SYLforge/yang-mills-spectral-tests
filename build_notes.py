@@ -55,6 +55,7 @@ TITLES = {
     "magnetic-rank": ("Magnetic fields", "Unit-length spin fields in a magnetic flux and the cost of a finite component count"),
     "gl-response": ("Superconductivity", "Magnetic response of a multicomponent Ginzburg-Landau condensate"),
     "flux-crossover": ("Magnetic response", "From imposed flux to a variable magnetic field in the large-component limit"),
+    "flux-entry": ("Superconductivity", "Entry of magnetic flux in a symmetric multicomponent condensate"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2040,6 +2041,52 @@ def flux_scales(path):
     c.save()
 
 
+def entry_law(path):
+    c=Canvas(str(path),pagesize=(500,215),invariant=1)
+    c.setTitle("Initial tangents allowed by the variance bounds")
+    c.setAuthor("")
+    x=lambda v:54+(v-.45)*2600
+    y=lambda v:38+800*v
+    label(c,13,195,"Mean induction",11,INK,"Helvetica-Bold")
+    for i in range(5):
+        t=.04*i
+        c.setStrokeColor(HexColor(RULE if i else MUTED))
+        c.setLineWidth(.65)
+        c.line(x(.45),y(t),x(.60),y(t))
+        label(c,44,y(t)-3,f"{t:.2f}" if i else "0",9,MUTED,anchor="right")
+    for i in range(7):
+        t=.45+.025*i
+        label(c,x(t),24,f"{t:.3f}".rstrip("0"),8.7,MUTED,anchor="center")
+    label(c,245,5,"Applied field",10,INK,"Helvetica-Bold",anchor="center")
+    c.setStrokeColor(HexColor(MUTED))
+    c.setDash([3,2])
+    c.line(x(.5),y(0),x(.5),y(.166))
+    c.setDash([])
+    c.setLineWidth(2.1)
+    c.setStrokeColor(HexColor(INK))
+    c.line(x(.45),y(0),x(.5),y(0))
+    label(c,x(.5)-8,147,"Onset",10,INK,"Helvetica-Bold",anchor="right")
+    label(c,x(.5)-8,134,"H = 0.5",9,MUTED,anchor="right")
+    a,b=2*.82332,2*.96145
+    p=c.beginPath()
+    p.moveTo(x(.5),y(0))
+    p.lineTo(x(.6),y(.1*a))
+    p.lineTo(x(.6),y(.1*b))
+    p.close()
+    c.setFillColor(HexColor("#BADED8"))
+    c.drawPath(p,stroke=0,fill=1)
+    c.setStrokeColor(HexColor(SEA))
+    c.setLineWidth(1.25)
+    for s in (a,b):
+        c.line(x(.5),y(0),x(.60),y(.1*s))
+    label(c,448,y(.1*a)-3,"1.64664",9,SEA,"Helvetica-Bold")
+    label(c,448,y(.1*b)-3,"1.92290",9,SEA,"Helvetica-Bold")
+    label(c,450,206,"Slope",9,INK,"Helvetica-Bold")
+    label(c,x(.463),y(0)+10,"Zero induction",9,INK)
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2210,6 +2257,8 @@ def build(key, scratch, target, cached):
         gl_balance(work/"gl-balance.pdf")
     if key == "flux-crossover":
         flux_scales(work/"flux-scales.pdf")
+    if key == "flux-entry":
+        entry_law(work/"entry-law.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
