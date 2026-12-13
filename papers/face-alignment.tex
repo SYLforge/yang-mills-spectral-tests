@@ -1,0 +1,542 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.59}
+\setlength{\parskip}{.60em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathrm d}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\CE}{\E_{\rm in}}
+\newcommand{\eps}{\varepsilon}
+\begin{document}
+\pdfbookmark[1]{An estimator from two neighboring slices}{intro}
+{\linespread{1.13}\noteheading{Estimating an adjoint Wilson link\\from two neighboring spatial slices}}
+\synopsis{In a four-dimensional gauge field, can one infer a link joining two neighboring slices from spatial data alone? We give a local estimator for its adjoint action, an error estimate and a proposed limit law. Central factors are invisible to these data.}
+
+Take a compact connected matrix group $G\subset{\rm U}(m)$ of positive dimension. On a periodic lattice in four dimensions with even periods and shortest period $D$, use product Haar probability times the normalized Wilson weight
+\[
+              \exp\big(\beta\sum_p\Rea\tr U_p/m\big).
+\]
+Use each plaquette once. Fix one temporal link $U$ and let $Q=\Ad(U)$ on the Lie algebra. Our statistic $C_l$ uses spatial plaquettes based in two cubes of $l^3$ sites, one on each side of the link. See Section~1 for the formula.
+
+\begin{theorem}\label{recover}
+Let $\log^2(2\beta)\le N\le\min(\beta^{1/6},D/200)$ be integral and $1\le l\le N/16$. For sufficiently large $\beta$, with $c=0.06887474584\ldots$ and any fixed $1\le p<\infty$,
+\[
+     \boxed{\quad \norm{C_l-cQ}_{L^p}
+                      \le C_p\big(l^{-3/2}+N^{-1}\big) .\quad}
+\]
+Projection of $C_l/c$ onto $\Ad(G)$ gives the same rate for estimating $Q$. In particular $l\asymp N^{2/3}$ suffices for error of order $1/N$.
+\end{theorem}
+
+\readnote{AI-assisted manuscript for independent review. We give finite-volume arguments and numerical diagnostics. Prediction of a slice rotation does not imply a positive vacuum mass gap.}
+
+\parttitle{1}{The statistic}
+Orient positive links in increasing coordinate directions and use adjoints on reverse traversals. A path from $x$ to $y$ transforms by multiplication by the gauge matrix at $x$ on the left and the inverse at $y$ on the right. Call direction four time, take the two times to be 0 and 1, and translate the initial point to spatial zero.
+
+Put $\eps=\beta^{-1/2}$ and write $\Pi$ for orthogonal projection to $\Lie$ in the real inner product $\Rea\tr(A^*B)/m$. Fix an orthonormal basis of $\Lie$ and put $d=\dim G$. Matrix distances on real $d$-by-$d$ matrices use the ordinary Frobenius norm.
+
+For a spatial site $x\in\{0,\ldots,l-1\}^3$ at time $u$ take the coordinate path $S_x^u$ from the origin at time $u$, in order $1,2,3$. For the three spatial orientations $i$ let $H_i^u(x)$ denote the plaquette based at $x$. Form the column vectors
+\[
+       F_i^u(x)=\eps^{-1}\Pi\big(S_x^u H_i^u(x) (S_x^u)^*-I\big)
+                         \in\Lie\simeq\RR^d.
+\]
+Each path symbol here denotes its matrix product. The input includes the forward neighbors used by the plaquettes. With $M=l^3$ take
+\[
+             C_l=\frac{1}{3M}\sum_x\sum_{i=1}^3
+                                 F_i^0(x) F_i^1(x)^t .        \tag{1}
+\]
+There is no axial link in the calculation. The two independent rotations at the origins act on this matrix on the left and right exactly as on $Q$. We will compare $C_l Q^t$ with a scalar times identity and use that $Q$ is orthogonal.
+
+\parttitle{2}{The fluctuation scale}
+Use normalized torus measure $\dd p/(2\pi)^3$ in spatial integrals. Define
+\[
+ \lambda=4\sum_{i=1}^3\sin^2(p_i/2),\qquad
+ H_j(\lambda)=\int_{-\pi}^{\pi}
+                \frac{\cos(jq)}{\lambda+4\sin^2(q/2)}\frac{\dd q}{2\pi}.
+\]
+Only $\lambda>0$ matters in these integrals. Set
+\[
+      c=\tfrac23\int\lambda H_1,\qquad
+      A=\tfrac29\int\lambda^2 H_0^2,\qquad
+      B=\tfrac29\int\lambda^2 H_1^2 .
+\]
+We have $c>0$ and $A>B>0$.
+
+\begin{theorem}\label{clt}
+Under Theorem~\ref{recover}, if $l\to\infty$ and $l^{3/2}=o(N)$,
+\[
+            \sqrt M\,(C_l Q^t-cI)\ \Longrightarrow\ Z ,
+\]
+where $Z$ is a centered real Gaussian matrix with
+\[
+       \E[Z_{ab} Z_{ef}]= A\,\Id_{a=e}\Id_{b=f}
+                               +B\,\Id_{a=f}\Id_{b=e}.          \tag{2}
+\]
+For a nearest rotation $\widehat Q$ in $\Ad(G)$ to $C_l/c$, the limit of $\sqrt M\,(\widehat Q Q^t-I)$ is the Frobenius projection of $Z/c$ onto the tangent space of $\Ad(G)$ at identity. All fixed moments converge.
+\end{theorem}
+
+For $G=\SU(2)$ the adjoint image is $\mathrm{SO}(3)$. The principal rotation angle $\theta$ of $\widehat Q Q^t$ obeys
+\[
+        \sqrt M\,\theta\ \Longrightarrow\
+             \sqrt{(A-B)/(2c^2)}\,|Z_3|,\qquad
+                                      Z_3\sim{\mathcal N}(0,I_3).
+\]
+
+\parttitle{3}{What can be recovered in a layer}
+For a central element $z\in G$, multiplying all positive temporal links on one step by $z$ leaves the action and all spatial links unchanged. Hence the conditional law of $U$ given all spatial links is invariant under $U\mapsto z U$. For $\SU(2)$ the conditional fundamental matrix mean is identically zero. Its adjoint action can nevertheless be estimated. There is no conflict between these statements.
+
+Draw two copies $U_x,V_x$ of all the temporal links in the layer given the spatial data. It suffices that each copy have the correct conditional marginal. Let $\Lambda$ be a prescribed connected set of at most $\beta^b$ sites, with $b$ fixed. Suppose $D\ge\beta^{a}$ for some fixed $a>0$ and $G$ is semisimple. Then for some $\nu>0$, outside an event of probability $O_k(\beta^{-k})$ for every $k$,
+\[
+         \min_{z\in Z(G)}\ \max_{x\in\Lambda}
+                                  |U_x V_x^*-z|\le\beta^{-\nu}. \tag{3}
+\]
+Here $|\cdot|$ is the original normalized matrix norm. The center is finite. If a site is pinned to have the same value in both copies, the common element must be identity. This applies when resampling a subregion with a common exterior drawn under the Wilson law, taking $\Lambda$ to include a frozen site.
+
+Two-copy diagnostics on spatially frozen ensembles have been discussed in numerical studies \cite{grady}. Estimate (3) concerns the stated joint limit. A volume limit at fixed $\beta$, a phase transition and the ordering of a gauge-fixed spin system are different questions.
+
+\parttitle{4}{Local quadratic observables}
+We first state a comparison used in both results. Lift the lattice cube of radius $6N$ about the starting point to the cover. For each vertex $x$ take the path $L_x$ from the lowest corner along positive axes in a fixed order. Use the framed links $L_x U_{xy} L_y^*$. For distinct pairs of a positive face and a Lie basis index, take
+\[
+         Y_{pi}=\eps^{-1}\ip{T_i}{L_x U_p L_x^*-I}
+\]
+at the base vertex $x$ of the face. Take any $n\le C_0 M$ such entries with base points within $N/4$ of the center.
+
+On the infinite four-dimensional lattice let $\D$ be the forward cochain differential, $\delta$ its adjoint and $g_4$ the Green function of the positive Laplacian $\Delta$. Write $c_p$ for the signed edge boundary of the face $p$. Use the finite covariance matrix
+\[
+                \Gamma_{pi,qj}=\Id_{i=j}\ip{c_p}{g_4*c_q}.
+\]
+It is a contraction since $\D\Delta^{-1}\delta$ is an orthogonal projection on two-cochains in Fourier variables, away from zero.
+
+\begin{theorem}\label{quad}
+For any deterministic real symmetric $n$-by-$n$ matrix $D_0$ of operator norm at most one put
+\[
+                X=\frac{Y^t D_0Y-\tr(D_0\Gamma)}{\sqrt M}.
+\]
+Then $\norm X_p\le C_p(1+\sqrt M/N)$. If $M\to\infty$, $\sqrt M=o(N)$ and $2\tr(D_0\Gamma D_0\Gamma)/M\to v$, then $X$ tends in law and in fixed moments to $\mathcal N(0,v)$, including $v=0$.
+\end{theorem}
+
+\parttitle{5}{The local force test}
+Use the tree change of links of \cite[Sections 7--17]{per}. We give the needed moment bounds since the number of faces will increase. For a fixed row $i$ of the list $Y$ let its face be $p$ and color $T$. Take
+\[
+        K_N(x)=g_4(x)\chi(x/N),\qquad a=(K_N*c_p)T ,
+\]
+where $\chi$ is smooth, equal to one on the unit cube and zero outside the double cube. Change each positive link by
+\[
+              U_{xy}\longmapsto L_x^*\exp(t a_{xy}) L_x U_{xy}.
+\]
+The paths in the multipliers are the original ones. This transformation preserves Haar product measure. Indeed order the positive tree links outward and put the others last. Each multiplier involves only earlier links. Integrating in reverse order proves the assertion.
+
+Write $\partial_i$ for $\eps$ times differentiation at zero. Put $\mathcal H=\beta\sum_p(1-\Rea\tr U_p/m)$, $S_i=\partial_i\mathcal H$. For smooth tests of the original links we have
+\[
+             \E[S_i f]=\E[\partial_i f].
+\]
+We claim that for every fixed $r<\infty$, $r\ge1$, and all rows $i,j$,
+\[
+      \norm{Y_i-S_i}_{r}\le C_r/N,\qquad
+      \norm{\partial_i Y_j-\Gamma_{ij}}_{r}\le C_r/N^2.          \tag{4}
+\]
+These estimates use one Wilson field for every entry. Each $\norm{Y_i}_{r}$ is bounded by the plaquette estimate \cite[Section 3]{per}. No independence between faces or between colors is needed.
+
+\parttitle{6}{Controlling the error in probability norms}
+In the tree frame every link differs from identity by $O_r(\eps N)$ in $L^r$. Moving the last step of its defining word into order costs $O(N)$ unit plaquettes. Write $F_p$ for the unscaled framed Lie projection. Differentiating the face weight in the old frame inserts the signed sum of test fields, up to an error bounded in $L^{2r}$ by $C_r\eps N$ times the sum of their magnitudes. Pair the derivative with the face increment of size $O_{2r}(\eps)$. Since $\norm a_{\ell^1}\le C N$,
+\[
+             S_i=\eps^{-1}\ip{\D a}F+O_r(\eps N^2).
+\]
+The bound on $a$ follows from $\norm{\nabla K_N}_{\ell^1}\le C N$. Here the cochain pairing includes the color metric.
+
+Write $J$ for the unit face source with color $T$. The cochain identity is
+\[
+           J=\D a+\delta \D(K_N*J)+(\Id_0-\Delta K_N)*J.
+\]
+On any elementary cube $\D F=O_r(\eps^2 N)$ by expanding the exact product identity for the six faces with parallel transports to one corner. Each conjugating word uses boundedly many framed edges. Products of two face increments are $O_r(\eps^2)$. Thus the second term paired with $F/\eps$ costs $O_r(\eps N^2)$.
+
+The last scalar kernel is supported in a transition annulus of radius $O(N)$, and its second differences are bounded by $C N^{-6}$. These Green kernel estimates and the cochain signs are as in \cite[Sections 8--14]{per}. We next check that the argument for the remainder works at every fixed moment.
+
+\parttitle{7}{The boundary of the test region}
+The sum of $F$ on a coordinate rectangle of maximum side $O(N)$ is bounded in $L^r$ by
+\[
+            C_r\big(\eps N^{3/4}\sqrt{\log(2\beta)}
+                                      +\eps^2 N^4\big).
+\]
+Indeed it differs from the framed loop increment by $O_r(\eps^2N^4)$. Replace every face increment by the signed sum of edge increments with quadratic error $O_r(\eps^2 N^2)$ per face. Interior edges cancel. Replacing the boundary sum by a product again costs at most that total error by telescoping twice. The bound for the loop increment is \cite[Section 24]{columns}, since $r\le\log(2\beta)$ eventually.
+
+Sum by parts in the two face coordinates of the last term in Section~6. The partial sums are precisely the rectangles just estimated. The mixed difference kernel costs $C N^{-6}$ per site on $O(N^4)$ sites. After division by $\eps$, the resulting bound is
+\[
+       C_r\big(N^{-5/4}\sqrt{\log(2\beta)}+\eps N^2\big)\le C_r'/N .
+\]
+This proves the first estimate of (4).
+
+For the second, recomputing $L_x$ in the derivative of $Y_j$ gives a commutator with the face increment. The tree path uses $O(N)$ links and $\norm{a}_{\ell^\infty}\le C$. The cost is $O_r(\eps N)$. In the old frame replacing undifferentiated links on the face by identity costs the same. The signed sum left over equals $\Gamma_{ij}$ since the cutoff equals one between the two face boundaries. Use $\eps N\le N^{-2}$.
+
+\parttitle{8}{A scalar integration identity for a large matrix}
+Write $D_0=D'$ in the following calculation and let $E_{ij}=\partial_iY_j-\Gamma_{ij}$. For every smooth real test $f$,
+\[
+ \begin{split}
+       \E[X f(X)]&=\E[U_0 f(X)+V_0 f'(X)],\\
+   U_0&=\big((Y-S)^tD'Y+\sum_{i,j}D'_{ij}E_{ij}\big)/\sqrt M,\\
+   V_0&=\frac2M (D'Y)^t(\Gamma+E)D'Y .
+ \end{split}                                                    \tag{5}
+\]
+This is the product rule applied to $(D'Y)_i f(X)$ in Section~5. The coordinate functions are smooth on a compact space for each finite lattice.
+
+We need a matrix bound that allows a dense test $D'$. Fix a link $e$. The test fields from Section~5 satisfy
+\[
+                 \sum_{i=1}^n |a_i(e)|^2\le C .
+\]
+Indeed each oriented face gives a difference of two shifted kernels, bounded by $C(1+|x_e-x_p|)^{-3}$ in dimension four. The squared sum converges.
+
+Apply this to a fixed column of $E$. In the first derivative in the old frame, each of four edges contributes $O_r(\eps N)$ times its sequence of magnitudes across $i$. In the derivative of the moving tree the $O(N)$ edges instead have coefficients $O_r(\eps)$ from the commutator. Therefore
+\[
+       \norm{\big(\sum_i|E_{ij}|^2\big)^{1/2}}_r\le C_r \eps N,
+        \qquad \norm{\,\norm E_{\rm F}\,}_r\le C_r\sqrt M/N^2.  \tag{6}
+\]
+The estimate holds first for $r\ge2$ by Minkowski and then for smaller $r$. Using only the entrywise bound would lose a factor $\sqrt M$ in the last estimate.
+
+\parttitle{9}{Moment control and Gaussian convergence}
+Put $a=\sqrt M/N$. The Euclidean $L^p$ sizes of $Y,Y-S$ are at most $C_p\sqrt M,C_p a$ by (4). Since $\norm{D'}_{\rm F}\le\sqrt n$ and $\norm\Gamma_\op\le1$, (5)--(6) and H\"older give
+\[
+       \norm{U_0}_p\le C_p a,\qquad
+       \norm{V_0}_p\le C_p(1+a/N).
+\]
+Apply (5) with $f(x)=x^{p-1}$ for even $p\ge2$. If $\norm X_p>0$, divide the resulting H\"older estimate by $\norm X_p^{p-2}$. Then
+\[
+        \norm X_p^2\le C_p a\norm X_p+C_p(1+a/N).
+\]
+Solving the quadratic yields the claimed bound. General fixed moments follow from even moments.
+
+For the limit set $v_M=2\tr(D'\Gamma D'\Gamma)/M$. Use the moment bound just proved with $D'\Gamma D'$ in place of $D'$. Together with (6) this gives
+\[
+            \norm{V_0-v_M}_p\le C_p\big((1+a)/\sqrt M+a/N\big).
+\]
+In the regime of Theorem~\ref{quad}, $U_0\to0$ and $V_0\to v$ in every fixed probability norm. Taking $f(x)=x^j$ in (5) gives the Gaussian moment recursion, beginning with mean zero in the limit. All moments are bounded and the Gaussian is determined by its moments. This proves the result, including a point mass at zero if $v=0$.\hfill$\square$
+
+\topic{What the calculation uses}
+The auxiliary Gaussian enters through its covariance $\Gamma$ and through the limiting recursion. The underlying noncommuting fields have the original Wilson distribution throughout.
+
+\parttitle{10}{An empirical covariance consequence}
+We will also need the estimate for fixed linear combinations of nearby faces. Let $A_x$ and $B_x$ be such real combinations of entries $Y_i$, translated by spatial $x$ in the same tree. Allow a bounded number of time offsets and a fixed finite spatial stencil. Suppose the needed faces all fit the inner cube of Section~4. Let $S$ be any set of $M$ such base sites. Then
+\[
+ \norm{\frac1M\sum_{x\in S} A_x B_x -
+                    \E_{\rm G} A_0 B_0}_p
+                                \le C_p(M^{-1/2}+N^{-1}).       \tag{7}
+\]
+Here $\E_{\rm G}$ uses the infinite-lattice centered Gaussian with covariance $\Gamma$. The constant can depend on the fixed stencils. To see (7), the sum of products is a quadratic form in $O(M)$ entries. Its matrix has bounded row and column sums by finite support. Symmetrize and apply Theorem~\ref{quad}. The proof there works with any positive integer $M$ under $n\le C_0 M$.
+
+For example, if $N$ and the side of a spatial block grow as positive powers of $\beta$, (7) gives a power rate for its empirical matrix with failure probability $O_k(\beta^{-k})$ for every $k$. Choose a smaller power in the error than in (7), apply Markov with a sufficiently high fixed moment, and take a union bound. This holds simultaneously for any prescribed polynomial number of blocks. Each block may use its own tree.
+
+Changing the colors at every point by the same adjoint rotation preserves such an estimate when the target matrix is scalar. The rotation may be random and dependent on the observations. This fact will matter in comparing gauges.
+
+\parttitle{11}{Returning to the two spatial paths}
+In the tree use the spatial faces of the two slices to make a matrix $\widetilde C_l$ by the formula in (1), but all entries are $Y_{pi}$ in the common tree frame. Write $O=\Ad(L_{(0,0)})$ for the tree transport at the starting point. Then
+\[
+       \norm{O C_l Q^t O^t-\widetilde C_l}_p
+                                           \le C_p(l+1)\eps N
+                                           \le C'_p/N .         \tag{8}
+\]
+For each face on the lower slice, the two paths from the tree root differ by the product of at most $3l$ framed links. On the upper slice include the one temporal step from the lower base. Telescoping gives an $L^{2p}$ difference at most $C_p(l+1)\eps N$. Conjugation acts on the plaquette increment with its identity part removed. The scaled increment has bounded moments. Use H\"older twice for the products and average. This proves (8). With $M^{1/2}/N\to0$ it is negligible even on the scale of fluctuations.
+
+For the error norm in Theorem~\ref{recover} the outer rotation $O$ drops out. For the law in Theorem~\ref{clt} one must check dependence. The matrices $C_l Q^t$ and $O C_l Q^t O^t$ both have laws invariant by adjoint conjugation, by the gauge action at the base and at the tree root respectively. They agree on every conjugation-invariant test pointwise. Averaging an arbitrary bounded continuous test over $G$ proves equality of their laws. The argument does not require independence of $O$.
+
+\parttitle{12}{Two slices of the linear comparison}
+For one color, realize $\Gamma$ by independent Gaussian edge directions with scalar covariance $g_4$ and then take oriented curls. This representation is valid because applying the signed boundaries on both sides gives the matrix in Section~4.
+
+In three-dimensional Fourier variables the forward gradient has entries $z_j=\ee^{\ii p_j}-1$. The map from spatial links to spatial faces is exterior multiplication by $z$ on one-forms. Its product with its adjoint is $\lambda$ times a rank two orthogonal projection $P(p)$ on the space of faces at $p\ne0$. Thus the spatial face covariance at time displacement $u$ has symbol
+\[
+                           \lambda H_{|u|} P .
+\]
+Integrating the temporal Fourier variable gives
+\[
+      H_j=\frac{\rho^j}{\sqrt{\lambda(\lambda+4)}},\qquad
+      \rho=\frac{\lambda+2-\sqrt{\lambda(\lambda+4)}}2,\quad j\ge0 .
+\]
+Indeed the sequence extended evenly solves the one-dimensional difference equation $(\lambda+2)H_j-H_{j+1}-H_{j-1}=\Id_{j=0}$ and vanishes at infinity. Here $0<\rho<1$. In particular $c>0$ and $A>B>0$.
+
+Taking the trace of the lag-one covariance and dividing by three gives $c$ for each matching color pair. Different colors have zero comparison covariance. Hence (7)--(8) prove the bound on $C_l-cQ$. A nearest point to $C_l/c$ is at most twice the error from $Q$. Compactness gives a measurable choice, unique sufficiently near the group. This proves Theorem~\ref{recover}.\hfill$\square$
+
+\parttitle{13}{The two contractions in the fluctuation law}
+For a real linear combination of entries of $\widetilde C_l$ the limiting variance in Theorem~\ref{quad} is obtained by computing that variance for Gaussian entries $Y$ with covariance $\Gamma$. In fact for a symmetric $D'$ and Gaussian $Y$,
+\[
+           \operatorname{Var}(Y^t D'Y)=2\tr(D'\Gamma D'\Gamma),
+\]
+by pairing the four factors and subtracting the product of expectations.
+
+Let $K_u(x)$ be the real three-by-three kernel with symbol $\lambda H_{|u|}P$. The direct pairing matches the two lower-slice observations and the two upper ones. The exchanged pairing instead uses lag one twice. Since $K_1=K_{-1}$ and $K_u(x)^t=K_u(-x)$, the coefficients for the two color tensors in (2) are
+\[
+ D_l(u)=\frac19 \sum_{z\in\ZZ^3}
+          \prod_{j=1}^3(1-|z_j|/l)_+\,\norm{K_u(z)}_{\rm F}^2,
+                                   \qquad u=0,1 .
+\]
+The window factor counts the ordered pairs of sites having the prescribed difference, divided by $M$. The $1/9$ comes from averaging over orientations twice.
+
+Both kernels are square summable. By dominated convergence and Plancherel, $D_l(0)\to A$ and $D_l(1)\to B$. The rank two projection contributes its squared Frobenius norm two. Apply Theorem~\ref{quad} to each linear combination, adjusting the constant operator bound by a fixed factor. This proves joint convergence for $\widetilde C_l$, and Section~11 transfers it to the required variable. Uniform higher moments imply convergence of all fixed moments.
+
+\parttitle{14}{Rotation error for three colors}
+Near identity the nearest-point projection onto the compact embedded group $\Ad(G)$ is smooth. Its derivative at identity is orthogonal projection onto the tangent space. Normal coordinates, or the inverse function theorem on the normal bundle, give a uniform quadratic Taylor remainder on a smaller neighborhood. Right translation by $Q^t$ preserves Frobenius distance. Hence the limit for $\widehat Q Q^t$ follows from Theorem~\ref{recover} and the matrix limit already proved. A possible nonunique minimizer away from the neighborhood does not affect the limit or the moment bounds.
+
+For $\SU(2)$ use the defining embedding and identify a unit quaternion $q$ with its action by conjugation on the three imaginary components. The tangent space for the rotation is the skew matrices. At indices $a\ne b$ the limit of the corresponding entry is $(Z_{ab}-Z_{ba})/(2c)$. Its variance is
+\[
+                         \sigma^2=\frac{A-B}{2c^2}.
+\]
+Different unordered pairs give independent centered normals. The logarithm near identity has derivative identity. Its axial vector has length equal to the rotation angle, which is bounded by a constant times the Frobenius distance from identity on all of $\mathrm{SO}(3)$. The angle limit and moment assertion follow. This completes Theorem~\ref{clt}.\hfill$\square$
+
+In particular the mean and root mean square of $\sqrt M\,\theta$ tend to
+\[
+          2\sigma\sqrt{2/\pi}=5.7799416689\ldots,\qquad
+              \sqrt3\,\sigma=6.2735595644\ldots .
+\]
+These values concern a joint limit in $l,\beta,D$. Holding $\beta$ fixed while enlarging the two spatial paths is outside the conclusion.
+
+\parttitle{15}{Obtaining a single center element}
+Choose $N=\lfloor\min(\beta^{1/6},D/200)\rfloor$ and $l=\lfloor N^{2/3}\rfloor$. Set $\delta=\min(1/6,a)$ with $D\ge\beta^a$. The hypotheses of Theorem~\ref{recover} hold eventually. For any $\nu'<\delta$ the two estimates using the same spatial data give
+\[
+       \max_{x\in\Lambda}\norm{\Ad(U_x V_x^*)-I}_{\rm F}
+                                                   \le\beta^{-\nu'}
+\]
+except with probability $O_k(\beta^{-k})$ for every $k$. This uses Markov at a sufficiently high fixed moment and a union bound over the sites. It applies also to any coupling with the correct two marginals given the spatial links.
+
+The kernel of the adjoint map is the center because $G$ is connected. In the semisimple case it is finite and the differential is injective. By compactness and local coordinates the distance to this kernel is bounded by a constant times the displayed defect. Take a nearest center element at each site.
+
+For neighboring sites $x,y$ let $A_{xy}$ and $B_{xy}$ be the common lower and upper spatial links. Each of $U_x-A_{xy}U_y B_{xy}^*$ and its counterpart for $V$ is small. Their sizes are plaquette defects, simultaneously $O(\beta^{-\nu'})$ outside the stated probability by \cite[Section 3]{per}. Consequently
+\[
+         |U_x V_x^*-A_{xy} U_y V_y^* A_{xy}^*|
+                                                   \le C\beta^{-\nu'} .
+\]
+Conjugation fixes central elements. The positive separation of distinct center elements forces the two nearest choices to agree. Connectedness gives (3) for any $0<\nu<\nu'<\delta$.
+
+\parttitle{16}{A consequence for two independent copies}
+In a whole layer without any frozen temporal link take conditionally independent copies $U,V$ given the spatial links. Write $d_\rho$ for the dimension of a fixed irreducible unitary $\rho$ and use normalized matrix size in this representation. Put $\mathcal S$ for the spatial data, and let
+\[
+     K_{xy}=\E[\rho(U_x)\otimes\overline{\rho(U_y)}\mid\mathcal S].
+\]
+For sites connected by a prescribed path of polynomial length in $\beta$, under the semisimple hypotheses of (3),
+\[
+                          1-\E |K_{xy}|^2\le C\beta^{-2\nu}.    \tag{9}
+\]
+Indeed each copy of the tensor is within $C\beta^{-\nu}$ of the other on the good event. The two common central factors cancel by Schur's lemma. Off that event use boundedness. Half the expected squared distance of two independent copies is the expected conditional variance.
+
+The exposure of the spatial links is important. For an individual matrix with nontrivial central character,
+\[
+                         \E[\rho(U_x)\mid\mathcal S]=0
+\]
+by Section~3. Even in that case the two-site tensor can have mean squared norm close to one after conditioning. Equation (9) does not claim that the mean of this tensor taken also over the spatial links is large.
+
+The distinction is relevant when using a single conditional layer to bound the full transfer. Smallness of a product of conditional scalars cannot be deduced from cancellation of a single factor under a symmetry shared by all sites.
+
+\parttitle{17}{How much information the spatial data carry}
+Give $K=\Ad(G)$ its Haar probability and put $d_0=\dim K$. Let $\mathcal S_l$ be the actual spatial input in (1). The unconditional law of $Q$ is Haar on $K$ by gauge invariance at the two ends of the link. With $l=\lfloor N^{2/3}\rfloor$ as above, the mutual information in nats satisfies
+\[
+                  I(Q\,;\mathcal S_l)\ge d_0\log N-C .        \tag{10}
+\]
+To see this, center a density on $K$ at the estimator $\widehat Q$ proportional to $\exp(-N^2\norm{q-\widehat Q}_{\rm F}^2)$. Its normalizing integral is at most $C N^{-d_0}$ by local volume comparison on the fixed compact group. The expected conditional relative entropy to Haar is bounded below by the mean log of this test density, since the remaining relative entropy is nonnegative. Use the second moment from Theorem~\ref{recover}.
+
+There is also an upper bound $I(Q\,;\mathcal S_l)\le (d_0/2)\log\beta+C$. Given all other links the single-link density $p$ is proportional to the exponential of a function with second derivatives bounded by $C\beta$ in invariant directions. Its pushforward $p_K$ to $K$ satisfies
+\[
+           p_K(\ee^X q)p_K(\ee^{-X}q)
+                   \ge p_K(q)^2\exp(-C\beta |X|^2).
+\]
+Indeed lift $X$ through a fixed linear right inverse of the Lie map, use the same inequality on $G$ and apply Cauchy over each central fiber. At a maximizing point the density is therefore within a fixed factor of its maximum throughout a ball of radius $c'/\sqrt\beta$. Its maximum is at most $C\beta^{d_0/2}$, and mixtures have the same bound. This proves the assertion.
+
+\parttitle{18}{The faces shared by two copies}
+There is also a comparison for plaquettes that contain the resampled links. In one temporal layer leave free the links on a spatial region $\Omega$. Draw independent copies $U,V$ of these links conditional on the common exterior. The exterior itself is drawn under the Wilson law. Use a spatial cube $B$ of side $l$ within $\Omega$, with $\beta^\gamma\le l\le N/64$ for fixed $\gamma>0$. The same argument works for side lengths between $l$ and $2l$. Use a common spatial coordinate tree rooted at the lower corner on the initial slice.
+
+With $A_e,B_e$ the spatial links at the two times, write in the lower frame, for $e=(x,y)$,
+\[
+    P_e(U)=\eps^{-1}\Pi\big(U_x B_e U_y^* A_e^*-I\big),\qquad
+    P_e(V)=\eps^{-1}\Pi\big(V_x B_e V_y^* A_e^*-I\big).
+\]
+In this formula the indicated words are transported to the common root. Sum over the three positive directions starting in the block. Crossing edges may use the frozen links.
+
+\begin{theorem}\label{rep}
+For every fixed tolerance $\eta>0$, outside an event of probability $O_{\eta,k}(\beta^{-k})$ for every $k$, the following matrices are within $\eta$ of the indicated limits for sufficiently large $\beta$.
+\[
+ \begin{split}
+      |B|^{-1}\sum_e P_e(U)P_e(U)^t&\ \longrightarrow\ \tfrac32 I,\\
+      |B|^{-1}\sum_e P_e(U)P_e(V)^t&\ \longrightarrow\ \tfrac12 I .
+ \end{split}                                                    \tag{11}
+\]
+The first estimate holds also with $V$. Both hold simultaneously on any polynomial number of prescribed blocks.
+\end{theorem}
+
+This assertion requires neither semisimplicity nor a common choice of central element. We only need agreement in the adjoint action. Here $|B|$ counts sites.
+
+\parttitle{19}{Using a spatial decomposition}
+Write $D_s$ for the spatial cochain differential, $\delta_s$ for its adjoint and $\Delta_s$ for the positive spatial Laplacian. For an integer $j\ge1$ put
+\[
+  L_j=(I-\Delta_s/12)^j,\quad
+  q_j=\tfrac1{12}\sum_{k=0}^{j-1}(I-\Delta_s/12)^k,\qquad
+  I=L_j+D_s q_j\delta_s+\delta_s q_j D_s.                     \tag{12}
+\]
+All three terms on one-cochains have bounded range for fixed $j$. We use (12) in the interior of $B$. Omitting a strip of fixed width costs $o(1)$ in (11) since the maximum of the scaled face sizes is $O_k(\sqrt{\log(2\beta)})$ with the stated failure probability. This last bound follows, for example, from \cite[Section 24]{columns} and Markov at moment $\log(2\beta)$.
+
+For a single copy, (7) holds unchanged for the color covariance matrices of any fixed spatial linear filters of $P$. Indeed replacing the larger four-dimensional tree by a common spatial tree on the smaller block changes the field, up to a common rotation, by the estimate of (8). The Maxwell targets are scalar in color. The first claim in (11) follows, since each color on one face has Maxwell variance $1/2$ by coordinate symmetry.
+
+In Fourier variables the Maxwell covariance of $P$ as a spatial one-cochain has the longitudinal eigenvalue one. Its two transverse eigenvalues are equal. Before integrating time frequency $q$ the matrix is
+\[
+           \frac{z z^*+4\sin^2(q/2) I}{\lambda+4\sin^2(q/2)} .
+\]
+This follows by writing the temporal-spatial face as a temporal difference of a spatial link minus a spatial difference of the temporal link. Thus the integrated transverse trace, also integrated over space momentum, is $3/2-1=1/2$.
+
+\parttitle{20}{The curl term is common}
+The curl of $P(U)-P(V)$ tends uniformly to zero on the block with a power rate outside events of the indicated probability. We give the argument because it is not legitimate to assume the two copies are close as group elements in a free layer.
+
+For each directed spatial edge put $\widetilde B_e(U)=U_x B_e U_y^*$. In the lower frame this is $A_e$ multiplied on the left by a temporal-spatial face $I+\eps P_e(U)+O_k(\eps^2\log(2\beta))$. The lower links are $I+O_k(l\eps\sqrt{\log(2\beta)})$ simultaneously by moving a single edge through the tree path. The corresponding formula for a reverse edge uses the negative of the forward face vector up to a conjugation by a lower link.
+
+Multiply along the four edges of a spatial face and subtract the product of the four $A$ links. After projection and division by $\eps$, this gives $D_sP(U)$ with error $O_k((l+1)\eps\log(2\beta))$. The product of the four $\widetilde B(U)$ links is the upper spatial face conjugated by $U$ at its base. Repeat with $V$. The difference is small by the two adjoint estimates of Section~15, which hold for connected $G$ before any use of its center. Multiplication by the maximum scaled upper face costs only a square root of a logarithm.
+
+It follows that in the cross average in (11) we can replace $\delta_s q_jD_sP(U)$ by $\delta_s q_jD_sP(V)$ at $o(1)$ cost. Its comparison with $P(V)$ is now a single-copy quadratic test. Its Maxwell value tends to $\tfrac12 I$ as $j\to\infty$ by Section~19 and dominated convergence. The low-frequency term $L_j P(U)$ has limiting mean square tending to zero by the same argument. Use Cauchy with the second copy for that term.
+
+\parttitle{21}{The longitudinal term is a score}
+For a fixed array of Lie vectors $a_x$ on the free sites use the variation $U_x\mapsto\exp(t\eps a_x)U_x$ in the lower frame. Write $S(a)$ for the derivative of the conditional action including $\beta$. The coefficients may depend on the exterior and on $V$, which we hold fixed. The second derivative of the action is bounded above by $C\sum_x |a_x|^2$, since each site meets six bonds with bounded second derivatives before rescaling. Haar invariance applied to $\exp(u S(a))$ gives the conditional estimate
+\[
+                \CE\exp(u S(a))\le \exp(C u^2\sum_x |a_x|^2).
+                                                               \tag{13}
+\]
+For $u\ge0$ the derivative of the moment equals $u$ times the tilted second derivative integral. Apply the upper bound and integrate from zero. Change $a$ to $-a$ for negative $u$.
+
+The score vector at $x$ is the sum of the six outgoing $P$'s in their local frames. In common coordinates this equals $-\delta_s P(U)$ up to $O_k(l\eps\log(2\beta))$ per entry, by the reverse-edge calculation. Move $D_s q_j$ in the remaining term of (12) onto $P(V)$ times the interior indicator. The strip omitted in Section~19 can be chosen wide enough to keep the resulting support inside $\Omega$. For each color pair the coefficients, before division by $|B|$, have squared norm at most $C_j |B|$ on the single-copy good event. This event may be chosen using $V$ alone with the exterior. Equation (13) controls the pairing divided by $|B|$ at any fixed tolerance with conditional tail at most $2\exp(-c_{\eta,j}|B|)$. The pointwise errors in identifying the score give $o(1)$ after averaging.
+
+First choose $j$ large for the prescribed tolerance, then use the estimates at this fixed $j$. This proves (11).\hfill$\square$
+
+\parttitle{22}{Evaluating the angular constant}
+Let $g(x)=g_4(x)$ and denote unit lattice vectors by $e_i$. Fourier inversion gives
+\[
+                    c=4\big(g(e_4)-g(e_4+e_1)\big).
+\]
+Differencing in a spatial coordinate gives $2(g(e_4)-g(e_4+e_1))$ per coordinate, and each face uses two such coordinates. From the formula for $\rho$ in Section~12, $H_0^2-H_1^2=H_1$. Therefore $A-B=(2/9)\int\lambda^2 H_1$. Expanding the square of the spatial Laplacian gives
+\[
+\begin{split}
+ \tfrac92(A-B)={}&42g(e_4)-72g(e_4+e_1)\\
+                   &+6g(e_4+2e_1)+24g(e_4+e_1+e_2).
+\end{split}
+\]
+An independent stencil in the time direction gives $1+g(3e_4)-4g(2e_4)+7g(e_4)-4g(0)$ for the same expression. The constant one is the contribution of the point source to $\Delta g$.
+
+The program \cod{tests/adjoint\_constants.py} uses the Bessel series and tail estimates of \cite[Sections 27--28]{per}. It checks the two enclosures for consistency and gives the following values, with rounding error below $10^{-14}$.
+\begin{center}\small
+\begin{tabular}{@{}lc@{}}
+\toprule
+Quantity & Value\\
+\midrule
+$c$ & $0.068874745840504$\\
+$A-B$ & $0.124467741993076$\\
+$\sigma^2$ & $13.119183202578280$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The interval calculations use 580-bit working precision. They enclose constants of the proposed limit. There is no corresponding small numerical upper bound in this calculation for the finite-size error in Theorem~\ref{recover}.
+
+\parttitle{23}{Frequency checks in finite volume}
+The program \cod{tests/face\_modes.py} calculates finite Fourier sums and forms the two real-space kernels separately. At periods $12^3\times8$ for widths one and two it also builds the entire two-slice real covariance matrix restricted to the block. Direct trace products in the quadratic form calculation agree with the two window sums to within $5\times10^{-16}$ in the reference run.
+
+At periods $48^4$ we obtained the following finite sums. Here $c_{\rm box}$ is the finite lag-one mean, approximately $0.06887465$, with the common zero frequency removed. The last column is the variance parameter from linearizing the rotation at that mean.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$l$ & $D_l(0)$ & $D_l(1)$ & $(D_l(0)-D_l(1))/(2c_{\rm box}^2)$\\
+\midrule
+1&0.091078&0.001681&9.423\\
+2&0.106089&0.001975&10.974\\
+4&0.115825&0.002208&11.976\\
+8&0.121224&0.002351&12.529\\
+16&0.124057&0.002429&12.820\\
+24&0.125021&0.002457&12.919\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The separate program \cod{tests/replica\_modes.py} checks the longitudinal and transverse identities used in (11) on grids of 8, 16, 32 and 48 points per spatial direction, omitting zero spatial frequency. Across 147,964 nonzero modes the common transverse part and independent longitudinal parts reproduce the single-copy covariance. These are floating-point checks of the comparison, without sampling any Wilson links.
+
+\parttitle{24}{Predicting a held-out link in a Wilson ensemble}
+The optional GPU calculation uses the $\SU(2)$ Wilson measure on periodic lattices. The quaternion array has direction, chain and site indices. The kernel in \cod{numerics/align.cu} receives only the three spatial arrays. For each sampled origin it calculates (1) at the chosen widths. The fit in \cod{numerics/align.py} uses a singular-value decomposition of the three-by-three matrix. If its orthogonal polar factor reverses orientation, flip the direction of the smallest singular value. Only then read $U$ to measure the angle.
+
+The checks include the following.
+\begin{itemize}
+\item Overwrite every temporal component with a nonfinite placeholder and repeat the spatial calculation. The predicted input matrix is unchanged bit for bit. Restore the original data for scoring.
+\item Compute paths independently as complex two-by-two matrices. Include an origin where paths cross periodic seams. The maximum discrepancy in the measured matrix was below $2\times10^{-15}$.
+\item Rotate every vertex independently and check the scores. The maximum discrepancy was below $3\times10^{-14}$. Changing the sign of a temporal link leaves its adjoint action exactly unchanged.
+\end{itemize}
+
+The simulation uses finite chains. Each cycle consists of a heatbath sweep and two microcanonical sweeps. Initial configurations are identity, a commuting background or independent Haar links. We retain these labels because a single ensemble average can mask large effects of initialization. Neither the periodic volumes nor the displayed parameters meet the asymptotic separation assumptions of Theorem~\ref{clt}.
+
+\parttitle{25}{Block width and the three initial states}
+At periods $16^3\times8$ the first run has 36 chains, equally divided among starts. After 768 cycles we used 64 measurements at stride eight, with 64 uniformly sampled origins per chain and measurement. Entries are mean angles in radians in the three start classes at $l=8$. The final column shows the mean at $l=1$ averaged over the three classes.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$\beta$ & Identity & Commuting & Haar & Width one\\
+\midrule
+12&1.1025&1.1024&1.1061&2.0317\\
+48&0.5531&0.5509&0.5515&2.0251\\
+192&0.3503&0.3505&0.3511&2.0249\\
+768&0.2795&0.2804&0.2800&2.0176\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For widths $1,2,4,8$ we recorded $\tr(C_l Q^t)/3$, $\norm{C_l}_{\rm F}^2/3$, $\cos\theta$ and $\theta$. To check time drift, subtract the first half from the second half within each chain. Divide the mean difference within a start class by its empirical standard error across chains. These standardized differences are descriptive, especially with only twelve chains per start.
+
+Out of 192 such checks, five exceeded $2.5$ in absolute value. Four were at $\beta=48$ and one at $\beta=192$. The largest was $4.731$. The program includes new seeds for these couplings and for $\beta=768$, with 72 chains, 1,536 initial cycles, 96 measurements at stride twelve and 48 sampled origins. The 144 new differences had maximum absolute value below $2.48$. These tests do not certify absence of initialization bias.
+
+\parttitle{26}{An effect of initialization at larger volume}
+At periods $24^3\times16$ we sampled 24 chains with eight per start. We used 1,536 initial cycles, 64 measurements at stride twelve and 24 origins. At width 16 the projection $\tr(C_l Q^t)/3$ had the following means. Parentheses give empirical standard errors across chains in the final digits.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\beta$ & Identity & Commuting & Haar\\
+\midrule
+3072 & 0.068209(40) & 0.068124(46) & 0.08590(1188)\\
+49152 & 0.068822(37) & 0.068739(36) & 0.31082(15875)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+\includegraphics[width=\linewidth]{angles.pdf}
+\legend{Mean of $l^{3/2}\theta$ at five widths for each start. The dashed line at $5.77994$ marks the joint-limit prediction. The two lower curves are close at the largest width. The Haar start has a substantially different projection and a larger mean scaled angle there.}
+
+These data give a reason to avoid pooling all starts. Large projection on the correct rotation can also occur in an atypically ordered state. Comparing only an angle would not reveal the size of this effect.
+
+\parttitle{27}{Continuing the same Markov chains}
+We replayed the large runs with unchanged random streams through cycle 2,304 and recovered the width-16 statistics exactly. We continued to cycles 4,608 and 9,216, scoring 64 observations at stride twelve before and including each endpoint. The table gives the projection for the three starts and, in the last column, the number of Haar chains whose cooled copy exceeded $1/2$ in absolute clover charge at the endpoint.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$\beta$ & Cycle & Identity & Commuting & Haar & Count\\
+\midrule
+3072 & 2304 & 0.06821 & 0.06812 & 0.08590 & 2\\
+     & 4608 & 0.06820 & 0.06823 & 0.07543 & 1\\
+     & 9216 & 0.06816 & 0.06816 & 0.06816 & 0\\
+\midrule
+49152 & 2304 & 0.06882 & 0.06874 & 0.31082 & 2\\
+      & 4608 & 0.06880 & 0.06883 & 0.06888 & 0\\
+      & 9216 & 0.06880 & 0.06891 & 0.06887 & 0\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $\beta=49152$ the first two flagged chains gave projections $1.096$ and $0.977$. Each of the other six Haar chains was between $0.068$ and $0.070$. In the last window the three mean angles were $0.09118$, $0.09165$ and $0.09068$ radians. The corresponding scaled means at width 16 are about $5.84$, $5.87$ and $5.80$.
+
+The code applies 80 cooling sweeps only to copies of the endpoints. Clover charge is a diagnostic affected by the cooling prescription \cite{cool}. We neither discard chains on this basis nor infer a topological sector with certainty. The observed agreement in a later window gives no upper bound on the mixing time.
+
+\parttitle{28}{Scope and references}
+In \cod{formal/FaceAlignment.lean} fourteen finite lemmas address the moment estimate, differentiation, angular constants, metric comparison and separation of possible center elements. The analytic estimates, the normal limit and the transfer from one to two copies remain arguments for independent scrutiny.
+
+The limit in Theorem~\ref{clt} has a spatial window whose size in lattice sites grows slowly. In particular, a close fit of an adjoint rotation, or the absence of an independent signal for its central factor, does not determine a long-time vacuum correlation. None of the results proves a positive gap for four-dimensional quantum Yang--Mills theory \cite{clay}.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript. See Sections 3, 7--17 and 27--28.
+\bibitem{columns} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2960a8493284c0631c62d9eec8dbee8f3ecc74cf/papers/columns.pdf}{A conditional diffusion limit for Wilson lines and a threshold for continuous paths}, companion review manuscript.
+\bibitem{grady} M. Grady, \href{https://arxiv.org/abs/0907.4102}{Is SU(2) lattice gauge theory a spin glass?}, arXiv:0907.4102. We use the two-copy setup without a conclusion about phases.
+\bibitem{cool} B. A. Berg and D. A. Clarke, \href{https://arxiv.org/abs/1710.09474}{Topological charge and cooling scales in pure SU(2) lattice gauge theory}, arXiv:1710.09474.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

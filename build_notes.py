@@ -57,6 +57,7 @@ TITLES = {
     "flux-crossover": ("Magnetic response", "From imposed flux to a variable magnetic field in the large-component limit"),
     "flux-entry": ("Superconductivity", "Entry of magnetic flux in a symmetric multicomponent condensate"),
     "tube-centers": ("Wilson rectangles", "A smaller error in the perimeter law for four-dimensional Wilson rectangles"),
+    "face-alignment": ("Joint fluctuations", "Estimating an adjoint Wilson link from two neighboring spatial slices"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2134,6 +2135,51 @@ def two_radii(path):
     c.save()
 
 
+def angle_plot(path):
+    c = Canvas(str(path), pagesize=(500,195),invariant=1)
+    c.setTitle("Block size and scaled angular error")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    def line(a,b,color,width=1,dash=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+    label(c,3,182,"SCALED ANGLE IN RADIANS",9,MUTED,"Helvetica-Bold")
+    label(c,495,182,"BETA   49,152",9,MUTED,"Helvetica-Bold","right")
+    def loc(x,y):
+        return 32+29*(x-2),28+(y-3.5)*31.5
+    for y in range(4,9):
+        line(loc(2,y),loc(16,y),RULE,.42)
+        label(c,21,loc(2,y)[1]-3,str(y),9,MUTED,"Helvetica","right")
+    for x in (2,4,8,12,16):
+        a,b = loc(x,3.5)
+        label(c,a,b-13,str(x),9,MUTED,"Helvetica","center")
+    line(loc(2,3.5),loc(16,3.5),RULE)
+    label(c,235,2,"Sites per side",9,INK,"Helvetica","center")
+    h = 5.779941669
+    line(loc(2,h),loc(16,h),INK,1,(4,3))
+    label(c,448,loc(16,h)[1]-10,"Limit",9,INK)
+    rows = [
+        ("Identity",SEA,[4.619264,6.195882,5.709884,5.761825,5.895090]),
+        ("Commuting",INK,[4.656131,6.208696,5.747610,5.743380,5.835884]),
+        ("Haar",WARM,[3.882683,5.044329,5.137052,6.114369,7.474817])]
+    for j,(name,col,ys) in enumerate(rows):
+        pts = [loc(x,y) for x,y in zip([2,4,8,12,16],ys)]
+        for a,b in zip(pts,pts[1:]):
+            line(a,b,col,2.5 if j==0 else 1.25,(2,3) if j==1 else ())
+        for x,y in pts:
+            c.setFillColor(HexColor(col))
+            if j==1:
+                c.rect(x-1.7,y-1.7,3.4,3.4,stroke=0,fill=1)
+            else:
+                c.circle(x,y,3.4 if j==0 else 2.5,stroke=0,fill=1)
+        label(c,448,pts[-1][1]+[15,2,-2][j],name,9,col,"Helvetica-Bold")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2308,6 +2354,8 @@ def build(key, scratch, target, cached):
         entry_law(work/"entry-law.pdf")
     if key == "tube-centers":
         two_radii(work/"two-radii.pdf")
+    if key == "face-alignment":
+        angle_plot(work/"angles.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

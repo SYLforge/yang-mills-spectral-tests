@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Estimating an adjoint Wilson link from two neighboring spatial slices**](papers/face-alignment.pdf) · [TeX](papers/face-alignment.tex) · [Lean](formal/FaceAlignment.lean) · [Coefficients](tests/adjoint_constants.py) · [Momentum sums](tests/face_modes.py) · [Two copies](tests/replica_modes.py) · [SU(2) simulation](numerics/align.py)
+
+We propose a spatial estimate of a hidden temporal link modulo the center, a central limit theorem for local quadratic observables and a two-copy face covariance calculation. For SU(2), the principal rotation angle times the square root of the number of sites has a proposed limiting mean of 5.77994 radians in the specified joint limit. A central sign remains invisible.
+
+The large-volume runs had substantial sensitivity to starting conditions. Section 27 reports a continuation of the same chains with all starts retained. The estimates refer to an equilibrium Wilson measure. The finite chains provide diagnostics only.
+
 [**A smaller error in the perimeter law for four-dimensional Wilson rectangles**](papers/tube-centers.pdf) · [TeX](papers/tube-centers.tex) · [Lean](formal/TubeCenters.lean) · [Contact identity](tests/contact_pairs.py) · [Path geometry](tests/tube_geometry.py) · [One-link heat](tests/link_heat.py)
 
 For a coordinate rectangle with $1\le s\le t\le D/8$ we propose an absolute error of order $\sqrt t/\beta+t/\beta^{3/2}+st/\beta^{5/2}$ in the perimeter and Coulomb formula on page one. This gives a vanishing error for squares of side $o(\beta^{5/4})$. Two estimates concern a single link conditioned on a transverse cube and products of the resulting centers. Sections 24–26 also treat long lines.
@@ -205,6 +211,30 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the adjoint link and two-copy comparison
+
+```sh
+python -I -B tests/adjoint_constants.py
+python -I -B tests/face_modes.py
+python -I -B tests/replica_modes.py
+```
+
+The first requires python-flint and the existing Green function code. The next two use NumPy. The optional CUDA tests below use the quaternion and heatbath code in this repository and a compatible CuPy installation. The scripts write JSON to standard output. Use a UTF-8 console or binary redirection.
+
+```sh
+python -I -B numerics/align.py --check
+python -I -B numerics/align.py --pilot
+python -I -B numerics/align.py --scan > scan.json
+python -I -B numerics/align.py --repeat > repeat.json
+python -I -B numerics/align.py --audit > audit.json
+python -I -B numerics/align.py --large > large.json
+python -I -B numerics/align_windows.py --check
+python -I -B numerics/align_windows.py --track > track.json
+python -I -B numerics/align_summary.py scan.json repeat.json audit.json large.json track.json
+```
+
+The large runs and the continuation can take several minutes on a GPU. The continuation checks cooled copies without changing the underlying chain. The summary requires the first width-16 window to match exactly between the large run and its replay. Regenerate both in the same environment.
 
 ## Check the perimeter comparison
 
@@ -762,6 +792,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/FaceAlignment.lean
 lake env lean ../yang-mills-spectral-tests/formal/TubeCenters.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxEntry.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxCrossover.lean
