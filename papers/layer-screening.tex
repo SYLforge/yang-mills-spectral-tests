@@ -1,0 +1,789 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.53}
+\setlength{\parskip}{.54em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CA}{C_{\rm a}}
+\newcommand{\Msc}{\mathcal M}
+\newcommand{\Hes}{\mathcal H}
+\newcommand{\Eo}{\mathbb E_\omega}
+\newcommand{\Bq}{\mathcal B}
+\newcommand{\Div}{\delta_s}
+\newcommand{\Du}{\mathrm d_s}
+\begin{document}
+\pdfbookmark[1]{A conditional response on one time step}{intro}
+{\linespread{1.13}\noteheading{Screening of fluctuations on one\\conditional layer of Wilson theory}}
+\synopsis{In a four-dimensional Wilson field, resample the time links in one spatial cube with all other links fixed. The response depends on the radius on the scale $\sqrt\beta$. We propose an explicit positive shift in the Dirichlet Laplacian for this conditional problem.}
+
+Fix a compact connected semisimple group $G\subset{\rm U}(m)$ of dimension $d>0$. Use normalized real trace in the metric and the Wilson weight with inverse coupling $\beta$. Let $L$ be the positive cubic lattice Laplacian on $[-R,R]^3$ with zero exterior. For the center link $U_0$ and the frozen field $\omega$, set
+\[
+       A_R(\omega)=\frac{\beta}{d}\left(1-|\Eo U_0|^2\right),\qquad
+       \Msc=(2g_4(0)-1/4)\CA ,
+\]
+where $g_4$ is the four-dimensional Green kernel and $\CA$ is the adjoint Casimir. Write $\mu_i^2$ for the eigenvalues of $\Msc$.
+
+\begin{theorem}\label{point}
+Under the polynomial size and period conditions in Section~1, in every fixed finite $L^p$ of the exterior,
+\[
+ \boxed{\quad A_R=\frac1d\sum_{i=1}^d
+   \big[(L+\mu_i^2/\beta)^{-1}\big]_{00}
+          +o\!\left(\frac{\min(R,\sqrt\beta)}{\beta}\right).\quad}
+\]
+\end{theorem}
+
+For the defining $\SU(2)$ matrices every $\mu_i^2$ is $0.47893424369696\ldots$. We also give a Gaussian limit for spatial modes of two conditional copies.
+
+\readnote{AI-assisted manuscript for independent mathematical review. The shift concerns an auxiliary conditional integral on one time step. It does not give the energy above the vacuum in the four-dimensional theory.}
+
+\parttitle{1}{Geometry and conventions}
+Take a torus with four even periods and shortest period $D$. Give each positive link product Haar reference measure. Multiply by
+\[
+          \exp\left(\beta\sum_p \Rea\tr U_p/m\right)
+\]
+and normalize. Count each plaquette once. Use increasing coordinates for positive links, inverses on reversal and products in traversal order. Fix a time direction and one time step. The free links are precisely the links in this direction over the spatial sites of $\Omega=[-R,R]^3\cap\ZZ^3$ on this step. We assume for fixed $0<a<b<\infty$
+\[
+             \beta^a\le R\le\beta^b,\qquad D\ge4096(R+1).
+                                                               \tag{1}
+\]
+The exterior $\omega$ has its Wilson marginal, and $\Eo$ denotes conditional expectation given $\omega$. Statements about a conditional law will specify the probabilistic qualification on $\omega$.
+
+Use $|X|^2=\tr(X^*X)/m$ and $\ip XY=\Rea\tr(X^*Y)/m$. If $(T_j)$ is orthonormal on the Lie algebra $\Lie$, then
+\[
+     \CA X=-\sum_j[T_j,[T_j,X]],\qquad
+                 \ip X{\CA X}=\sum_j|[X,T_j]|^2 .
+\]
+The operator commutes with adjoint rotations. Its kernel is zero by semisimplicity. For $k=3,4$ let $g_k$ denote the inverse kernel of the positive combinatorial Laplacian on $\ZZ^k$. We have $g_4(0)>1/8$ from the random walk expansion including a two-step return. Thus $\Msc$ is strictly positive. The defining $\SU(2)$ basis of unit imaginary quaternions gives $\CA=8I$.
+
+Throughout put $\eps=\beta^{-1/2}$, $s=R+1$ and $h_R=[L^{-1}]_{00}$.
+
+\parttitle{2}{Three ranges of the response}
+Define
+\[
+ \begin{split}
+  F(z)&=\sum_{\substack{j\in\NN^3\\ j_i\ {\rm positive\ odd}}}
+              \frac{z^2}{\lambda_j^0(\lambda_j^0+z^2)},
+        \qquad \lambda_j^0=\pi^2|j|^2/4,\\
+  D_R&=\sum_{x\in\Omega} [L^{-1}]_{0x}^2 .
+ \end{split}
+\]
+The function distinguishes three consequences of Theorem~\ref{point}. All small errors below hold in the same probability norms.
+\begin{enumerate}
+\item If $s\eps\to0$, then
+\[
+   A_R=h_R-\frac{D_R}{d\beta}\tr\Msc+o(R/\beta).
+\]
+This continues the leading growing-radius term of \cite[Eq.~(36)]{tube}, originally obtained under much more restrictive growth of $R$.
+\item If $s\eps\to c\in(0,\infty)$, then
+\[
+       \sqrt\beta\,(h_R-A_R)\longrightarrow
+                         \frac{1}{cd}\sum_i F(c\mu_i).
+\]
+\item If $s\eps\to\infty$, then
+\[
+       A_R=g_3(0)-\frac{1}{4\pi d\sqrt\beta}\sum_i\mu_i
+                                    +o(\beta^{-1/2}).
+\]
+\end{enumerate}
+The coefficient in the last line for $\SU(2)$ is $0.05507164904594\ldots$. We use a direct Hessian estimate in the joint limit. A fixed-radius series with a remainder depending arbitrarily on $R$ would not justify the passage through these three ranges.
+
+\parttitle{3}{A second observable with a finite change}
+At fixed positive indices $j=(j_1,j_2,j_3)$ let
+\[
+  f_j(x)=s^{-3/2}\prod_{r=1}^3\sin\!\left(\frac{\pi j_r(x_r+s)}{2s}\right),
+       \qquad \lambda_j=4\sum_{r=1}^3\sin^2\frac{\pi j_r}{4s}.
+\]
+For sufficiently large $s$ these are normalized Dirichlet eigenfunctions and eigenvalues. Fix a coordinate path in the lower spatial slice from zero to each $x$, in axis order, with product $T(x)$. Let $U,V$ be independent copies of the free links given $\omega$. Write $\Pi$ for orthogonal projection to $\Lie$. Form
+\[
+   X_j=\frac{\sqrt{\lambda_j}}{\sqrt2\,\eps}
+       \sum_x f_j(x)\Pi\big(T(x)U_x V_x^* T(x)^*-I\big).
+\]
+The spectrum of the covariance is insensitive to the overall frame at zero.
+
+\begin{theorem}\label{mode}
+Assume (1) and $s\eps\to c\in[0,\infty)$. For any fixed finite list of distinct $j$, the conditional law of the $X_j$ converges in probability to independent centered normal vectors on $\Lie$ with respective covariance operators
+\[
+                  \left(I+\frac{c^2\Msc}{\lambda_j^0}\right)^{-1}.
+                                                               \tag{2}
+\]
+Fixed joint moments converge in probability and in mean.
+\end{theorem}
+
+For the lowest mode in $\SU(2)$, the predicted variance per component is about $0.9392$ at $c=1$ and $0.4913$ at $c=4$. A long-wavelength measurement can thus exhibit a finite relative change while $A_R$ is close to $g_3(0)$.
+
+\parttitle{4}{How the proof is organized}
+Three comparisons enter the argument.
+\begin{enumerate}
+\item A typical conditional sample is close to a second sample in the same exterior. This starts with a weak power estimate from \cite{faces}. It gives a common logarithm chart on the entire cube. A convex subset of that chart will have probability very close to one.
+\item Local spatial gauges and a discrete curl decomposition control the terms of first order in the Hessian. At second order the averaged contributions from the links, the plaquettes and the Haar Jacobian have a strictly positive sum. A one-sided constraint on a quadratic expression suffices for the lower bound on the whole convex set.
+\item A covariance bound on that set improves the initial comparison. In a smaller chart the errors are small enough to use a Green column as a test direction. Its first-order diagonal term is zero. The score in the same direction gives the reverse inequality without boundary terms.
+\end{enumerate}
+
+We call an estimate overwhelmingly likely if, for each prescribed $P>0$, its failure probability is $O_P(\beta^{-P})$. Constants in size or cutoff estimates may depend on $P$. We only take unions over polynomially many sites, paths, blocks or patches. When an estimate of joint probability is used conditionally, Markov's inequality preserves this convention after increasing the initial exponent.
+
+We work along sequences with $s\eps$ bounded, or tending to infinity. This suffices by subsequence selection. In the second case the local calculations use patches of any fixed multiple of $\sqrt\beta$, and we let that multiple grow only after taking the weak-coupling limit.
+
+\parttitle{5}{Relative coordinates and the input on faces}
+Given $\omega$, draw a reference configuration $Z$ and an independent sample $U$. Extend both by the same frozen links just outside $\Omega$. By \cite[Section 15]{faces} applied also to a frozen neighbor, for some fixed $\nu>0$,
+\[
+                 \max_{x\in\Omega}|U_x Z_x^*-I|\le\beta^{-\nu}
+                                                               \tag{3}
+\]
+overwhelmingly likely. One can reduce $\nu$ to absorb fixed constants. The use of a central element common to the connected region is essential here. The boundary fixes that element.
+
+Let $A_{xy}^0,B_{xy}^0$ be the lower and upper spatial links. For $V=U$ or $Z$ use
+\[
+             P_e(V)=\eps^{-1}\Pi(V_x B_{xy}^0 V_y^*(A_{xy}^0)^*-I).
+\]
+The vector is based at the lower site $x$. Fix $\delta>0$ sufficiently small, for example $\delta<\min(a,1/6)/16$, and put $l=\lfloor\beta^\delta\rfloor$. Partition $\Omega$ into blocks of sides between $l$ and $2l$ by dividing coordinate intervals as evenly as possible. In each block use a common spatial tree for comparisons. For a bond field $Y$ let
+\[
+     \Bq_B(Y)=|B|^{-1}\sum_{x\in B}\sum_{k=1}^3
+                            Y_{x,x+\hat k}\otimes Y_{x,x+\hat k}.
+\]
+Here $|B|$ counts sites. Uniformly over these blocks, within any fixed tolerance and overwhelmingly likely, \cite[Theorem 4]{faces} gives
+\[
+          \Bq_B(P(Z))\simeq \tfrac32 I,\qquad
+          \Bq_B(P(U)+P(Z))\simeq 4 I .                         \tag{4}
+\]
+The second coefficient is $3/2+3/2+2(1/2)$. A marginal estimate used twice would not give the cross term.
+
+\parttitle{6}{Scales for spatial gauges}
+For $s\eps$ bounded take one patch containing $\Omega$. For $s\eps\to\infty$ use patches of radius $H$ a fixed large multiple of $\sqrt\beta$, as made precise in Section~21. Enlarge each patch by a few block widths for the calculations. In the first case write $H=R$. All supporting spatial paths fit in an embedded region by (1).
+
+Use the same coordinates on the two spatial slices after using the reference links to identify each upper fiber with the lower one. Thus for a frame $F_x$ transporting from a common root to $x$ on the lower slice put
+\[
+ \begin{split}
+ A_e&=F_x A_{xy}^0 F_y^*=\exp(\eps a_e),\\
+ B_e&=F_x Z_x B_{xy}^0 Z_y^* F_y^*=\exp(\eps b_e),\\
+ \exp(\eps z_x)&=F_x U_x Z_x^* F_x^*.
+ \end{split}                                                    \tag{5}
+\]
+The frames may depend on $\omega,Z$ but never on $U$. The last line is a linear orthogonal change of the original log coordinates at each site. Put $m_e=b_e-a_e$, $J_e=a_e+b_e$.
+
+We construct frames with the following properties. Fix a tolerance $\eta>0$. All assertions hold with overwhelming probability, on every required patch. Write $L_\beta=\log(2\beta)$.
+\begin{enumerate}
+\item $\max_e(|a_e|+|b_e|)\le C_{\eta,P} L_\beta$.
+\item $J=\Div W+E$ with $W$ a spatial two-cochain of maximum size $C_{\eta,P} L_\beta$ and $\tr\Bq_B(E)\le\eta^2$.
+\item $\norm{\Bq_B(J)-2b_0 I}_\op\le\eta$ where $b_0=4g_4(0)-1/4$. All these block estimates use (5) within the patch.
+\end{enumerate}
+Here $\Du$ is the spatial forward cochain differential and $\Div$ its adjoint. In the last two conditions use the full blocks meeting the patch.
+
+\parttitle{7}{Paths that join across scales}
+We first construct a preliminary frame using just $A^0$. Let $S$ be the first dyadic integer at least $H$, and fix a root near the patch center. For each spatial point $x$ construct a path to the root. Take a uniform offset modulo $S$ in each coordinate. At each dyadic spacing $j=1,2,\ldots,S$ use the largest grid point coordinate by coordinate below or equal to $x$, on the grid with this common offset. Denote it by $x_j$. Then $x_1=x$. Join successive points in coordinate order and finally return to the root by a direct ordered connector.
+
+Let $D_x$ be the average transport along these paths to the root. Take $F_x$ to be the adjoint of its nearest group element, selecting measurably in case of ties. For the estimates the matrices will be uniformly in a fixed tubular neighborhood. The projection there is smooth, equivariant under group rotations and has derivative $\Pi$ at identity.
+
+By \cite[Eq.~(23)]{columns}, uniformly over the rectangles used here of maximum side $h\le C H$, we may assume the holonomy defect is at most $C_P\eps h^{3/4}\sqrt{L_\beta}$. Use moment $L_\beta$, Markov and the polynomial number of choices. Similarly all individual plaquette defects are at most $C_P\eps\sqrt{L_\beta}$.
+
+Comparing a path with the direct path to the root costs $O(L_\beta^2)$ such rectangles by sorting its legs. Thus every product averaged in $D_x$ is within
+\[
+                 \zeta=C_P\eps H^{3/4} L_\beta^{5/2}=o(1)
+\]
+of the direct product. Here $H\le C\sqrt\beta$. In particular $D_x$ lies in the projection neighborhood. These statements hold in any fixed matrix embedding as in Section~1.
+
+\parttitle{8}{A local approximation for each spatial link}
+For $y=x+\hat k$, couple the paths by using the same offset. Then $\Pr(x_j\ne y_j)=1/j$, and after meeting the paths coincide. At each scale insert the connector from $x_j$ to $y_j$, which is empty or a straight piece of length $j$. Comparing this connector and the two steps to the next spacing with the next connector costs a loop with boundedly many legs of size $Cj$. It is trivial after meeting. The final return has the same estimate with $j=S$.
+
+Consequently
+\[
+       \norm{A^0_{xy}D_y-D_x}\le
+              C_P\eps\sqrt{L_\beta}\sum_{j\ {\rm dyadic}} j^{-1/4}.
+                                                               \tag{6}
+\]
+Here the norm on a matrix may be any fixed Euclidean matrix norm. The estimate applies also to the omitted tail starting at any of these spacings. Projection gives the first property in Section~6 for $a$. For $b$ use additionally the temporal face with $Z$.
+
+Take a dyadic cutoff $J_*\asymp L_\beta^{16}$, eventually below $S$. After scaling by $\eps^{-1}$ the omitted tail in (6) is $o(1)$ uniformly. We claim that, in the preliminary frame, each $a_e$ agrees up to uniform $o(1)$ with the average of signed sums of scaled spatial plaquettes in the comparison loops at $j<J_*$. Each such loop may be filled by the rectangles from sorting its legs. The coefficients depend only on the relative positions and the direction of $e$, since the uniform offset seen from each starting point has the same law. The construction before the cutoff does not use the final return to the root.
+
+\parttitle{9}{Linearizing the comparison loops}
+To check the claim, multiply the difference in (6) by $F_x$ on the left. In these frames $F_xD_x$ is within $C\zeta$ of identity and its projection is identity. The projection of $F_x A^0_{xy}D_y$ is $A_e$. Taylor expansion of the projection and the group logarithm therefore gives
+\[
+       a_e=\eps^{-1}\Pi\big(F_x(A^0_{xy}D_y-D_x)\big)+o(1).
+\]
+The error is bounded by $C(\zeta+\eps\sqrt{L_\beta})\sqrt{L_\beta}$. This uses the small difference between the two averages before linearizing.
+
+Before the cutoff, replace each difference in the telescoping comparison by its loop increment times the transport of one of the two paths. That path consists of the two prefixes up to the connector as needed, a connector and the common suffix. Its product in the preliminary frames is within $C\zeta$ of identity by the same sorting argument as in Section~7. This costs $o(1)$ after averaging and scaling, using (6) for the sum of the absolute loop costs.
+
+On all the short loops one can now subtract the edge increments linearly, both on the loop boundary and on a filling by elementary squares. Their linear sums agree by cancellation. The error after scaling is bounded by $\eps$ times a fixed power of $L_\beta$, since all the links there are within $C_P\eps\sqrt{L_\beta}$ of identity in the preliminary frames. We use a patch with enough room to include the short prefixes and fillings. This proves the claim of Section~8. The sum of the absolute values of the coefficients is at most a fixed power of $L_\beta$.
+
+In these same frames $m_e$ agrees with $P_e(Z)$ to $O_P(\eps L_\beta^2)$ by expanding $B_e A_e^*$ and projecting. All comparisons here are between vectors in a common coordinate system on one patch.
+
+\parttitle{10}{Using the face comparison on each patch}
+The local quadratic estimate \cite[Theorem 3 and Section 10]{faces} applies to products of the short linear stencils just constructed. We explain the extension to the slowly increasing stencils. Choose an integer $N$ of order $\min(\beta^{1/6},D/200)$ with a sufficiently small constant. The block and all the nearby stencils fit the inner tree cube of that estimate. There are $O(l^3)$ distinct input face coordinates, including the upper and lower slices. Each row and column sum in the linear maps is bounded in absolute sum by a fixed power of $L_\beta$. Thus the quadratic estimate, divided by block volume, has error
+\[
+                 C_p L_\beta^q(l^{-3/2}+N^{-1})
+\]
+in each fixed $L^p$. It tends to zero by a power. The comparison is with the same quadratic expression in a free vector potential, independent in each color and direction, with covariance $g_4$ and ordinary curls for the faces.
+
+A common four-dimensional tree frame on the block can be used instead of the preliminary frames, up to one common color rotation. Indeed one additional edge in the tree frame costs $O_P(\eps N\sqrt{L_\beta})$ in the simultaneous estimate, by moving it past the tree path. Relative rotations along a block therefore cost at most $O_P(l\eps N\sqrt{L_\beta})$. This estimate also uses Section~8 in the preliminary frames. The cost stays negligible after multiplication by any fixed power of $L_\beta$. For temporal faces based at a lower site only its lower frame enters the comparison.
+
+The targets are isotropic in color. Thus a common rotation does not change the estimates even when it is chosen using the sample. The errors of Sections~8--9 in the spatial variables go to zero also in empirical root mean square. The corresponding Maxwell second moments are bounded, as we verify next. This transfers the product estimates by Cauchy.
+
+\parttitle{11}{The transverse part seen in the comparison}
+Let $X^0,X^1$ be the bare Gaussian spatial potentials on consecutive slices in one color. Denote the field in the limit of the preliminary stencil for $a$ by $a^\infty$. It exists in $L^2$ at every site. Indeed the line integral over a straight piece of length $j$ has variance at most $Cj$ by summability of $g_4$ along a line. Each term in the averaged comparison has root mean square at most $C\sqrt j/j$ by coalescence. The sum of these bounds on dyadic scales is finite.
+
+The limit is stationary. It has no spectral atom at zero spatial momentum, since it is an $L^2$ limit of finite translated linear filters of Gaussian faces with absolutely continuous spectral measures. Equivalently, take the limit of the filters in the Fourier norm of the free field. Moreover
+\[
+                             \Du a^\infty=\Du X^0.
+\]
+Indeed the summed comparison loops through a finite scale give the original bond plus the difference of two prefix integrals, minus the final connector with the appropriate orientation. The averaged prefix integrals give a gradient because the path prescriptions have the same marginals for each starting site in all comparisons. The last connector has $L^2$ size at most $C/\sqrt{J_*}$.
+
+The Maxwell field $P^0$ for the temporal-spatial faces is $X^1-X^0$ plus a spatial gradient. Thus the comparison field $J^\infty=2a^\infty+P^0$ has the same transverse projection as $X^0+X^1$. The latter field has scalar spatial covariance in each direction,
+\[
+                  b(x)=2g_4(x,0)+2g_4(x,1),\qquad
+                            b(0)=4g_4(0)-1/4 .
+\]
+We used $8(g_4(0)-g_4(\hat4))=1$. The trace of the transverse projection at nonzero spatial momentum is two. The total transverse variance per color at a site is therefore $2b_0$.
+
+\parttitle{12}{Choosing the final frames}
+Use the finite-range identity on bond fields
+\[
+    I=L_j+\Du q_j\Div+\Div q_j\Du,\qquad
+    L_j=(I-\Delta_s/12)^j,\qquad
+    q_j=\tfrac1{12}\sum_{k=0}^{j-1}(I-\Delta_s/12)^k ,
+\]
+where $\Delta_s$ is the positive spatial Laplacian. In the stationary comparison $L_j J^\infty$ tends to zero in mean square, and $\Div q_j\Du J^\infty$ tends to the transverse projection. These follow by dominated convergence in Fourier space and the absence of a zero atom.
+
+Fix $j$ sufficiently large for the desired tolerance. In the preliminary frames define $\psi=q_j\Div J$. Replace $F_x$ by $\exp(\eps\psi_x/2)F_x$ on the patch. Both logarithmic bond fields in (5) then change by $-\Du\psi/2+O_{j,P}(\eps L_\beta^2)$ uniformly. It follows that the new $J$ is
+\[
+                \Div q_j\Du J_{\rm old}
+                      +L_j J_{\rm old}+O_{j,P}(\eps L_\beta^2).
+\]
+Take $W=q_j\Du J_{\rm old}$. Section~10 applies to these additional fixed filters as well. Its block comparisons and Section~11 give the three assertions of Section~6, by first choosing $j$ and then taking $\beta$ large. The fields need only be computed in a fixed additional collar at this step.
+
+In the new frames $m$ still agrees with the vector of temporal faces of $Z$ up to a vanishing error. The frame change on each site is within $O_{j,P}(\eps L_\beta)$ of identity. Thus all the empirical comparisons for the faces continue to hold. The final gauge is fixed during the entire conditional calculation in $U$.
+
+\parttitle{13}{The conditional Hessian}
+We give details of the local calculation. In (5) let
+\[
+            d_e=z_x-z_y,\qquad P_e=d_e+m_e,\qquad e=(x,y).
+\]
+The sign in $d_e$ is opposite the forward difference. The contribution of the bond to the negative log density in $z$ is, up to a constant independent of $z$,
+\[
+ \eps^{-2}\big(1-\Rea\tr(
+          \ee^{-\eps z_x}\ee^{\eps a_e}\ee^{\eps z_y}\ee^{-\eps b_e})/m\big).
+                                                               \tag{7}
+\]
+Add at every site the negative log of the exponential-coordinate Haar Jacobian. Use zero $z$ and zero variations off $\Omega$. In taking Hessians all inner products are in the given real metric.
+
+Write $v=v_y$, $h=v_x-v_y$ for a variation. The terms we need in the bond Hessian on that variation are
+\[
+    |h|^2+\eps\ip h{[v,J_e]}+\eps^2 U_e(v),                    \tag{8}
+\]
+where
+\[
+ U_e(v)=\frac{|[v,J_e]|^2}{4}
+          +\frac{|[v,m_e]|^2-|[v,d_e+2m_e]|^2}{12}.             \tag{9}
+\]
+Terms of order two in $\eps$ multiplying $h$ have been included in the error, estimated in Section~15.
+
+At a site the Haar density factor is
+$\det((1-\exp(-\operatorname{ad}_{\eps z}))/\operatorname{ad}_{\eps z})$
+in the analytic sense. This follows by integrating the differential of the exponential in left translated coordinates. In the log the linear trace is zero. The quadratic term is $\eps^2\tr(\operatorname{ad}_z^2)/24$, so the negative log contributes $+\eps^2\ip v{\CA v}/12$ in the Hessian to leading order.
+
+\parttitle{14}{Deriving the mass term}
+Fix a bond, suppress its index and use the unscaled shared coordinate $w=\eps z_y$. Apart from $\eps^{-2}$ the energy in (7) is half the squared distance between
+\[
+              \exp(w+\eps d),\qquad \exp(\eps a)\exp(w)\exp(-\eps b).
+\]
+At fixed $w$ both are equal at $\eps=0$. The term of order two in $\eps$ in half the squared distance is
+\[
+   \tfrac12\big|f(\operatorname{ad}_w)d-a+
+                   \ee^{\operatorname{ad}_w} b\big|^2,
+        \qquad f(t)=(\ee^t-1)/t,\quad f(0)=1.
+\]
+This uses the right-translated differential of the exponential. The first derivative at $w=0$ along $v$ is $\ip{d+b-a}{[v,d/2+b]}$. Its derivative in $d$ along $h$ is $\ip h{[v,a+b]}/2$ by skew-adjointness. The two mixed Hessian entries give the term of order $\eps$ in (8).
+
+For the second derivative in the shared coordinate one obtains
+\[
+             |[v,d/2+b]|^2-\ip{[v,d+b-a]}{[v,d/3+b]}.
+\]
+Expanding the square gives exactly (9). In particular the coefficient of the last square is negative. Reversing the orientation of a single factor in $P_e$ changes the result.
+
+For the pure $h$ entry the Hessian at zero fields is identity and there is no linear correction. Indeed all terms of total degree three in the trace expansion with a repeated anti-Hermitian factor vanish in real trace. The remaining triple products are alternating in the three factors. This gives zero on two equal difference variations.
+
+\parttitle{15}{Bounds for the omitted terms}
+We work first on a coarse domain where $|\eps z_x|\le C\beta^{-\nu}$, and later on a smaller one where $|\eps z_x|\le C\eps L_\beta$. In both cases assume $|d_e|\le C L_\beta$ on the patch. Let $b_*$ be the indicated bound on $|\eps z|$ plus $C\eps L_\beta$. The absolute error in (8) is at most
+\[
+        C\left(b_*^2 |h|^2+
+       b_*\,\eps L_\beta |h|\,|v|+
+       b_*\,\eps^2 L_\beta^2 |v|^2\right).                    \tag{10}
+\]
+Indeed use smooth variables $(w,r)$ for the unscaled energy, with $r=(\eps d,\eps a,\eps b)$. The energy and its first derivatives vanish on $r=0$ for every $w$. After subtracting the degree-two term in $r$ from Section~14 the remainder and its first two $w$ derivatives are $O(|r|^3)$. One $r$ derivative lowers this power by one. Taylor in $w$ now gives the last two bounds. The first follows from the vanishing linear correction for the pure difference Hessian.
+
+For the Haar term use an error at most $C\eps^2 b_* |v|^2$ per site. Thus the total omitted form is bounded by
+\[
+        C b_*^2 L_\beta^4\,\norm{\nabla v}_2^2
+                            +o(\eps^2)\norm v_2^2
+\]
+by Young's inequality. Here and below the norms of site fields inside quadratic forms are counting norms, with zero extension. More explicitly one can take $C b_*^2 L_\beta^4$ for the gradient coefficient and $C\eps^2(L_\beta^{-2}+b_*L_\beta^2)$ for the other. The gradient coefficient is $o(1)$ and is $o(\eps^2\min(R,\sqrt\beta))$ in the smaller domain under (1).
+
+\parttitle{16}{A convex domain for the lower bound}
+In the conditional law given $(\omega,Z)$ use the global coordinates $\eps^{-1}\log(U_x Z_x^*)$, with (5) as orthogonal coordinates on each patch. Let $\mathcal D$ be the part of the chart defined by the coarse bounds of Section~15 on every patch, and for every block there by
+\[
+         \Bq_B(d+2m)\preceq (4+\eta) I .                        \tag{11}
+\]
+We mean the tensor estimate on the whole block, including an extra collar when needed. The inequalities use fixed sufficiently generous constants. The domain is convex. Indeed the vector fields $z$ and $d$ are linear in the chart, and testing the matrix constraint in any fixed direction gives a convex quadratic inequality.
+
+For actual samples the upper constraint can be replaced by a two-sided error at most $\eta$ around $4 I$ with overwhelming probability. We check this without assuming a sharp prior bound on $z$. On the event (3), the small group logarithm is Lipschitz. The temporal face bound gives $|U_x Z_x^*-U_y Z_y^*|=O_P(\eps L_\beta)$ in the common patch frame by (5). Hence $|d_e|\le C_P L_\beta$ there.
+
+Directly in the same frame,
+\[
+     P_e(U)=d_e+m_e+O_P(b_* L_\beta).
+\]
+To see this, expand the word $\exp(\eps z_x) B_e \exp(-\eps z_y) A_e^*$ in $\eps d,\eps a,\eps b$ at fixed $\eps z_y$. Its value at zero is identity and the first derivatives differ from those at $\eps z_y=0$ by $O(b_*)$. Thus $d+2m$ agrees with $P(U)+P(Z)$ up to vanishing error, even after multiplication by fixed powers of $L_\beta$. Apply (4). This proves the high probability claim and in particular that the conditional mass discarded by restricting to $\mathcal D$ is overwhelmingly small on typical exteriors and references.
+
+\parttitle{17}{The block average of the second-order term}
+At constant test vector $v$ the coefficient (9), summed over directions and averaged in a block, together with the leading Haar term gives the lower bound
+\[
+       \left(\frac{2b_0}{4}+\frac{3/2-4}{12}
+                       +\frac1{12}\right)\ip v{\CA v}-C\eta |v|^2
+                  =\ip v{\Msc v}-C\eta |v|^2 .                \tag{12}
+\]
+Here the estimates on $J$ and $m$ hold for the fixed exterior and reference. In the sole negative term use (11). Replacing (11) by its two-sided version gives the corresponding upper bound. The estimates apply when grouping by the end $y$ of each positive bond instead of the start, since only a boundary strip changes. All coefficients are bounded by $C_{\eta,P} L_\beta^2$. The strip error is $O_{\eta,P}(L_\beta^2/l)$.
+
+For a variable test replace $v$ on each block by its mean $\bar v$. The squared error in counting norm is at most $C l^2$ times the internal gradient energy, by the interval Poincar\'e estimate successively along the three axes. The cost of replacing $v$ in a quadratic form bounded by $C_{\eta,P} L_\beta^2$ per site is therefore at most
+\[
+   C_{\eta,P} L_\beta^2 l\norm{\nabla v}_2\norm v_2
+       \le \eta\norm v_2^2+C'_{\eta,P} l^2 L_\beta^4\norm{\nabla v}_2^2 .
+\]
+This also applies to the constant target. We extend $v$ by zero off the allowed sites, and use complete blocks meeting its support. Sites outside $\Omega$ have zero variation. Grouping at $y$ includes all incident negative directions, including bonds from an exterior site.
+
+In particular the contribution to the gradient coefficient after multiplication by $\eps^2$ is $o(\eps^2\min(R,\sqrt\beta))$ by our choice of $l$. The constant multiplying $\eta |v|^2$ can be taken independently of the cutoff $j$ of Section~12.
+
+\parttitle{18}{The first-order form}
+Define the symmetric quadratic form $K$ by
+\[
+               K(v,v)=\sum_{e=(x,y)}
+                           \ip{v_x-v_y}{[v_y,J_e]} .
+\]
+Write $K_W$ for the part with $J=\Div W$ and $K_E$ for the other part. We claim
+\[
+ \begin{split}
+ |K_W(v,h)|&\le C_{\eta,P} L_\beta\norm{\nabla v}_2\norm{\nabla h}_2,\\
+ |K_E(v,v)|&\le C\eta\norm v_2\norm{\nabla v}_2+
+                         C_{\eta,P} l L_\beta\norm{\nabla v}_2^2 .
+ \end{split}                                                    \tag{13}
+\]
+For $K_W$ move the spatial codifferential onto the bond field $[v_x,v_y]$ by invariance of the metric and summation by parts. Its oriented sum on a face is a bracket of opposite diagonal differences, by bilinearity and antisymmetry. Hence it costs at most a constant times the sum of squared gradients on that face. Use the maximum bound on $W$ and polarize, optimizing the relative scale of the two inputs. There are no boundary terms because of the zero extension and the patch collar.
+
+For $K_E$ we have
+\[
+ \sum_{e=(x,y)} |E_e|^2|v_y|^2
+     \le C\eta^2\norm v_2^2+C_{\eta,P} l^2 L_\beta^2\norm{\nabla v}_2^2 .
+                                                               \tag{14}
+\]
+Insert and subtract the block mean. For the constant part use the block bound on $E$ at the incoming edges, allowing a vanishing boundary-strip error. For the difference use $\max|E|\le C_{\eta,P} L_\beta$ and block Poincar\'e. Cauchy proves the second inequality of (13).
+
+\parttitle{19}{Two local comparison matrices}
+Let $\Hes$ be the Hessian in scaled log coordinates, using the local frame. On test fields supported on a patch, Sections~13--18 give
+\[
+ \begin{split}
+   \Hes&\succeq H_- \quad\text{on }\mathcal D,\\
+   \Hes&\preceq H_+ \quad\text{with overwhelming probability},\\
+   H_\pm&=(1\pm\alpha)L_{\rm loc}+\eps K+
+                       \eps^2(\Msc\pm C\eta I).
+ \end{split}                                                    \tag{15}
+\]
+The spatial Laplacian $L_{\rm loc}$ has zero exterior on the test region. The other operators act on color or on both indices as indicated. For the coarse domain $\alpha=o(1)$. For the sharp domain obtained by imposing the smaller site bound from Section~15,
+\[
+                     \alpha=o(\eps^2\min(R,\sqrt\beta)).
+                                                               \tag{16}
+\]
+At this point only the coarse bound on actual samples has been justified.
+
+Let $D_0=L_{\rm loc}+\eps^2\Msc$. By (13) and positivity of $\Msc$, on either domain
+\[
+      |(v,(H_\pm-D_0)v)|
+                         \le (C\eta+o_{\eta,P}(1))(v,D_0v).     \tag{17}
+\]
+Here the parentheses denote the real Euclidean inner product summed over sites. Indeed the $\eta$ term of $\eps K_E$ uses $\eps\norm v_2\norm{\nabla v}_2$, and the other bounds have gradient coefficients tending to zero. In particular $H_-\succeq D_0/2$ for sufficiently small fixed $\eta$.
+
+For a test $v_x=p_x X$ in a single color direction, one has the additional identity $K(v,v)=0$. This fact will be used before taking a pointwise inverse.
+
+\parttitle{20}{A covariance estimate on a convex set}
+We recall the version of the Brascamp--Lieb inequality used below \cite[Theorem 3.1(1)]{bl}. On a bounded convex domain in a finite-dimensional Euclidean space suppose that a smooth negative log density has Hessian bounded below by a fixed positive matrix $B$. Then under the normalized restricted measure,
+\[
+              \operatorname{Var}((u,z))\le (u,B^{-1}u).         \tag{18}
+\]
+For smooth convex boundary take the Euclidean case of the cited theorem with infinite dimension parameter. For a general bounded convex domain with nonempty interior, exhaust it in measure by smooth convex domains lying inside it. One construction is to place the origin in the interior, smooth the convex gauge function by convolution and add a small positive quadratic term. Sublevel sets at levels just below one have the required property. Boundary sets have Lebesgue measure zero.
+
+The same estimate holds after any linear tilt. Consequently the centered linear statistic has moment generating function bounded at $t$ by $\exp(t^2(u,B^{-1}u)/2)$, by integrating the second derivative of the log normalizer. The matrix $B$ may depend on the fixed exterior and reference. We will always check the bound throughout the restriction before applying (18).
+
+If $s\eps$ is bounded we may use $B=H_-$ for the full cube in the local frame. Then $(u,B^{-1}u)\le 2g_3(0)$ for a unit test at one site, by (17) and monotonicity of the Dirichlet Green function. Coordinate changes between frames are sitewise orthogonal. The next section treats larger cubes without requiring a single spatial gauge on their full extent.
+
+\parttitle{21}{Combining the local estimates}
+Suppose $s\eps\to\infty$. Fix a sufficiently large constant $K_*$ and $n=\lfloor K_*/\eps\rfloor$. Use a real partition with $\sum_i\chi_i^2=1$, supported on cubes of radius $n$ about the grid $n\ZZ^3$. Along each coordinate use the two functions $\cos(\pi u/2)$ and $\sin(\pi u/2)$ on a grid interval with relative position $u$, assigned to the left and right nodes. Take tensor products. Then $\chi_0(0)=1$ and
+\[
+              \sum_i|\chi_i(x)-\chi_i(y)|^2\le C/n^2
+                       \quad (x,y\text{ neighbors}).
+\]
+Only a bounded number of functions are nonzero at a site. Intersect with $\Omega$ for supported tests and use zero exterior.
+
+In global log coordinates the Hessian couples only adjacent sites and has uniformly bounded off-diagonal blocks. Indeed (7) has two factors $\eps$ from the two differentiations. For every test the diagonal terms localize exactly. The off-diagonal coefficient on a bond changes by the factor
+\[
+          \sum_i\chi_i(x)\chi_i(y)-1
+                            =-\tfrac12\sum_i(\chi_i(x)-\chi_i(y))^2 .
+\]
+Use $2|v_x||v_y|\le |v_x|^2+|v_y|^2$. Write $O_i$ for the orthogonal change to the patch frame. We conclude on the convex domain that
+\[
+           (v,\Hes v)\ge\sum_i
+        (O_i\chi_i v,(H_{-,i}-C n^{-2}I)O_i\chi_i v).          \tag{19}
+\]
+This right side is positive definite by (17), since $n^{-2}\le C'\eps^2/K_*^2$ and the smallest eigenvalue of $\Msc$ is positive. The patches here use $H=n$ in Section~6.
+
+\parttitle{22}{A sharper common chart}
+Equation (19) gives the fixed matrix required in (18) by summing the localized forms. Its inverse on a unit point test is bounded uniformly. Indeed write inverse energy as the maximum of $2(u,v)-(v,Bv)$. Insert the partition in the linear expression also, and maximize separately over unrestricted local tests supported on each patch. Each cost is at most $C g_3(0)\chi_i(x)^2$ by the local Dirichlet estimate. For a point at zero only the central patch contributes.
+
+Use this bound or the one at the end of Section~20 on the coarse domain. Draw two more copies $U',U''$ independently given $\omega,Z$. Conditionally they have the original law given $\omega$, since $Z$ was an independent draw. Both lie in the coarse domain in the log coordinates relative to $Z$ with overwhelmingly high probability. Given membership, their scaled coordinates are concentrated about the same conditional means, by (18) with linear tilts. A union bound over the polynomially many sites and fixed colors yields
+\[
+                     \max_x |U'_x-U''_x|\le C_P\eps\sqrt{L_\beta}
+                                                               \tag{20}
+\]
+overwhelmingly likely. We used the Lipschitz bound for the exponential on the small chart. No control on the location of the common mean was needed.
+
+The pair $(U',U'')$ has the same joint marginal as $(U,Z)$. Thus $|\eps z_x|\le C_P\eps L_\beta$ uniformly for an actual sample with the same probability qualification. Restrict $\mathcal D$ further by this bound to form the sharp domain. It is still convex and of overwhelmingly high conditional probability for typical $(\omega,Z)$. We may now use (16) and (18)--(19) on this smaller domain. For the upper bound on the actual sampled Hessian in (15), the analogous restriction holds outside the exceptional probability.
+
+\parttitle{23}{A test without a restriction boundary}
+For the reverse bound we use integration by parts under the original conditional law. The log coordinates are defined relative to fixed $Z$. Take a deterministic test vector $v$ in these coordinates given $(\omega,Z)$. Extend the constant direction $v$ by multiplying its component at each site by a smooth cutoff equal to one on a fixed small unscaled chart and zero outside a slightly larger chart. Use a smooth cutoff extension of the scaled coordinate at each site as well. All extensions below agree with the original functions in the smaller chart.
+
+For this vector field let $S_v$ be its negative divergence relative to the original conditional density. In local Euclidean coordinates, writing $F$ for the negative log density including the Haar Jacobian and $V$ for the field, this is $V\cdot\nabla F-\operatorname{div}V$. On the product of smaller charts it is $(v,\nabla F)$. Integration by parts on the compact product gives
+\[
+          \Eo S_v=0,\qquad \Eo S_v f=\Eo V f,\qquad
+                         \Eo S_v^2=\Eo V S_v .                 \tag{21}
+\]
+We continue to hold the independent reference fixed in this notation. Where all cutoffs are one, $V S_v=(v,\Hes v)$.
+
+For directions and linear tests of at most a fixed polynomial size in $\beta$, the extensions, derivatives and score expressions just used are polynomially bounded. This follows by compactness of the small chart, bounded incidence of bonds and (1). Exceptional terms can therefore be made $O(\beta^{-P})$ for any desired $P$ by starting with sufficiently high probability. In particular for a linear statistic $Y=(u,z)$ with the above extension,
+\[
+        \operatorname{Var}_{\omega,Z}Y
+               \ge 2(u,v)-(v,H_+v)-O(\beta^{-P})              \tag{22}
+\]
+if $v$ is supported in a patch. Use the nonnegativity of the variance of $Y-S_v$, (21) and the upper estimate on actual samples.
+
+\parttitle{24}{The extra saving at one point}
+For a cube of radius $r$ about zero within the patch take $r=R$ in the bounded regime and $r=n$ on the central patch in Section~21. Write $L_r$ for its Dirichlet Laplacian. Fix a unit eigenvector $X$ of $\Msc$ with eigenvalue $\mu^2$, and set
+\[
+ D_0=L_r+\eps^2\Msc,\quad e=\Id_0 X,\qquad
+                 pX=D_0^{-1}e,\quad h=p_0 .
+\]
+We may use the eigenvector in the local patch frame. For the point test $e$ in the coordinates of that frame, (22) with $v=pX$ gives
+\[
+  \operatorname{Var}_{\omega,Z}(e,z)
+                          \ge h-O(\eta\eps^2 r)-o(\eps^2r).     \tag{23}
+\]
+Indeed $K(pX,pX)=0$, $\norm{\nabla p}_2^2\le h\le g_3(0)$ and $\norm p_2^2\le Cr$ by $0\le p_x\le g_3(x)\le C/(1+|x|)$. The comparison with the massless Green function follows by the maximum principle. Use (16).
+
+For the upper bound take $B=H_-$ on this cube in the bounded regime, and $B=H_{-,0}-C n^{-2}I$ on the central patch otherwise. Equation (18) and Section~22 give an upper bound $(e,B^{-1}e)+O(\beta^{-P})$ on the original variance. Here the difference from the restricted variance is negligible by the bounded cutoff extension and conditional probability estimate. In both regimes write
+\[
+           B=D_0+\mathcal E,\qquad
+       \mathcal E=-\alpha L_r+\eps K-\eps^2\eta' I ,
+\]
+where $\eta'=C\eta$ or $\eta'\le C\eta+C'/K_*^2$. The constant $K_*$ is the spatial multiplier in Section~21.
+
+\parttitle{25}{Acting on a Green column}
+For a site vector $q$ let $\norm q_{-1}$ be the norm dual to $\norm{\nabla v}_2$ on the cube. We need the estimate
+\[
+             \norm{K(pX)}_{-1}\le C\eta\sqrt r+o(\sqrt r).
+                                                               \tag{24}
+\]
+The curl contribution is bounded by $C_{\eta,P} L_\beta$ by (13), sufficient here. For the remainder, polarizing gives two sums bounded, apart from constants, by
+\[
+       \sum_{e=(x,y)} |E_e|\,|p_y|\,|\nabla v_e|,
+             \qquad
+       \sum_{e=(x,y)} |E_e|\,|\nabla p_e|\,|v_y| .
+\]
+For the first, (14) bounds the coefficient of $\norm{\nabla v}_2$ by $C\eta\sqrt r+C_{\eta,P}l L_\beta$.
+
+For the second use dyadic shells of radius $j$ up to order $r$, including a central shell of radius one. On a shell,
+\[
+        \sum|\nabla p|^2\le C/j,\qquad
+        \sum |E_e|^2 |v_y|^2\le
+           C\big(\eta^2(j+l)^2+C_{\eta,P}l^2 L_\beta^2\big)
+                                                     \norm{\nabla v}_2^2.
+\]
+The second estimate applies (14) on the union of whole blocks meeting the shell. On a cube of radius $C(j+l)$ use $\sum |v|^2\le C'(j+l)^2\norm{\nabla v}_2^2$ by the three-dimensional discrete Sobolev inequality and H\"older. For the Sobolev inequality one can interpolate linearly on a fixed triangulation of every unit cube, apply the Euclidean inequality in dimension three, and use equivalence of norms on each finite-dimensional space of interpolants.
+
+\parttitle{26}{A quadratic inverse identity}
+For the shell gradient estimate of Section~25, take a cutoff $\xi$ equal to one on the shell and its neighbors, supported on a doubled annulus away from zero, with differences at most $C/j$. Use $\xi^2 p$ in the massive Green equation. Expanding the gradient gives
+\[
+            \sum|\nabla(\xi p)|^2
+          \le \sum_{\{x,y\}}p_xp_y|\xi_x-\xi_y|^2\le C/j.
+\]
+The mass term has favorable sign. Exterior values are zero, so truncated shells need no change. The central shells use the full energy bound. Cauchy in each shell and summation therefore cost at most $C\eta\sqrt r+C_{\eta,P} l L_\beta$ in (24), which proves it.
+
+Now the exact identity
+\[
+  (e,B^{-1}e)=h-(pX,\mathcal E pX)
+                      +(\mathcal E pX,B^{-1}\mathcal E pX)
+\]
+follows by substituting $e=B(pX)-\mathcal E pX$. The diagonal error is bounded by $C\alpha+C\eta'\eps^2r$. For the last term use $B\succeq L_r/4$ by (17) and the choice of spatial multiplier. By (24) and $\norm{pX}_{-1}\le Cr\sqrt r$ from Poincar\'e,
+\[
+    \norm{\mathcal E pX}_{-1}
+       \le C\alpha + C\eta\eps\sqrt r
+                +o(\eps\sqrt r)+ C\eta'\eps^2 r\sqrt r .
+\]
+Thus the upper variance differs from $h$ on the needed side by at most
+\[
+     C\eps^2r\big(\eta'+\eta^2+(\eta')^2\eps^2r^2\big)
+                                      +o(\eps^2r).             \tag{25}
+\]
+In the large-cube case first send $\beta$ to infinity, then $\eta$ to zero at fixed $K_*$, and only then increase $K_*$. The term in (25) divided by $\eps$ has upper limit $O(1/K_*)$ after the first two steps.
+
+\parttitle{27}{Returning to conditional link variance}
+For two independent samples given $\omega$ and the independent reference $Z$,
+\[
+       A_R(\omega)=\frac1{2d\eps^2}
+                      \E_{\omega,Z}|U_0-V_0|^2 .
+\]
+On the sharp chart the right hand side differs from the average of the coordinate variances at zero by $O_P(\eps^2 L_\beta^4)$, up to a negligible exceptional term. Indeed in the squared distance between two exponentials the cubic term is zero. The linear difference is anti-Hermitian and the difference of the squares is Hermitian. Multiplication by $Z_0$ and conjugation by a patch frame preserve the metric. Sum the coordinate variances in any orthonormal eigenbasis of $\Msc$ in that frame. This avoids converting individual mixed covariances between frames.
+
+For $s\eps$ bounded take $r=R$ in (23)--(25). Divide the error by $\eps^2 R$ and let $\eta\downarrow0$ after the limit in $\beta$. This gives the desired comparison on the scale in Theorem~\ref{point}, since $R/\sqrt\beta$ is bounded. The constants may depend on that bound.
+
+For $s\eps\to\infty$ take $r=\lfloor K_*/\eps\rfloor$. For each $\mu_i$ the difference between the Green values at radii $r$ and $R$ is at most $C/r$ by domain monotonicity and the maximum principle, using the bound $g_3(x)$ at the smaller boundary. This costs $O(\eps/K_*)$. Apply the order of limits in Section~26.
+
+The comparisons hold with arbitrarily high probability in the joint law of $(\omega,Z)$. Since $0\le A_R\le\beta/d$, the exceptional sets can be discarded in every fixed probability norm even after dividing by the error scale. The quantity being estimated depends only on $\omega$. This proves Theorem~\ref{point}.\hfill$\square$
+
+\parttitle{28}{Near equality for linear tests}
+Return to $s\eps$ bounded. Work in the single patch. Take any linear statistic $Y=(u,z)$ with coefficients depending on $\omega,Z$ such that $(u,D_0^{-1}u)\le C$. For such tests all ordinary Euclidean sizes involved are polynomially bounded by (1). We use the extensions of Section~23, equal to the linear statistic on the chart.
+
+Set $v=D_0^{-1}u$ and $\sigma^2=(u,D_0^{-1}u)$. On typical exteriors and references, (17)--(18), (21) and (22) give
+\[
+ \begin{split}
+    \operatorname{Var}_{\omega,Z}Y&\le \sigma^2+C'\eta+o(1),\\
+    \E_{\omega,Z} S_v^2&\le\sigma^2+C'\eta+o(1),\\
+    \E_{\omega,Z} S_v Y&=\sigma^2+o(1).
+ \end{split}                                                    \tag{26}
+\]
+The estimates use the actual law in the final two lines, with the upper form on typical samples. In the first line the variance error from replacing the sharp restriction by the original law is smaller than any fixed inverse power required. Higher centered moments at any fixed order are bounded by the tilted estimate of Section~20 and the same cutoff argument.
+
+Put $Y_0=Y-\E_{\omega,Z}Y$. Equation (26) implies
+\[
+             \E_{\omega,Z}|Y_0-S_v|^2\le C''\eta+o(1).
+\]
+Apply (21) to $f=\exp(\ii t Y_0)$. For the characteristic function $\phi$ of $Y_0$,
+\[
+           |\phi'(t)+t\sigma^2\phi(t)|
+                            \le C'''\sqrt\eta+o(1)
+\]
+on bounded time intervals. Integrating with the Gaussian integrating factor gives an error of this order from $\exp(-t^2\sigma^2/2)$. In this argument $\eta$ is fixed first. The local frame may depend on $\eta$, which we address in the next comparison.
+
+\parttitle{29}{Comparing the two measurements}
+Take $U,V$ independently given $\omega,Z$. In the common frame the linearized field for their difference is $z(U)-z(V)$. For fixed $j$, replacing $\eps^{-1}\Pi(U_x V_x^*-I)$ by this linear difference, transported back from that frame, costs $O_P(\eps L_\beta^2)$ per site on the sharp event. Multiplication by $\sqrt{\lambda_j}$ and summation against $|f_j|$ cost at most $C_j\sqrt R$. This gives a vanishing error, including in each fixed moment since failures are sufficiently rare.
+
+At every site the frame $F_x$ agrees with $F_0 T(x)$ up to $o(1)$ uniformly. Indeed compare the preliminary paths with the direct ones as in Section~7, then sort the bounded number of direct legs to change the starting point. The final rotation in Section~12 is uniformly small. Equivalently one may take the patch root to be the origin. We must compare a sum over the sites, so a pointwise error multiplied by the number of terms would be insufficient.
+
+For a scalar test of a fixed mode the two linear coefficient vectors differ in counting norm by $o(\sqrt{\lambda_j})$. Since $\norm{D_0^{-1}}_\op\le1/\lambda_{(1,1,1)}$, their difference has vanishing inverse energy. Apply (18) and the tilted bound to this difference, using the same frame and reference on the two copies. The conditional means cancel exactly. Thus the contribution of the frame difference tends to zero in fixed moments. This argument also permits any fixed number of the local frame averaging steps described in Section~37, which change each frame by $o(1)$.
+
+The common conjugation at the origin may depend on $\omega,Z$. It acts simultaneously on all coefficients by an orthogonal map commuting with $\Msc$.
+
+\parttitle{30}{The joint mode limit}
+For a fixed list of vectors $b_j$ in color space the corresponding linear combination in the local coordinates uses
+\[
+                  u_x=\sum_j\sqrt{\lambda_j} f_j(x) O b_j
+\]
+for the common adjoint rotation $O$ of Section~29. By orthonormality,
+\[
+        (u,D_0^{-1}u)=
+        \sum_j\ip{b_j}{\lambda_j(\lambda_j I+\eps^2\Msc)^{-1}b_j}.
+\]
+Thus the variance parameter in (26) is deterministic. As $s\eps\to c$ its matrix in each term tends to the one in (2), because $s^2\lambda_j\to\lambda_j^0$.
+
+The conditional difference of the two linear statistics, divided by $\sqrt2$, has characteristic function $|\phi(t/\sqrt2)|^2$. Use Section~28 and then Section~29. For the actual variables $X_j$, neither the normalization nor the axes depend on $\eta$. Take $\eta$ arbitrarily small after the limit. The bounds hold for each fixed collection of directions and each fixed argument. Independence of the limiting vectors follows from the sum of the limiting variances.
+
+For completeness one can integrate the errors over $Z$ at fixed $\omega$. The original statistic then has conditional characteristic functions converging in mean, hence in probability, to the claimed deterministic limits. Along subsequences use a countable dense set of arguments and the moment bounds for tightness. Conditional moments at higher fixed orders are bounded in mean by the same comparisons with sufficiently high initial probability. Uniform integrability therefore gives convergence of the fixed moments in mean as well. This proves Theorem~\ref{mode}.\hfill$\square$
+
+\parttitle{31}{The finite cube and its scaling function}
+Use the separated sine basis of Section~3. Only positive odd $j_i\le 2s-1$ contribute at zero, with squared amplitude $s^{-3}$. Write $z=\mu\eps s$. Then
+\[
+ \begin{split}
+   h_R-[(L+\mu^2\eps^2 I)^{-1}]_{00}
+       &=\frac1s\sum_{j}\frac{z^2}
+               {(s^2\lambda_j)(s^2\lambda_j+z^2)}\\
+       &=\frac1s F(z)+O(\eps^2).
+ \end{split}                                                    \tag{27}
+\]
+The last error is uniform in $s$. In fact $s^2\lambda_j$ and $\lambda_j^0$ are comparable to $|j|^2$ and differ by $O(|j|^4/s^2)$. The derivative in $u$ of $z^2/(u(u+z^2))$ is bounded by $2z^2/u^3$ in absolute value. On the included cube the total replacement cost before division by $s$ is $O(z^2/s)$ by summing $C z^2/(s^2 |j|^2)$. The tail is bounded by $C z^2\sum_{|j|\ge s}|j|^{-4}=O(z^2/s)$.
+
+For $z\to0$, $F(z)/z^2\to\sum_j(\lambda_j^0)^{-2}$. This positive constant also equals the limit of $D_R/s$ by the same sine comparison. The error in (27) is $o(\eps^2 R)$. For finite positive $z$ the defining sum is locally uniformly convergent. These observations prove the first two limits in Section~2.
+
+For $z$ large the singularity at the center of the three-dimensional Green kernel determines the leading coefficient. The following heat representation gives both a short proof and a numerical evaluation with explicit tails.
+
+\parttitle{32}{The approach to the bulk value}
+Set $J(t)=\sum_{n\ge1,\ n\ {\rm odd}}\exp(-\pi^2n^2 t/4)$. Integrating termwise and using one-dimensional Poisson summation gives
+\[
+ F(z)=\int_0^\infty(1-\ee^{-z^2 t})J(t)^3\dd t,\qquad
+ J(t)^3=\frac1{(4\pi t)^{3/2}}
+        \sum_{n\in\ZZ^3}(-1)^{n_1+n_2+n_3}\ee^{-|n|^2/t}.
+\]
+Subtract the contribution of $n=0$ from the heat kernel. The difference is integrable on $(0,\infty)$ by the image formula at small $t$ and the frequency formula at large $t$. The zero image integrated with $1-\ee^{-z^2t}$ gives $z/(4\pi)$ by parts. Thus $F(z)=z/(4\pi)+O(1)$. Since $h_R=g_3(0)+O(1/R)$ by the maximum principle, this proves the last line of Section~2.
+
+\includegraphics[width=\linewidth]{screening.pdf}
+\legend{Two consequences for the defining representation of $\SU(2)$. On the left the limit of $\sqrt\beta(h_R-A_R)$ approaches $0.05507165$. On the right the variance of the first normalized mode decreases. The horizontal coordinate in both panels is $s/\sqrt\beta$ on a logarithmic scale.}
+
+\parttitle{33}{A numerical enclosure}
+Split the integral at $t_0=1/\pi$. In the image sum on $(0,t_0)$ use, for $r>0$,
+\[
+ \begin{split}
+ B(r,z)&=\int_0^{t_0}t^{-3/2}\ee^{-r^2/t-z^2t}\dd t\\
+ &=\frac{\sqrt\pi}{2r}\sum_{\pm}\ee^{\pm2rz}
+                         \operatorname{erfc}(r/\sqrt{t_0}\pm z\sqrt{t_0}).
+ \end{split}
+\]
+This follows by differentiating in the upper endpoint. Use $B(r,0)-B(r,z)$ and the common prefactor $(4\pi)^{-3/2}$. At $r=0$ the difference integral instead equals
+\[
+           -2(1-\ee^{-z^2 t_0})/\sqrt{t_0}
+                     +2z\sqrt\pi\operatorname{erf}(z\sqrt{t_0}).
+\]
+For the rest use the odd frequencies, integrating each exponential exactly.
+
+The program \cod{tests/screen\_green.py} retains images with maximum coordinate size at most $b$ and positive odd frequencies below $2b$, first $b=6$ and then $b=7$. There are at most $26k^2$ images on shell $k$. For $k\ge1$ each absolute integral before the prefactor is at most $2\exp(-\pi k^2)$ by the Gaussian tail bound at $z=0$. At odd maximum $2k+1$ there are at most $7k^2$ frequencies for $k\ge1$. Their contributions are bounded individually by $\exp(-\pi k^2)$. In both tails $k^2\exp(-\pi k^2)$ decreases by at least a factor two per step. These bounds give total truncation error below $10^{-43}$ for the stated cutoffs.
+
+The value of $g_4(0)$ uses the earlier interval calculation \cite[Sections 27--28]{per}. We used 580 bits for that Green function and 224 bits for the remaining enclosures.
+
+\parttitle{34}{A table for the fundamental representation}
+For $\SU(2)$ with normalized trace we have
+\[
+  \mu^2=8(2g_4(0)-1/4),\qquad
+  \mu=0.692050752255182\ldots .
+\]
+The following entries come from the enclosures in Section~33. The second column is $F(\mu c)/c$ and the third is $(1+4\mu^2c^2/(3\pi^2))^{-1}$.
+
+\begin{center}\small
+\begin{tabular}{@{}rrr@{}}
+\toprule
+$c$ & Scaled variance loss & First mode variance\\
+\midrule
+0.25&0.00363407&0.99597244\\
+0.5&0.00721149&0.98408208\\
+1&0.01399400&0.93923032\\
+2&0.02517565&0.79440339\\
+4&0.03789292&0.49134610\\
+8&0.04638043&0.19451843\\
+16&0.05072581&0.05693592\\
+64&0.05398519&0.00375915\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For $c=1,4$ we also checked the finite sine sums at $s=4,8,16,32$. In every case $s$ times the Green difference in (27) was above $F(\mu c)$ by less than $(\mu c)^2/s$. This is a numerical comparison at those eight points. The uniform estimate (27) is analytic and does not use this finite check.
+
+The first column uses $s=R+1$ instead of $R$, since the zero boundary of the Dirichlet problem is one step outside the free sites. This matters for small test instances.
+
+\parttitle{35}{A sign check with integer matrices}
+Reversing a factor affects (12). The file \cod{tests/mass\_hessian.py} expands a bond in two variables. One multiplies $x,y,a,b$, and the other multiplies the velocities $u,v$ at the two sites. Before taking the negative real trace the product is
+\[
+     \exp(-\eps x-t u)\exp(\eps a)
+                         \exp(\eps y+t v)\exp(-\eps b).
+\]
+It suffices to keep the coefficient of $t^2$ through order two in $\eps$. The entries in a polynomial of total degree $k$ are stored after multiplication by $k!$. Thus products use integer binomial coefficients. Complex matrices are represented as real block matrices, and ordinary real traces in the code use the corresponding unnormalized metric.
+
+At order one in $\eps$ the coefficient multiplied by $3!$ must give $3\ip{u-v}{[v,a+b]}$. For the common variation $u=v$, the order-two term multiplied by $4!$ must give $12 U_e(v)$, since the coefficient of $t^2$ is half the second derivative. We tested these identities on 64 inputs per family in the following list:
+\[
+                \SU(2),\quad \SU(3),\quad \SU(5),\quad
+                      \mathrm{SO}(5),\quad\text{diagonal phases}.
+\]
+The linear term vanishes in all diagonal examples. Substituting $d$ for $d+2m$ in the last square of (9) produces a mismatch in 254 of the 256 nonabelian examples. The arrays use integer arithmetic. The finite tests do not establish the differentiability estimates or the large-box limit.
+
+\parttitle{36}{A control for the number of updates}
+Drawing two copies by a finite number of updates from the same initial configuration can reduce the measured variance. Consider first a scalar Gaussian field with precision $L$, following the Gaussian analysis of hybrid overrelaxation \cite{wolff}. Use the even and odd site colors. One cycle consists of a heatbath sweep and $m$ deterministic reflection sweeps, each visiting both colors in order. A reflection sends a variable to twice its conditional mean minus itself.
+
+For a sine mode let $r=1-\lambda_j/6=\cos\theta$. The two normalized parity restrictions have precision proportional to $\left(\begin{smallmatrix}1&-r\\-r&1\end{smallmatrix}\right)$. Indeed the adjacency matrix exchanges the two restrictions with coefficient $6r$. For $r=0$ a full heatbath already deletes the initial mode. With the first color listed first, the conditional mean maps for full sweeps are
+\[
+             H=\begin{pmatrix}0&r\\0&r^2\end{pmatrix},
+        \qquad O=\begin{pmatrix}-1&2r\\-2r&4r^2-1\end{pmatrix}.
+\]
+Since $O^m(1,r)^t=(\cos(2m\theta),\cos((2m+1)\theta))^t$, the mean after $h$ cycles is given by a power of the rank-one matrix $O^m H$.
+
+Start at a common stationary draw. The variance of the difference of two independent descendants divided by twice the stationary variance of the sine mode equals
+\[
+       1-r^2\cos^2((2m+1/2)\theta)
+                   \big[r^2\cos^2((2m+1)\theta)\big]^{h-1}.    \tag{28}
+\]
+In fact the subtracted term is the variance of the conditional mean divided by the stationary variance, using the row $(1,1)$ and the inverse of the two-by-two precision. The code \cod{tests/sine\_control.py} compares (28) with 324 full-matrix and 960 two-component calculations. This is a Gaussian control for finite runs.
+
+\parttitle{37}{A paired Wilson calculation}
+We used the optional CUDA calculation \cod{numerics/sine\_layer.py} with fundamental $\SU(2)$ matrices. The exterior comes from periodic Wilson chains. Starting at a stored configuration we make two copies of the time links and update only the sites of the chosen cube in each layer. The two streams after this split are independent. Original links and frozen exterior values are preserved.
+
+We measure the squared length of $X_j$ divided by three, averaging the three permutations for the second mode $(1,1,2)$. We use the ordered paths of Section~3 and a second frame obtained by 32 simultaneous iterations. At each iteration replace the unit quaternion $T(x)$ by the normalization of
+\[
+                   6T(x)+\sum_{y\sim x,\ y\in\Omega}
+                                           T(y)A^0_{yx}.
+\]
+Keep the old value in case the sum is numerically zero. This modification only uses the lower spatial links. It transforms covariantly. For a fixed number of iterations it changes the frame by $o(1)$ uniformly on the events of Sections~7 and 29. Indeed each transported neighbor in the ordered frame is uniformly close by comparison around the corresponding coordinate paths. Induction for the fixed number of normalizations then suffices.
+
+Independent complex-matrix calculations at radii one, two and three check the frame iterations, the relative product and the spatial projection. The program also checks interchange of the two copies and independent changes of basis at every lattice site. All five discrepancies were below $3\times10^{-15}$ in the reference run.
+
+These finite volumes do not satisfy the period separation in (1). The simulation checks sensitivity to frame and update choices. It cannot test the quantifiers in the proof.
+
+\parttitle{38}{Frame and volume dependence}
+For periods $24^3\times8$ we used 36 chains divided equally among identity, commuting and Haar starts. After 1,024 outer cycles we measured 32 times at stride twelve. Each outer cycle used one heatbath sweep and two reflections. After the split we compared 8 and 48 inner cycles with four reflections per heatbath. At periods $36^3\times8$ we used 18 chains, 1,536 initial cycles, 32 measurements at stride sixteen and 10 or 64 inner cycles with six reflections per heatbath.
+
+The table uses the longer conditional run. $V_1,V_2$ denote the values for $\lambda_j/(\lambda_j+\mu^2/\beta)$ at the first and second modes. They are reference numbers with the finite eigenvalues. The other columns are observed variances for the ordered frame ($O$) and the iterated frame ($S$). Parentheses give estimated standard errors from independent chain means, combining the three starts at equal weights.
+\begin{center}\small
+\begin{tabular}{@{}rrrrrrr@{}}
+\toprule
+$\beta$ & $R$ & $V_1$ & $O_1$ & $S_1$ & $V_2$ & $S_2$\\
+\midrule
+12&5&0.8367&0.5675&0.8041(85)&0.9101&0.8942(49)\\
+12&10&0.6048&0.2631&0.5290(47)&0.7531&0.6941(35)\\
+48&5&0.9535&0.8693&0.9533(72)&0.9759&0.9736(39)\\
+48&10&0.8596&0.6829&0.8296(63)&0.9242&0.9127(37)\\
+192&5&0.9879&0.9819&1.0049(85)&0.9939&0.9894(45)\\
+192&10&0.9608&0.8979&0.9442(86)&0.9799&0.9792(49)\\
+48&16&0.7195&0.4759&0.6516(137)&0.8367&0.7901(93)\\
+192&16&0.9112&0.8117&0.8824(173)&0.9535&0.9385(85)\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+For several entries even the iterated frame differs from the comparison by more than the reported sampling error. For example at $\beta=12$, $R=10$ the first variance is about $0.529$ against $0.605$. We do not infer a finite-radius error formula from these measurements.
+
+\parttitle{39}{Short runs and independent repeats}
+For the smaller cube $R=5$, the schedule with four reflections per heatbath mixes one mode slowly. At $j=(1,1,2)$, (28) gives $0.739866$ after eight cycles against $0.999737$ after 48. In the iterated Wilson frame at $\beta=192$, the measured second-mode variance was $0.7391$ after eight cycles and $0.9894$ after 48. This sensitivity can be missed by testing the first mode alone.
+
+With $R=10$ and new seeds we used 60 chains, 1,536 initial cycles, 48 measurements at stride twelve, and 16 or 96 conditional cycles with four reflections per heatbath. The iterated-frame results for the first and second modes were
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\beta$ & Cycles & $S_1$ & $S_2$\\
+\midrule
+12 &16 & 0.5275(25) & 0.6948(20)\\
+12 &96 & 0.5301(25) & 0.6945(22)\\
+48 &16 & 0.8396(47) & 0.9042(29)\\
+48 &96 & 0.8340(39) & 0.9117(24)\\
+\bottomrule
+\end{tabular}
+\end{center}
+Thus the low value of the first variance at $\beta=12$ persists in the repeated data. For all observations we retain the three initial-state groups. The largest absolute standardized difference between the later and earlier halves of a run was $3.16$ or less in the first set but reached $4.74$ in the repeats. The latter occurred for the second mode at $\beta=12$ in the Haar group at depth 96. Standardization uses variation of paired differences across chains.
+
+The code reports the effects rather than using the window test to select chains. We do not claim equilibrium error bars. A comparison of two finite conditional depths with the same transition schedule can leave shared bias.
+
+
+\parttitle{40}{What this comparison leaves open}
+The two-copy setting is related to earlier numerical investigations of Wilson layers \cite{grady}. Our conditioning, growing-volume regime and observations are specified on pages one to four. In particular (1) excludes taking the infinite spatial volume limit at a fixed coupling. The proof uses a pinned spatial boundary, with the exterior drawn from the unmodified Wilson measure.
+
+The shift $\Msc$ is in a three-dimensional conditional precision matrix. It affects the variance of relative temporal rotations with spatial data held fixed. A lower bound on nonzero energies of the full transfer in the continuum limit \cite{clay} would require an argument controlling the remaining fluctuations, including their evolution in time. We have no such implication.
+
+The file \cod{formal/LayerScreening.lean} checks eighteen subsidiary identities and inequalities, including the localization formula, mass algebra, score comparison and inverse identities. The empirical estimates, convexity argument and scaling limit have not been formalized.
+
+\begingroup\linespread{1.36}\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript.
+\bibitem{columns} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2960a8493284c0631c62d9eec8dbee8f3ecc74cf/papers/columns.pdf}{A conditional diffusion limit for Wilson lines and a threshold for continuous paths}, companion review manuscript.
+\bibitem{tube} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d739d6c218c542724a6f6f36f49e7dc5699eddf7/papers/tube-response.pdf}{A sign change in the first correction to conditional Wilson link fluctuations}, companion review manuscript.
+\bibitem{faces} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/70a9d181173ba03b3f7bb147d674303e451aa32e/papers/face-alignment.pdf}{Estimating an adjoint Wilson link from two neighboring spatial slices}, companion review manuscript.
+\bibitem{bl} A. V. Kolesnikov and E. Milman, \href{https://arxiv.org/abs/1310.2526}{Brascamp--Lieb-type inequalities on weighted Riemannian manifolds with boundary}, arXiv:1310.2526.
+\bibitem{wolff} U. Wolff, \href{https://doi.org/10.1016/0370-2693(92)91972-C}{Dynamics of hybrid overrelaxation in the Gaussian model}, Phys. Lett. B 288 (1992) 166--170.
+\bibitem{grady} M. Grady, \href{https://arxiv.org/abs/0907.4102}{Is SU(2) lattice gauge theory a spin glass?}, arXiv:0907.4102.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

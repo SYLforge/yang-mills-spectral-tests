@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Screening of fluctuations on one conditional layer of Wilson theory**](papers/layer-screening.pdf) · [TeX](papers/layer-screening.tex) · [Lean](formal/LayerScreening.lean) · [Bond Hessian](tests/mass_hessian.py) · [Green function](tests/screen_green.py) · [Update bias](tests/sine_control.py) · [Paired samples](numerics/sine_layer.py)
+
+For a compact connected semisimple group, freeze everything except one cube of parallel links in one time step, with the exterior drawn from the Wilson law. We propose a Dirichlet Green function comparison with a shift proportional to the adjoint Casimir, and a weak-coupling normal limit for spatial sine modes. In the defining SU(2) case the shift is approximately $0.47893424/\beta$.
+
+This is a conditional fluctuation calculation. It gives no gap for the full four-dimensional transfer operator. The argument uses the preceding [two-slice estimates](papers/face-alignment.pdf). Sections 35–39 distinguish the analytic coefficients, finite update effects and simulation results.
+
 [**Estimating an adjoint Wilson link from two neighboring spatial slices**](papers/face-alignment.pdf) · [TeX](papers/face-alignment.tex) · [Lean](formal/FaceAlignment.lean) · [Coefficients](tests/adjoint_constants.py) · [Momentum sums](tests/face_modes.py) · [Two copies](tests/replica_modes.py) · [SU(2) simulation](numerics/align.py)
 
 We propose a spatial estimate of a hidden temporal link modulo the center, a central limit theorem for local quadratic observables and a two-copy face covariance calculation. For SU(2), the principal rotation angle times the square root of the number of sites has a proposed limiting mean of 5.77994 radians in the specified joint limit. A central sign remains invisible.
@@ -211,6 +217,27 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the conditional screening calculation
+
+```sh
+python -I -B tests/mass_hessian.py
+python -I -B tests/screen_green.py
+python -I -B tests/sine_control.py
+```
+
+The first script multiplies noncommuting matrix polynomials with integer coefficients. The second uses python-flint and the existing Green function code. The third compares a two-color update formula against finite Dirichlet matrices. Optional CUDA checks use the SU(2) sampler and CuPy.
+
+```sh
+python -I -B numerics/sine_layer.py --check
+python -I -B numerics/sine_layer.py --pilot
+python -I -B numerics/sine_layer.py --scan > scan.json
+python -I -B numerics/sine_layer.py --wide > wide.json
+python -I -B numerics/sine_layer.py --repeat > repeat.json
+python -I -B numerics/sine_report.py scan.json wide.json repeat.json
+```
+
+The full GPU runs may occupy the GPU for several minutes each. Each reports per-start chain means, standard errors and a comparison of observation windows. No tuning to the predicted variance is applied. The geometry of these small tori falls outside the volume separation assumed in the asymptotic result.
 
 ## Check the adjoint link and two-copy comparison
 
@@ -792,6 +819,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/LayerScreening.lean
 lake env lean ../yang-mills-spectral-tests/formal/FaceAlignment.lean
 lake env lean ../yang-mills-spectral-tests/formal/TubeCenters.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxEntry.lean

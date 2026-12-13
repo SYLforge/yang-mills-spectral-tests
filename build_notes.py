@@ -58,6 +58,7 @@ TITLES = {
     "flux-entry": ("Superconductivity", "Entry of magnetic flux in a symmetric multicomponent condensate"),
     "tube-centers": ("Wilson rectangles", "A smaller error in the perimeter law for four-dimensional Wilson rectangles"),
     "face-alignment": ("Joint fluctuations", "Estimating an adjoint Wilson link from two neighboring spatial slices"),
+    "layer-screening": ("Conditional screening", "Screening of fluctuations on one conditional layer of Wilson theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2180,6 +2181,45 @@ def angle_plot(path):
     c.save()
 
 
+def screening(path):
+    c = Canvas(str(path),pagesize=(500,205),invariant=1)
+    c.setTitle("Conditional screening in a cubic Dirichlet region")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    def line(a,b,color,width=1,dash=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+    for x0,cap,name,col,vals,ticks in [
+       (32,.060,"A   SCALED VARIANCE LOSS",SEA,
+        [.00363407,.00721149,.01399400,.02517565,.03789292,.04638043,.05072581,.05398519],
+        [(0,"0"),(.02,"0.02"),(.04,"0.04"),(.06,"0.06")]),
+       (284,1,"B   FIRST SPATIAL MODE",WARM,
+        [.99597244,.98408208,.93923032,.79440339,.49134610,.19451843,.05693592,.00375915],
+        [(0,"0"),(.25,"0.25"),(.5,"0.50"),(.75,"0.75"),(1,"1")])]:
+        label(c,x0-28,190,name,9,MUTED,"Helvetica-Bold")
+        def pt(x,y):
+            return x0+x*25.6,35+138*y/cap
+        for y,s in ticks:
+            line(pt(0,y),pt(8,y),RULE,.48)
+            label(c,x0-6,pt(0,y)[1]-3,s,8.5,MUTED,"Helvetica","right")
+        if x0==32:
+            line(pt(0,.05507165),pt(8,.05507165),INK,.9,(3,3))
+        for k,s in [(0,"1/4"),(2,"1"),(4,"4"),(6,"16"),(8,"64")]:
+            label(c,pt(k,0)[0],21,s,9,INK,"Helvetica","center")
+        label(c,x0+103,4,"Radius parameter c",9,INK,"Helvetica","center")
+        pts = [pt(k,y) for k,y in zip([0,1,2,3,4,5,6,8],vals)]
+        for p,q in zip(pts,pts[1:]):
+            line(p,q,col,1.9)
+        for x,y in pts:
+            c.setFillColor(HexColor(col))
+            c.circle(x,y,2.45,stroke=0,fill=1)
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2256,7 +2296,11 @@ def overlay(w, h, category, name, index, total):
     c.line(left,h-49,right,h-49)
     c.line(left,47,right,47)
     label(c,left,h-39,category.upper(),8.4,SEA,"Helvetica-Bold")
-    label(c,right,h-39,"REVIEW DRAFT     /     13 DEC 2026",8.4,MUTED,"Helvetica", "right")
+    # Keep the printed date of each release stable across rebuilds.
+    keys = list(TITLES)
+    paper = next(k for k in keys if TITLES[k] == (category,name))
+    day = "14 DEC 2026" if keys.index(paper)>=keys.index("layer-screening") else "13 DEC 2026"
+    label(c,right,h-39,"REVIEW DRAFT     /     "+day,8.4,MUTED,"Helvetica", "right")
     label(c,left,30,name,8.3,MUTED)
     label(c,right,30,f"{index:02}   /   {total:02}",8.6,INK,"Helvetica-Bold","right")
     c.showPage()
@@ -2356,6 +2400,8 @@ def build(key, scratch, target, cached):
         two_radii(work/"two-radii.pdf")
     if key == "face-alignment":
         angle_plot(work/"angles.pdf")
+    if key == "layer-screening":
+        screening(work/"screening.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
