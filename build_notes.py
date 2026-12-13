@@ -40,6 +40,7 @@ TITLES = {
     "finite-loss": ("Spectral theory", "How many exceptions can a relativistic gap test tolerate?"),
     "checkerboard": ("Spatial sampling", "A sharp sampling threshold for the Wilson stress trace"),
     "log-rank": ("Mass-gap criteria", "Spatial rank at logarithmic time and a relativistic mass gap"),
+    "neutral": ("Weak coupling", "Local neutral excitations at weak coupling in Wilson lattice gauge theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1314,6 +1315,107 @@ def delayed_rank(path):
     c.save()
 
 
+def local_shift(path):
+    c = Canvas(str(path), pagesize=(500,173), invariant=1)
+    c.setTitle("A square loop and the longitudinal change of variables")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    label(c,4,160,"A    PROJECTION ON THE XY PLANE",9,MUTED,"Helvetica-Bold")
+    label(c,256,160,"B    CUTOFF IN TWO TRANSVERSE AXES",9,MUTED,"Helvetica-Bold")
+    X=lambda x: 46+36*x
+    Y=lambda y: 38+26*y
+    def rect(x0,y0,x1,y1,col):
+        c.setFillColor(HexColor(col))
+        c.rect(x0,y0,x1-x0,y1-y0,fill=1,stroke=0)
+
+    rect(X(0),Y(0),X(1),Y(1),"#C9E4DE")
+    rect(X(1),Y(-1),X(2),Y(2),"#F8E0CB")
+    c.setLineWidth(.5)
+    c.setStrokeColor(HexColor(RULE))
+    for i in range(5):
+        c.line(X(i),Y(-1),X(i),Y(4))
+    for j in range(-1,5):
+        c.line(X(0),Y(j),X(4),Y(j))
+    c.setLineWidth(1.8)
+    c.setStrokeColor(HexColor(SEA))
+    c.rect(X(.44),Y(.45),108,78,stroke=1,fill=0)
+    c.setFillColor(HexColor(SEA))
+    c.circle(X(.44),Y(.45),3,stroke=0,fill=1)
+    c.line(X(2.6),Y(.45),X(2.44),Y(.45)+3)
+    c.line(X(2.6),Y(.45),X(2.44),Y(.45)-3)
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(3.3)
+    c.line(X(1),Y(.45),X(2),Y(.45))
+    c.setStrokeColor(HexColor(INK))
+    c.setLineWidth(1.4)
+    c.setDash([2,2])
+    c.line(X(0),Y(-1),X(2),Y(-1))
+    c.setDash([])
+    label(c,X(.10),Y(.68),"D",9,SEA,"Helvetica-Bold")
+    label(c,196,Y(2.5),"3r",10,SEA,"Times-Italic")
+    label(c,X(1.5),Y(1.31),"strip",8.8,WARM,"Helvetica-Bold","center")
+    label(c,X(1),1,"auxiliary line",8,MUTED,anchor="center")
+    label(c,36,Y(0)-3,"0",8,MUTED,anchor="right")
+    label(c,36,Y(4)-3,"4r",8,MUTED,anchor="right")
+    label(c,36,Y(-1)-3,"-r",8,MUTED,anchor="right")
+    for j,col in enumerate(("#FBEFE4","#F9E7D7","#F6D8BF","#F2C7A4","#ECB787","#E7A364")):
+        d=22*(6-j)/6
+        rect(344-d,65-d,402+d,92+d,col)
+    rect(344,65,402,92,"#F9EBD9")
+    label(c,373,75,"cutoff 1",9,WARM,"Helvetica-Bold","center")
+    label(c,373,27,"cutoff decreases to zero",9,MUTED,anchor="center")
+    label(c,373,13,"over a distance r",9,MUTED,anchor="center")
+    c.setStrokeColor(HexColor(MUTED))
+    c.setLineWidth(.8)
+    c.line(313,43,313,114)
+    c.line(322,123,424,123)
+    label(c,373,130,"y",10,INK,"Times-Italic","center")
+    label(c,300,74,"z",10,INK,"Times-Italic","center")
+    c.showPage()
+    c.save()
+
+
+def coupled_axes(path):
+    c=Canvas(str(path),pagesize=(500,166),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Neighboring paths use the same rounding variable")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    label(c,5,154,"ONE TRANSVERSE COORDINATE",9,MUTED,"Helvetica-Bold")
+    label(c,492,154,"shared uniforms",9,MUTED,"Helvetica","right")
+    X=lambda x:78+20*x
+    Y=lambda j:130-28*j
+    for j in range(5):
+        col=HexColor(RULE)
+        label(c,4,Y(j)-3,("sites" if j==0 else "step "+str(2**j)),9,MUTED)
+        c.setStrokeColor(col)
+        c.setLineWidth(.45)
+        c.line(X(0),Y(j),X(16),Y(j))
+        c.setFillColor(col)
+        for i in range(0,17,2**j):
+            c.circle(X(i),Y(j),1.7,stroke=0,fill=1)
+    for seq,col in [([5,4,4,8],SEA),([6,6,8,8],WARM)]:
+        c.setLineWidth(1.65)
+        c.setStrokeColor(HexColor(col))
+        c.setFillColor(HexColor(col))
+        for j in range(3):
+            c.line(X(seq[j]),Y(j),X(seq[j+1]),Y(j+1))
+            c.circle(X(seq[j]),Y(j),3.0,stroke=0,fill=1)
+    c.setFillColor(HexColor(INK))
+    c.setStrokeColor(HexColor(INK))
+    c.line(X(8),Y(3),X(16),Y(4))
+    c.circle(X(8),Y(3),3.4,stroke=0,fill=1)
+    c.circle(X(16),Y(4),3.4,stroke=0,fill=1)
+    for i,j,v in [(5,0,"5"),(6,0,"6"),(4,1,"4"),(6,1,"6"),(4,2,"4"),(8,2,"8"),(8,3,"8"),(16,4,"16")]:
+        label(c,X(i)-9 if i in (4,5) else X(i)+10,Y(j)+5,v,8,INK,anchor="center")
+    for j,t in enumerate(["0.72","0.26","0.40","0.32"],1):
+        label(c,479,Y(j)+10,t,9,MUTED,anchor="right")
+    label(c,4,2,"A point rounds up if the draw is below the linear interpolation probability.",8.6,MUTED)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1386,6 +1488,9 @@ def build(key, scratch, target, cached):
     if key == "log-rank":
         rank_curves(work/"rank-curves.pdf")
         delayed_rank(work/"delayed-rank.pdf")
+    if key == "neutral":
+        local_shift(work/"local-shift.pdf")
+        coupled_axes(work/"coupled-axes.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

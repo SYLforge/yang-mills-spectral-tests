@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Local neutral excitations at weak coupling in Wilson lattice gauge theory**](papers/neutral.pdf) · [TeX](papers/neutral.tex) · [Lean](formal/NeutralCost.lean) · [Observable](tests/neutral_transport.py)
+
+For a fixed positive-dimensional compact matrix group with Wilson weight $\exp(\beta\,\mathrm{Re}\,\mathrm{Tr}(U_p)/N)$, we propose a volume-uniform upper bound $C_G\log(\beta)/\sqrt{\beta}$ on the first excited energy in the vacuum's center sector for large $\beta$ and sufficiently large even spatial periods. The bounded trial observable is supported on a contractible box. We also give neutral state counts, a lower bound on the normalized thermal trace, and a statement on the positive-energy part of a local spectral measure in infinite-volume limits.
+
+These energies are in lattice units. The proof is offered for independent review and yields no positive lower bound on the continuum gap. The accompanying computations test specific identities and the evaluation of the observable.
+
 [**Spatial rank at logarithmic time and a relativistic mass gap**](papers/log-rank.pdf) · [TeX](papers/log-rank.tex) · [Lean](formal/RankPressure.lean)
 
 At spatial spacing $\pi L$ and time $L\log n$, the paper proposes an exact rank law for a positive Toeplitz matrix of unselected Wilson correlations. For the full family of words the fraction of eigenvalues above $1/n$ tends to $\sqrt{\max(0,1-L^2m^2)}$, where $m$ is the infimum of the phase gaps. A common positive gap is equivalent to a limiting value strictly below $1/2$ for $\log\det(I+nB_n)/(n\log n)$. We also obtain a one-sided prediction criterion using $O(\log n)$ spatial lags. The strict bound is open.
@@ -97,6 +103,19 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the local neutral excitation estimates
+
+Use Python 3.12 with `numpy==2.5.5` and `python-flint==0.9.0`. Run the commands from the repository root.
+
+```sh
+python -I -B tests/neutral_transport.py
+python -I -B tests/neutral_transport.py --large
+python -I -B tests/neutral_tilt.py
+python -I -B tests/neutral_gaussian.py
+```
+
+The first two commands check ordered link products and the factorization into line projections for SU(2) and SU(3). The larger option goes through side 16 of the averaging cube. The tilt program recomputes axes after the change of variables, tests the inverse and compares the two signs against the action bound. The last script checks finite Gaussian inequalities with 16 coordinates using exact rational Taylor expansions and Arb enclosures. These examples are deterministic checks. They do not estimate Wilson ensemble averages. The [Lean file](formal/NeutralCost.lean) includes the normal ordering identity in a unital ring and finite inequalities used in the proof.
 
 ## Check the logarithmic-time rank laws and controls
 
@@ -400,6 +419,8 @@ lake exe cache get Mathlib/Algebra/Ring/GeomSum.lean Mathlib/MeasureTheory/Integ
 lake env lean ../yang-mills-spectral-tests/formal/ThetaOrder.lean
 lake exe cache get Mathlib/MeasureTheory/Integral/Bochner/Set.lean Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean Mathlib/Analysis/Real/Sqrt.lean
 lake env lean ../yang-mills-spectral-tests/formal/RankPressure.lean
+lake exe cache get Mathlib/Data/Nat/Choose/Basic.lean Mathlib/Data/Nat/Factorial/Basic.lean Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean
+lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

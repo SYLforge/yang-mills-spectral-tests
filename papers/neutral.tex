@@ -1,0 +1,740 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.37}
+\newcommand{\E}{\mathbb E}
+\newcommand{\law}{\mathbb P}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\UU}{\mathrm U}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathrm{Lie}}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\CCe}{\mathcal C}
+\newcommand{\la}{\Lambda}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\ev}{\mathbf e}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\ind}{\mathbf 1}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\II}{\mathbf 1}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\Path}{\mathcal P}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\TV}{\mathrm{TV}}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\imp}{\operatorname{Im}}
+\newcommand{\grad}{\nabla}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\sg}{\mathcal S}
+\newcommand{\rep}{\mathcal R}
+\newcommand{\vol}{\operatorname{vol}}
+\newcommand{\Lg}{\mathrm{Lie}(G)}
+\begin{document}
+\pdfbookmark[1]{Main bounds}{intro}
+\noteheading{Local neutral excitations at weak\\coupling in Wilson lattice gauge theory}
+\synopsis{We propose an upper bound on the gap inside the sector of the vacuum, using observables supported in contractible boxes. The proof uses a change of the spatial links in a finite spacetime region, together with a Gaussian representation of one step of the transfer. It also gives a lower bound on the number of neutral states and a local spectral statement in infinite volume.}
+
+Let $G\subset\UU(N)$ be a fixed compact matrix group of positive dimension, for instance $\SU(2)$ or $\SU(3)$. Use four-dimensional Wilson theory with weight $\exp(\beta\,\operatorname{Re}\tr U_p/N)$ on each plaquette. On a spatial cube of even side $L$ let $\Delta_{\rm n}$ be the first energy above the vacuum among gauge-invariant states invariant under all three spatial center cuts. Normalize the vacuum energy to zero.
+
+\begin{theorem}\label{gap}
+There exist constants $C,c>0$ depending only on the matrix group such that, for $\beta$ sufficiently large and $L\ge C\sqrt\beta/\log\beta$,
+\[
+          \boxed{\displaystyle
+            \Delta_{\rm n}\le C\,\frac{\log\beta}{\sqrt\beta}.}
+\]
+A bounded gauge-invariant function of links in a box of side at most $C\sqrt\beta/\log\beta$ detects this scale. The estimate is uniform in the larger volume.
+\end{theorem}
+
+The argument is for the Wilson transfer itself, including the spatial plaquette weight. No estimate of a continuum correlation function is an input. The trial observables use only contractible paths. The group may be disconnected, but its Lie algebra must be nonzero.
+
+\readnote{AI-assisted proof for independent review. All energies here are in lattice units. Dividing by a time spacing tending to zero can destroy the upper bound. These estimates neither prove nor refute the existence of a positive continuum Yang--Mills gap. No claim of priority or independent peer review is made.}
+
+\parttitle{1}{The local statement and state counting}
+Use a dyadic integer $r=2^m$ and put $k=4m$. Throughout the proof we take
+\[
+              r\ge r_0,\qquad
+              \beta\ge B r^2 k^2,\qquad L\ge8r.                \tag{1}
+\]
+Constants, including $r_0,B$, may depend on $G\subset\UU(N)$. Let $P$ be the transfer divided by its largest eigenvalue, $\Omega$ its unit positive vacuum and $N_{\rm n}(u)$ the number of neutral eigenvalues of $P$ in $[\ee^{-u},1]$, counting multiplicity and including the vacuum. Write $\E$ for vacuum expectations of observables on slices.
+
+\begin{theorem}\label{local}
+Under (1) there is a real gauge- and center-invariant function $0\le f\le2$ supported in a box of side $8r$ such that
+\[
+ \Var f\ge c/\beta,\qquad
+ \E\big(f(U_0)-f(U_1)\big)^2\le C/(\beta r).
+\]
+If $b$ disjoint boxes in an $8r$ tiling are used, then
+\[
+ N_{\rm n}(C/r)\ge 1+c b,\qquad
+ N_{\rm n}(C \ell/r)\ge c\exp\big[c\ell\log(\ee b/\ell)\big].
+\]
+One may take any integers $1\le \ell\le b\le\lfloor L/(8r)\rfloor^3$.
+\end{theorem}
+
+\begin{theorem}\label{inf}
+For each fixed $\beta,r$ as in (1), take a translation-invariant infinite-volume limit of periodic spatial vacua along even lengths. The autocorrelation of the same local $f$ has a measure $\rho$ on $[0,1]$ with $\E[f(U_0)f(U_s)]=\int x^s\dd\rho(x)$. Then
+\[
+                  \rho([\ee^{-C/r},1))\ge c/\beta.
+\]
+In particular the conclusion persists after removing the \emph{entire} atom at one, even if the limiting state has several invariant components.
+\end{theorem}
+For every integer $s\ge1$ we also give $\log\tr_{\rm n}P^s\ge c b\exp(-Cs/r)$ in Section~27. The first inequality in Theorem~\ref{local} together with the one-step bound gives $\Delta_{\rm n}\le C/r$ by the variational principle. Choosing the largest admissible dyadic scale gives Theorem~\ref{gap}.
+
+\parttitle{2}{What makes the two estimates compatible?}
+A large loop can have an appreciable response to a small change of curvature. Its many links also make it expensive under one step of the transfer. We distribute the links of the observation over a three-dimensional cube while preserving the direction of the response.
+
+\topic{Getting a nonzero variation}
+Average the Lie algebra projections of many square loops, transporting them between their starting sites. Apply a symmetric average of transports $k$ times. Near a flat configuration this operator is close to a projection of rank $\dim G$. Iteration suppresses the other directions enough that rotations along the $\dim G$ axes at a single base point test the norm of the resulting field. A change of variables on the four-dimensional lattice implements these rotations at bounded relative entropy cost.
+
+\topic{Bounding the transfer cost}
+The temporal Wilson factor is a Gaussian kernel on ambient matrices, restricted to $G$. A commutator estimate bounds the one-step change of a polynomial by a sum over all of its Euclidean derivatives. We need the norm of a field, not its square. Weighting the same estimate before integrating a Laplace parameter gives the necessary square-root bound.
+
+Two different averages of paths are used. On the observation slice an edge should be used infrequently, even for pairs of transports with a common origin. For the spacetime change of variables we instead need neighboring rotation axes to vary slowly. Shared random rounding serves this second purpose. Confusing the two estimates would cost powers of $r$.
+
+\topic{Related arguments}
+We use the Wilson transfer and reflection positivity in the tradition of \cite{lus,os}. Winding trials and coupled rounding estimates for a different regime appear in \cite{wind}. The center of the gauge group plays no role in producing the local variation below. In particular the state count is inside one sector. Weak-coupling estimates of partition functions, such as \cite{free}, concern a different quantity. The general infrared challenge is described in \cite{clay}.
+
+\parttitle{3}{Measure, transfer and local functions}
+Equip complex matrices with the real inner product $\operatorname{Re}\tr(A^*B)/N$ and write $|A|$ for the resulting norm. Unitaries have norm one and both left and right unitary multiplication are isometries. Write $w(U)=\operatorname{Re}\tr(U)/N$ and use the Lie algebra $\Lg$ with the same metric. Let $d=\dim_{\RR}G>0$. Products of links are ordered along the path. A link from $x$ to $y$ transforms as $g_x U_{xy}g_y^{-1}$, so its adjoint action maps a vector at $y$ to one at $x$.
+
+Start with periodic time of even length $M\ge8r$ and then take $M\to\infty$ at fixed spatial size. Use one Haar probability variable per positively oriented link, the adjoint on reversal, and the Wilson weight on each geometric square. Write $\mu$ for the normalized measure with just the spatial weight on one slice.
+
+The unprojected transfer on $L^2(\mu)$ has kernel
+\[
+      K(U,V)=\prod_e\exp[-\beta|U_e-V_e|^2/2].
+\]
+Here $e$ runs over spatial links. This normalization drops a constant factor. Averaging the gauge transformations on one side implements the commuting orthogonal projection onto gauge invariants. Inserting the resulting kernel at each step restores temporal links by Haar integration. Thus its powers give the Wilson expectations and traces for gauge-invariant observations on the slices.
+
+The Gaussian representation in Section~17 gives positivity as an operator and trace class. The kernel is strictly positive pointwise. The leading eigenfunction of the unprojected operator is simple, continuous, positive, and invariant under the commuting symmetries. In particular it has the same eigenvalue $\lambda_0$ in the projected transfer. The center cuts multiply all crossing links in one direction by a fixed central element. They commute with the transfer, and the neutral sector consists of gauge-invariant states fixed by every such cut.
+
+\parttitle{4}{The vacuum joint law}
+Let $\pi(\dd U)=\Omega(U)^2\mu(\dd U)$. In the limit of infinite time the joint law on successive slices, when tested on separately gauge-invariant observables, can be evaluated using
+\[
+   \nu(\dd U,\dd V)=\frac1{\lambda_0}
+       \Omega(U)\Omega(V)K(U,V)\mu(\dd U)\mu(\dd V).
+\]
+Indeed the gauge projection may be dropped after integration against such observables. Both marginals are $\pi$. For bounded gauge-invariant $f,g$ and a nonnegative integer $s$ we have
+\[
+       \E\left[\overline{f(U_0)}g(U_s)\right]
+             =\ip{f\Omega}{P^s(g\Omega)} .
+\]
+This follows by taking the long complementary arc to infinity in the periodic trace. Since $P$ is positive with simple top eigenvalue one, for real $f$,
+\[
+    \E(f(U_0)-f(U_s))^2
+          \le s\,\E(f(U_0)-f(U_1))^2 .
+\]
+The scalar inequality is $1-x^s\le s(1-x)$ on $[0,1]$.
+
+\topic{Order of proof}
+The lower bound on the variation will first be established in the full local Wilson measure at finite $M$. In particular no expression for the vacuum wavefunction is needed to change the links. The local inequalities pass to the vacuum limit. The upper bound on the change in one time step uses $\nu$ directly. When a weak limit of full link laws is needed, compactness supplies subsequences. The preceding two-time formulas for invariant functions survive all such choices.
+
+\topic{Conventions}
+A product associated to a closed path is called its holonomy. In the estimates $C$ may increase from line to line and $c$ may decrease. Constants do not depend on $r,L,M,\beta$ in (1). We use the ordinary Hilbert norm on a field indexed by a finite set with the uniform probability measure on that set.
+
+\parttitle{5}{Plaquette concentration without gauge fixing the bulk}
+We record a finite-volume estimate for a general $G$. Remove the factor of one plaquette. The remaining law of its holonomy, at a chosen starting vertex, has a central positive-definite density $p$ with respect to Haar probability.
+
+Indeed the omitted-plaquette distribution is central by gauge invariance and has a continuous density by integrating out a single link. Each irreducible character of the holonomy has nonnegative mean. To see this, cut the even torus in one of the two directions of the plaquette, with the reflection plane through the middle of its bonds and a second plane half a period away. The crossing links form a matching. Set them to identity by changes of variables at their endpoints, using Haar invariance on all other links. The two halves have matching interior weights. Every crossing square has a positive kernel of the form $\exp(\beta w(UV^*))$ on the corresponding transverse links, or the constant one at the missing square. Inserting its character gives the additional positive kernel $\chi(UV^*)$ by unitarity in that representation. Reversing the order gives its conjugate, also positive. Integrating the product of kernels against the matching halves gives a nonnegative number. By centrality and the compact-group Fourier decomposition the convolution operator of $p$ is positive.
+
+\topic{A relative ball bound}
+Write $B_s$ for the ball $\{|U-I|\le s\}$. For any small $a>0$ and $a\le b\le2$,
+\[
+       \int_{B_b}p\dd U
+             \le C(b/a)^d\int_{B_a}p\dd U .                 \tag{2}
+\]
+To prove this, let $h$ be the indicator of $B_{a/2}$ and use $h*\widetilde h$ with $\widetilde h(U)=h(U^{-1})$. This function vanishes off $B_a$, is at most $C a^d$ and is at least $c a^d$ on $B_{a/4}$ by intersection of balls. Here small ball volumes are comparable to the $d$-th power of the radius by smooth compact Lie group coordinates. The integral of any translate of this convolution against $p$ is bounded by the value at identity, by positivity of the Fourier coefficients or Cauchy--Schwarz. Cover $B_b$ by $C(b/a)^d$ translates of $B_{a/4}$, using a disjoint smaller-ball packing. This proves (2).
+
+\parttitle{6}{Rectangles and comparison of short paths}
+Restore the plaquette factor in the form $\exp(-\beta|U-I|^2/2)$. The denominator is at least $\ee^{-1/2}\int_{B_a}p$ with $a=\beta^{-1/2}$. On $ja\le|U-I|<(j+1)a$ use (2) and the factor $\exp(-j^2/2)$. Summing gives
+\[
+                  \E |U_p-I|^2\le C/\beta .
+\]
+The bound holds for each coordinate pair.
+
+\begin{lemma}\label{rect}
+For a coordinate rectangle of sides $l,h$ up to their respective periods and holonomy $H$,
+\[
+                  \E |H-I|^2\le C lh/\beta .
+\]
+\end{lemma}
+\begin{proof}
+The expectation $W(l,h)=\E w(H)$ is log convex separately in each side with value one at zero. For example, use the transfer in the first direction with period $P_1$. Let $J$ multiply by the transverse path of length $h$ as a matrix-valued function with the normalized Hilbert--Schmidt norm. It is an isometry. Propagate the two endpoint indices by including their unitary actions in the gauge projection. This is again an orthogonal projection commuting with the positive unprojected transfer. If the ordinary and charged transfers are $T,Q$, respectively, then
+\[
+   W(l,h)=\frac{\tr(T^{P_1-l}J^*Q^l J)}{\tr(T^{P_1})}.
+\]
+Expansion of the Haar projectors in the trace inserts the two endpoint paths and the bonds on the two long sides. This works also when the endpoints coincide. The expression in eigenbases is a nonnegative weighted sum of geometric sequences, including the endpoints with zeroth powers interpreted as one. Apply H\"older. Repeating across the other direction gives $W(l,h)\ge W(1,1)^{lh}$. Use $|H-I|^2=2(1-w(H))$ and the one-square bound.
+\end{proof}
+
+All these bounds are uniform in the temporal period, and spatial estimates pass to the vacuum.
+
+\parttitle{7}{A comparison rule and a local cube}
+For a closed path in the covering lattice with straight coordinate segments of lengths $l_j$, interchanging two consecutive segments on different axes costs the norm of a translated rectangle defect. Multiplication by other transports is isometric. Sorting the segments by axis and cancelling the net zero displacement gives
+\[
+       \big(\E|H-I|^2\big)^{1/2}
+          \le \frac C{\sqrt\beta}\left(\sum_j\sqrt{l_j}\right)^2. \tag{3}
+\]
+We use only segments shorter than the periods. One may keep the original segments separate throughout sorting. Comparing two open transports with the same endpoints amounts to closing one with the reverse of the other. Their adjoint actions on $\Lg$ satisfy the same estimate up to constants, since $|A X A^*-B X B^*|\le C|A-B||X|$ for unitaries $A,B$.
+
+\topic{Loop geometry}
+Denote the spatial coordinates by $x,y,z$ and time by $t$. Use the cube
+\[
+      D=\{0,\ldots,r-1\}^3
+\]
+in the slice $t=0$. At each $b\in D$ take the square based at $b$ of side $3r$ in the $xy$ plane, going first in the positive $x$ direction, then in positive $y$. Denote its holonomy by $H_b$ and put
+\[
+  v_b=\operatorname{proj}_{\Lg}(H_b),\qquad
+  V=|D|^{-1}\sum_b |v_b|^2 .
+\]
+Use real orthogonal projection. Since the Lie algebra consists of skew-Hermitian matrices, $I$ has projection zero. We have $|v_b|\le1$ and $\E V\le Cr^2/\beta$. Moreover each spatial link belongs to at most $Cr$ of the squares. Under a uniform base, its expected number of occurrences in the perimeter is at most $C/r^2$.
+
+The squares and paths used for the observable fit inside a contractible spatial block. The links used to vary them will fill a larger but still contractible spacetime box.
+
+\parttitle{8}{Random paths inside the cube}
+For each $b,c\in D$ choose a random path from $b$ to $c$ by the following rule. Use the dyadic subcubes of $D$ of side $2^j$ for $0\le j\le m$. From $b$ walk through independent uniform sites of the cubes containing $b$, in order of increasing size, starting at $b$. From one site to the next walk in coordinate order. Use the same rule from $c$ and require the same uniform point in the final cube for both walks. All other draws are independent. Concatenate the first walk with the reverse of the second. Its law reverses on interchanging $b,c$. The length is at most $Cr$, and the sum of square roots of segment lengths is at most $C\sqrt r$.
+
+Let $p_e(b)$ count expected occurrences of the unoriented link $e$ when the path starts at $b$ and the other endpoint is uniform. Here and below counts include multiplicity, even when the word could be simplified.
+\begin{lemma}\label{flow}
+The following bounds hold with $\av{\cdot}_b$ denoting the uniform average:
+\[
+ \sum_e p_e(b)\le Cr,\quad
+ \sum_e p_e(b)^2\le C,\quad
+                   \av{p_e(b)}_b\le C/r^2 .
+\]
+\end{lemma}
+\begin{proof}
+In stage $j\ge1$ on the walk from $b$, both sites lie in its side-$2^j$ cube. A link can occur only if two transverse coordinates have specified values, each drawn from a side at least $2^{j-1}$. Hence each occurrence probability is at most $4/4^j$. Their sum is at most $C2^j$. The Euclidean norm of the list of stage probabilities is at most $C2^{-j/2}$. Sum these norms over stages. When $b$ is uniform the cube must also contain the link, costing a probability at most $(2^j/r)^3$. Summing $C2^j/r^3$ gives $C/r^2$. For the second walk the starting site is uniform even at fixed $b$, and the common final point has the required uniform marginal. Combining both walks proves the lemma.
+\end{proof}
+
+\parttitle{9}{A field of three modes for SU(2)}
+Use the real Hilbert space $\HH$ of $\Lg$-valued functions on $D$ with squared norm $\av{|u_b|^2}_b$. Let $P_{bc}$ be the transport on the random path of Section~8. Denote expectation over paths alone by $\E_{\rm path}$. Define
+\[
+ (A u)_b=\av{\E_{\rm path}\Ad(P_{bc})u_c}_c,\qquad
+       Y=A^k v,\qquad Z=\norm Y^2 .
+\]
+This is a self-adjoint contraction by reversal symmetry and Jensen. It transforms by sitewise gauge conjugation. We will use
+\[
+              f=(Z+\alpha^2)^{1/2},\qquad
+              \alpha=\eps/\sqrt\beta                                      \tag{4}
+\]
+with a fixed small $\eps>0$. This is invariant under gauge transformations and under all the center cuts. Center factors cancel on each contractible loop, and the adjoint transports are unchanged.
+
+\topic{An approximate projection}
+Fix the origin $o$ in $D$. Transport each $b$ to $o$ by a deterministic path in coordinate order with product $Q_b$. The map $E:\Lg\to\HH$, $(E u)_b=\Ad(Q_b)u$, is an isometry. The matrix kernel of $EE^*$ relative to the uniform measure is $\Ad(Q_bQ_c^*)$. By (3) and the path length estimates,
+\[
+   \E\norm{A-EE^*}_{\op}^2
+       \le \E\norm{A-EE^*}_{\HS}^2\le C r^2/\beta .             \tag{5}
+\]
+Indeed the squared Hilbert--Schmidt norm is the uniform double average of the squared Hilbert--Schmidt norms of the kernel blocks. The number of modes in the reference projection is $d$, equal to three for $\SU(2)$.
+
+The unaveraged vectors $v_b$ can fluctuate on scales larger than $\alpha$. Taking the norm of a field with many independent directions could hide a small coherent shift. The power $A^k$ confines the field, to accuracy much better than $\alpha$, near a space on which we can vary all directions.
+
+
+\parttitle{10}{A rotation of selected links}
+Work again at finite time period $M$. The only variables we will change are the positive $x$ links at longitudinal coordinates
+\[
+          r\le i<2r
+\]
+and transverse coordinates $u=(y,z,t)$ in the support of a cutoff. Take
+\[
+    \chi(u)=\left(1-\frac{\dist_\infty(u,D_0)}r\right)_+,\qquad
+    D_0=\{0,\ldots,r-1\}^2\times\{0\}.
+\]
+Use the covering box and extend by zero. The cutoff is $1/r$-Lipschitz along links. It equals one at the crossings on the first side of every square in Section~7, and vanishes on the opposite side. Paths entirely inside $D$ are untouched.
+
+\begin{center}\includegraphics[width=.99\linewidth]{local-shift.pdf}\end{center}
+\legend{\tagtext{Figure 1.} In a spatial plane the square starts in the small cube and crosses the active strip once on its lower side. The return is outside the strip's transverse support. The auxiliary longitudinal transport is on a line where the cutoff vanishes.}
+
+For each $i$ construct axes $n_{i,u}(\xi)\in\Lg$, linear in $\xi\in\Lg$, of norm at most one for unit $\xi$, from the unchanged links only. They will be specified next. Change the indicated links by
+\[
+     U_{i,u}\ \longmapsto\
+       \exp\big((\alpha/r)\chi(u)n_{i,u}(\xi)\big)\,U_{i,u}.
+\]
+Denote this map by $\Phi_\xi$. It preserves product Haar measure, by conditioning on the unchanged links. Its inverse is $\Phi_{-\xi}$. Plaquettes containing a modified link contain exactly two parallel $x$ links, of which one may have zero cutoff. There is no comparison of axes between different $i$ in their action cost.
+
+\parttitle{11}{Axes from dyadic rounding}
+We give a second path rule. At longitudinal coordinate $i$, take the transverse cube $[-r,3r]^3$, with anchor $u_*=(-r,-r,-r)$. Start a path at $(i,u)$ for $u$ in this cube. At stage $j$, $1\le j\le m+2$, round each coordinate to one of its adjacent grid points of step $2^j$ measured from the lower corner. Use linear interpolation probabilities, preserving the mean. Leave a grid point unchanged. Draw independently in the three coordinates and walk in coordinate order to the rounded point. Finally connect the resulting corner to the anchor along coordinate lines.
+
+Continue along the $x$ direction to $(0,u_*)$ and then in the transverse directions to the origin $o$ of Section~9. All of this path avoids the changed links, since the longitudinal part has zero cutoff. Let $n_{i,u}(\xi)$ be the average over rounding of the adjoint action of its transport on $\xi$. The total length is at most $Cr$ and the sum of square roots of straight segment lengths is at most $C\sqrt r$.
+
+\begin{lemma}\label{round}
+For unit $\xi$ and transverse neighbors $u,u'$ with connecting link $B$ from $(i,u)$ to $(i,u')$, put $h_{i,u}=\chi(u)n_{i,u}(\xi)$. Then
+\[
+       \E|h_{i,u}-\Ad(B)h_{i,u'}|^2
+                \le C\big(r^{-2}+k^2/\beta\big).
+\]
+\end{lemma}
+
+\topic{Coupling}
+Use common independent uniforms for the two roundings at each stage. Equal coordinates remain equal, while the order of the two differing coordinates is preserved. Their expected nonnegative difference remains one. If the positions still differ at level $j$ the difference is at least $2^j$, so this event has probability at most $2^{-j}$. Neither this coupling nor the event of first meeting depends on the links.
+
+\begin{center}\includegraphics[width=.96\linewidth]{coupled-axes.pdf}\end{center}
+\legend{\tagtext{Figure 2.} The lifts first meet at step eight. They then use the same suffix, including the final return to the anchor.}
+
+\parttitle{12}{Taking the average before squaring}
+\begin{proof}[Proof of Lemma~\ref{round}]
+When the paths first meet at level $j$, they have identical suffixes. Delete the common suffix when comparing transports. For each fixed pair of such paths (3) gives root mean square difference at most $C2^j/\sqrt\beta$, including the initial connecting edge. The same bound applies to the difference of their adjoint actions on the unit vector, even though the common suffix may rotate that vector in a link-dependent way.
+
+The probability of first meeting at $j$ is at most $2^{1-j}$. Use the triangle inequality in $L^2$ of the links on the \emph{average} of path differences over this event. Its contribution to the norm is at most $C/\sqrt\beta$. If still separate at the last level, continue to the common anchor. The probability is at most $1/(4r)$ and the cost at most $Cr/\sqrt\beta$ in $L^2$. Summing over the levels gives $Ck/\sqrt\beta$. The change of cutoff costs at most $1/r$ in norm. If only one cutoff is nonzero this last bound suffices by itself. This proves the lemma.
+\end{proof}
+
+\topic{Comparison with the observation frame}
+At time zero, for a lower side starting at $b$ let $R_{b,i}$ be its transport up to the start $a=(i,u)$ of a modified link. For each unit $\xi$,
+\[
+     \E|\Ad(R_{b,i})n_{i,u}(\xi)-(E\xi)_b|^2
+                      \le Cr^2/\beta.                        \tag{6}
+\]
+Indeed join the partial side and the rounded path from $a$ to the origin, and compare with $Q_b$ by (3). Here no small gradient is needed. The full path has the required sum of square roots, and the estimate holds before averaging.
+
+The choice of the longitudinal transport at the corner with zero cutoff is important. Its possible length $2r$ affects (6) but not the common-suffix estimate.
+
+\parttitle{13}{Relative entropy of the change of variables}
+Let $\gamma$ be the full finite Wilson law. We claim, uniformly over unit $\xi$,
+\[
+   \norm{(\Phi_\xi)_*\gamma-\gamma}_{\TV}\le C\eps .           \tag{7}
+\]
+The total variation norm here is the supremum over events. Since product Haar is preserved, the sum of the two relative entropies of the forward and inverse laws relative to $\gamma$ is the expected decrease in the log density summed over the two changes.
+
+Orient one affected plaquette with the first link in the positive $x$ direction. Its original product is $P$. With $X=h_{i,u}$, $Y=\Ad(B)h_{i,u'}$ and $\delta=\alpha/r$, the new trace is $w(P\exp(-\delta Y)\exp(\delta X))$ by cyclicity. Here $B$ is the transverse link on the starting face, pointing from $u$ to $u'$. The sum of the two decreases in $w$ is at most
+\[
+           C\delta^2\big(|X-Y|^2+|P-I|^2\big).                \tag{8}
+\]
+For $P=I$ the decrease for either sign is half the squared distance between $\exp(\pm\delta X)$ and $\exp(\pm\delta Y)$, bounded by $\delta^2|X-Y|^2/2$ by differentiating along the segment. The remaining trace against $P-I$ is bounded by $|P-I|$ times
+\[
+        |\,\exp(-\delta Y)\exp(\delta X)
+           +\exp(\delta Y)\exp(-\delta X)-2I\,|.
+\]
+This is at most $2\sqrt N\,\delta^2 |X-Y|$. Indeed differentiate $\exp(-sY)\exp(sX)$ to get $\exp(-sY)(X-Y)\exp(sX)$. Its difference from $X-Y$ has norm at most $2\sqrt N\,|s|\,|X-Y|$ since the two generators have operator norm at most $\sqrt N$. Integrate for both signs. In (8) one may thus use coefficients $1+\sqrt N$ and $\sqrt N$, respectively, on the two squares.
+
+There are at most $Cr^4$ affected plaquettes. By Lemma~\ref{round} and the plaquette estimate the sum of entropies is at most
+\[
+ C\beta r^4(\alpha/r)^2(r^{-2}+k^2/\beta)
+                  \le C\eps^2 .
+\]
+Both entropies are nonnegative, so Pinsker's inequality proves (7).
+
+\parttitle{14}{The linear response has full dimension}
+Consider the derivative at zero of $v$ when replacing $\alpha$ by a real parameter in the change of variables. It is a linear map $J:\Lg\to\HH$. Each square encounters exactly $r$ changed links, all on the lower side with cutoff one. Thus
+\[
+       (J\xi)_b=\operatorname{proj}_{\Lg}\left[
+            \frac1r\sum_{i=r}^{2r-1}
+                \Ad(R_{b,i})n_{i,u}(\xi)\, H_b\right].
+\]
+The second derivative is bounded uniformly for unit $\xi$, since each differentiated exponential costs at most $C/r$ and there are at most $r^2$ ordered choices. From (6) and Lemma~\ref{rect},
+\[
+             \E\norm{J-E}_{\op}^2\le C r^2/\beta.
+\]
+Indeed one may replace $H_b$ by $I$ at root mean square cost $Cr/\sqrt\beta$ and sum over a fixed orthonormal basis. Since $A$ is unchanged, for $W=A^kJ$,
+\[
+        \norm{Y(\Phi_\xi U)-Y(U)-\alpha W\xi}\le C\alpha^2.
+                                                               \tag{9}
+\]
+The notation uses the whole spacetime link configuration $U$ as argument.
+
+\topic{A good event}
+Choose $C_0$ sufficiently large. With probability at least $9/10$ we have
+\[
+    \norm{A-EE^*}_{\op}\le\eta,\qquad
+    \norm{J-E}_{\op}\le\eta,\qquad \eta=C_0 r/\sqrt\beta .
+\]
+This follows from (5) and the preceding estimate. Choose $B$ in (1) so that $\eta\le 1/(100k)$. The telescoping identity for powers of contractions shows $\norm{W-E}_{\op}\le(k+1)\eta$. In particular $W$ has least singular value at least $9/10$.
+
+\parttitle{15}{Why a logarithmic number of transports is enough}
+On the good event, let $\Pi$ project onto the largest $d$ eigenvalues of $A$. They are at least $1-\eta$, and all other eigenvalues have modulus at most $\eta$ by the self-adjoint perturbation bound applied to $EE^*$. For any $\xi$,
+\[
+  \norm{(1-\Pi)E\xi}\le
+   \norm{(1-\Pi)(EE^*-A)E\xi}+\norm{(1-\Pi)AE\xi}
+               \le 2\eta|\xi|.
+\]
+Thus $\Pi J$ maps $\Lg$ bijectively onto the range of $\Pi$ with inverse norm at most two. Solve $\Pi J u=\Pi v$ with $|u|\le2$. It follows that
+\[
+        \dist(Y,\Ran W)\le\norm{A^k(v-Ju)}\le 5\eta^k .
+\]
+Here $\Ran W$ denotes the range of $W$. After fixing $\eps$ we may take $r_0$ large enough that $5\eta^k\le\alpha/100$. Indeed $\sqrt\beta\,\eta^k=C_0 r\eta^{k-1}$ with $k=4\log_2 r$.
+
+\topic{Increasing the norm}
+Take the two signs of the $d$ unit basis vectors for $\xi$. At least one choice has
+\[
+  \ip{Y}{W\xi}\ge \frac{9}{10\sqrt d}
+                            (\norm Y-\alpha/100)_+ .
+\]
+This follows from the least singular value on the range. For this choice the increase of $\norm{Y+\alpha W\xi}^2$ is at least $c\alpha(\norm Y+\alpha)$, using also $\norm{W\xi}\ge9/10$. Divide by the sum of the two regularized norms in (4), bounded by $C(\norm Y+\alpha)$. Since the regularized norm is 1-Lipschitz, (9) gives
+\[
+               f(\Phi_\xi U)\ge f(U)+c_0\alpha                 \tag{10}
+\]
+for a fixed $c_0>0$ on taking $r_0$ large. The successful choice can depend on the configuration. We will use only a union over the $2d$ fixed transformations.
+
+\parttitle{16}{Variation that survives conditioning}
+Let $\mathcal X$ be the sigma field of all links except those on which a change can act, taking the same support for all choices of $\xi$. For any real $\mathcal X$-measurable $g$, put $A_g=\{|f-g|\ge c_0\alpha/3\}$. By (10) the good event is contained in
+\[
+                    A_g\ \cup\ \bigcup_{\xi}\Phi_\xi^{-1} A_g .
+\]
+The shifts leave $g$ unchanged, and null sets are preserved. Taking probabilities and applying (7) gives
+\[
+      9/10\le (1+2d)\law(A_g)+2dC\eps .
+\]
+Choose $\eps$ small, depending only on the group. This proves
+\[
+  \law(|f-g|\ge c_1\alpha)\ge c_2,\qquad
+  \E\Var(f\mid\mathcal X)\ge c/\beta .                       \tag{11}
+\]
+The same separation probability holds with $g$ an independent copy of $f$ conditional on $\mathcal X$. To see this add an independent uniform random variable and use the conditional quantile of $f$ at that variable. The argument for each fixed quantile uses the same constants.
+
+\topic{Several boxes}
+Place the construction at the centers of disjoint blocks of side $8r$ in a spatial tiling, leaving a margin for the auxiliary paths. More explicitly the spatial support relative to $o$ is contained in $[-r,4r]^3$ and time support in $[-r,3r]$. Place $o$ at offset $(2r,2r,2r)$ in each block. No plaquette meets active links of two blocks. Conditional on the links outside their union the active sets are independent, since the Wilson density factors. The conditional distribution in one block depends only on those unchanged links. Each $f_i$ depends only on its own active variables and those links. Thus (11) applies with this common exterior. In particular the covariance matrix of $f_1,\ldots,f_b$ is bounded below by $(c/\beta)I$ by the conditional variance formula. This passes to the vacuum limit at fixed spatial size.
+
+
+\parttitle{17}{A Gaussian identity for the time transfer}
+Use ambient real orthonormal coordinates for all spatial link matrices. Let the total ambient dimension be $q$. For a configuration $U$ the functions on $\RR^q$
+\[
+   g_U(z)=(2\beta/\pi)^{q/4}\exp(-\beta |z-U|^2)
+\]
+have $L^2$ inner products $K(U,V)$. The map integrating $g_U$ against a function times $\mu$ is Hilbert--Schmidt since $\norm{g_U}_2=1$. This proves the assertions about the unprojected transfer in Section~3.
+
+For a real polynomial $p$ in ambient coordinates and a bounded nonnegative function $b$ of one spatial configuration, the following inequality holds for the joint law of Section~4:
+\begin{equation}
+ \begin{split}
+ &\int b(U)b(V)(p(U)-p(V))^2\dd\nu(U,V)\\
+ &\hspace{10mm}\le
+  \sum_{j\ge1}\frac{\beta^{-j}}{j!}\int b(U)^2
+                \sum_{i_1,\ldots,i_j}
+       |\partial_{i_1}\cdots\partial_{i_j}p(U)|^2\dd\pi(U).
+ \end{split}                                                 \tag{12}
+\end{equation}
+The sums use ordered tuples of real coordinates and stop at the degree of $p$. The ambient extension matters. We will specify ours in Section~19.
+
+\topic{Operators}
+Put
+\[
+ D_i=z_i+(2\beta)^{-1}\partial_i,\qquad
+ D_i^*=z_i-(2\beta)^{-1}\partial_i,\qquad
+ F=\int g_U\, b(U)\Omega(U)\dd\mu(U).
+\]
+The functions used in the calculation are Schwartz functions by compactness of the range of $U$. Integration by parts on $\RR^q$ is therefore justified. The operators within each family commute, $D_i g_U=U_i g_U$, and
+\[
+                    [D_i,D_j^*]=\beta^{-1}\delta_{ij}.
+\]
+No differentiability of $b$ or of the vacuum wavefunction is needed.
+
+\parttitle{18}{Commuting the derivatives and taking a square root}
+Write $A_p=p(D)$. The left side of (12) times $\lambda_0$ equals
+\begin{align*}
+   2\ip{F}{A_p^2F}-2\norm{A_p F}^2
+    &=\ip{F}{[A_p,A_p^*]F}-\norm{(A_p-A_p^*)F}^2\\
+    &\le\ip{F}{[A_p,A_p^*]F}.
+\end{align*}
+All functions in this identity are real. Moving the $D_i$ through the $D_j^*$ gives
+\[
+ [A_p,A_p^*]=
+     \sum_{|\lambda|\ge1}
+      \frac{\beta^{-|\lambda|}}{\lambda!}
+        (\partial^\lambda p)(D)^* (\partial^\lambda p)(D).
+\]
+For monomials in one coordinate the coefficient with $l$ pairings of powers $a,b$ is $\binom al\binom bl l!\,\beta^{-l}$ by repeated commutation. Multiply over the coordinates and extend by bilinearity. Each squared norm in the resulting sum divided by $\lambda_0$ is an integral of the product of $b\,\partial^\lambda p$ at the two ends of $\nu$. Bound it by its second moment at one end. Converting multi-indices to ordered tuples proves (12).
+
+\topic{A weighted estimate}
+Suppose $Z$ is polynomial and nonnegative on the link configurations. Let $f=\sqrt{Z+\alpha^2}$ with $\alpha>0$. Using
+\[
+  (f(U)-f(V))^2\le
+       \frac{(Z(U)-Z(V))^2}{Z(U)+Z(V)+2\alpha^2},
+\]
+apply (12) with $p=Z$, $b=\exp[-s(Z+\alpha^2)]$ and integrate $s$ from zero to infinity. The result is
+\[
+    \int(f(U)-f(V))^2\dd\nu
+       \le\sum_{j\ge1}\frac{\beta^{-j}}{2 j!}\,
+               \E_\pi\frac{\norm{\nabla^j Z}^2}{Z+\alpha^2}.         \tag{13}
+\]
+The denominator will cancel the leading factor $Z$ in the first derivative estimate.
+
+\parttitle{19}{Extending the observation to ambient matrices}
+In a complex matrix word replace a reversed link by the adjoint of the forward link, a real-linear operation. Real orthogonal projections act unchanged off the group. Extend $\Ad(P)X$ by $PXP^*$ followed, if needed, by projection onto $\Lg$. These prescriptions give polynomials in real coordinates. On the group every undifferentiated link acts isometrically. For differentiation a matrix unit in ambient orthonormal coordinates has operator norm bounded by a constant depending only on the group representation. Thus selecting $j$ occurrences in a path costs at most $C^j$ in the norm of a product of derivatives at unitary inputs.
+
+\topic{Path representation of $Y$}
+Starting at $b=b_0$, draw $b_1,\ldots,b_k$ independently and uniformly in $D$. Between successive points use independent paths of Section~8 given the endpoints. Transport $v_{b_k}$ back to $b$ with the product of their adjoint actions. The path expectation is exactly $Y_b$. The observation is a polynomial of degree at most $d_0=C k r$ before squaring. Increase the integer $d_0$ if necessary to include every occurrence, counting both legs of an adjoint action.
+
+Write $N_e$ for the number of occurrences of link $e$ in this word, $N_e^s$ for those in the final square, $N_e^c$ for those in the connecting paths. Set
+\[
+     W_e=N_e^s+N_e^c|v_{b_k}|,\qquad
+     w_e(b)=\E_{\rm path}(W_e\mid b_0=b).
+\]
+Here the path expectation includes the intermediate sites. The weight $|v_{b_k}|$ is important. Differentiating a transport leaves the transported vector in place provided the square is not also differentiated. Dropping this weight throughout would introduce a factor of order $k^2$ in the final estimate.
+
+\parttitle{20}{Distributing the marked occurrences}
+We claim
+\begin{align}
+ \max_b\sum_e w_e(b)^2&\le C,                                      \tag{14}\\
+ \sum_e\left(\av{a_b w_e(b)}_b\right)^2
+       &\le \frac C r (1+k^2 V)\av{a_b^2}_b                          \tag{15}
+\end{align}
+for every nonnegative list $a_b$. These are pointwise inequalities on the unitary configurations.
+
+The first connecting path, counted on both legs, contributes at most $2p_e(b)$. The last one has uniform endpoints at fixed $b$ since $k\ge2$. After dropping its weight it contributes at most $C/r^2$. The square has the same bound by Section~7. Each intervening path has two uniform endpoints independent of $b_k$ at fixed $b$. It contributes at most $C\sqrt V/r^2$ by averaging the weight. Consequently
+\[
+           w_e(b)\le2p_e(b)+C(1+k\sqrt V)/r^2
+\]
+on a set of at most $Cr^3$ spatial links, and outside this set the left side vanishes. Use Lemma~\ref{flow} and $k^2/r\le C$ to get (14). For (15) the part from $p$ is bounded using
+\[
+    \sum_e\av{a_b p_e(b)}_b^2
+      \le \max_e\av{p_e(b)}_b
+                         \av{a_b^2\sum_e p_e(b)}_b.
+\]
+The remaining part uses the bound on the number of links.
+
+A second consequence used for derivatives on both factors is
+\[
+    \sum_{e,h}\av{w_e(b)w_h(b)}_b^2
+                    \le \frac C r (1+k^2 V).                     \tag{16}
+\]
+Indeed the left side is the double average over $b,c$ of $(\sum_e w_e(b)w_e(c))^2$. The inner sum is nonnegative and bounded by (14), so one may drop a power at constant cost. Use (15) with $a_b=1$.
+
+\parttitle{21}{Bounds at every derivative order}
+The required pointwise estimate for $j\ge1$ is
+\[
+   \norm{\nabla^j Z}^2\le\frac{C^j}{r}(1+k^2V)
+       \left[Z d_0^{2j-2}+\ind_{\{j\ge2\}}d_0^{2j-4}\right].       \tag{17}
+\]
+
+\topic{Marking one derivative}
+For a tuple of coordinate derivatives on a single $Y_b$ denote their link labels by $e_1,\ldots,e_l$. The norm of the derivative is bounded by
+\[
+    C^l\sum_{q=1}^l \E_{\rm path}\left[
+            W_{e_q}\prod_{i\ne q}N_{e_i}\mid b_0=b\right].
+\]
+In each differentiated word the derivatives hit distinct occurrences by real linearity of an occurrence. If a square occurrence is hit, mark one such derivative. It contributes using $N^s$ without a weight. If no square occurrence is hit, mark a transport derivative using $N^c |v_{b_k}|$. The remaining counts may ignore the exclusion of already used occurrences. This proves the bound also when links repeat.
+
+\topic{Derivatives on one factor}
+Expand $Z=\av{\ip{Y_b}{Y_b}}_b$. First put all $j$ derivatives on one side of the inner product, with a fixed mark. Use $|Y_b|$ on the other side. Square the bound, which uses two independent copies of the site and path averages. For each unmarked derivative, summing over its link gives the factor
+\[
+        \sum_e N_e(\omega)N_e(\omega')\le d_0^2.
+\]
+Use this estimate before summing the marked link. What remains is
+$\sum_e\av{|Y_b|w_e(b)}_b^2$, bounded by (15) with $\av{|Y_b|^2}_b=Z$. Summing over the real coordinate choices within each link costs at most $C^j$.
+
+\parttitle{22}{The derivative estimate and the one-step cost}
+\topic{Derivatives on both factors}
+When both factors in the inner product are differentiated, take independent paths conditional on their common start $b$. Mark one derivative on each side. Squaring uses two copies of this construction. Sum out the $j-2$ unmarked labels at cost at most $d_0^{2j-4}$ as on the preceding page. What remains is exactly the expression bounded in (16). The number of assignments of the differentiated factors and their marks is at most $2^j(j+1)^2$. The triangle inequality in the space of all derivative tuples absorbs this and the coordinate costs into $C^j$ after squaring. This proves (17).
+
+\topic{Summation}
+On the vacuum slice $\E_\pi V\le Cr^2/\beta$, so by (1),
+\[
+        \E_\pi(1+k^2V)\le C,\qquad d_0^2/\beta\le C .
+\]
+Use $Z/(Z+\alpha^2)\le1$ on the first term in (17) and $(Z+\alpha^2)^{-1}\le\beta/\eps^2$ on the term present from order two onwards. By (13) the one-step cost is at most
+\[
+  \frac{C}{\beta r}
+  \left[\sum_{j\ge1}\frac{(C d_0^2/\beta)^{j-1}}{j!}
+    +\eps^{-2}\sum_{j\ge2}\frac{(C d_0^2/\beta)^{j-2}}{j!}\right]
+            \le \frac{C'}{\beta r}.
+\]
+This is the upper estimate in Theorem~\ref{local}. The factor $\eps$ was fixed once in Section~16. No asymptotic change in $\eps$ is taken in the estimate.
+
+\topic{First neutral excitation}
+Use $(f-\E f)\Omega$ as a trial vector. Its norm squared is at least $c/\beta$ by (11). Its quadratic form for $I-P$ is half the one-step cost. It belongs to the neutral sector and is orthogonal to the vacuum. The resulting transfer ratio is at least $1-C/r$, proving the asserted energy bound for large $r$.
+
+\parttitle{23}{First counting bound}
+With $b$ blocks as in Section~16, let $u_j=(f_j-\E f_j)\Omega$. The Gram matrix $G_0$ of these vectors is bounded below by $(c/\beta)I$. The matrix $G_1$ of $I-P$ on the same list is positive and satisfies $\tr G_1\le Cb/(\beta r)$. Thus on the span, in orthonormal coordinates, the compression of $I-P$ has trace
+\[
+           \tr(G_0^{-1/2}G_1G_0^{-1/2})\le Cb/r .
+\]
+At least half the compressed eigenvalues are at most $2C/r$. The variational principle gives at least this many excited eigenvalues in the neutral sector with energy at most $C'/r$. Adding the vacuum proves the first count. This argument does not assume that the changes in different blocks are uncorrelated in time.
+
+\topic{Taking conditional statements to the vacuum}
+For the second count it is convenient to retain the unchanged variables. Take a weak subsequential limit of the whole periodic link laws as $M\to\infty$ at fixed spatial box. Given the exterior of finitely many active sets the conditional law is the product of their local Wilson conditional densities. This statement passes to the limit because the conditional kernels depend continuously on finitely many unchanged variables. Indeed for every continuous local function the identity obtained by replacing its interior argument by the conditional integral passes to the limit, also after multiplication by any continuous cylinder function of the exterior. These functions determine the conditional law.
+
+In particular (11) with conditional copies persists, possibly with smaller constants. To see this directly, sample the same active sets twice independently given the exterior. Their joint law with the necessary outside links converges weakly by continuity of the kernels. The event $|f-f'|\ge c_1\alpha$ is closed, so its probability in the limit is at least the upper limit of the finite-period probabilities. The conditional covariance estimate itself already follows by convergence of the finite collection of moments.
+
+\parttitle{24}{A sparse choice of products}
+Let $F(U)=(f_1(U),\ldots,f_b(U))$ and denote the common exterior by $\mathcal X$. Take a conditional independent copy $F'$ and set
+\[
+    h_i=\E\big[1-\exp(-(f_i-f_i')^2/(2\alpha^2))
+                                       \mid\mathcal X\big].
+\]
+By (11) and Section~23 we have $\E h_i\ge 2\delta>0$. The event $G_*=\{\sum_i h_i\ge\delta b\}$ has probability at least $\delta$, since $0\le h_i\le1$. We do not need independence of the $h_i$. Put $g(F)=\E[\ind_{G_*}\mid F]$. We have $0\le g\le1$ and $\E g\ge\delta$. This conditioning makes the cutoff a physical neutral function of one slice, even though $G_*$ uses spacetime.
+
+For an integer $1\le \ell\le b$ set $p=\ell/(2b)$. Take independent real frequencies of common law $(1-p)\delta_0+p\Gamma$, with $\Gamma$ standard normal probability. Denote their joint law by $\gamma_p$. Use
+\[
+  v_\xi(U)=\Omega(U)g(F(U))\exp(\ii\xi\cdot F(U)/\alpha),
+           \qquad D_p=\int |v_\xi\rangle\langle v_\xi|\dd\gamma_p(\xi).
+\]
+These vectors lie in the neutral space, and $\tr D_p=\E g^2\le1$. We claim, with $d_1=\delta/4$, that any projection $\Pi$ of rank $q$ satisfies
+\[
+             \tr(\Pi D_p)\le \ee^{-d_1 \ell/8}+q p^{d_1 \ell/2}.     \tag{18}
+\]
+
+Indeed take the integral map from $L^2(\gamma_p)$ to the neutral space with columns $v_\xi$. Its product with its adjoint is $D_p$. The product in the other order has the same nonzero spectrum and kernel
+\[
+             \E[g(F)^2\exp(\ii(\zeta-\xi)\cdot F/\alpha)].
+\]
+The matrix inside the expectation is positive as a kernel in $\xi,\zeta$. Increase $g^2$ to $g$ in operator order. In expectation this is equivalent to replacing it by $\ind_{G_*}$.
+
+\parttitle{25}{A bound on the largest eigenvalues}
+Conditional on $\mathcal X$, the phase kernel from Section~24 factors into $b$ positive trace-one operators on one-coordinate frequency spaces. Denote their largest eigenvalues by $\lambda_i$. In the $i$-th operator test the normalized indicator of the atom at zero. This gives $\lambda_i\ge1-p$. On the other hand the square of the Hilbert--Schmidt norm is
+\[
+      \E\left[(1-p+p\exp(-(f_i-f_i')^2/(2\alpha^2)))^2
+                   \,\middle|\,\mathcal X\right]\le 1-p h_i .
+\]
+Expand the squared absolute value of the conditional characteristic function using the two copies and integrate over two frequencies. Thus $1-\lambda_i\ge p h_i/2$. On $G_*$ the sum of these deficits is at least $d_1 \ell$.
+
+\topic{A product distribution}
+Regard the eigenvalues in each coordinate as a probability distribution, marking one leading eigenvalue. Form independent draws and let $S$ count draws outside the leading choice. Then
+\[
+ \law(S<d_1 \ell/2)\le\ee^{d_1 \ell/2}\E\ee^{-S}
+ \le \exp\left[d_1 \ell/2-(1-\ee^{-1})d_1 \ell\right]
+ \le \ee^{-d_1 \ell/8}.
+\]
+Every term with $S\ge d_1 \ell/2$ has weight at most $p^{d_1 \ell/2}$ since each nonleading eigenvalue is at most $p$. This bounds the sum of the $q$ largest eigenvalues of the conditional tensor product by the right hand side of (18).
+
+Apply this bound to any rank-$q$ projection on frequency space, multiply by the good event indicator and integrate over the exterior. The variational characterization of the sum of the largest $q$ eigenvalues and equality of the nonzero spectra in Section~24 prove (18). This argument controls the total mass of a small subspace. A bound on just the largest eigenvalue would miss the factor $\log(2b/\ell)$ in the state count.
+
+\parttitle{26}{Overlap after propagation}
+For integer $s\ge1$, integrate the frequencies to obtain
+\[
+ \tr(D_p P^s)=\E\left[g(F_0)g(F_s)
+     \prod_{i=1}^b\left(1-p+p\exp\left[-\frac{|f_i(U_0)-f_i(U_s)|^2}
+                                                       {2\alpha^2}\right]\right)\right].
+\]
+The expectation of the product of the two $g$ factors is at least $(\E g)^2$ by positivity of $P$. Use $1-p+p\exp(-x)\ge\exp(-px)$, then Jensen with the product of the $g$ factors as weight. By $g\le1$, Section~4 and the one-step bound,
+\[
+               \tr(D_pP^s)\ge c_5\exp[-C_5 \ell s/r].              \tag{19}
+\]
+The factor $\alpha^2=\eps^2/\beta$ absorbs the $1/\beta$ in the variation, and $bp=\ell/2$.
+
+Choose $s=\lfloor c_6 r\rfloor$ with $c_6$ small enough that $C_5s/r\le d_1/32$. Increase $r_0$ so $s/r\ge c_6/2$. For any $u>0$, (18) gives
+\[
+   \tr(D_pP^s)\le \ee^{-d_1 \ell/8}
+               +N_{\rm n}(u)p^{d_1 \ell/2}+\ee^{-su}.
+\]
+Set $u=C_7 \ell/r$ for a sufficiently large fixed $C_7$. For all $\ell$ larger than a fixed $l_0$ the first and last terms together are at most half the lower bound (19). Therefore
+\[
+     N_{\rm n}(C_7 \ell/r)\ge(c_5/2)\exp\left[
+         (d_1 \ell/2)\log(2b/\ell)-d_1 \ell/32\right].
+\]
+For $1\le \ell\le l_0$ the linear count of Section~23 suffices after reducing the constants. We obtain
+\[
+           N_{\rm n}(C \ell/r)\ge c\exp\big[c \ell\log(\ee b/\ell)\big].
+\]
+This completes the proof of Theorem~\ref{local}. \hfill$\square$
+
+\parttitle{27}{The neutral thermal trace at every time}
+For all integers $s\ge1$ we have
+\[
+                    \log\tr_{\rm n} P^s\ge c b\,\ee^{-C s/r}.
+\]
+Indeed, the last count in Section~26 gives
+\[
+    \log\tr_{\rm n}P^s\ge \log c+
+              c \ell\log(\ee b/\ell)-C \ell s/r.
+\]
+For $x=b\exp(-A s/r)$ with $A$ sufficiently large and $x$ above a sufficiently large constant, take $\ell=\lfloor x\rfloor\ge x/2$. Then the negative time term is absorbed by $c \ell\log(b/\ell)$, leaving a lower bound proportional to $x$. For smaller $x$ use the linear count and the vacuum to obtain $\log(1+c b\exp(-C s/r))\ge c' x$ on increasing $A$. With the full packing this implies
+\[
+    \liminf_{\substack{L\to\infty\\ L\ {\rm even}}}
+           L^{-3}\log\tr_{\rm n}P^s\ge c\,r^{-3}\ee^{-C s/r}.
+\]
+The effective number of states $(\tr_{\rm n}P^s)^2/\tr_{\rm n}P^{2s}$ is at least $\tr_{\rm n}P^s$, as every normalized eigenvalue lies in $[0,1]$.
+
+\topic{Sizes and energies}
+For $\ell$ of order $r$ the product count concerns energies of order one. For $\ell=o(r)$ the threshold tends to zero. With $\ell=b$ and a full packing, the bound at $Cb/r$ is extensive at fixed $r$. It does not provide exponentially many states in a fixed narrow band as the volume grows. The linear count at $C/r$ has a different content.
+
+\topic{Choosing the scale}
+Choose the largest dyadic integer below $c_7\sqrt\beta/\log\beta$ with $c_7$ sufficiently small. For large $\beta$ it is at least half this quantity and $k=4\log_2 r\le C\log\beta$. The geometric packing condition holds if $L\ge C\sqrt\beta/\log\beta$ on increasing $C$. Thus (1) holds and Section~22 gives Theorem~\ref{gap}. \hfill$\square$
+
+\parttitle{28}{Infinite volume and the entire invariant part}
+We prove Theorem~\ref{inf}. Fix the spatial support of $f$ and its auxiliary spacetime box. For each finite spatial size take the vacuum obtained by the infinite-time limit. Take a weak limit along spatial sizes tending to infinity, keeping the block in place. Compactness of the product of link spaces gives subsequences. All statements below apply to each such limiting law.
+
+The finite-volume scalar spectral measures of $f\Omega$ for $P$ on $[0,1]$ have uniformly bounded mass. Their moments pass to the limit by the local correlation functions. Compactness and polynomial approximation give the asserted measure $\rho$. Moreover
+\[
+   \int (1-x)\dd\rho(x)\le C/(\beta r)
+\]
+by the one-step bound.
+
+\topic{Removing all zero modes}
+Let $\mathcal I$ be the invariant sigma field of time translations on the full infinite lattice. For every continuous cylinder function $g$ depending only on links outside the fixed active set we have
+\[
+                    \E |f-g|^2\ge c/\beta .
+\]
+This follows by (11) and weak convergence, first in time and then in space. Any square-integrable invariant function can be approximated in $L^2$ by such functions. Approximate first by an arbitrary continuous cylinder function, then translate that approximant far enough in time to miss the active set. Invariance keeps the error unchanged. Thus the same lower bound holds for $g=\E[f\mid\mathcal I]$.
+
+The mean ergodic theorem on the link probability space identifies $\norm{\E[f\mid\mathcal I]}_2^2$ with the Ces\`aro limit of the two-point function. From its moment representation that limit equals $\rho(\{1\})$. We conclude
+\[
+                      \rho([0,1))\ge c/\beta .
+\]
+At most half this lower bound can come from $1-x>C'/r$ for a sufficiently large $C'$ by the preceding first moment estimate. This gives Theorem~\ref{inf}, after increasing the constant in its exponential. \hfill$\square$
+
+\parttitle{29}{A simultaneous periodic limit}
+The local conclusion of Theorem~\ref{inf} also holds when all even periods go to infinity together, with no bound on their ratios. Two changes suffice.
+
+First, the one-step estimate applies at finite temporal period $M\ge8r$. In the joint integral for two adjacent slices replace $\Omega(U)\Omega(V)/\lambda_0$ by
+\[
+                    P^{M-1}(V,U)/(\lambda_0\tr P^M).
+\]
+The kernel is with respect to $\mu$ and $P$ is projected. For separately invariant observations the remaining one-step kernel may again be taken as $K$. The factor $P^{M-1}$ is a positive semidefinite kernel. Use its Hilbert space feature map in place of the scalar $\Omega$ in Section~17. For example, split the power into positive square roots or use the eigenfunction expansion. The commutator calculation holds componentwise. The joint density with $K$ is nonnegative as well, since the projected kernels are pointwise nonnegative. Hence the product bound by the mean of the two squares still holds. The right side of (13) now uses the periodic marginal, for which the same rectangle bounds hold.
+
+Second, let the positive eigenvalues of $P$ be $p_i$. In the trace for $\E[f(U_0)f(U_s)]$ pair the terms with indices $i,j$ and $j,i$, $p_i\ge p_j>0$. For unequal indices their contribution is proportional to
+\[
+                p_i^M(x^s+x^{M-s}),\qquad x=p_j/p_i.
+\]
+Use the measure placing their time-zero weight at $x$. Keep diagonal terms at one and terms involving a single zero eigenvalue at zero. For fixed $s>0$ the error in replacing the pair by its time-zero weight times $x^s$ is at most that weight times
+$\sup_{0\le x\le1} x^{M-s}(1-x^{2s})$, which tends to zero. All weights sum to at most four. Thus every limiting autocorrelation has the moment representation used in Section~28. The exterior variation argument there was uniform in both regulators and applies unchanged.
+
+\parttitle{30}{Evaluating the observable by line averages}
+The definition of $A^k v$ involves many paths. It can be evaluated deterministically in $O(r^3\log^2 r)$ matrix operations using $O(r^3)$ storage.
+
+For coordinate $i$ inside a dyadic cube let $P_i(x)$ transport from the start of the coordinate line to $x$. The operator
+\[
+      (B_i u)(x)=\Ad(P_i(x)^*)\,
+                   \av{\Ad(P_i(y))u_y}_{y\text{ on the line}}
+\]
+is an orthogonal projection. A whole family of disjoint lines can be processed by prefix products, averages and the inverse transports. Prefix products may start at the boundary of the larger cube because a common initial transport cancels. Write $B_{j,i}$ for simultaneous projection on the lines of all side-$2^j$ cubes. With composition acting from the right, set
+\[
+       S_j=B_{j,1}B_{j,2}B_{j,3},\qquad
+       R=S_1S_2\cdots S_m .
+\]
+Expansion of $S_j$ is exactly the ordered walk to a uniform site in the $j$-th cube. Nesting means that the cube is specified by any point visited at the previous level. The averaging rule for the return path through the same uniform midpoint gives
+\[
+                               A=RR^* .
+\]
+This also gives positivity of $A$, though its use in the perturbation argument required only self-adjointness.
+
+The initial squares can be formed from prefixes in the two directions of their sides. The whole spatial patch contains $O(r^3)$ sites. Each projection takes $O(r^3)$ operations, with $6m$ projections per application of $A$ and $4m$ applications. All these costs treat the representation dimension as fixed. The spacetime changes of variables are used in the proof and are not required to evaluate $f$ on a slice.
+
+\parttitle{31}{Checks on the main estimates}
+\topic{Paths}
+The file \cod{neutral\_transport.py} implements Section~30 for $\SU(2)$ and $\SU(3)$. At $r=2$ a second evaluation sums over all starting sites, endpoints and midpoints. At $r=4$ it sums the single-stage transports directly. It also checks gauge covariance, invariance of the final observable and a center cut, with optional sizes through $r=16$. These examples test ordering and conventions at small sizes. They do not determine $r_0$ in (1).
+
+\topic{Rotation}
+The file \cod{neutral\_tilt.py} constructs the axes by averaging over dyadic ancestors. It applies both transformations on local link arrays, recomputes the axes after the forward shift, checks inversion, measures the response of $f$ and tests the two-sided decrease (8) plaquette by plaquette. In the four fixtures the larger increase divided by $\alpha$ lies between $0.41$ and $0.44$. These are deliberately constructed inputs with gauge transformations. There is no claim about this numerical interval for a Wilson expectation.
+
+\topic{The transfer inequality}
+The file \cod{neutral\_gaussian.py} checks the commutator bound on a finite example with four quaternions. Take the squared length of the mean of the imaginary parts of two quaternion products. At ten rational points in 16 real coordinates, the program computes all Taylor coefficients through degree four over the rationals. At four values of $\beta$ it uses interval elimination to check positivity of the matrix
+\[
+ K(u,v)\left[\sum_{|\lambda|>0}\frac{\beta^{-|\lambda|}}{\lambda!}
+               \partial^\lambda p(u)\partial^\lambda p(v)
+                        -(p(u)-p(v))^2\right].
+\]
+It tests the square-root inequality with two regularizations for each value. This finite example uses the same Gaussian mechanism as (12) and (13). All-orders estimates for the actual paths are given in Sections 19--22.
+
+\parttitle{32}{Scope and references}
+\topic{Formal checks}
+In \cod{NeutralCost.lean}, the theorem \cod{normal} gives the normal ordering of $X^m Y^n$ in a unital ring with $XY-YX=1$. Rescale one operator to get the factor $1/\beta$ in Section~18. The file also checks the real Hilbert norm identity there, the scalar square-root inequality, finite sums underlying (15) and (16), and algebraic inequalities for variation and state counting. With the conditional product and finite-time identity, the file checks 18 declarations. The gauge-theory and spectral arguments, the path probabilities and limiting procedures are analytic proofs proposed for review.
+
+\topic{Physical units}
+The result concerns the ordinary, unmodified Wilson transfer. It supplies local low-energy states in the neutral sector even when no winding loop fits inside the observation block. The block size increases at weak coupling, remaining fixed at a given $\beta$ in the thermodynamic limit. At lattice spacing $a$ the bound on the physical energy would contain the factor $1/a$. For logarithmic growth of $\beta$ in $1/a$ this does not give a useful upper bound at fixed physical energy. Nor does it provide the missing infrared lower bound. The issue of a positive continuum gap is untouched by this conversion.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{lus} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{os} K. Osterwalder and E. Seiler, \href{https://www.sciencedirect.com/science/article/abs/pii/0003491678900398}{Gauge field theories on a lattice}, Ann. Phys. 110 (1978).
+\bibitem{wind} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/c954a9c2b6ea18ec680dc45fb2e82843b5f962f5/papers/anisotropic.pdf}{Eight low states on an anisotropic SU(2) Wilson lattice}, companion review manuscript, especially Sections 12 and 14--18.
+\bibitem{free} S. Chatterjee, \href{https://arxiv.org/abs/1602.01222}{The leading term of the Yang--Mills free energy}, arXiv:1602.01222.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}
