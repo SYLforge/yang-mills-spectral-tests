@@ -1,0 +1,474 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\la}{\lambda}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\adj}{\mathcal A}
+\newcommand{\GG}{\mathcal G}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\mzero}{m_0}
+\linespread{1.24}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{Wilson measures with arbitrary\\exterior links}
+\synopsis{Freezing the links outside a box removes some of the gauge rotations that can control its conditional variances. We use a different weighted estimate for each position relative to the walls. This yields a uniqueness result and a uniform pointwise comparison of a slab kernel with its vacuum contribution.}
+
+\topic{Setting}
+On the four-dimensional unit lattice take product probability Haar and give each plaquette $p$ weight $\exp(b_p\operatorname{Re}\tr U_p/N)$ in the fundamental representation. Count each square once. We treat
+\[
+         N=2,\quad 0\le b_p\le1/2,\qquad\text{or}\qquad
+         N=3,\quad 0\le b_p\le6/5 .
+\]
+We use the respective conditional two-link estimates in \cite{cuts,three}.
+
+\begin{theorem}\label{box}
+On the active links incident to a rectangular box with at least five sites in each direction, the rate-one-per-link heatbath gap is at least $1/100$, uniformly over all fixed exterior links. For invariant observables on sets at midpoint $\ell^1$ distance $r$,
+\[
+       |\Cov(F,G)|\le400(12/13)^r\sqrt{\Eff(F)\Eff(G)} .
+\]
+There is a unique infinite-volume Gibbs measure, also for nonconstant plaquette coefficients in the indicated ranges.
+\end{theorem}
+
+\begin{theorem}\label{slab}
+For constant $b_p$ on a spatial torus with all lengths at least 12 and volume $A$, let $T$ be the ordinary transfer, $\la_1$ its top eigenvalue and $\psi>0$ its normalized top vector. For every pair of end configurations and integer $s\ge12$,
+\[
+    \left|\log\frac{T^s(X,Y)}{\la_1^s\psi(X)\psi(Y)}\right|
+                    \le2200 A(8/13)^{2s}.
+\]
+In particular the full physical transfer has a logarithmic gap of at least $2\log(13/8)>0.971$ in lattice units.
+\end{theorem}
+
+\readnote{AI-assisted draft for independent review. The local angle input and the finite tree certificates are computer assisted. The proof does not establish uniform estimates for a refining weak-coupling trajectory.}
+
+\parttitle{1}{Links that remain free}
+Let $V$ be a Cartesian product of integer intervals. A link is active if at least one endpoint lies in $V$. All other links are frozen at arbitrary values. Integrate the active links with the indicated weight over all plaquettes containing one. Equivalently enlarge the vertex intervals by one at both ends and freeze the links lying in the outer boundary. Gauge rotations at the vertices of $V$ preserve the law. An invariant function here means invariant under those rotations.
+
+\topic{Effect of a wall}
+Fix an active link. Its conditional interaction graph has a vertex for each active link, with adjacency if distinct links share a square. A fixed exterior can lower the degree, but can also invalidate a proposed set of gauge rotations. We distinguish an outgoing link, an inward link with its first endpoint on the wall of $V$, and a link whose two endpoints are both away from the walls in its own direction.
+
+\medskip
+\includegraphics[width=\linewidth]{wall-view.pdf}
+\legend{A shows the three link classes, using the left wall of $V$. The green region continues beyond the visible grid. In B the colors distinguish the frozen end and examples of five active positions. The numbers in B give their order from the end, not the class labels in A.}
+
+\topic{Comparison with periodic estimates}
+The tree approach for periodic boxes in \cite{cuts} uses equal coefficients at all sites. Even after shortening the trees near a wall, this equal allocation can give a negative margin on an inward link. We allow different ratios in the pairwise quadratic inequalities. This freedom, separate from the exponential spatial weight, is used again in the slab.
+
+The distinction between periodic clustering and clustering under arbitrary boundary conditions is important in lattice gauge theory \cite{chat}. Other approaches to strong-coupling uniqueness include stochastic evolution and local influence methods \cite{sz,forest}. We prove estimates for the explicit link prescription above and make no claim of optimality.
+
+\parttitle{2}{Two independent choices of weights}
+Write $P_i$ for the heatbath projection integrating only link $i$, and
+\[
+ Q_i=I-P_i,\qquad \mathcal L=\sum_i Q_i,\qquad
+ v_i=Q_i F,\qquad \Eff(F)=\sum_i\norm{v_i}_2^2 .
+\]
+We use real functions, with complex extensions by the Hilbert space inequalities. Unless specified, norms of observables are in the Gibbs probability. For any two adjacent active links, condition on every other link. Their maximal correlation is bounded by
+\[
+                       c=1/8,\qquad \eta=1/(1-c)=8/7.
+\]
+Indeed they have one common plaquette, giving a real inner product after orthogonal changes of variables, and at most five other terms per link. Those terms still have the field form when some links are frozen. This is the two-spin bound in \cite{three}, Sections~1--13, or the second case of \cite{cuts}, Sections~4--7.
+
+Choose arbitrary positive numbers $a_i,u_i$ and put $\theta_{ij}=(a_i/a_j+a_j/a_i)/2$. With $\adj$ the common-square adjacency matrix, let $\eta_{ij}=\eta$ if adjacent and one otherwise. Then
+\begin{align}
+ \sum_i a_i^2\ip{v_i}{\mathcal L F}
+  &\ge\sum_i a_i^2\left((1-D_i)\norm{v_i}^2+
+                      \sum_{j\ne i}\eta_{ij}\norm{Q_jv_i}^2\right),\label{pair}\\
+ D_i&=\sum_{j\sim i}\left(\frac1{56}+
+                   \frac18\theta_{ij}\frac{u_j}{u_i}\right).\notag
+\end{align}
+The $a_i$ give the spatial weight in the energy. The $u_i$ only distribute the cost of a cross term between its two ends.
+
+\topic{Unweighted pair fact}
+For later use, $\ip{v_i}{v_j}\ge-c\adj_{ij}\norm{v_i}\norm{v_j}$. On a nonadjacent pair the two conditional projections commute. For adjacent pairs the simple fact and \eqref{pair} both follow from the same decomposition, detailed next.
+
+\parttitle{3}{Checking the pair estimate}
+In the two-link conditional Hilbert space split off constants, the sum of the centered single-variable spaces and their joint orthogonal complement. On the sum, use the singular decomposition of conditional expectation between the two centered spaces. This is a compact operator by the bounded conditional kernel on the compact group. Its norm is less than one so the sum is closed. Matched directions generate planes. The ranges of the two complementary projections in each such plane are lines with absolute cosine at most $c$. The remaining unmated directions are orthogonal.
+
+Consequently on this summand
+\[
+   \ip{v_i}{v_j}\ge-c\norm{v_i}\norm{v_j},\qquad
+   \norm{Q_jv_i}\le c\norm{v_i},\qquad
+   \norm{Q_iv_j}\le c\norm{v_j}.
+\]
+The terms costing $1/56=\eta c^2$ pay for the two projected squares in \eqref{pair}. The rest is the inequality
+\begin{align*}
+   (a_i^2+a_j^2)\norm{v_i}\norm{v_j}
+     \le \theta_{ij}\left(
+       a_i^2\frac{u_j}{u_i}\norm{v_i}^2+
+       a_j^2\frac{u_i}{u_j}\norm{v_j}^2\right)
+\end{align*}
+from a square.
+
+\topic{Joint complement}
+Here $v_i=v_j$ equals the entire component and both projections act by identity. With the common squared norm removed, the right-hand cross contribution is at most
+\[
+ (\eta-\eta c^2)(a_i^2+a_j^2)-
+       c\theta_{ij}(a_i^2 u_j/u_i+a_j^2 u_i/u_j)\le a_i^2+a_j^2
+\]
+by the same square and $\eta(1-c^2)-c=1$. The constant component contributes zero. On a nonadjacent pair commutation gives the cross identity with no cost.
+
+Sum over unordered pairs, include the diagonal terms and integrate over the fixed variables. This proves \eqref{pair}. The simple pair bound also follows after integrating and applying Cauchy--Schwarz. The argument is independent of the location of either link relative to the wall.
+
+\parttitle{4}{Forcing variance by an interior tree}
+Fix an active link $i$. Take $S\subset V$ inducing a tree and containing exactly one endpoint of $i$. Let $J$ be the links crossing from $S$ to its complement, except $i$ itself. Every crossing link is active.
+
+If $F$ is invariant, the conditional mean of $v_i$ over $J$ vanishes. To verify it, note that $P_i$ commutes with the vertex rotations. Choose an arbitrary rotation at the endpoint in $S$. Propagate it along the internal links by $g_{y}=U_{xy}^{-1}g_x U_{xy}$ and take identity rotations outside $S$. There is no cycle constraint.
+
+This varies $i$ transitively while fixing every link off $J\cup\{i\}$. The map on the integrated variables is Haar preserving and depends only on the fixed internal tree. Thus the conditional mean over $J$ is independent of $i$ as well. Integrating $i$ gives zero since $P_i v_i=0$. One may first use continuous functions and then approximate and average.
+
+\topic{A conditional gap}
+With $\adj_J$ restricted to the cut, put $H=I-\adj_J/8$. Suppose $H\succeq\diag(1/w_j)$ with $w_j>0$. The simple pair bound of Section~3 applied to the vector $(w_j\norm{Q_j f})_{j\in J}$ in this conditional space gives
+\[
+             \left(\sum_{j\in J}w_j Q_j\right)^2
+                          \succeq\sum_{j\in J}w_j Q_j .
+\]
+The kernel consists of constants in this fiber by strict positivity relative to product Haar. Hence the preceding zero mean gives
+\begin{equation}
+                   \sum_{j\in J}w_j\norm{Q_j v_i}^2
+                                      \ge\norm{v_i}^2 .       \label{tree}
+\end{equation}
+
+A sufficient condition for the matrix inequality is a positive vector $x$ with $Hx\ge b>0$ and $w_j=x_j/b_j$. Indeed congruence by $\diag(x)$ makes the difference diagonally dominant with nonnegative diagonal. In particular the vector need not solve an inverse problem exactly.
+
+\parttitle{5}{The twelve link classes}
+Let the distinguished link run from the origin to $(1,0,0,0)$ in local coordinates. In its own direction the type $t$ is 0 for a link going out of $V$, 1 for a link from the wall into $V$, and 2 for a link with both endpoints strictly inside the coordinate interval. Reverse the link if needed. Let $k$ count transverse coordinates on a wall of $V$. Put those first among the three transverse coordinates and point their outward directions positively.
+
+\topic{A guaranteed set of free sites}
+In coordinate zero allow the interval in this table. For the first $k$ transverse coordinates allow $[-4,0]$, for each remaining coordinate $[-1,1]$.
+\[
+   \begin{array}{ccl}
+   \toprule
+       t&\text{interval}&\text{number of active neighbors}\\\midrule
+       0&[-4,0]&12-k\\
+       1&[0,4]&18-k\\
+       2&[-1,2]&18-k\\\bottomrule
+   \end{array}
+\]
+Each rectangle lies in $V$ by the minimum side assumption. The degree follows by going around the six squares incident to the link. For example at type 0, each transverse step that stays inside gives two other active links, while a step outside gives one.
+
+For each $(t,k)$ use a finite list of trees in this guaranteed rectangle. Allow permutations within each of the two transverse coordinate groups, signs on the last $3-k$ coordinates and, only for type 2, reflection $x_0\mapsto1-x_0$. Call this group $\Gamma$. Repetitions in the placement of a tree count separately.
+
+\topic{Goal}
+The certificate produces a number $f_{tk}$ such that every active $i$ in the class satisfies
+\begin{equation}
+         \sum_{j\ne i}\eta_{ij}\norm{Q_jv_i}^2
+                      \ge f_{tk}\norm{v_i}^2 .              \label{force}
+\end{equation}
+The listed placements concern geometry. The conditional measures for different placements may all differ. No symmetry of the fixed exterior, or of the coupling array, is assumed.
+
+\parttitle{6}{An integer certificate}
+A data row contains an integer $\alpha>0$ for each tree, its list of sites, and one positive integer $b_O$ for every orbit $O$ of a cut link occurring in that class. Order unoriented links as lexicographically sorted endpoint pairs, and orbits by least link. Let $R=10^{12}$. On each $J$ set $b_j=b_{O(j)}$ and construct the positive vector
+\[
+    x^{(0)}=4\max_{j\in J}b_j\,\one,\qquad
+    x^{(n+1)}=b+\lceil\adj_J x^{(n)}/8\rceil .
+\]
+Use 110 iterations, or stop if stationary. Every cut graph in these lists has degree at most six, checked by building all incident squares. The vectors decrease and we check $8(x-b)\ge\adj_J x$ at the end.
+
+Apply \eqref{tree} at every placement with coefficient $\alpha/(R|\Gamma|)$ and weights $x_j/b_j$. The full load on a member of $O$ is
+\[
+           \frac{\sum_{\rm trees}\alpha\sum_{j\in J\cap O}x_j}
+                          {R\,|O|\,b_O} .
+\]
+This is checked to be at most $8/7$ on the neighbors of $i$ and at most one elsewhere. It proves \eqref{force} with $f_{tk}=\sum\alpha/R$. The following entries give the number of trees and the force rounded to six decimals. No printed rounding is used in a proof.
+\[
+ \begin{array}{c|rr|rr|rr}
+ \toprule
+ &\multicolumn{2}{c|}{t=0}&\multicolumn{2}{c|}{t=1}&
+       \multicolumn{2}{c}{t=2}\\
+ k&\#&f&\#&f&\#&f\\\midrule
+ 0&27&.852584&30&1.469771&13&1.609157\\
+ 1&102&.749136&124&1.325511&68&1.436640\\
+ 2&22&.649598&197&1.212206&74&1.301863\\
+ 3&14&.592152&74&1.116069&67&1.191483\\\bottomrule
+ \end{array}
+\]
+The 812 trees use 92,660 cut entries and 9,680 placements. The verifier reconstructs the graph and checks the integer bounds. The search for trees and weights is outside the proof.
+
+\parttitle{7}{The wall correction}
+Use the following values of $u_i$ in \eqref{pair} according to the link class.
+\[
+ \begin{array}{c|rrrr}
+   \toprule
+  t\backslash k &0&1&2&3\\\midrule
+ 0&115457&102333&100000&100000\\
+ 1&150472&139973&126860&116290\\
+ 2&141906&135192&123364&113093\\\bottomrule
+ \end{array}
+\]
+For fixed $(t,k)$, among the remaining transverse coordinates some number $j$ are one step from a wall. The others are at least two steps away. Orient each nearest wall positively. These data determine all neighbor types. Indeed the neighboring links lie in squares using exactly one transverse step. The first-coordinate values at the two endpoints of $i$ do not change together by a step along the first axis in any such square.
+
+Thus the check uses $\sum_{t=0}^2\sum_{k=0}^3(4-k)=30$ rows. With $z=13/12$ it gives
+\begin{align}
+  1+f_{tk}-\frac{\deg i}{56}
+          -\frac w8\sum_{j\sim i}\frac{u_j}{u_i}
+     &>\begin{cases}1/100 & w=1,\\1/400&w=(z+1/z)/2 .\end{cases}
+       \label{wallcost}
+\end{align}
+The two smallest verified margins are about $.010096$ and $.002898$. The ratio matters. With these same trees, the inward link with $k=0$ would have margin $1+1.469771-18/7<0$ at constant $u_i$.
+
+Let $a_i=z^{h(i)}$ with $h$ 1-Lipschitz in midpoint $\ell^1$ distance. Adjacent link midpoints are at distance one, so $\theta_{ij}\le(z+1/z)/2$. Combining \eqref{pair}, \eqref{force} and \eqref{wallcost} gives, on invariant functions,
+\begin{equation}
+      \sum_i a_i^2\ip{Q_iF}{\mathcal L F}
+                         \ge\sum_i K_i a_i^2\norm{Q_iF}^2 ,
+            \qquad K_i=1+f_{tk}-D_i .                      \label{weighted}
+\end{equation}
+For constant $a_i$ the first row of \eqref{wallcost} applies.
+
+\parttitle{8}{A gap and a local influence estimate}
+At constant weights the left side of \eqref{weighted} is $\norm{\mathcal L F}^2$. The spectral theorem gives the invariant gap $1/100$. For the other functions use the commuting averages over gauge rotations at each vertex of $V$. They commute with $\mathcal L$. On each joint summand outside the invariant space, an average at one vertex vanishes. Its eight incident links are active. Their conditional expectation of the function is zero by averaging that rotation. In this star the maximal neighbor degree is six, so the simple pair argument gives conditional gap $1-6/8=1/4$. This proves the full gap. The zero space consists of constants.
+
+For centered invariant $G$, solve $\mathcal L F=G$ in the centered invariant subspace. When \eqref{weighted} holds with $K_i>0$, use
+$\ip{Q_iF}{G}=\ip{Q_iF}{Q_iG}$ and Cauchy--Schwarz. Pair the resulting gradient bound with the gradient of an invariant $H$. This yields
+\begin{equation}
+       |\Cov(H,G)|\le
+       \left(\sum_i\frac{a_i^2}{K_i}\norm{Q_i G}^2\right)^{1/2}
+       \left(\sum_i\frac{a_i^{-2}}{K_i}\norm{Q_i H}^2\right)^{1/2}.
+                                                           \label{inh}
+\end{equation}
+Taking $h$ to be distance to the support of $G$ gives Theorem~\ref{box}'s covariance estimate.
+
+\topic{Functions without invariance}
+If the sets of incident vertices in $V$ of the two supports are disjoint, gauge averaging sends their product to the product of their averages. It preserves expectations and does not increase either energy or enlarge supports. This proves the same covariance assertion in this case. At shorter distances use Cauchy--Schwarz as needed.
+
+In particular the local observables of \cite{chat}, Definition~2.3, use at most 19 links each. Their supports lie within midpoint distance one of the designated link. For functions bounded by one, Euclidean separation $r$ of those two designated links therefore gives a bound $10000(12/13)^r$, using the trivial bound for small separations or boxes shorter than the required minimum. Here the boundary links are the links of the outer faces.
+
+\parttitle{9}{Uniqueness for general plaquette strengths}
+Consider a bounded observable $F$ on a fixed finite set of links $S$ well inside $V$. Two exterior conditions can affect it through plaquettes with both active and frozen links. Reduce to zero the strengths of all those plaquettes that use a changed frozen link. The remaining conditional laws on the active links coincide. Then turn the same strengths back on with the other exterior values.
+
+Each derivative with respect to a single strength is a covariance with $f_p=\operatorname{Re}\tr U_p/N$. Both conditional laws along these paths retain the angular hypothesis. Since $\Eff(F)\le |S|\norm F_\infty^2$ and $\Eff(f_p)\le4$, it follows that
+\[
+ |\EE_\xi F-\EE_{\xi'}F|
+ \le 1600\,b_{\max}\sqrt{|S|}\,\norm F_\infty
+       \sum_{p\ \mathrm{affected}} (12/13)^{\dist(S,p)} .
+\]
+Here $\dist$ uses active link midpoints. The estimate holds also for a noninvariant $F$ since the plaquette is invariant under the interior rotations and one can average $F$. With arbitrary changes and growing cubes the right side tends to zero.
+
+\topic{Gibbs measures}
+Existence follows by compactness on the countable product and continuity of the local specifications. For example take any local weak limit along growing cubes. Conditional expectation identities for continuous cylinder functions pass to that limit because the finite conditional densities depend continuously on finitely many links. Uniqueness follows by integrating the preceding bound against the exterior laws of two Gibbs measures. This proves Theorem~\ref{box}.
+
+The same proof works on an infinite slab with both exterior planes fixed and at least five free layers. Use $V$ filling the free layers in the short direction and growing in the other three. Changed exterior values then occur only at the distant lateral sides. In particular every symmetry of this specification, including the common center transformation of one layer of normal links, preserves its unique Gibbs measure. This gives the slab property considered in \cite{chat}.
+
+A periodic limit at constant strength is a Gibbs measure by the same local argument. Thus all large-period limits agree with the unique state. The loop bounds of \cite{layer} hold in this state for both ranges on page~1.
+
+\parttitle{10}{A slab with two arbitrary end configurations}
+Fix a spatial torus with all lengths at least 12. On the time interval from 0 to $s\ge12$, hold the spatial links on the two ends fixed. Every other link is active. The local angle argument and Section~4 hold for these variables. A different set of trees gives a faster directional estimate than the one in Section~7.
+
+Number the active positions by $i=2\tau-1$ for link midpoint time $\tau$. Thus position 0 is the first normal link, position 1 the first spatial layer, and the last index is $2s-2$. Put $r=\min(i,2s-2-i)$. Use local coordinates with the distinguished link along the first axis. The seven tree classes are as follows. The column $f$ is rounded down and will be used in the row calculation.
+\[
+\begin{array}{ccclrr}
+\toprule
+ r&\text{direction}&(t,k)&\text{site restriction}&\#&f\\\midrule
+ 0&\text{normal}&(0,0)& -3\le x_0\le0&31&.910\\
+ 1&\text{spatial}&(2,1)&-3\le x_1\le0&124&1.510\\
+ 2&\text{normal}&(1,0)&0\le x_0\le3&38&1.560\\
+ 3&\text{spatial}&(2,1)&-2\le x_1\le1&99&1.720\\
+ 4&\text{normal}&(1,0)&-1\le x_0\le3&62&1.720\\
+ 5,6&\text{either}&(2,0)&\text{radius two}&44&1.743\\
+ \ge7&\text{either}&(2,0)&\text{radius three}&73&1.759\\\bottomrule
+\end{array}
+\]
+Radius $h$ means $x_0\in[-h,1+h]$ and $x_\nu\in[-h,h]$ on the three other axes. Use radius two with the indicated replacement in the first five rows. Orient the normal link outward at position zero, inward at positions two and four. For spatial links near an end take $x_1$ positive toward that end. All sites stay strictly inside the slab.
+
+The pair $(t,k)$ now specifies only the placement group in Section~5. The restrictions permit its entire action. Section~6 applies unchanged, giving \eqref{force} with the corresponding $f$. The minimum spatial period precludes wrapping within a cut and its incident unit squares.
+
+\parttitle{11}{Direction-dependent coefficients}
+Let $z=13/8$ and use $a_i=A_i$ on the left end, with $r=i\le8$. On the right end take $a_i=z^{2s}/A_r$. Set $u_i=U_r$ on either end. The numbers in both columns are exact.
+\[
+\begin{array}{r|rr}
+ \toprule
+ r&A_r&U_r\\\midrule
+ 0&3.574769&1.413674\\
+ 1&4.527092&1.407591\\
+ 2&5.982929&1.353946\\
+ 3&8.379743&1.158069\\
+ 4&12.432633&1.089892\\
+ 5&19.197090&1.045917\\
+ 6&30.343298&1.023208\\
+ 7&48.747308&1.007538\\
+ 8&78.978509&.998913\\\bottomrule
+\end{array}
+\]
+At $r\ge9$ take $a_i=z^{i+1}$ and $u_i=.997$ for normal links, one for spatial links. The exponential weight $a_i$ is the same for both orientations at the given midpoint time.
+
+\topic{Row counts}
+A normal link at $i$ has six neighbors in its own row and six each at $i\pm1$. A spatial link has twelve at its own index, two each at $i\pm1$ and one each at $i\pm2$. Omit indices outside the active range. For $K_i$ in \eqref{weighted}, with $f$ from Section~10, exact rational evaluation gives
+\[
+        K_i>1/20000\quad\text{throughout},\qquad
+        K_i>\begin{cases}.17&r=0,\\ .07&r=1.\end{cases}
+\]
+Only $0\le r\le10$ and two interior rows need checking. For $s\ge12$ none of the first eleven rows touches a modified coefficient of the opposite end. Farther in, the ratios of $a$ depend only on index differences.
+
+The unweighted inequality also has a positive gap by taking $a_i=1$ while keeping $u_i$ since this decreases each $D_i$. The star argument still applies, so the inverse used in \eqref{inh} exists.
+
+\parttitle{12}{Energy of a seam}
+Use constant plaquette strength $\beta$ in the range of the model. Multiply the temporal plaquettes next to the first end by a common factor $v\in[0,1]$ in the exponent. Allow independent scaling at the other end. Let $G$ be the derivative of the exponent with respect to $v$. It uses $A$ first normal links and $3A$ first interior spatial links. Write $\Eff_0,\Eff_1$ for energy restricted to these two sets. We will show
+\begin{equation}
+       \int_0^1 \Eff_0(G)\dd v\le3 A,\qquad
+       \int_0^1 \Eff_1(G)\dd v\le A .                      \label{seam}
+\end{equation}
+The estimates hold by bounds on the integrands independent of the other end.
+
+\topic{Normal links}
+At any such link $X$, the part of $G$ depending on it is $\beta X\cdot\sum_{j=1}^6 V_j$. Use the normalized real trace inner product. Each $V_j$ contains one of the six neighboring normal links, up to left and right multiplications and inversion. Freeze all other links \emph{including} $X$ and integrate those six neighbors. They are conditionally independent because no two of them share a plaquette. Each neighbor has a field of norm at most $6\beta v$. If its mean has norm at most $b(v)$, then
+\[
+                  \EE\norm{\sum_j V_j}^2\le 6+30 b(v)^2 .
+\]
+In a different conditioning, fix everything except $X$. If the covariance operator of $X$ there is bounded by $r(v)I$, the expected conditional variance of $G$ at $X$ is at most $\beta^2 r(v)(6+30 b(v)^2)$. The preceding estimate used only the expectation of the squared sum.
+
+\topic{Two colors}
+In unit quaternion coordinates the tilted mean has norm at most one quarter of the field norm by the spherical power series \cite{cuts}, Section~4. Thus $b(v)=3v/4$ works. Use $r(v)=1$. Integrating gives at most $93/32$ per normal link. Each spatial link enters one term of half oscillation at most $1/2$, giving total at most $3A/4$.
+
+\parttitle{13}{The three-color seam bound}
+In the metric $\norm X^2=\tr X^*X/3$, Section~2 and Lemma~3 of \cite{three} give
+\[
+  \norm{\EE_h X}\le .56,\qquad
+  \Cov_h(X)\preceq .135 I
+\]
+for the one-link tilt by $\ee^{h\cdot X}$ when $\norm h_{\op}\le6.75$ and $h\cdot V\ge-11/3$ for all group elements $V$. Indeed the selected shift has operator norm at most $.52$ and is within $.04$ of the mean in the normalized metric. The scalar-product constraint holds for any sum of staples here, since $f\ge-1/2$ and the coefficient sum is at most $7.2$.
+
+\topic{Extension to the full field}
+If the sum exceeds $6.75$, scale the coefficients down proportionally to this value. The distance to the unscaled field is at most $.45$. A change by distance $u$ has log oscillation at most $2u$ and multiplies variances by at most $\ee^{2u}$, by their minimum over constants. Thus the full segment has covariance bound $.135\ee^{.9}<1/3$. The derivative of the mean is the covariance, so the mean norm is at most $.56+.45/3=.71$.
+
+For a normal link up to $v=15/16$, the coefficient sum is at most $6.75$. We may take $r(v)=.135$, $b(v)=\min(v,.56)$ since $.135\cdot7.2<1$. Beyond $15/16$ take $r(v)=1/3$ and $b(v)=.71$. The integrated cost per normal link is bounded by
+\[
+ \frac{36}{25}\left[.135\big(6+30(.56^2-\tfrac23 .56^3)\big)
+                        +\frac1{48}(6+30\cdot .71^2)\right]<3 .
+\]
+Here we extended the first positive integral to the whole interval.
+
+Each spatial link enters one derivative term. Its full conditional field has coefficient sum at most $(5+v)6/5$. Up to $v=5/8$ the smaller covariance bound applies. Thus the integrated spatial energy divided by $A$ is at most
+\[
+                3\cdot\frac{36}{25}\left(\frac58 .135+\frac38\frac13\right)
+                   <1 .
+\]
+This proves \eqref{seam} in both cases.
+
+\parttitle{14}{A uniform kernel comparison}
+Let $F(X,Y;u,v)$ be the log slab integral with seam strengths scaled independently at the two ends. At $(1,1)$ this is $\log T^s(X,Y)$, using the usual half spatial weights at the ends. Temporal gauge integration gives precisely this transfer formula \cite{luscher}. The end weights depend on just one argument each.
+
+Take the alternating sum of $F$ at $(X,Y)$, $(X',Y)$, $(X,Y')$ and $(X',Y')$ with signs $+,-,-,+$. It vanishes if $u=0$ or $v=0$, since at that end dependence on the frozen links then factors out. The mixed derivative of each term is a covariance of two seam sums. Apply \eqref{inh} with the weights increasing from the first seam to the second. Using the pointwise majorants of Sections~12--13, then Cauchy--Schwarz in the two parameters, bounds the absolute alternating difference by
+\[
+          4 A z^{-2s}\left(3 A_0^2/.17+A_1^2/.07\right)
+                                      <2200 A z^{-2s}=:D_s .
+\]
+Here $A_0,A_1$ denote the weights in Section~11. The factor $z^{-2s}$ results from the reciprocal choice at the other end.
+
+\topic{Normalization}
+The positive continuous transfer kernel has a unique strictly positive normalized top vector $\psi$. Set
+\[
+ \pi(\dd X)=\psi(X)^2\dd X,\qquad
+ P(X,Y)=T^s(X,Y)/(\la_1^s\psi(X)\psi(Y)).
+\]
+Both marginals integrate to one against $\pi$. The alternating difference of the logarithm is unchanged. Hence
+\[
+           P(X,Y)P(X',Y')\le\ee^{D_s}P(X,Y')P(X',Y)
+\]
+and the reverse inequality holds with $\ee^{-D_s}$. Integrate $X',Y'$ independently against $\pi$ to prove the pointwise bound of Theorem~\ref{slab}.
+
+Integrating the diagonal gives
+\begin{equation}
+  E(s):=\log(\tr T^s/\la_1^s)\le2200 A z^{-2s}.                \label{heat}
+\end{equation}
+At fixed spatial size $(\la_2/\la_1)^s\le\ee^{D_s}-1$. Taking $s$-th roots gives the full transfer gap including the neutral spectrum.
+
+\parttitle{15}{What the ordinary trace estimate implies on its own}
+We give a consequence of \eqref{heat} independent of the structure of a single layer. The one-layer proof \cite{layer} gives a stronger area constant for the two examples of this paper. The calculation here applies even if only a full-trace estimate is available.
+
+\begin{prop}
+In a pure isotropic Wilson theory with a nontrivial finite central subgroup, suppose \eqref{heat} holds on all rectangular tori of minimum side 12, in every direction. In any periodic limit the area exponent of a normalized rectangular Wilson loop transforming nontrivially under the subgroup is at least $7/200$.
+\end{prop}
+
+Here the loop representation is irreducible, and $A$ in \eqref{heat} always means the product of the three lengths perpendicular to the chosen time. Let $p(s,t,x,y)$ be the probability of nonzero center flux for the plane of lengths $s,t$. It equals one minus the ratio of the center-averaged twisted partition function to the ordinary one, using one twist through the plane. The top state is neutral.
+
+\topic{Two elementary changes}
+We use the comparisons of \cite{area}, Section~4. Increasing either plane side from $s$ to $us$ gives
+\[
+                     p_{\rm new}\le p^u\exp(uE(s)).
+\]
+This is the power inequality for the excited-sector trace. Increasing a transverse side from $x$ to $X$ gives
+\[
+            p_X\le(1+\alpha)p_x+\alpha E(l),\qquad
+               \alpha=(X-x)/(x-l),\qquad l<x.
+\]
+Indeed the center twist changes only spatial multiplication factors in this transverse transfer. Extrapolate the log of the averaged twisted trace by its secant from $l$ to $x$, and use the ordinary power-sum inequality at $X$.
+
+\topic{An unequal starting plane}
+First take $s=400,t=24,x=y=500$. With $C=2200$,
+\[
+ p\le E(400)\le C\cdot24\cdot500^2 z^{-800}<\ee^{-365},\quad
+ E(24)\le C\cdot400\cdot500^2 z^{-48}<17.
+\]
+The first inequality uses $1-\exp(-E)\le E$. Increase the shorter side to 30. This gives $-\log p\ge(5/4)(365-17)>434$.
+
+\parttitle{16}{An area bound from unequal rectangles}
+Set
+\[
+   s=400\cdot2^j,\quad t=30\cdot2^j,\quad x=500\cdot4^j,\qquad
+   d_j=14+420\cdot4^j .
+\]
+We prove $p(s,t,x,x)\le\ee^{-d_j}$. The base is Section~15. Increase both transverse sides to any common target $X\in[x,4x]$ with $l=475\cdot4^j$. For either change $\alpha\le60$ and
+\[
+ E(l)\le C s t(4x)z^{-2l}\le\ee^{-d_j}.
+\]
+Indeed the first upper bound at $j=0$ is less than $\ee^{-434}$, and in general it is at most $16^j\ee^{-434\cdot4^j}$. Thus the cost of the two changes is at most $2\cdot61^2-1<\ee^9$ as a multiplier of $p$'s previous upper bound.
+
+\topic{The order of the two plane changes}
+Increase the shorter plane side first, then the longer side. For the first operation the ordinary trace cost is
+\[
+      E(t)\le C s (4x)^2 z^{-2t}<1.
+\]
+For the second use $E(s)\le C(4x)^3 z^{-2s}<1$, since even the enlarged short side will be at most $4x$. The volume prefactors grow by 32 and 64 per step, dominated by the exponential factors starting at $j=0$.
+
+For $X=4x$ double both plane lengths. The new negative logarithm is at least
+\[
+                     4(d_j-9-1)-2=d_{j+1}.
+\]
+This completes the induction. For any $N\ge500$ choose $N\in[x,4x]$, take the common transverse target $N$, then take plane ratios $u=N/t$, $v=N/s$. We obtain
+\[
+    -\log p(N,N,N,N)\ge uv(d_j-9-1)-v
+                \ge420\cdot4^j uv=7N^2/200 .
+\]
+The two-charge trace comparison \cite{area,layer} yields the loop bound on sending the cube size to infinity. The trace estimate also gives the common periodic limit by the longest-side comparison of \cite{three}, Section~18.
+
+\parttitle{17}{An independent check of the finite inequalities}
+Run \texttt{boundary\_check.py} for boxes and \texttt{slab\_check.py} for fixed planes. Both scripts and their data files are in \texttt{tests}. The slab lists comprise 471 trees, 21,088 placements and 86,973 cut entries. Both programs use the Python standard library. They use exact integer and rational comparisons, including Taylor bounds for the few scalar exponentials. Decimal outputs in the diagnostic arrays are only for display.
+
+\topic{A different construction}
+The program \texttt{tests/boundary\_replay.py} uses the same two JSON inputs and no graph or matrix functions from the other two programs. It encodes links by their doubled midpoints. The unique odd coordinate specifies the direction. Grouping the cut links by doubled plaquette centers reconstructs the adjacency. Sorting within the permutation classes and using negative absolute values on the axes with sign symmetry gives the orbit representatives. The reflection along the first coordinate sends its doubled midpoint $v$ to $2-v$.
+
+For a separate inverse comparison take
+\[
+   x=\sum_{j=0}^{119}(\adj_J/8)^j b+
+                 4(3/4)^{120}\max b_j\,\one.
+\]
+Its residual is nonnegative because $\adj_J\one/8\le(3/4)\one$. The program verifies $Hx\ge b$ and all capacity inequalities after clearing denominators. It also builds every active link in free-site cubes of side 5, 6 and 9. The link counts are 3,000, 6,048 and 29,160. Each example realizes exactly the 30 row patterns of Section~7. The proof for arbitrary size rests on the coordinate classification.
+
+\topic{What Lean checks}
+The file \texttt{formal/FixedExterior.lean} checks the scalar inequalities in both projection summands, the single-row comparison, a finite version of the upper bound from a multiplicative rectangle comparison, the endpoint cost and the area arithmetic. It does not verify the JSON files or the group-theoretic and analytic reductions. Those require the additional arguments given here.
+
+\parttitle{18}{Physical scale and references}
+On any given lattice the estimate \eqref{heat} controls all sectors. It has the expected dependence on a spatial volume and an explicit transfer length. If a family with spacing $a$ and physical section of side $P$ admits only a bound with the fine volume $A=(P/a)^3$, the factor $a^{-3}$ cannot be dropped at fixed physical period. An application along a refining trajectory has to handle both the decay scale and this prefactor.
+
+For example a uniform statement $E(s)\le C P^3\exp(-m s)$ in physical units at positive $m$ would supply the logarithmic-time input in \cite{cold} since $2E(s)-E(2s)\le2E(s)$. We have not proved that physical-unit statement at weak coupling. The box uniqueness theorem here also does not control coarse interactions obtained by integrating out many fine links.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{cuts} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/gauge-cuts.pdf}{Gauge cuts and the SU(2) Wilson measure}, companion draft, Sections~1--7.
+\bibitem{three} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/su3-angle.pdf}{A two-link bound and an area law for SU(3) Wilson theory}, companion draft, Sections~1--13 and 18.
+\bibitem{chat} S. Chatterjee, \href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement}, Definitions~2.1 and 2.3.
+\bibitem{sz} H. Shen, R. Zhu and X. Zhu, \href{https://arxiv.org/abs/2204.12737}{A stochastic analysis approach to lattice Yang--Mills at strong coupling}.
+\bibitem{forest} D. Bhattacharjee, U. Bhattacharya, J. M. Lockwood and T. Romanov, \href{https://hexagonmath.org/pdf/2610.00341v7}{One cube estimate implies the Yang--Mills mass gap}, version 7, Table II and Remarks 36 and 39.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{area} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/center-area.pdf}{From low thermal rank to an area law in pure Wilson theory}, companion draft, Sections~4 and 11--12.
+\bibitem{layer} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/one-layer.pdf}{Static and winding energies from one temporal layer}, companion draft, Sections~1--5 and 12.
+\bibitem{cold} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/log-time.pdf}{A logarithmic-time test for a gap in a relativistic limit}, companion draft, Sections~1--3.
+\end{thebibliography}
+\endgroup
+\end{document}

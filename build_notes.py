@@ -32,6 +32,7 @@ TITLES = {
     "center-area": ("Center symmetry", "From low thermal rank to an area law in pure Wilson theory"),
     "su3-angle": ("Strong coupling", "A two-link bound and an area law for SU(3) Wilson theory"),
     "one-layer": ("Center symmetry", "Static and winding energies from one temporal layer"),
+    "fixed-exterior": ("Gibbs measures", "Wilson measures with arbitrary exterior links"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -689,6 +690,59 @@ def layer_view(path):
     c.save()
 
 
+def wall_view(path):
+    c=Canvas(str(path),pagesize=(500,147),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Three edge classes at a wall and links near a fixed time end")
+    label(c,4,135,"A    A BOX OF FREE VERTICES",9,MUTED,"Helvetica-Bold")
+    label(c,263,135,"B    THE FIRST FIVE ROWS OF A SLAB",9,MUTED,"Helvetica-Bold")
+    c.setStrokeColor(HexColor(RULE))
+    c.setLineWidth(.6)
+    c.line(245,7,245,138)
+    c.setFillColor(HexColor("#E5F1EF"))
+    c.rect(55,10,159,111,fill=1,stroke=0)
+    for x in (31,70,109,148,187):
+        c.line(x,28,x,104)
+    for y in (28,66,104):
+        c.line(31,y,187,y)
+    for x,y,v,w,col in [(31,104,70,104,WARM),(70,66,109,66,SEA),(148,28,187,28,INK)]:
+        c.setLineWidth(3)
+        c.setStrokeColor(HexColor(col))
+        c.line(x,y,v,w)
+    for x in (31,70,109,148,187):
+        for y in (28,66,104):
+            c.setFillColor(HexColor(MUTED if x==31 else INK))
+            c.circle(x,y,2.7,stroke=0,fill=1)
+    for x,y,v,col in [(51,112,"0",WARM),(90,74,"1",SEA),(167,36,"2",INK)]:
+        label(c,x,y,v,10,col,"Helvetica-Bold","center")
+    label(c,55,4,"wall",9,MUTED,"Helvetica","center")
+    label(c,142,4,"interior",9,MUTED,"Helvetica","center")
+    c.setStrokeColor(HexColor(RULE))
+    c.setLineWidth(.7)
+    for x in (291,337,383,429):
+        c.line(x,18,x,114)
+    for y in (18,50,82,114):
+        c.line(291,y,429,y)
+    c.setLineWidth(3)
+    c.setStrokeColor(HexColor(WARM))
+    c.line(291,18,429,18)
+    c.setStrokeColor(HexColor(SEA))
+    c.line(291,18,291,50)
+    c.line(291,50,337,50)
+    c.line(337,50,337,82)
+    c.line(337,82,383,82)
+    c.line(383,82,383,114)
+    for x,y,j in ((291,34,0),(314,50,1),(337,66,2),(360,82,3),(383,98,4)):
+        c.setFillColor(HexColor(INK))
+        c.circle(x,y,6.7,stroke=0,fill=1)
+        label(c,x,y-2.8,str(j),8.3,"#FFFFFF","Helvetica-Bold","center")
+    for j in range(4):
+        label(c,443,15+32*j,"time "+str(j),9,MUTED)
+    label(c,360,3,"frozen spatial links",9,WARM,"Helvetica","center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -740,6 +794,8 @@ def build(key, scratch, target, cached):
         su3_domain(work/"field-boxes.pdf")
     if key == "one-layer":
         layer_view(work/"layer-view.pdf")
+    if key == "fixed-exterior":
+        wall_view(work/"wall-view.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

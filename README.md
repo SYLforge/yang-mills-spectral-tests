@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Wilson measures with arbitrary exterior links**](papers/fixed-exterior.pdf) · [TeX](papers/fixed-exterior.tex)
+
+In four dimensions we propose a heatbath gap of at least $1/100$ in boxes with arbitrary frozen exterior links and uniqueness of the infinite-volume Gibbs law. The coefficient ranges are $0\le b_p\le1/2$ for SU(2) and $0\le b_p\le6/5$ for SU(3), in the normalized-trace convention. At constant strength on spatial tori of minimum side 12, a pointwise slab estimate gives a full transfer gap of at least $2\log(13/8)$ and $\log(\operatorname{Tr} T^s/\lambda_1^s)\le2200 A (8/13)^{2s}$ for $s\ge12$ and section volume $A$. Sections 15–16 also derive an area bound using only this last trace estimate. The separate one-layer argument below gives a stronger area constant for these two models.
+
 [**Static and winding energies from one temporal layer**](papers/one-layer.pdf) · [TeX](papers/one-layer.tex)
 
 Conditioning on all spatial links reduces a confinement estimate to a single spin layer. In four dimensions a two-spin maximal correlation bound $c<1/6$ gives an area exponent $\operatorname{arcosh}(1/(2c)-2)$ for every loop representation with nontrivial central character. The same rate bounds the energy per length of an electric winding and the decay of the total charged trace fraction. This improves the earlier fixed-spacing area estimates to $\operatorname{arcosh}(2)$ for SU(3) through $\beta=6/5$ and $\operatorname{arcosh}(986/507)$ for SU(2) through $\beta=64/125$. Section 11 supplies a separate analytic estimate for all SU(N). The charged-sector bounds alone do not exclude low neutral states.
@@ -61,6 +65,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check boxes with fixed exterior links
+
+Use Python 3.12 with the standard library. Run all three checks from the root of the checkout.
+
+```sh
+python -I -B tests/boundary_check.py
+python -I -B tests/slab_check.py
+python -I -B tests/boundary_replay.py
+```
+
+The first two programs read [box trees](tests/boundary_trees.json) and [slab trees](tests/slab_trees.json). The third uses the same data with an independent graph representation and a 120-term positive series with a remainder bound. It should report 1,283 trees, 19 classes and 30 box row patterns. [FixedExterior.lean](formal/FixedExterior.lean) checks algebraic lemmas. The conditional angular estimates use the SU(3) and SU(2) programs below.
 
 ## Check the one-layer formulas
 
@@ -270,6 +286,7 @@ lake env lean ../yang-mills-spectral-tests/formal/SixShapes.lean
 lake env lean ../yang-mills-spectral-tests/formal/CenterArea.lean
 lake env lean ../yang-mills-spectral-tests/formal/ThreeColor.lean
 lake env lean ../yang-mills-spectral-tests/formal/OneLayer.lean
+lake env lean ../yang-mills-spectral-tests/formal/FixedExterior.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
