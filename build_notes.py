@@ -61,6 +61,7 @@ TITLES = {
     "layer-screening": ("Conditional screening", "Screening of fluctuations on one conditional layer of Wilson theory"),
     "color-schedule": ("Conditional dynamics", "Scheduling heatbaths and reflections on a conditional Wilson layer"),
     "random-gap": ("Randomized updates", "Random reflection counts for two-color Gaussian sampling"),
+    "ward-flow": ("Neutral excitations", "A field-dependent variation for low neutral energies in Wilson theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2289,6 +2290,95 @@ def gap_law(path):
     c.save()
 
 
+def ward_support(path):
+    c=Canvas(str(path),pagesize=(500,184),invariant=1)
+    c.setTitle("Spatial projection of a corrected four-dimensional variation")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    def pt(x,y):
+        return 28+63*x,44+33*y
+    def line(u,v,col=INK,w=.6):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(w)
+        c.line(*u,*v)
+    def block(x,y,b,h,col):
+        c.setFillColor(HexColor(col))
+        c.rect(*pt(x,y),63*b,33*h,stroke=0,fill=1)
+    block(1.09,-1.08,.82,3.16,"#F1DFCA")
+    block(0,0,1,1,"#C7E5DA")
+    for i in range(5):
+        line(pt(i,-1),pt(i,4),RULE)
+        label(c,*pt(i,-1.26),("0","r","2r","3r","4r")[i],8,MUTED,"Helvetica","center")
+    for i in range(-1,5):
+        line(pt(0,i),pt(4,i),RULE)
+        if i>=0:
+            label(c,21,pt(0,i)[1]-3,("0","r","2r","3r","4r")[i],8,MUTED,"Helvetica","right")
+    block(1.25,-1,.50,3,"#DEAC83")
+    for (u,v,col,w) in [(.18,.14,"#83B6A9",1.15),(.82,.79,"#83B6A9",1.15),(.5,.46,SEA,2)]:
+        a=[pt(u,v),pt(u+3,v),pt(u+3,v+3),pt(u,v+3),pt(u,v)]
+        for start,end in zip(a,a[1:]):
+            line(start,end,col,w)
+        c.setFillColor(HexColor(col))
+        c.circle(*a[0],2.6,stroke=0,fill=1)
+    line(pt(1.20,.46),pt(1.80,.46),WARM,3.5)
+    x,y=pt(2.7,.46)
+    line((x-6,y+3),(x,y),SEA,1.7)
+    line((x-6,y-3),(x,y),SEA,1.7)
+    label(c,303,162,"SQUARES AT ONE TIME",9.5,INK,"Helvetica-Bold")
+    for y,col,txt in [(135,"#C7E5DA","Bases and averaging paths"),
+                      (113,"#DEAC83","Support of the leading rotation"),
+                      (91,"#F1DFCA","Range of the correction")]:
+        c.setFillColor(HexColor(col))
+        c.rect(304,y-2,14,10,stroke=0,fill=1)
+        label(c,326,y,txt,9.2,INK)
+    line((303,70),(480,70),RULE,.7)
+    label(c,303,51,"Only the first side of each loop",9.2,MUTED)
+    label(c,303,37,"crosses the active region. The",9.2,MUTED)
+    label(c,303,23,"other three sides remain fixed.",9.2,MUTED)
+    c.showPage()
+    c.save()
+
+
+def ward_curve(path):
+    from math import pi
+    c=Canvas(str(path),pagesize=(500,172),invariant=1)
+    c.setTitle("Two scales in the regularized integral")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    vals=[.057894042763493,.040643492085493,.025470335924308,.014883443880281,
+          .008109150301304,.004209562085412,.002141213986725,
+          .001079549932415,.000541994899740]
+    def ln(a,b,col,w,dash=()):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(w)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+    for i,x0,txt,col,top in [(0,31,"A    INTEGRAL",SEA,.06),
+                             (1,284,"B    INTEGRAL TIMES M",WARM,.15)]:
+        def pt(x,y):
+            return x0+25.8*x,23+115*y/top
+        label(c,x0-26,155,txt,9,MUTED,"Helvetica-Bold")
+        for k in range(4):
+            y=k*top/3
+            ln(pt(0,y),pt(8,y),RULE,.6)
+            label(c,x0-6,pt(0,y)[1]-2.5,("%.2f"%y if k else "0"),8,MUTED,"Helvetica","right")
+        for j in range(0,9,2):
+            label(c,pt(j,0)[0],7,str(1<<j),8.5,INK,"Helvetica","center")
+        if i:
+            h=11/(8*pi*pi)
+            ln(pt(0,h),pt(8,h),INK,.95,(3,3))
+        pts=[pt(j,v*((1<<j) if i else 1)) for j,v in enumerate(vals)]
+        for a,b in zip(pts,pts[1:]):
+            ln(a,b,col,1.8)
+        for u,v in pts:
+            c.setFillColor(HexColor(col))
+            c.circle(u,v,2.4,stroke=0,fill=1)
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2475,6 +2565,9 @@ def build(key, scratch, target, cached):
         color_schedule(work/"schedule.pdf")
     if key == "random-gap":
         gap_law(work/"gap-law.pdf")
+    if key == "ward-flow":
+        ward_support(work/"ward-support.pdf")
+        ward_curve(work/"ward-check.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
@@ -2491,6 +2584,30 @@ def build(key, scratch, target, cached):
         p.merge_page(overlay(float(p.mediabox.width),float(p.mediabox.height),
                              cat,name,index,total))
         p.compress_content_streams()
+    if key == "ward-flow":
+        # Keep the embedded Type 1C font programs readable by byte-level
+        # inspection. Preserve each decoded program, subtype and reference.
+        from pypdf.generic import DecodedStreamObject
+        for page in pdf.pages:
+            for ref in page["/Resources"]["/Font"].values():
+                font = ref.get_object()
+                if "/FontDescriptor" not in font:
+                    continue
+                desc = font["/FontDescriptor"]
+                if "/FontFile3" not in desc:
+                    continue
+                obj = desc["/FontFile3"]
+                if obj.get("/Subtype") != "/Type1C" or obj.get("/Filter") != "/FlateDecode":
+                    continue
+                data = obj.get_data()
+                raw = DecodedStreamObject()
+                for k,v in obj.items():
+                    if k not in ("/Filter", "/Length", "/DecodeParms"):
+                        raw[k] = v
+                raw.set_data(data)
+                pdf._replace_object(obj.indirect_reference, raw)
+                if desc["/FontFile3"].get_data() != data:
+                    raise ValueError("Type 1C font changed")
     pdf.metadata = None
     pdf.add_metadata({"/Title":name,"/Subject":"AI-assisted research draft for review",
                       "/Creator":"Tectonic, ReportLab, pypdf"})

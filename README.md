@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A field-dependent variation for low neutral energies in Wilson theory**](papers/ward-flow.pdf) · [TeX](papers/ward-flow.tex) · [Lean identities](formal/WardFlow.lean) · [Symbol](tests/ward_symbol.py) · [Score](tests/ward_score.py) · [Face action](tests/ward_face.py) · [Walk moments](tests/ward_moments.py) · [Frames](tests/ward_paths.py)
+
+The draft proposes $\Delta_{\rm n}\le C\beta^{-2/3}$ for the ordinary four-dimensional Wilson transfer on an even spatial torus of side at least $C\beta^{2/3}$. It uses a local neutral trial, a field-dependent rotation in all four dimensions and an estimate of the averaged nonlinear part of the force. Sections 23–26 and 37–42 contain the principal estimates for review. Sections 53–56 discuss the transfer, state counting and weight away from the invariant component.
+
+This is an **upper bound in lattice units**. The physical energy involves division by the lattice spacing. No positive continuum lower bound follows. The analytic arguments require independent scrutiny. The finite tests cover only the stated auxiliary calculations.
+
 [**Random reflection counts for two-color Gaussian sampling**](papers/random-gap.pdf) · [TeX](papers/random-gap.tex) · [Lean](formal/RandomGap.lean) · [Count sampler](numerics/random_gap.py) · [Fourth moments](numerics/random_layer.py)
 
 For a field-independent distribution of updates, one schedule must work at every plane angle from $a$ to $\pi/2$. We derive a hard-cap Chebyshev formula, a discrete minimum second moment of the count at $a=\pi/m$, and a different asymptotically optimal mean using the first eigenvalue of the killed Cauchy process on an interval. The paper treats all centered Gaussian observables for one random interval between heatbaths.
@@ -227,6 +233,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the field-dependent variation
+
+```sh
+python -I -B tests/ward_score.py
+python -I -B tests/ward_face.py
+python -I -B tests/ward_symbol.py
+python -I -B tests/ward_moments.py
+python -I -B tests/ward_paths.py
+```
+
+The first script compares rational Taylor coefficients of a one-link Haar integral. The second uses integer matrices for oriented plaquettes and a sign control. The third uses rational real blocks to compare the differentiated background with the face expression. The fourth checks a Brillouin-zone integral by a finite generating function and the existing interval enclosure of the Green function. The final script checks path couplings and a quaternion frame derivative. Dependencies include NumPy and python-flint. A negative integrand at individual momenta is compatible with the cancellation in the paper.
 
 ## Reproduce random reflection counts and fourth moments
 
@@ -874,6 +892,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/WardFlow.lean
 lake env lean ../yang-mills-spectral-tests/formal/RandomGap.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColorSchedule.lean
 lake env lean ../yang-mills-spectral-tests/formal/LayerScreening.lean
