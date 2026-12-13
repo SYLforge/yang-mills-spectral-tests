@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**From imposed flux to a variable magnetic field in the large-component limit**](papers/flux-crossover.pdf) · [TeX](papers/flux-crossover.tex) · [Lean](formal/FluxCrossover.lean) · [Gaussian implication](formal/flux/MagneticShell.lean) · [Rational checks](tests/flux_oscillator.py) · [Field trial](tests/flux_cell.py)
+
+A finite expansion of a magnetic inverse gives a proposed large-component formula for the minimum of a planar Ginzburg–Landau model. The estimate is uniform in two stiffness parameters. It includes prescribed flux, flexible induction and a bound on the variation of curvature for holomorphic projective maps. The sharp formula uses two external Fourier hypotheses. The paper gives a separate exponential bracket using a finite certificate.
+
+The optional Lean development imports an external Gaussian proof and checks the resulting comparison for positive measures satisfying the stated Fourier identity. It does not formalize the magnetic overlap argument or the full asymptotic.
+
 [**Magnetic response of a multicomponent Ginzburg–Landau condensate**](papers/gl-response.pdf) · [TeX](papers/gl-response.tex) · [Lean](formal/GLResponse.lean) · [Coefficients](tests/gl_coefficients.py) · [Field and energy](tests/gl_trial.py)
 
 In two dimensions let both the order parameter and the magnetic field vary. We propose a bulk energy estimate near the linear instability of the normal state, for either fixed or free mean induction. The error is relative to the cost of a finite component count. We also estimate the variance of the magnetic field and its correlation with total condensate density on minimizing sequences.
@@ -187,6 +193,25 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the crossover calculations
+
+Use Python 3.12. The oscillator test uses standard-library fractions and the floating trial uses NumPy 2.5.5.
+
+```sh
+python -I -B tests/flux_oscillator.py
+python -I -B tests/flux_cell.py
+```
+
+### Optional Gaussian comparison with external sources
+
+The file [MagneticShell.lean](formal/flux/MagneticShell.lean) uses **Lean 4.34.1**. This is separate from the algebra checks below. Prepare an LF checkout of [openai/math at the specified revision](https://github.com/openai/math/tree/0a7d702ba75db81ba09de7600adeefcd637588c1) with the `lean/OAI/Analysis/Triangular` tree, and an LF checkout of [mathlib4 at this revision](https://github.com/leanprover-community/mathlib4/tree/d13f23b723b8a846827a245b89c10fc7d3f11612) with the matching Lake cache, including `Mathlib.olean`. The script needs Git, Lean on PATH and a new scratch directory. It reads the two source checkouts and writes to scratch. For example, from a parent directory containing the three repositories on Linux, with the pinned Lean version active, run
+
+```sh
+python3 -I -B yang-mills-spectral-tests/formal/flux/check.py math mathlib4 magnetic-build --jobs 2 --fresh
+```
+
+The checker verifies the upstream revision and the 227 source blobs required for the two Gaussian targets together. The bridge imports the energy target. The `--inspect` flag checks only the source graph. Omit `--fresh` to stop after compilation and inspection of the four axiom reports. The full command can take hours. Lean's own kernel replay is an additional check and uses the local toolchain. The external packing hypothesis requires separate treatment.
 
 ## Check the Ginzburg–Landau calculations
 
@@ -703,6 +728,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/FluxCrossover.lean
 lake env lean ../yang-mills-spectral-tests/formal/GLResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/LandauRank.lean
 lake env lean ../yang-mills-spectral-tests/formal/TubeResponse.lean

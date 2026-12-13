@@ -54,6 +54,7 @@ TITLES = {
     "tube-response": ("Conditional variance", "A sign change in the first correction to conditional Wilson link fluctuations"),
     "magnetic-rank": ("Magnetic fields", "Unit-length spin fields in a magnetic flux and the cost of a finite component count"),
     "gl-response": ("Superconductivity", "Magnetic response of a multicomponent Ginzburg-Landau condensate"),
+    "flux-crossover": ("Magnetic response", "From imposed flux to a variable magnetic field in the large-component limit"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2006,6 +2007,39 @@ def gl_balance(path):
     c.save()
 
 
+def flux_scales(path):
+    c=Canvas(str(path),pagesize=(500,246),invariant=1)
+    c.setTitle("Weight change as the effective stiffness increases")
+    c.setAuthor("")
+    x=lambda i:42+52*(i+3)
+    y=lambda v:36+336*v
+    for i in range(6):
+        c.setStrokeColor(HexColor(RULE))
+        c.setLineWidth(.65)
+        c.line(x(-3),y(i/10),x(5),y(i/10))
+        label(c,34,y(i/10)-3,"%g"%(i/10),9,MUTED,anchor="right")
+    for i in range(-3,6):
+        label(c,x(i),22,str(i),9,MUTED,anchor="center")
+    label(c,250,4,"log10 (t / Q)",10,INK,"Helvetica-Bold",anchor="center")
+    for i,(ell,ink,name,dash) in enumerate([(0,INK,"0",[]),(.001,"#335F92","0.001",[5,2]),
+                                              (.03,SEA,"0.03",[3,2]),(1,WARM,"1",[])]):
+        c.setLineWidth(1.75)
+        c.setDash(dash)
+        c.setStrokeColor(HexColor(ink))
+        c.line(156+i*80,229,179+i*80,229)
+        label(c,184+i*80,226,name,10,INK)
+        g=c.beginPath()
+        for a in range(501):
+            z=-3+a*8/500
+            r=10**z
+            v=(1+r)/(2*(1+2*ell*r)**2+4*r+8*ell*r*r)
+            (g.lineTo if a else g.moveTo)(x(z),y(v))
+        c.drawPath(g,fill=0,stroke=1)
+    label(c,39,226,"Field flexibility",10,INK,"Helvetica-Bold")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2174,6 +2208,8 @@ def build(key, scratch, target, cached):
         landau_density(work/"densities.pdf")
     if key == "gl-response":
         gl_balance(work/"gl-balance.pdf")
+    if key == "flux-crossover":
+        flux_scales(work/"flux-scales.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

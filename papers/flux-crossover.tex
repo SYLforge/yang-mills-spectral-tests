@@ -1,0 +1,859 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.61}
+\setlength{\parskip}{.57em plus .08em minus .04em}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\Eav}[1]{\left\langle #1\right\rangle}
+\newcommand{\Dw}{\mathfrak D}
+\begin{document}
+\pdfbookmark[1]{From imposed flux to magnetic response}{intro}
+{\linespread{1.14}\noteheading{From imposed flux to a variable magnetic\\field in the large-component limit}}
+\synopsis{A single energy comparison tracks the costs of leaving the lowest Landau level, changing the length of the order parameter and varying the magnetic field. Both stiffness parameters may depend on the number of components.}
+
+For a planar field $u$ with $k$ complex components set $D_A=\nabla+\ii A$, $\LLL_A=D_{A,1}-\ii D_{A,2}$, $r=|u|^2-1$, $b=\operatorname{curl}A-1$. Fix $c>0$. Let $M$ be the bulk infimum of the area mean of
+\[
+   \frac{|\LLL_Au|^2}{t}+\frac c2 r^2+
+                       \frac{1}{2\ell}(b/t+\ell r)^2 .
+\]
+Here $t>0$, $0\le\ell\le1$. At $\ell=0$ impose $b=0$ and omit the last term. One may also require $b$ to have mean zero when $\ell>0$. Boundary conventions are in Section~1.
+
+Put $Q=4\pi k/\sqrt3$ and
+\[
+  F(q)=\frac12\ee^{-q/2}\sum_{j\ge1}\frac{(q/2)^j}{j!\,j},\qquad
+  H(q)=\frac2c(1+2\ell t/q)^2+4tF(q)+8\ell t^2/q^2 .
+\]
+\begin{theorem}\label{sharp}
+Under the two planar Fourier hypotheses in Section~4, as $k\to\infty$, uniformly in $t,\ell$ and in both mean conventions,
+\[
+              \boxed{\quad M=\frac{6\ee^{-Q/2}}{H(Q)}
+                                 (1+O(\ee^{-\eta Q}))\quad}
+\]
+for some $\eta>0$.
+\end{theorem}
+\readnote{AI-assisted draft for review. A lower bound from a finite polynomial and the upper trial need neither sharp Fourier hypothesis. No claim about a four-dimensional mass gap is made.}
+
+\parttitle{1}{Bulk convention and a separate bracket}
+Use a square of side $L$, allowing smooth vector potentials $A$ and order parameters zero in a collar of width four. We may equivalently use $H^1$ fields with this collar by approximation. At $\ell=0$ take $A=(0,x_1)$ by a phase change. At $\ell>0$ the induction $B=\operatorname{curl}A$ is variable. We refer to mean induction one as the fixed-mean case. In the free-mean case no integral constraint is imposed.
+
+Averages are written $\Eav\cdot$ and norms are normalized by area. The limit of the infimum exists as $L\to\infty$ at each fixed choice of parameters. Tile by smaller squares with a zero collar, setting $u=0$ and $B=1$ in the unused strip. Assemble the potential by solving a Poisson equation for the prescribed induction and correcting phases on each tile. The collar allows the tiles to meet. The upper limit is therefore bounded by the lower limit, as in \cite[Section 5]{gl}.
+
+The following estimate uses a degree-27 polynomial in \cite[Sections 29--31]{mag}. It is independent of both external inputs in Theorem~\ref{sharp}. Put
+\[
+     x=t/Q,\qquad Z^2=1+x+\ell x^2,\qquad
+     b_*=\frac{290207898737748715}{80000000000000072}.
+\]
+\begin{theorem}\label{finite}
+For some $C\ge1$, all sufficiently large $k$ and all the parameters of Theorem~\ref{sharp},
+\[
+        C^{-1}\ee^{-b_*k}\ \le\ Z^2 M\ \le\ C\ee^{-2\pi k/\sqrt3}.
+\]
+\end{theorem}
+The constant $b_*$ is below $3.627598735$. The estimates are uniform for fixed $c$ and concern the bulk numbers after taking the large-square limit.
+
+\parttitle{2}{Two changes of scale}
+The formula has different large-$t$ behavior depending on the price of field fluctuations. At fixed positive $\ell$, $H(Q)$ eventually grows quadratically in $x$. At $\ell=0$ it grows linearly. The change takes place at $x$ of order $1/\ell$ for small $\ell$.
+
+\includegraphics[width=\linewidth]{flux-scales.pdf}
+\legend{The reciprocal of the leading denominator for $c=1$, multiplied by $1+x$ to isolate the change at large $x$. Curves show explicit comparison functions in the limit $k\to\infty$.}
+
+Indeed $QF(Q)=1+O(1/Q)$, so with $S=6\exp(-Q/2)$ the conditional limiting behavior is
+\[
+     \frac{M}{S}
+         =\frac{1+O(1/Q)}{(2/c)(1+2\ell x)^2+4x+8\ell x^2}
+\]
+uniformly even as $x$ varies. Replacing $F(Q)$ by $1/Q$ loses precision at inverse powers of $Q$. The first theorem retains those terms. The second theorem gives the same dependence on $Z$ between two exponential rates without identifying the limiting prefactor.
+
+\parttitle{3}{Relation to the Ginzburg--Landau functional}
+For $\ell>0$ integrate by parts to write the same energy as the mean of
+\[
+      |D_Au|^2/t+(c+\ell)r^2/2+b^2/(2\ell t^2)
+                                             -(|u|^2+b)/t.       \tag{1}
+\]
+At $\ell=0$ use $b=0$ and omit the magnetic penalty. Consequently we may clip $|u|$ to $\sqrt{1+1/((c+\ell)t)}$, which bounds the kinetic term by contraction and lowers the radial potential. This also justifies passing between collar and free boundaries for the expanded expression, by the cutoff estimate of \cite[Section 5]{gl}.
+
+For $\ell=1$ use the notation of \cite{gl}. Its density is
+\[
+        |D_A\psi|^2-(1+\eps)|\psi|^2+
+                            g|\psi|^4/2+\lambda(B-1)^2/2.
+\]
+Write $\sigma=1$ at fixed mean and zero at free mean. For $g\lambda>1$ put
+\[
+    c=g\lambda-1,\quad m_0=\frac{\lambda}{c+\sigma},\quad
+    s_0=1-(1-\sigma)\eps m_0/\lambda,\quad
+                       t=\frac{\eps m_0}{\lambda s_0}.
+\]
+For $\eps>0$ and $s_0>0$, the exact bulk energy relation is
+\[
+             E_{k,\sigma}(\eps)/\eps^2+m_0/2=(m_0^2/\lambda)M . \tag{2}
+\]
+Use coordinates $y=\sqrt{s_0}\,x$, $\psi(x)=\sqrt{\eps m_0}\,u(y)$ and physical potential $\sqrt{s_0}A(y)$. In the fixed-mean case the square involving $b/t+r$ includes the square of the mean of $r$, since $\Eav b=0$. This gives (2) from the two completed squares in \cite[Section 6]{gl}.
+
+\parttitle{4}{External hypotheses and earlier work}
+For the plane Fourier transform use $\exp(-2\pi\ii x\cdot y)$. Our two hypotheses are those of \cite[Section 4]{mag}. They are used for lower bounds only.
+
+\topic{Gaussian comparison \cite{gauss}}
+Let $\Lambda$ be a triangular lattice of covolume one. For each $\alpha>0$ there is a real radial Schwartz minorant of $\exp(-\pi\alpha |x|^2)$ with nonnegative Fourier transform, equality at every nonzero point of $\Lambda$, and Fourier zeros at every nonzero point of its dual.
+
+\topic{Packing comparison \cite{pack}}
+There is a real radial Schwartz function $P$ with $P(0)=2/\sqrt3$, $\widehat P(0)=1$, $\widehat P\ge0$, and $P\le0$ at distances at least one.
+
+The scalar Abrikosov comparison is studied in \cite{cheng,df}. The multicomponent magnetic-field setting goes back at least to \cite{moore}. The triangular trial, the two-point Fourier measure and a weighted comparison near its first six frequencies are developed in \cite{mag}. The coordinate change for the varying induction is from \cite{gl}. For completeness we spell out which estimates are needed and where they change for unrestricted $t$.
+
+The present argument needs one further term in the lowest-level comparison. The deformation of the coordinates changes the magnetic derivative. Testing against the raised section measures its divergence at the relevant frequencies. Discarding this term would remove the last term of $H$ and change its first one.
+
+\parttitle{5}{The zero-induction alternative}
+For the free-mean functional of Section~3 the change of scale (2) is available for $0<\eps<c$. For $\eps\ge c$ the minimum per area in the bulk is exactly
+\[
+                   \frac\lambda2-\frac{(1+\eps)^2}{2g}.         \tag{3}
+\]
+It is attained in the plane by a constant order parameter of squared length $m=(1+\eps)/g$ and zero potential. A cutoff gives the bulk upper bound.
+
+Indeed $\alpha=\lambda/m\le1$. Write $p=|\psi|^2$ and use the magnetic completion on the fraction $\alpha$ of the kinetic term. After subtracting (3) the energy per area is the mean of
+\[
+ \begin{split}
+   &(1-\alpha)|D_A\psi|^2+\alpha|\LLL_A\psi|^2\\
+   &\hspace{12mm}+\frac\lambda2(B-1+\alpha p/\lambda)^2
+                  +\frac{g-\alpha^2/\lambda}{2}(p-m)^2 .
+ \end{split}
+\]
+Every coefficient is nonnegative. The cutoff convention is harmless as in Section~3. This statement does not assert uniqueness, in particular at the endpoint.
+
+At fixed mean, $s_0=1$ in (2) and all $\eps>0$ are permitted there. The explicit control for all $t$ in the first theorem therefore concerns a full range of dimensionless parameters at large component count. It does not give a phase diagram at a fixed small number of components.
+
+\parttitle{6}{The three costs on one frequency}
+Let $q>0$ be a squared angular frequency. For the moment take $\ell>0$. Consider three real coefficients $A,r_0,w_0$ with
+\[
+                  A+(1+2\ell t/q)r_0-2(t/q)w_0=1.             \tag{4}
+\]
+The minimum of
+\[
+                    \frac{A^2}{4tF(q)}+\frac c2r_0^2+
+                                     \frac{w_0^2}{2\ell}
+\]
+is $1/H(q)$ by Cauchy's inequality, with
+\[
+       A=\frac{4tF(q)}{H(q)},\quad
+       r_0=\frac{2(1+2\ell t/q)}{cH(q)},\quad
+       w_0=\frac{-4\ell t/q}{H(q)} .
+\]
+At $\ell=0$ set $w_0=0$ and drop its cost. The same minimum formula holds. We use $A$ as a scalar only on this page.
+
+Here $r_0$ controls squared length and $w_0$ the residual magnetic square. The remaining variable pays for a derivative outside the lowest level. In fact if $w_0=b_0/t+\ell r_0$, the last two terms on the left of (4) combine to $r_0-2b_0/q$.
+
+We will derive this linear constraint from the nonlinear fields at large $k$. The proof of the lower bound uses an inequality for a weighted sum of frequencies, so it does not assume that a minimizing sequence is periodic or already close to a triangular vector. The matching construction enforces its length exactly. This keeps the remainder small when one of the three costs has a large coefficient.
+
+\parttitle{7}{A finite inverse on one frequency band}
+In a constant field of strength $s\in[1/2,2]$ let $\LLL_s$ be the lowest-level operator, $R_s=\LLL_s^*$ and $f$ a vector with $\LLL_s f=0$ on a magnetic torus. The commutator $[\LLL_s,R_s]=2s$. Scalar functions on the cell are periodic, with angular frequencies $\xi$. Define
+\[
+         T=(-\Delta)^{-1},\qquad C_-=\partial_- T,\qquad
+           \partial_\pm=\partial_1\pm\ii\partial_2
+\]
+on zero-mean scalar functions. Thus $-\partial_+ C_-=I$.
+
+Suppose that $g$ has frequencies with $|\xi|^2$ comparable to $Q$. For a positive integer $n$ set
+\[
+               \Dw_g=\sum_{j=0}^n(-1)^j (C_-^{j+1}g) R_s^j f .
+\]
+The product rule $R_s(a v)=a R_s v-(\partial_+a)v$ gives the exact identity
+\[
+           R_s\Dw_g=g f+(-1)^n(C_-^{n+1}g) R_s^{n+1}f.          \tag{5}
+\]
+Only one term remains after cancellation.
+
+The advantage is that a projection onto $R_s f$ in $\Dw_g$ has a simple leading term. When the density of $f$ in its pointwise Gram matrix is replaced by one, that projection reads only the summand $j=1$. This gives the field contribution in (4) without differentiating a large-degree spectral polynomial. We justify the replacement below.
+
+\parttitle{8}{Bounds for raised sections}
+For $j\ge0$ we use, uniformly in the period lattice,
+\[
+           \norm{R_s^j f}_\infty\le
+           C\big(C_1\sqrt{j+1}\big)^j\norm f_\infty.             \tag{6}
+\]
+In symmetric gauge centered at any point write $f(z)=\exp(-s|z|^2/4)A(\bar z)$ with entire $A$. At the center $R_s^j f=(-2)^j A^{(j)}(0)$. Cauchy's estimate at radius $\sqrt{2j/s}$ for $j>0$ proves the bound. In particular no coordinatewise maximum over the $k$ components is necessary.
+
+Write $\rho_f=|f|^2$. We also have the exact pointwise identity
+\[
+ \begin{split}
+       (R_s^i f)^*R_s^j f
+       =\sum_{l=0}^{\min(i,j)}
+              (2s)^l l!\binom il\binom jl
+              (-\partial_-)^{i-l}(-\partial_+)^{j-l}\rho_f .
+ \end{split}                                                     \tag{7}
+\]
+For $i=0$ use $f^*R_s v=-\partial_+(f^*v)$. The induction step is to apply $-\partial_-$ and add $2sj$ times the entry with second index $j-1$, by the commutator. The formula follows by Pascal's identity.
+
+For later use a covariant derivative of $R_s^j f$ is a linear combination of $R_s^{j+1}f$ and $2s j R_s^{j-1}f$, with the last term zero for $j=0$. For $j\le Q$ a fixed number of further derivatives in (6) therefore costs at most powers of $C\sqrt Q$, after increasing $C_1$.
+
+\parttitle{9}{The response sum and its remainder}
+Replacing $\rho_f$ in (7) by one leaves $\one_{i=j}(2s)^j j!$. By Parseval, the corresponding quadratic expression for $\norm{\Dw_g}_2^2$ is
+\[
+           \sum_\xi |g_\xi|^2 F_{s,n}(|\xi|^2),\qquad
+            F_{s,n}(q)=\frac1q\sum_{j=0}^n j!(2s/q)^j.
+\]
+Take $n=\lfloor\gamma Q\rfloor$ for sufficiently small fixed $\gamma>0$. For $Q/5\le q\le4Q$ and $1/2\le s\le2$, uniformly,
+\[
+              F_{s,n}(q)=F_s(q)+O(\ee^{-\eta Q}),\qquad
+                        F_s(q)=F(q/s)/s.                        \tag{8}
+\]
+Hereafter $\eta$ may decrease between bounds but remains independent of $t,\ell,k$.
+
+Indeed, setting $a_0=q/(2s)$ gives
+\[
+   F_s(q)=\frac1{2s}\int_0^1
+                    \frac{\exp(-a_0 v)-\exp(-a_0)}{1-v}\dd v .
+\]
+On $v\ge1/2$ the fraction is at most $a_0\exp(-a_0/2)$. On the other half expand $1/(1-v)$ through degree $n$. The remainder costs at most $2(n+1)!/(2s\,a_0^{n+2})$. Extending the polynomial integrals to infinity costs at most
+\[
+              \frac{\ee^{-a_0/4}}{2s}
+                            \sum_{j=0}^n j!\,(2/a_0)^{j+1}.
+\]
+Both errors are exponentially small for the stated choice of degree. The same integral differentiated any fixed number $d$ of times gives $|\partial_q^d F_s(q)|\le C_d q^{-1-d}$ here.
+
+\parttitle{10}{A vector primitive for the upper bound}
+Take $s=1$ and the triangular section of \cite[Section 12]{mag}, normalized to mean density one. Write $R=|f|^2$. Its Fourier coefficients at $\xi_{ij}=\sqrt Q(i+j/2,-\sqrt3 j/2)$ are
+\[
+      R_{ij}=(-1)^{kij}\exp\big(-Q(i^2+ij+j^2)/4\big).
+\]
+Let $g$ be the six terms with $|\xi_{ij}|^2=Q$. Thus
+\[
+    \norm g_2^2=S,\qquad \norm{R-1-g}_{C^2}\le C Q\ee^{-3Q/4}.
+\]
+The frequency cell of the scalar density can be smaller than the magnetic cell of the vector.
+
+Put $u_{n+1}=0$ and choose $u_j$ backwards by
+\[
+      u_j+2(j+1)u_{j+1}/Q=(-1)^j/Q,\qquad
+            U=\sum_{j=0}^n u_j (C_-^j g)R_1^j f .
+\]
+The recurrence gives the exact formulas
+\[
+          \LLL_1 U=\Dw_g,\qquad u_0=F_{1,n}(Q),\qquad
+                            |u_j|\le2/Q .                      \tag{9}
+\]
+Indeed $\partial_- C_-^j g=Q C_-^{j+1}g$ for these modes. The commutator gives the second part of the recurrence. Iterating from $j=0$ supplies the factorials in $u_0$, and the coefficient bound follows from $2(n+1)/Q\le1/2$ for large $Q$.
+
+In the construction we may use the finite $F_{1,n}(Q)$ in place of $F(Q)$ throughout, taking account of (8) at the end.
+
+\parttitle{11}{Accuracy of the primitive}
+Let $P_0=F_{1,n}(Q)$ in this section and the next three. The following estimates hold for some $\eta>0$.
+\[
+ \begin{split}
+        \norm{\LLL_1 U}_2^2&=S P_0(1+O(\ee^{-\eta Q})),\\
+        \norm{f^*U-P_0g}_{C^2}&\le C\ee^{-(1/4+\eta)Q},\\
+        \norm U_{C_D^2}&\le C(1+Q)^C\ee^{-Q/4}.
+ \end{split}                                                    \tag{10}
+\]
+Here $C_D^2$ counts derivatives through order two in the constant connection. We give estimates that also clarify the growing-degree restriction.
+
+For $d\le 2n+2$ any $d$ coordinate derivatives, or derivatives $\partial_\pm$, applied to $R-1$ have supremum at most $C(C_2\sqrt Q)^d\exp(-Q/4)$. In the Fourier series use $\log v\le v-1$ for the integer $v=i^2+ij+j^2\ge1$ to absorb $v^{d/2}$ in the Gaussian tail. This holds for small enough $\gamma$.
+
+For $i,j\le n$, replacing $R$ by one in (7) thus costs at most $C(C_3\sqrt Q)^{i+j}\exp(-Q/4)$. Use $l!\le n^l$ to absorb every lost pair of derivatives and bound the binomial sums by fixed exponentials in $i+j$. Multiply by the factors in (5)'s test, with $\norm{C_-^j g}_\infty\le 6 Q^{-j/2}\exp(-Q/4)$. Choosing $\gamma$ small absorbs the resulting $C_4^{2n}$ and proves the first line of (10) by Section~9. The second follows by the same estimate with $i=0$ in (7), allowing two more derivatives, and the third directly by (6) and (9).
+
+\parttitle{12}{How to split the change of length}
+Use the scalar solution of Section~6 at $q=Q$ with the finite response $P_0$. Write
+\[
+ \begin{split}
+     H_0&=(2/c)(1+2\ell x)^2+4tP_0+8\ell x^2,\\
+        r_0&=\frac{2(1+2\ell x)}{cH_0},\qquad
+        w_0=\frac{-4\ell x}{H_0},\\
+       \alpha&=4tP_0/H_0,\qquad \beta=2x(\ell r_0-w_0).
+ \end{split}
+\]
+Then $r_0+\alpha+\beta=1$ and all three summands are nonnegative. Moreover
+\[
+ \begin{split}
+      H_0&\asymp Z^2,\qquad r_0\le C/Z,\qquad
+                      |w_0|\le C\sqrt\ell/Z,\\
+      \alpha&\le Cx/Z^2,\qquad \beta\le C x\sqrt\ell/Z .
+ \end{split}                                                     \tag{11}
+\]
+For example $8\ell x^2$ directly gives the bound on $w_0$, and $QP_0\asymp1$ gives the one on $\alpha$.
+
+Start with $v=f-(2t/H_0)U$. In view of (10),
+\[
+            |v|^2=R-\alpha g+O_{C^2}(\alpha\ee^{-(1/4+\eta)Q}).
+\]
+All ordinary $C^2$ errors here and below allow factors polynomial in $Q$ by reducing $\eta$. We wish to have squared length $1+r_0(R-1)$ exactly. Therefore put
+\[
+       d=\tfrac12\log\!\left(\frac{1+r_0(R-1)}{|v|^2}\right)
+                                      =-\beta g/2+e .
+\]
+The two logarithm arguments stay away from zero. Their difference is $-\beta g+O_{C^2}((\alpha+\beta)\ee^{-(1/4+\eta)Q})$, so $e$ has this same error bound by the mean-value formula for the logarithm.
+
+\parttitle{13}{Simultaneous control of the two derivatives}
+The correction to the connection must be made together with the change of length. Set
+\[
+     d_B=-\beta g/2+\frac{\beta}{\alpha+\beta} e,\qquad
+     d_L=\frac{\alpha}{\alpha+\beta}e .
+\]
+The sum is $d$ and $\alpha>0$. With $J(y_1,y_2)=(-y_2,y_1)$ choose
+\[
+                  u=\ee^d v,\qquad A=A_1-J\nabla d_B .
+\]
+The mean induction is one. When $\ell=0$ the change in the potential is zero. The product rule gives
+\[
+ \begin{split}
+    \LLL_A u&=\ee^d(\LLL_1 v+(\partial_-d_L)v),\\
+           b&=-\Delta d_B=-Q\beta g/2+
+                           O_\infty(\beta\ee^{-(1/4+\eta)Q}).
+ \end{split}
+\]
+By the choice of $\beta$ and (11),
+\[
+       b/t+\ell r=w_0g+O_\infty\!\left(
+                        \frac{\sqrt\ell}{Z}\ee^{-(1/4+\eta)Q}\right).
+\]
+In estimating the error one uses $\beta/t\le C\sqrt\ell/(QZ)$ and $\ell r_0\le C\sqrt\ell/Z$. Also
+\[
+      t^{-1/2}\norm{(\partial_-d_L)v}_2
+                         \le (C/Z)\ee^{-(1/4+\eta)Q},
+\]
+because $\alpha/\sqrt t\le C/Z$. Thus neither error is divided by an uncontrolled small parameter. Normalizing only the length and retaining the uncorrected potential would leave a kinetic error when the field response is large.
+
+\parttitle{14}{Upper bound at all parameter scales}
+Use (9)--(11) to compute the three mean costs of the trial. The length is exact, the kinetic term is led by $-(2t/H_0)\Dw_g$ before dividing its norm by $\sqrt t$, and the magnetic term was evaluated in Section~13. We get
+\[
+ \begin{split}
+    \text{mean cost}
+       &=S\left(\frac{\alpha^2}{4tP_0}+\frac c2r_0^2
+                       +\frac{w_0^2}{2\ell}\right)
+                               +O(S Z^{-2}\ee^{-\eta Q})\\
+       &=\frac S{H_0}(1+O(\ee^{-\eta Q}))
+        =\frac S{H(Q)}(1+O(\ee^{-\eta Q})) .
+ \end{split}
+\]
+Always omit the last cost when $\ell=0$. In the final step use (8), $H_0\asymp Z^2$ and $t/Z^2\le Q$. This is an upper bound on $M$ by the periodic trial argument in \cite[Section 27]{gl}. In particular it obeys the fixed-mean condition as well as the free one. For $\ell=0$, simply restrict the uniform-field section and cut it off near the outer boundary.
+
+The accuracy asserted here concerns a trial as $k$ grows. The fixed-rank numerical examples later use modest truncation degrees to test the formulas. They are not used to determine the size of the implicit constants.
+
+One consequence is that the lower-bound problem can be restricted to competitors of total cost $O(S/Z^2)$. This gives bounds on the induction even when the coefficient of its square tends to zero. For the alternative estimate in Theorem~\ref{finite}, we may restrict further to the scale of the lower bound being tested.
+
+\parttitle{15}{A common setup for the lower bounds}
+Use one of the following choices of the squared length parameter $P$ in field one, and put $S_P=6\exp(-P/2)$.
+\[
+ \begin{array}{c|c|c}
+       &P &\text{Fourier inputs}\\ \hline
+     \text{Theorem 1} & Q &\text{both in Section 4}\\
+     \text{Theorem 2} & 2b_* k &\text{finite polynomial}
+ \end{array}
+\]
+We will only use $P$ as a length parameter from here on. The ratio of the two possible values lies between $0.99$ and $1.01$, so we can use common band cutoffs.
+
+Let $D$ be the mean cost of a clipped competitor on a large square and suppose $D\le C S_P/Z^2$. This is sufficient in the second row as well, since otherwise the required lower bound already holds. Set $w_B=b/t+\ell r$, zero by convention at $\ell=0$. We obtain
+\[
+ \begin{split}
+    \norm r_2&\le C\sqrt{S_P}/Z,\quad
+    \norm{w_B}_2\le C\sqrt{\ell S_P}/Z,\\
+     d_0=\norm b_2&\le C t\sqrt{\ell S_P}/Z\le C Q\sqrt{S_P},\\
+     R_0=\norm{\LLL_A u}_2&\le C\sqrt{t S_P}/Z\le C\sqrt{Q S_P}.
+ \end{split}                                                     \tag{12}
+\]
+These estimates use $x\sqrt\ell\le Z$ and $\sqrt x\le Z$.
+
+All finite-square comparisons below may have extra $o_L(1)$ errors at fixed $k,t,\ell$, sent to zero first. Equivalently one may use squares as large as necessary for each choice of these parameters and make every such error negligible compared with the displayed bounds. This never requires uniform rates of convergence of finite-volume minima.
+
+\parttitle{16}{Straightening the field}
+Choose $s$ by rounding the mean flux in units of $2\pi$. Thus $sL^2\in2\pi\ZZ$, $|s-\Eav B|\le\pi/L^2$, and $s=1+O(Q\sqrt{S_P})+o_L(1)$. We use the following conclusion of \cite[Sections 12--16]{gl}. There is a periodic displacement $X$ with $F_0(x)=x+X(x)$ bi-Lipschitz and
+\[
+     \norm{DX}_\infty\le1/4,\quad\norm{DX}_2\le C d_0,\quad
+      B=s\det DF_0+s\operatorname{div}Z_0+\Eav B-s .
+\]
+Here $Z_0$ vanishes outside a set of area fraction at most $C d_0^2$, and $\norm{DZ_0}_2\le C d_0$. The construction solves a periodic divergence equation with a determinant correction by a continuous Lipschitz truncation. The displacement itself can be large.
+
+Let $G(y)=y+Y(y)=F_0^{-1}(y)$ and $j=\det DG$. We have $\norm{DY}_2+\norm{j-1}_2\le C d_0$, with $j$ and $1/j$ bounded. For $b'=b\circ G$ it follows that
+\[
+              b'=\Eav B-1-s\operatorname{div}Y+\zeta,
+                        \qquad \norm\zeta_1\le C d_0^2.         \tag{13}
+\]
+Indeed $(\det DF_0)\circ G=1/j=1-\operatorname{div}Y+O(|DY|^2)$. The derivative of $Z_0$ vanishes almost everywhere where $Z_0=0$, so its normalized $L^1$ norm is $O(d_0^2)$ by Cauchy's inequality.
+
+This is the first place where the area of the exceptional set matters. A bound $O(d_0)$ for the last term of (13) could be as large as the field response itself.
+
+\parttitle{17}{Size of the derivative after the change}
+On the original square write
+\[
+      A=DF_0^{\mathsf T}A_s(F_0)+sJZ_0+(\Eav B-s)(0,x_1)+\nabla\chi ,
+\]
+by equality of curls. With $\theta=\min(1,(2-|Z_0|)_+)$ set
+\[
+                w(F_0(x))=\theta(x)\ee^{\ii\chi(x)}u(x)
+\]
+on the deformed cell and extend magnetically as in \cite[Section 16]{gl}. The cutoff is one off the exceptional set and $\norm{\nabla\theta}_2+\norm{\theta Z_0}_2\le C d_0$. Write
+\[
+     U=(\theta\ee^{\ii\chi} D_Au)\circ G,\qquad
+     E=(\theta\ee^{\ii\chi}\LLL_A u)\circ G .
+\]
+We have $D_{A_s}w=DG^{\mathsf T}U+P_1$, where $P_1$ contains the derivative of $\theta$ and the remaining potential. By clipping and (12),
+\[
+  \norm{P_1}_2\le C(1+t^{-1/2})d_0+o_L(1)\le C Q\sqrt{S_P}+o_L(1).
+\]
+Except for the affine potential, of order $O(1/L)$, it is supported on the exceptional set in the new coordinates. Hence $\norm{P_1}_1\le C Q^2 S_P+o_L(1)$.
+
+We will need a less direct estimate for the part involving $DY$ and the original derivative, since the derivative is not uniformly bounded. The local decomposition of \cite[Sections 17--18]{gl} gives
+\[
+        U=U_1+U_2,\qquad
+        \norm{U_1}_\infty\le C,\quad \norm{U_2}_2\le C Q\sqrt{S_P}.
+\]
+The next section explains why the constants remain uniform.
+
+\parttitle{18}{The projected vector}
+The local decomposition uses on each tripled unit square the integral of $|\LLL_Au|^2+(|u|^2-1)^2+(B-\Eav B)^2$. The total over those triples, divided by the area, is $O(Q^2 S_P)$ by (12). Where the integral exceeds one, magnetic integration by parts with a local cutoff bounds the derivative on the inner square by this integral in squared norm, up to an absolute factor. On the remaining triples one removes a small $L^4$ potential and solves a local inhomogeneous Cauchy--Riemann equation. Its analytic part has bounded interior derivative. The squared error is bounded by the same local integral. Only boundedness of the mean induction and the local norms enter, as in the cited proof.
+
+Consequently $\norm{DY^{\mathsf T}U}_2\le C Q\sqrt{S_P}$, using the $L^\infty$ bound on $DY$ for $U_2$. Contracting the derivative of $w$ in Section~17 gives
+\[
+                         \norm{\LLL_s w}_2\le C Q\sqrt{S_P}.
+\]
+Define $f=P_s w$, $h=w-f$, where $P_s$ is the orthogonal projection onto $\ker\LLL_s$. The oscillator gap $2s$ and the covariant energy identity give
+\[
+             \norm h_2+\norm{D_{A_s}h}_2\le C Q\sqrt{S_P}.       \tag{14}
+\]
+We have dropped the harmless finite-volume errors.
+
+When $t$ is very small, the clipping bound alone would introduce large factors $t^{-1/2}$ into an estimate for $|f|^2$. We first give a separate argument for that parameter range. It uses the continued potential from \cite{gl} with its uniform slope.
+
+\parttitle{19}{The case of exponentially small stiffness}
+Let $\delta>0$ be a fixed small number to be chosen. Suppose $t<\exp(-\delta Q)$. Then $Z=1+O(t/Q)$, $d_0\le C t\sqrt{S_P}$ and $R_0\le C\sqrt{t S_P}$. In the local decomposition of Section~17 the error norm is now $O(\sqrt{S_P})$ since the defining integrals have the sharper total $O(L^2 S_P)$.
+
+Use the Lipschitz continuation $W$ of $c(r^2-1)^2/2$ as a function of the radius $r\ge0$ from \cite[Sections 9--11]{gl}. The same letter $r$ elsewhere denotes the density deviation. The calculation of \cite[Sections 19--21]{gl} gives
+\[
+ \begin{split}
+      \Eav{W(|w|)}&\le\tfrac c2\norm r_2^2+C d_0\sqrt{S_P},\\
+      \tfrac c2(1-1/\Gamma_k)&\le \Eav{W(|f|)}
+                             \le\tfrac c2\norm r_2^2+C\sqrt t\, S_P .
+ \end{split}
+\]
+Indeed $\LLL_s w$ splits into an $L^2$ part of norm $O(R_0+d_0)$ and an $L^1$ part of norm $O(d_0\sqrt{S_P})$ by splitting both $D_Au$ and $u$ into bounded and small parts. Formula (6) of \cite{gl} transfers these bounds to $h$. Apply the Lipschitz estimates first to $\sqrt W$ and then to $W$.
+
+Here $\Gamma_k$ is the infimum of the lowest-level total-density ratio on square magnetic tori. Under the Gaussian hypothesis $\Gamma_k=1+S+O(S^2)$, while the finite certificate gives $\Gamma_k-1\ge c_1 S_P$ in the second row of Section~15. See Sections~22--23 below. Since $H(Q)=2/c+O(t/Q)$, this proves both required lower bounds for this range.
+
+\parttitle{20}{The linear term of the deformation}
+Assume from now on $t\ge\exp(-\delta Q)$. Then $\norm w_\infty+\norm f_\infty\le C\exp(\delta Q/2)$ by clipping and the projection bound in \cite{mag}. With $\rho_f=|f|^2$ this implies
+\[
+             \norm{\rho_f-1}_2
+                 \le C Q\ee^{\delta Q/2}\sqrt{S_P}.             \tag{15}
+\]
+Indeed $||w|^2-1|\le |r\circ G|+\one_{\{\theta\circ G\ne1\}}$ and (14) controls the difference of the two densities.
+
+Set $a=Y_1-\ii Y_2$. In addition to (14) we have the expansion
+\[
+   \LLL_s w = E-\tfrac12 (\partial_- a)R_s f+P_2,\qquad
+                                  \norm{P_2}_1\le C Q^2 S_P.   \tag{16}
+\]
+To check it, Section~17 and the bound on $DY^{\mathsf T}U$ give
+$\norm{U-D_{A_s} w}_2\le C Q\sqrt{S_P}$. We may thus replace $U$ by $D_{A_s} f$ in $DY^{\mathsf T}U$ with $L^1$ error at most $C Q^2 S_P$. This uses (14) and the $L^2$ bound on $DY$. For a lowest-level section the two derivatives are $-R_s f/2$ and $\ii R_s f/2$. Contracting by $(1,-\ii)$ gives the sign and factor in (16).
+
+In (15) a small loss in the exponential rate is harmless. In (16) a first-order error in $DY$ would not be harmless. Keeping the latter first-order term is the essential difference from a bound using only the size of the field fluctuation.
+
+\parttitle{21}{The spectral weight to be tested}
+Write
+\[
+      H_s(q)=\frac2c(1+2\ell t/q)^2+4tF_s(q)+8\ell t^2/q^2 .
+\]
+Choose a smooth $0\le\chi_0\le1$ supported in $(1/2,3/2)$ and equal to one in a fixed neighborhood of one. For squared angular frequency $q=|\xi|^2$ define
+\[
+      W(q)=\chi_0(q/(sP))\,\frac{H_s(sP)}{H_s(q)},\qquad
+           g_\xi=W(q)(\rho_f)_\xi .
+\]
+Use zero at the origin. In this part $W$ denotes the spectral weight. On the band $H_s\asymp Z^2$, and for fixed $j$ its derivatives have modulus at most $C_j Z^2 Q^{-j}$ by Section~9. Thus $W$ has uniform scaled derivative bounds. The real function $g$ has mean zero. Put
+\[
+      T_0=\Eav{g\rho_f}=\sum_\xi W(q)|(\rho_f)_\xi|^2,\qquad
+                      \norm g_2^2\le C T_0.                     \tag{17}
+\]
+All scalar averages are now in the uniform coordinates $y$ unless stated otherwise.
+
+The next estimates are
+\[
+ T_0\ge
+ \begin{cases}
+   S(1-O(\ee^{-\eta Q})), & P=Q\quad\text{under Section 4},\\
+   c_1 S_P, & P=2 b_* k\quad\text{with a finite test}.
+ \end{cases}                                                    \tag{18}
+\]
+We give the details because the weight is allowed to vary with both parameters and because (15) is weaker than the length estimate for a unit field.
+
+\parttitle{22}{Two atoms and two radial tests}
+Rescale the torus to field one. The squared frequencies are now $q/s$. With $m_f=\Eav{\rho_f}$ put
+\[
+       \nu=\sum_\xi \ee^{q/(2s)}|(\rho_f)_\xi|^2\delta_{J\xi/\sqrt s}.
+\]
+The calculation of \cite[Sections 9--10]{mag} gives a positive tempered measure with positive Fourier transform and
+\[
+         \nu(\{0\})=m_f^2,\qquad
+                \widehat\nu(\{0\})\ge m_f^2/(2\pi k).
+\]
+In fact the Gaussian convolution of $\nu$ is the mean squared overlap of two translates of $f$ in field-one units. Its Fourier coefficients are nonnegative, with a trace bound for the constant term. The convolution also bounds the mass of $\nu$ on each unit ball by $C\exp(2\delta Q)$ here.
+
+For $v=|x|^2$ in this measure, (15) gives
+\[
+      m_f=1+O(\ee^{-\eta Q}),\qquad
+      \int_{x\ne0}\ee^{-v/2}\dd\nu\le C Q^2\ee^{\delta Q} S_P.  \tag{19}
+\]
+The integral in (17) is $\int W(sv)\exp(-v/2)\dd\nu$.
+
+Under the two hypotheses of Section~4, and taking $P=Q$, use the tests in \cite[Sections 11 and 14]{mag}. For the packing profile $p$ and $\lambda_0=3/8$ they give
+\[
+    \int_{x\ne0}\ee^{-\lambda_0(v-Q)}\dd\nu\ge6m_f^2,\qquad
+    \int_{x\ne0}p(\sqrt{v/Q})\dd\nu\ge0 .                       \tag{20}
+\]
+In the first test the parameter in Section~4 is $2k\lambda_0$ and the space scale is $\sqrt{2\pi k}$. At rate $1/2$ the full triangular sum gives the ratio bound used in Section~19.
+
+\parttitle{23}{Localization and the finite alternative}
+In (20), $p(1)=0$ and $p'(1)=-p(0)/3$ by differentiating the triangular lattice Poisson formula at equality. By \cite[Sections 15--16]{mag} there are a fixed $h>0$ and $c_Q\asymp Q$ such that on $|u|\le hQ$
+\[
+       W(s(Q+u))\ee^{-u/2}
+          \ge \ee^{-\lambda_0 u}+c_Q p(\sqrt{1+u/Q}).
+\]
+The proof matches derivatives at zero, uses a strict quadratic inequality near zero and linear dominance of the packing term on the positive ray. Its constants use only the uniform scaled derivative bounds of Section~21. Below the comparison interval the integral of the right side off zero is at most $C Q^3\exp(\delta Q-hQ/8)$ by (19). Above it the packing term is nonpositive and the exponential has integral at most $C Q^2\exp(2\delta Q-\lambda_0 hQ)$. Choose $\delta$ sufficiently small. This proves the first line of (18).
+
+For $P=2b_*k$ instead take the radial function $J_0$ of \cite[Section 31]{mag} with $J_0(0)=b_*/\pi$, $\widehat J_0(0)=1$ and nonnegative transform. Then
+\[
+             \int_{x\ne0} J_0(\sqrt{v/(P+2)})\dd\nu
+                                     \ge m_f^2/(\pi k).
+\]
+The integrand is nonpositive at $v\ge P+2$, and its positive part times $\exp(v/2)$ is at most $C\exp(P/2)/P$ by the bounded slope at contact. This proves the ratio bound in Section~19 without (19), by integrating against the full Gaussian off zero. Here (19) also shows the part below $(1-h)P$ is negligible for small fixed $h>0$ and sufficiently small $\delta$. On the remaining interval $W(sv)$ is bounded below, giving the second line of (18).
+
+\parttitle{24}{Uniform high-frequency estimates}
+We record two estimates on the uniform-coordinate torus. First, for an absolute $c_0>0$ independent of sufficiently small $\delta$,
+\[
+       \norm g_\infty\le C\ee^{-c_0 Q},\qquad
+       \norm{C_-^j g}_p\le(C/\sqrt Q)^j \norm g_p,\quad
+                                         p=2,\infty .           \tag{21}
+\]
+The analytic continuation of the density satisfies
+\[
+              |\rho_f(y+\ii z)|\le C\exp(\delta Q+s|z|^2)
+\]
+by the overlap formula of \cite[Section 9]{mag} and the bound on $f$. Split the annular multiplier into finitely many smooth cones. On each cone some unit vector $e$ has $\xi\cdot e\ge a_1\sqrt Q$ with fixed $a_1>0$. Shift by $z=-a_1\sqrt Q\,e/(2s)$ and compensate in the multiplier by $\exp(\xi\cdot z)$.
+
+After rescaling the frequency variable by $\sqrt Q$, derivatives through order four of the compactly supported symbol are bounded by $C(1+Q)^4\exp(-a_1^2 Q/(2s))$. Integration by parts and periodization give the same bound on the kernel $L^1$ norm. The continued density costs at most $C\exp(\delta Q+a_1^2 Q/(4s))$, proving the first estimate.
+
+For the second estimate insert a smooth frequency cutoff equal to one on the band. The multiplier of $C_-$ on this band has a kernel of $L^1$ norm at most $C/\sqrt Q$ by the same rescaling without a shift. Each output remains supported on the same band. The corresponding estimate for $Tg$ is $\norm{Tg}_p\le (C/Q)\norm g_p$.
+
+\parttitle{25}{Derivatives of the projected density}
+Second, for $0\le j\le2n+2$, any product $\partial^j$ of the two operators $\partial_\pm$ satisfies
+\[
+    \norm{\partial^j(\rho_f-1)}_2
+                \le C(C_1\sqrt Q)^j\ee^{\delta Q}\sqrt{S_P}.    \tag{22}
+\]
+For frequencies $q\le 40Q$ this follows from (15) and Parseval, absorbing a power of $Q$ for every fixed $\delta>0$. Above that cutoff, use the measure of Section~22. The squared norm on this part is
+\[
+                   \int_{sv>40Q}(sv)^j\ee^{-v/2}\dd\nu .
+\]
+For $n\le\gamma Q$ with small enough $\gamma$, on this set
+\[
+          (sv)^j\ee^{-v/2}
+                 \le (40Q)^j\ee^{-v/4-5Q}.
+\]
+Indeed $v\ge20Q$, $s\le2$ and the function $v^j\exp(-v/4)$ is decreasing there. The integral of $\exp(-v/4)$ is at most $C\exp(2\delta Q)$ by the unit-ball bound. This proves (22).
+
+In the Gram matrix (7) we may therefore replace $\rho_f$ by one with errors $E_{ij}$ satisfying
+\[
+          \norm{E_{ij}}_2
+             \le C(C_2\sqrt Q)^{i+j}\ee^{\delta Q}\sqrt{T_0},
+                                  \qquad i,j\le n+1.           \tag{23}
+\]
+Use (18), $l!\le(n+1)^l$ and the binomial sums as in Section~11. In particular the growth in the degree after extracting the natural frequency factors is at most exponential in the degree.
+
+\parttitle{26}{The derivative test and the raised component}
+Use the vector $\Dw_g$ in Section~7 with the current $f,g,s$. Equations (5)--(8) and (21)--(23) yield
+\[
+ \begin{split}
+       \norm{R_s\Dw_g-g f}_2 &\le C\ee^{-\eta Q}\sqrt{T_0},\\
+       \norm{\Dw_g}_2^2&=\sum_\xi |g_\xi|^2 F_s(q)
+                                      +O(\ee^{-\eta Q}T_0),\\
+       \norm{(R_s f)^*\Dw_g+2s C_-^2 g}_2
+                                 &\le C\ee^{-\eta Q}\sqrt{T_0},\\
+       \norm{\Dw_g}_\infty&\le C\ee^{-\eta Q}.
+ \end{split}                                                    \tag{24}
+\]
+For the first line, (6) bounds the residual by
+\[
+           C\sqrt{T_0}\exp(\delta Q/2)(C_3\sqrt{(n+2)/Q})^{n+1}.
+\] The last line follows by the same geometric bound term by term, now with $\norm g_\infty$ in (21).
+
+For the second line multiply the Gram errors (23) by one $C_-^{i+1}g$ in supremum norm and one $C_-^{j+1}g$ in $L^2$. This costs at most $C C_4^{i+j}\exp(-(c_0-\delta)Q)T_0$ per term. Use (8) for the diagonal sum. For the third line only $i=1$ is needed, so the other factor can be taken in supremum norm and the error is proportional to $\sqrt{T_0}$. The constant-density calculation leaves exactly the $j=1$ term, with its minus sign.
+
+First fix $\gamma>0$ small for (8), (10), (22) and the geometric and binomial bounds here. Then choose $\delta>0$ sufficiently small for Section~23, (21) and the first line of (24). Thus the allowed loss in (15) does not consume the gain from the growing degree.
+
+\parttitle{27}{Testing the length equation}
+In the transformed cell write $r'=r\circ G$, $w_B'=w_B\circ G$. The exact length of $w=f+h$ gives
+\[
+       T_0=\Eav{g r'}-2\Rea\ip{g f}h+O(\ee^{-\eta Q}T_0).       \tag{25}
+\]
+The term with $|h|^2$ is bounded by (14) and (21). The difference due to the cutoff is also negligible. For example its $L^1$ norm is at most
+\[
+           C\big(d_0^2+d_0\norm r_2\big)\le C Q^2 S_P
+\]
+by the exceptional measure and Cauchy's inequality. Multiply by $\norm g_\infty$ and use (18). Throughout, complex inner products are area averages, conjugate linear in the first argument.
+
+By (14), (16) and (24),
+\[
+ \begin{split}
+       -2\Rea\ip{g f}h
+          ={}&-2\Rea\ip{\Dw_g}E+
+                \Rea\ip{\Dw_g}{(\partial_-a) R_s f}\\
+              &\hspace{9mm}+O(\ee^{-\eta Q}T_0).
+ \end{split}
+\]
+Indeed $R_s$ is adjoint to $\LLL_s$ and $\LLL_s h=\LLL_s w$. In the error involving $P_2$ one uses the last line of (24). The other error is the $L^2$ residual times $\norm h_2$.
+
+In the remaining derivative term, apply the third line of (24) against $\partial_-a$, whose $L^2$ norm is at most $C Q\sqrt{S_P}$. The result is
+\[
+          \Rea\ip{\Dw_g}{(\partial_-a) R_s f}
+                 =-2s\Rea\ip{C_-^2g}{\partial_-a}
+                                               +O(\ee^{-\eta Q}T_0).
+\]
+
+\parttitle{28}{Why the field enters with an inverse Laplacian}
+Recall $a=Y_1-\ii Y_2$. With periodic scalar derivatives we have
+\[
+ \begin{split}
+      \Rea\ip{C_-^2g}{\partial_-a}
+         &=\Rea\ip{\partial_-Tg}a\\
+         &=-\Eav{(Tg)\operatorname{div}Y}.
+ \end{split}
+\]
+The first equality uses $\partial_-^*\partial_-=-\Delta$. The second uses the reality of $g$. Equation (13) now gives
+\[
+             -2s\Rea\ip{C_-^2g}{\partial_-a}
+                          =-2\Eav{(Tg)b'}+O(\ee^{-\eta Q}T_0).
+\]
+The constant part of $b'$ drops out by the zero mean of $Tg$. Estimate the $L^1$ remainder in (13) against (21).
+
+Thus the linear constraint promised in Section~6 takes the following averaged form.
+\[
+ \begin{split}
+       T_0={}&\Eav{(g+2\ell t\,Tg)r'}
+          -2\Rea\ip{\Dw_g}E-2t\Eav{(Tg)w_B'}\\
+             &\hspace{19mm}+O(\ee^{-\eta Q}T_0).
+ \end{split}                                                     \tag{26}
+\]
+This last substitution uses the exact relation $b'=t(w_B'-\ell r')$. In particular no error term has been multiplied by an unbounded $t$ in obtaining (26).
+
+The correction in the first factor and the last field term have the same origin. They are the two terms of $-2\Eav{(Tg)b'}$ after completing the magnetic square in the energy.
+
+\parttitle{29}{The dual norm in the physical area measure}
+Recall $j=\det DG$. Cauchy's inequality in the physical measure, which in $y$ coordinates has weight $j$, bounds the square of the three leading terms on the right of (26), taken together, by $D K$, where
+\[
+      K=\Eav{j^{-1}
+          \left(\tfrac2c|g+2\ell t\,Tg|^2+
+                4t|\Dw_g|^2+8\ell t^2|Tg|^2\right)} .          \tag{27}
+\]
+The section $E$ includes the cutoff with modulus at most one, which is sufficient. At $\ell=0$ the last pair is omitted.
+
+We can replace $j^{-1}$ by one at cost $O(Z^2 T_0\ee^{-\eta Q})$. Indeed its difference from one has $L^2$ norm at most $C Q\sqrt{S_P}$. Each of the three factors being squared in (27), including the square root of its coefficient, has $L^2$ norm at most $C Z\sqrt{T_0}$ and supremum at most $C Z\exp(-\eta Q)$. These estimates follow from (21), (24), $x\sqrt\ell\le Z$ and $\sqrt t\le\sqrt Q Z$. Powers of $Q$ in the supremum bound are absorbed as before.
+
+Parseval and (24) give
+\[
+ \begin{split}
+       K&=\sum_\xi H_s(q)|g_\xi|^2+O(Z^2 T_0\ee^{-\eta Q})\\
+        &\le H_s(sP) T_0(1+O(\ee^{-\eta Q})).
+ \end{split}
+\]
+For the inequality use $W(q)^2 H_s(q)\le H_s(sP) W(q)$ in Section~21. The omitted error in $\norm{\Dw_g}_2^2$ is multiplied by $t$, which costs at most $QZ^2$.
+
+\parttitle{30}{Completing the comparison}
+Since (18) gives $T_0>0$, (26)--(27) imply
+\[
+                  D\ge\frac{T_0}{H_s(sP)}(1-O(\ee^{-\eta Q})).
+\]
+Here $s=1+O(Q\sqrt{S_P})+o_L(1)$, and
+\[
+              H_s(sP)=H(P)\big(1+O(\ee^{-\eta Q})\big)+o_L(1)
+\]
+by $F_s(sP)=F(P)/s$ and the positivity of all the terms. This comparison is relative after the limit in $L$, even if $H(P)$ grows with $k$.
+
+For $P=Q$ use the first line of (18). This proves the lower bound of Theorem~\ref{sharp} in the remaining range of $t$. For $P=2b_* k$ use the second line and $H(P)\asymp Z^2$. Together with Section~19, this proves the lower bound of Theorem~\ref{finite}. The upper estimates were proved in Section~14.
+
+\topic{What is assumed}
+The sharp lower bound uses the two Fourier hypotheses only to locate enough density variation in a frequency annulus and, for very small $t$, to identify the variational ratio. The projection and the change of coordinates do not require sharpness of any packing inequality. The alternative lower bound uses the explicit rational sign calculation in \cite{mag}. The comparison for the actual unit and magnetic derivatives uses no numerical fit.
+
+\topic{What is uniform}
+For every $k$ above a fixed threshold the supremum of the relative error in Theorem~\ref{sharp} over all positive $t$ and all $\ell\in[0,1]$ is at most $C\exp(-\eta Q)$. This includes parameters varying much faster than exponentially in either direction. The constants are not estimated for small $k$.
+
+\parttitle{31}{The normalized distribution of costs}
+There is a further consequence of the lower bound. Under both Fourier hypotheses, on minimizing sequences the three contributions to $D$, divided by $M$, are respectively
+\[
+     \frac{4t F(Q)}{H(Q)},\qquad
+     \frac{(2/c)(1+2\ell x)^2}{H(Q)},\qquad
+     \frac{8\ell x^2}{H(Q)},                                    \tag{28}
+\]
+up to additive $O(\exp(-\eta Q))$ errors and $o_L(1)$. We list kinetic, length and magnetic costs in this order. The errors are absolute on these fractions, so that a vanishing share is allowed.
+
+For $t\ge\exp(-\delta Q)$, the chain through (26)--(27) must be sharp to exponential relative accuracy. More explicitly, let $p_i$ be the three fractions of $D$ and let $K_i$ be the corresponding terms of (27). Cauchy's inequality separately in each term gives
+\[
+       (1-O(\ee^{-\eta Q}))T_0
+                       \le\sqrt{DK}\sum_i\sqrt{p_i K_i/K}.
+\]
+By (18) and the matching upper bound, the sum lies between $1-O(\exp(-\eta Q))$ and one. Thus the two vectors of square roots differ in Euclidean norm by $O(\exp(-\eta Q/2))$.
+
+It remains to evaluate the three parts $K_i/K$. A uniform frequency band estimate alone would permit relative shifts of fixed size in the squared frequencies. To obtain (28) we use the strict inequality behind Section~23 to narrow the part of the band that contributes to the cost.
+
+\parttitle{32}{Concentration from strictness}
+Use $P=Q$. Write $u=v-Q$ in Section~23 and consider the difference
+\[
+        G(u)=W(sv)\ee^{-u/2}-\ee^{-\lambda_0 u}
+                                      -c_Q p(\sqrt{v/Q}).
+\]
+On $|u|\le hQ$, decreasing $h$ if necessary, the comparison there gives
+\[
+             G(u)\ge c_2\min(u^2,1)W(sv)\ee^{-u/2}.
+\]
+Indeed on bounded intervals the difference converges with its first two derivatives to
+\[
+         \ee^{-u/2}-\ee^{-\lambda_0 u}+(1/2-\lambda_0)u,
+\]
+which is strictly positive off zero and has positive second derivative at zero. The value and first derivative match exactly at zero for every $Q$. For large negative $u$ the first term dominates, and for large positive $u$ the negative of the packing term is positive of order $u$. This proves the uniform inequality.
+
+The two terms subtracted from $W(sv)\exp(-u/2)$ outside this interval have positive part with exponentially small total integral off zero by the tail bounds of Section~23. Equations (20), (26)--(27) and near minimality give $T_0=S(1+O(\exp(-\eta Q)))$. It follows that
+\[
+    \sum_\xi\min((q/s-Q)^2,1)W(q)|(\rho_f)_\xi|^2
+                                          \le C\ee^{-\eta Q} S.  \tag{29}
+\]
+For large fixed $k$ this is a statement up to the same vanishing finite-square errors as in Section~15.
+
+Each term of $H_s(q)$, divided by $H_s(sQ)$, and the weight $W$ are uniformly bounded and Lipschitz on the band. Apply (29) and Cauchy's inequality to replace these functions by their values at $sQ$ in the averages defining the three $K_i$.
+
+\parttitle{33}{Saturation in the small-parameter range}
+In more detail, apart from the errors of Section~29 each $K_i$ has the form
+\[
+                    \sum_\xi H_{s,i}(q)W(q)^2 |(\rho_f)_\xi|^2
+\]
+for the corresponding summand of $H_s$. Use (29) with the function $H_{s,i}(q)W(q)/H_s(sQ)$ and $W(sQ)=1$. This gives the desired fractions in (28) after replacing $s$ by one. Section~31 then transfers them from $K$ to $D$.
+
+For $t<\exp(-\delta Q)$, Section~19 gives a lower bound on the length term alone which agrees with the full cost to exponential relative accuracy. Both other contributions are nonnegative. This proves (28) there as well.
+
+For example, suppose $x\to\infty$ and $\ell x\to y$ with $y$ finite. The fraction of kinetic cost then tends to $1/(1+2y)$, that of magnetic cost to $2y/(1+2y)$, and the length term tends to zero. These fractions follow already from $QF(Q)\to1$. They concern the residual magnetic square in the definition of $M$. They should not be read as fractions of the original, unshifted energy in Section~3.
+
+If $\ell>0$ is fixed and $x\to\infty$, the kinetic share tends to zero. The two remaining shares tend to $\ell/(c+\ell)$ and $c/(c+\ell)$, respectively. Thus sending the field flexibility to zero at fixed $x$ need not give the same result as sending $x$ to infinity first.
+
+\parttitle{34}{A consequence for unit vectors}
+For unit magnetic sections with mean induction one, let
+\[
+       I_k(\mu)=\inf\Eav{|\LLL_A u|^2+\mu b^2},\qquad \mu>0,
+\]
+where the infimum is over smooth magnetic tori of any positive integer flux and shape, and over compatible connections. The connection is a free variable. Under Section~4,
+\[
+        I_k(\mu)=\frac S{4F(Q)+4/(\mu Q^2)}
+                            \left(1+O(\ee^{-\eta Q})\right)      \tag{30}
+\]
+as $k\to\infty$ uniformly for $\mu>0$.
+
+For a lower bound take $t\to\infty$ with $\ell t=1/(2\mu)$. A unit trial in $tM$ then pays exactly the displayed cost in the definition of $I_k(\mu)$. A periodic trial is admissible in the bulk by the tiling argument in Section~14. The uniform estimate now gives the lower bound since $H(Q)/t\to4F(Q)+4/(\mu Q^2)$.
+
+For the upper bound use the trial of Sections~10--14 at these parameters and fixed large $k$. All data are smooth on a fixed triangular cell. The scalar $r_0$ tends to zero, so the limit of the trial is unit length. In the expression for $tM$, its length contribution tends to zero since $r_0=O(1/t)$ here. The residual square tends to $\mu b^2$ and the kinetic part tends to the corresponding norm on the limiting section. The resulting trial proves (30).
+
+The same proof with $\ell=0$ throughout recovers the unit-length fixed-field asymptotic in \cite{mag}. Equation (30) concerns independent connections. Requiring a connection induced by a projective map can change the derivative cost substantially.
+
+\parttitle{35}{An application to projective curvature}
+A unit section satisfying $\LLL_Au=0$ determines its connection, because $u^*D_Au$ is purely imaginary in each component and $u^*\LLL_Au=0$ implies $u^*D_Au=0$. Its projective class obeys the Cauchy--Riemann equation with the orientation determined by $\LLL_A$. In particular, among such sections on the tori of Section~34,
+\[
+        \inf \Eav{(B-1)^2}=\frac{Q^2 S}{4}
+                                \left(1+O(\ee^{-\eta Q})\right) \tag{31}
+\]
+under the same two Fourier hypotheses.
+
+Indeed apply (30) to any such section, divide by $\mu$ and send $\mu\downarrow0$. The bound is uniform, so no interchange of minimizers with this limit is necessary. For the upper bound use $u=f/\sqrt R$ from Section~10 with connection $A_1+J\nabla\log R/2$. This section satisfies $\LLL_Au=0$ and $B=1+\Delta\log R/2$. The expansion of Section~10 gives (31).
+
+Theta-function constructions of multicomponent Skyrmion crystals and exponential suppression of charge modulation already appear in \cite{sky}. Related constructions of nearly flat band geometry and an obstruction to exact flatness are discussed in \cite{mera}. There is no claim that curvature must vary for arbitrary maps into a finite projective space. For instance \cite{varjas} treats models with constant curvature outside the corresponding ideality condition.
+
+The infimum in (31) allows the degree to vary. It bounds every admitted section from below, while the trial uses degree $k$. It does not identify the optimal shape for a prescribed degree or describe a microscopic Hamiltonian.
+
+\parttitle{36}{Two exact checks in an oscillator basis}
+The program \cod{flux\_oscillator.py} uses rational arithmetic. For one scalar wave with real lowering symbol $\lambda$ set $q=\lambda^2$. In the displaced basis indexed by $R_s^j f$, the lowering and raising operations on coordinate vectors $e_j$ become
+\[
+       L e_j=\lambda e_j+2sj e_{j-1},\qquad
+       R e_j=\lambda e_j+e_{j+1},\qquad
+       \norm{e_j}^2=(2s)^j j! .
+\]
+The basis refers to the wave multiplying each vector, and the lowest section has integrated squared norm one. The term with $j=0$ at index $-1$ is omitted. In this basis the coefficient of $\Dw_g$ for the single wave is $(-1)^j/\lambda^{j+1}$. The test checks the single residual of (5), its norm calculation for the test vector, the raised coefficient and the primitive (9) with the natural field-$s$ scaling.
+
+As a second calculation the program uses a polynomial in $RL$ in the falling-factorial basis of \cite[Sections 18--21]{mag}. If its Poisson response is the polynomial $P(q)$, the $e_1$ coefficient after lowering is
+\[
+                        q\big(P'(q)+2sP''(q)\big).
+\]
+This follows by applying $L$ to $R^jL^je_0$ and extracting the coefficient of $e_1$ by the binomial formula. The tests include 144 combinations of polynomial degree, displacement and scale.
+
+Finally 1,350 sets of positive-energy parameters test the identities of Section~6, including $\ell=0$ and extreme scale ratios. In 2,700 perturbations along the constraint, the increase equals the positive quadratic form of the perturbation.
+
+\parttitle{37}{Evaluating the constructed section}
+The separate \cod{flux\_cell.py} uses Landau-gauge Gaussian sums for the components, with the phases of \cite[Section 12]{mag}. For a Gaussian term in $x_1-a j$ write $z=x_1-a j$ with $a=2\pi/\sqrt Q$. The real multipliers for the raised terms obey
+\[
+           h_0=1,\quad h_1=2z,\quad
+                         h_{j+1}=2z h_j-2j h_{j-1}.
+\]
+The recurrence index here is independent of the index of the Gaussian term. The program forms $U,\Dw_g$ directly in these components. The periodic scalars in Sections~12--13 are differentiated by Fourier transforms in the two angles of the density cell.
+
+The following entries are the trial energy divided by $S/H(Q)$, for $c=1$. The numerical choice $n=\max(2,\lfloor Q/10\rfloor)$ tests the construction at moderate degrees. The existence proof uses a sufficiently small constant $\gamma$ and does not assert a bound at this choice.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+ $k$ & $n$ & $x=1,\ell=0$ & $x=1,\ell=1$ & $x=10^7,\ell=10^{-7}$\\
+\midrule
+2 & 2 & 1.04232948 & 0.98694287 & 0.99943198\\
+3 & 2 & 1.00248070 & 1.00780239 & 1.00640089\\
+4 & 2 & 1.00221815 & 0.99938047 & 1.00032378\\
+6 & 4 & 1.00001954 & 0.99997468 & 0.99998778\\
+8 & 5 & 1.00000112 & 0.99999945 & 0.99999997\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{Floating-point diagnostics. In the full set of 56 trials the meshes of side 36 and 64 agreed to within $2\cdot10^{-14}$ on the recorded ratios and shares. This is not an interval bound or a computation of the infimum.}
+
+\parttitle{38}{A formal implication from the Gaussian certificate}
+The module \cod{MagneticShell.lean} imports the Gaussian pair and its lattice Poisson identity from the development cited in \cite{gauss}. It checks a precise part of the passage to (20). Here is how its input is normalized.
+
+Push the measure $\nu$ of Section~22 forward by division of the spatial coordinate by $\sqrt{2\pi k}$. Call the result $\mu$. Its atom at zero is $m=m_f^2$. The dual atom now has mass at least $m$. Let $p=\mu-m\delta_0$ and $q=\widehat\mu-m\delta_0$. The two are positive measures integrating Schwartz tests. In this normalization the required identity is
+\[
+         \int f\dd p+m f(0)=\int g\dd q+m g(0)
+\]
+for real Schwartz pairs $g=\widehat f$. The measures from the overlap are even, so reversal at the second Fourier transform makes no difference.
+
+Under these assumptions the Lean file proves
+\[
+   \int\ee^{-\pi\alpha|x|^2}\dd p
+       \ge m\sum_{z\in\Lambda\setminus\{0\}}\ee^{-\pi\alpha|z|^2}
+       \ge 6m\exp(-2\pi\alpha/\sqrt3)
+\]
+for every $\alpha>0$. The formal statement uses extended nonnegative reals for the lattice sum. The external proof supplies the minorant and the identity evaluating its contribution. The new steps compare the two integrals and extract six explicit lattice indices.
+
+The construction of $\nu$, positivity of its Fourier transform and the rescaling in this section are analytic inputs to the formal implication. The packing comparison, localization and magnetic derivative estimates are separate from this file.
+
+\parttitle{39}{Reproduction and scope}
+From the reproduction directory use
+\begin{quote}
+\small\ttfamily
+python -I -B tests/flux\_oscillator.py\\
+python -I -B tests/flux\_cell.py
+\end{quote}
+The first program uses the Python standard library and the second uses NumPy. The repository also includes \cod{FluxCrossover.lean} for 11 algebraic statements used in the analysis. These include telescoping, the backward recurrence, the energy split, the sign in the field contribution and the deduction from the near equality in Cauchy's inequality.
+
+The optional Gaussian verification uses a different Lean toolchain. The companion program \cod{formal/flux/check.py} selects two targets in the cited source revision, checks the joint import graph against Git blobs, builds the modules separately and checks the four declarations in Section~38. The repository instructions specify the revisions and an optional kernel replay. Neither a successful build nor replay verifies the analytic proofs in this manuscript.
+
+\topic{Questions for independent review}
+The most important checks are the term from $DY$ in (16), the factor of $2s$ in (24), the two different volume measures in (26)--(27) and the uniformity of the split in Section~13. The zero-field case (3) and the strong constraint limits in Sections~34--35 have different parameter conventions.
+
+The results concern a planar continuum variational functional. A microscopic electronic model, a dynamical quantum gauge field and the finite-temperature properties of a sample require additional assumptions and observables.
+
+\parttitle{40}{References}
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize Companion arguments and related literature}
+\begin{thebibliography}{11}
+\bibitem{mag} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/b33de3825cd13b90d2756314cb00e2b6b5ffa62d/papers/magnetic-rank.pdf}{Unit-length spin fields in a magnetic flux and the cost of a finite component count}, companion review manuscript.
+\bibitem{gl} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2d6d75dd4293593a052091f41e72694562047c86/papers/gl-response.pdf}{Magnetic response of a multicomponent Ginzburg--Landau condensate}, companion review manuscript.
+
+\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{moore} M. A. Moore, T. J. Newman, A. J. Bray and S.-K. Chin, \href{https://arxiv.org/abs/cond-mat/9707297}{Mixed phases in $U(N)$ superconductivity}, arXiv:cond-mat/9707297.
+\bibitem{df} G. Di Fratta and V. V. Slastikov, \href{https://arxiv.org/abs/2611.17543}{The triangular Abrikosov constant and the Thomas--Fermi $\Gamma$-limit of rotating Bose--Einstein condensates}, arXiv:2611.17543.
+\bibitem{cheng} Q. Cheng, \href{https://arxiv.org/abs/2612.12459}{The Abrikosov ratio in the lowest Landau level: sharp values, rigidity, and stability}, arXiv:2612.12459.
+\bibitem{gauss} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/An-atomic-certificate-for-triangular-lattice-universal-optimality-September-26-2026/paper.pdf}{An atomic certificate for triangular-lattice universal optimality}, preprint. See the corresponding \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Analysis/Triangular/GaussianMinorants.lean}{Gaussian minorants file}.
+\bibitem{pack} OpenAI, \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/preprints/A-sharp-Fourier-certificate-for-planar-circle-packing-September-23-2026/paper.pdf}{A sharp Fourier certificate for planar circle packing}, preprint. See the corresponding \href{https://github.com/openai/math/blob/0a7d702ba75db81ba09de7600adeefcd637588c1/lean/OAI/Analysis/PlanarPacking/Main.lean}{planar packing file}.
+\bibitem{sky} D. L. Kovrizhin, B. Dou\c{c}ot and R. Moessner, \href{https://arxiv.org/abs/1207.4021}{Multicomponent Skyrmion lattices and their excitations}, arXiv:1207.4021.
+\bibitem{mera} B. Mera and T. Ozawa, \href{https://arxiv.org/abs/2107.09039}{Engineering geometrically flat Chern bands with Fubini--Study K\"ahler structure}, arXiv:2107.09039.
+\bibitem{varjas} D. Varjas, A. Abouelkomsan, K. Yang and E. J. Bergholtz, \href{https://arxiv.org/abs/2107.06902}{Topological lattice models with constant Berry curvature}, arXiv:2107.06902.
+\end{thebibliography}
+\endgroup
+\end{document}
