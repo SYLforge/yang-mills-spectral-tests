@@ -1,0 +1,816 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.595}
+\setlength{\parskip}{.66em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\CE}{\E_{\rm in}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CF}{C_{\rm f}}
+\newcommand{\CA}{C_{\rm a}}
+\newcommand{\OO}{O_{\rm m}}
+\newcommand{\HHs}{\mathcal H}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Uu}{\mathrm{U}}
+\begin{document}
+\pdfbookmark[1]{Fluctuations of a link in one temporal layer}{intro}
+{\linespread{1.14}\noteheading{A sign change in the first correction\\to conditional Wilson link fluctuations}}
+\synopsis{We study a single link after fixing the field outside a cube of parallel links. We propose a formula for the first correction to the Dirichlet Green function. The correction is eventually negative for every connected nonabelian group considered here. It is positive at all radii for tori.}
+
+Take the four-dimensional periodic Wilson measure for a compact connected matrix group $G\subset\Uu(m)$ of dimension $d>0$. Let the shortest period be $D$ and all periods be even. Use Haar probability and the weight $\exp(\beta\Rea\tr U_p/m)$ once per elementary square. Write $|Z|^2=\tr(Z^*Z)/m$.
+
+In one temporal step leave free precisely the time links in the spatial cube $[-R,R]^3$. Let $Z$ denote the link at its center and $\omega$ all frozen links. Write $h_R$ for the center diagonal of the three-dimensional Dirichlet Green matrix. Our observable is
+\[
+      A_R=\frac{\beta}{d}\,\E\Big[1-\big|\E[Z\mid\omega]\big|^2\Big].
+\]
+For each fixed integer $R\ge0$, as $\beta,D\to\infty$, we obtain
+\[
+             \boxed{\,A_R=h_R+\Lambda_R/\beta+o(1/\beta).\,}
+\]
+For the defining $\SU(2)$ matrices, the first negative $\Lambda_R$ is at $R=10$. In particular $\Lambda_0=1/18$, but $\Lambda_{10}$ is near $-0.004186$. The sign refers to the correction to a positive variance.
+
+\readnote{AI-assisted mathematical manuscript for independent review. The formula uses a local Maxwell estimate and finite calculations. It concerns fluctuations at short distances and gives no positive continuum mass-gap bound.}
+
+\parttitle{1}{What is held fixed}
+The time axis is arbitrary. Orient positive links in increasing coordinates and take reversed links to be their inverses. Choose one time step with an embedded copy of
+\[
+          \BB=\{-R,\ldots,R\}^3,\qquad s=R+1,
+\]
+and a one-site collar. The unfrozen variables are the time links $Z_x$ starting at the points of $\BB$ in this step. Both spatial slices, all other time steps and all time links outside the cube are frozen.
+
+Write $\CE$ for conditional expectation at this exterior. To draw a pair, sample the exterior from its marginal in the Wilson law and then draw two conditionally independent interiors. For any random variable $Y$ depending on one interior write $\delta Y=Y-Y'$ for the difference of its values. Thus
+\[
+         A_R=\frac{\beta}{2d}\,\E|\delta Z|^2,\qquad Z=Z_0 .
+\]
+The norm is invariant under independent unitary frame changes at the two endpoints, provided both draws use the same changes. The exterior is averaged with its original weight throughout.
+
+The number $A_R$ is nondecreasing in $R$ at fixed torus and coupling, by orthogonal projection onto decreasing spaces of exterior functions. The leading term $h_R$ is also increasing. There is no monotonicity implication for their difference.
+
+\topic{Context}
+The use of two copies with common links has precedents in gauge systems \cite{grady}. Conditional subsampling is also central to multilevel estimation \cite{multi}. We ask for the weak-coupling coefficient of a local conditional second moment, and then use it for a product along a line.
+
+\parttitle{2}{The group constants}
+Use the real inner product $\ip XY=\Rea\tr(X^*Y)/m$ on the ambient matrix space. Write $\tau(X)=\Rea\tr(X)/m$. For an orthonormal basis $T_1,\ldots,T_d$ of the Lie algebra $\Lie$ put
+\[
+ \CF=-\sum_i T_i^2,\qquad
+ \CA X=-\sum_i[T_i,[T_i,X]],\qquad
+ \sigma=\frac{\tau(\CF^2)}{d},\qquad
+ \kappa=\frac{\tr_{\Lie}\CA}{d}.
+\]
+The matrix $\CF$ commutes with $G$ and is positive semidefinite, with $\tau(\CF)=d$. The map $\CA$ on $\Lie$ commutes with the adjoint action and satisfies $\ip X{\CA X}=\sum_i |[T_i,X]|^2$. In particular $\kappa=0$ precisely when the Lie algebra is abelian, equivalent to commutativity here by connectedness.
+
+The orthogonal Hermitian and skew-Hermitian parts of $T_iT_j$ give
+\[
+ \frac{1}{d}\sum_{i,j}\left|\frac{T_iT_j+T_jT_i}{2}\right|^2
+      =\sigma-\frac\kappa4>0.                                  \tag{1}
+\]
+Indeed the total sum before orthogonal splitting is $\tau(\CF^2)$, and the commutator halves contribute $d\kappa/4$. The diagonal terms in (1) already give strict positivity.
+
+For $\SU(n)$ in the defining representation one has $\sigma=d=n^2-1$ and $\kappa=2n^2$. For $\Uu(n)$ they are $\sigma=d=n^2$ and $\kappa=2(n^2-1)$. These values use normalized trace in the metric. The group constants can depend on the embedding.
+
+\topic{Why retain both numbers?}
+The scalar $\sigma$ measures the mean square of the Casimir acting on the ambient columns. The trace $\kappa$ measures the strength of the adjoint action on the Lie algebra. A central factor contributes to the first number even though it cannot give a commutator term. Keeping $\CF$ as a matrix in the proof also allows reducible embeddings.
+
+\parttitle{3}{The lattice matrices}
+Use the positive graph Laplacian $L$ on $\BB$ with diagonal $6$ and value $-1$ at neighboring pairs. Functions are extended by zero off $\BB$ in forming the differences. Put
+\[
+      H=L^{-1},\qquad p=H\Id_0,\qquad h=p_0=h_R,\qquad
+      D_R=\sum_{x\in\BB}p_x^2.
+\]
+Here $\Id_0$ is the unit mass. Order the internal nearest-neighbor edges by positive orientation. Let the column of $M$ at $e=(x,y)$ have value $-p_y$ at $x$ and $p_x$ at $y$, with zero elsewhere. Define
+\[
+                    T=\diag(p_xp_y)-M^t H M.                    \tag{2}
+\]
+Use $g_j$ for the infinite-lattice Green function in dimension $j=3,4$ with Fourier multiplier $(4\sum_l\sin^2(k_l/2))^{-1}$. Define
+\[
+ \begin{split}
+   b(z)&=2\big[g_4(z,0)+g_4(z,1)\big],\qquad z\in\ZZ^3,\\
+   B_{(x,x+\hat i),(y,y+\hat j)}&=\Id_{i=j}\, b(x-y),\qquad
+   V_R=\tr(TB).
+ \end{split}                                                    \tag{3}
+\]
+All quantities depend on the cube alone. When $R=0$ the trace is zero by convention.
+
+The matrix $B$ is the covariance of a sum of spatial components on two adjacent slices of the same four-dimensional free vector field. The term $g_4(z,1)$ accounts for that dependence. The role of $T$ is to remove gradients of vertex functions. We will prove both statements in the coefficient calculation.
+
+\parttitle{4}{A uniform expansion}
+Set
+\[
+  N=\left\lfloor\min(D/200,\beta^{1/6})\right\rfloor,\qquad
+  u_R=\frac h4-\frac{h^2}2 .
+\]
+In error estimates the constants can depend on the fixed group and embedding.
+
+\begin{theorem}\label{main}
+For sufficiently large $N$ and $1\le s\le N^{1/4}$,
+\[
+ \begin{split}
+ \beta(A_R-h)&=\Lambda_R+O(s^5/N),\\
+ \Lambda_R&=\Big(\sigma-\frac\kappa4\Big)u_R
+                     +\frac\kappa8\big(D_R-2V_R\big).
+ \end{split}                                                    \tag{4}
+\]
+Independently of $\beta,D$, the coefficients satisfy
+\[
+ \lim_{R\to\infty}\frac{\Lambda_R}{D_R}
+       =\frac{\kappa}{8}\big(2-16g_4(0)\big),\qquad
+                   D_R\asymp R+1.                             \tag{5}
+\]
+\end{theorem}
+
+Since $g_4(0)>1/8$ by the random walk expansion, (5) is negative for every nonabelian group here. For $R\to\infty$ with $s=o(N^{1/4})$, (4) and (5) give a negative sign for the \emph{actual} difference $A_R-h_R$ eventually. The factor $s^5/N$ divided by $D_R$ tends to zero in this regime.
+
+For a torus, $\kappa=0$ and $u_R>0$ since $0<h\le g_3(0)<0.26$ \cite[Section 27]{per}. At $R=0$ both terms in (4) are nonnegative and the first is positive for all groups. Thus a bound asserting $A_R\ge h_R$ for all $R$ at sufficiently weak coupling fails already at a fixed radius for nonabelian groups.
+
+For example, a growing radius with $s^4=o(D)$ and $s^{24}=o(\beta)$ is covered. These powers arise from uniform upper estimates on the remainder. They are not claimed to mark a physical threshold.
+
+\parttitle{5}{A line observed from outside a tube}
+For $\ell$ consecutive time steps, freeze everything except the corresponding cubes, all with the same spatial center. Assume no step is repeated modulo the period. Let $Y$ be the ordered product of the center links in the original frames, $\mathcal F$ the exterior, and $t=\ell/\beta$.
+
+\begin{theorem}\label{prod}
+Suppose $\CF=d I$, which includes the defining $\SU(n)$ and $\Uu(n)$ cases. Under the hypotheses of Theorem~\ref{main}, uniformly in $0<t\le t_0$ for fixed $t_0$,
+\[
+ \begin{split}
+ \E\big|\E[Y\mid\mathcal F]\big|^2
+  &=\ee^{-dht}\left[1-\frac{dt}{\beta}
+                     \big(\Gamma_R+O_{t_0}(s^5/N)\big)\right],\\
+                 \Gamma_R&=\Lambda_R+d h^2/2 .
+ \end{split}                                                    \tag{6}
+\]
+\end{theorem}
+
+The leading heat prediction for the squared mean is $\ee^{-dht}$. In the defining $\SU(2)$ case $\Gamma_R$ first becomes negative at $R=17$. Thus for this fixed radius the left side exceeds that prediction at sufficiently large $N$. The two sign tests for the link and for the product are distinct.
+
+No statistical independence of the frozen environments of different steps is postulated. Conditional independence of their interiors follows from the list of plaquettes in the action. The expression on the left of (6) is also the mean inner product of two lines independently redrawn with the same exterior. This interpretation does not require the product to close into a loop.
+
+\parttitle{6}{Proof strategy and analytic inputs}
+The coefficient of $1/\beta$ might appear to require a fourth-order expansion of the full four-dimensional measure. Instead we remove the leading fluctuation by subtracting a derivative of the conditional action. A second integration by parts expresses the original variance through the residual and a Hessian. The residual starts one power later in $\beta^{-1/2}$, leaving only a Gaussian fourth moment inside the cube and ordinary second moments of the exterior.
+
+We use two local inputs from the companion perimeter manuscript \cite{per}. They are stated here to make the dependence of the proof explicit.
+\begin{enumerate}
+\item For every fixed finite $q\ge1$, a plaquette satisfies $\norm{U_p-I}_{L^q}\le C_q/\sqrt\beta$, uniformly in the periods. See Sections 3--4 there.
+\item A covariance test for two plaquettes in a common tree frame has error $O(1/N)$ after scaling each increment by $\sqrt\beta$. Section~19 below derives the two-location version from the force comparison in Sections 7--16 of \cite{per}.
+\end{enumerate}
+Both inputs apply to the original Wilson law. We will take all interior moments in that law or in a pair with that law as each marginal.
+
+Put $\eps=\beta^{-1/2}$. Write $\OO(b)$ for an error with norm at most $C_q b$ in each fixed finite $L^q$, allowing the constant to depend on $q$. For conditional moments this notation refers to $L^q$ over $\omega$. Products obey the usual error rules by H\"older, and conditional averaging preserves the bounds. Throughout, $\eps\le N^{-3}$.
+
+\parttitle{7}{The conditional action in local frames}
+On each of the two slices, use spatial coordinate paths from the center, in the same order of axes. Align the frame at the upper center using the path from the lower center to one fixed vertex of the collar, up along its frozen time link and back on the upper slice. The lower center frame is unchanged. These transformations depend only on $\omega$.
+
+Continue to denote the time links in this frame by $Z_x$. Write $A_{xy},B_{xy}$ for lower and upper spatial links on a bond $xy$, each reversed by taking the adjoint. In this section $B_{xy}$ is a group matrix, distinguished from the covariance matrix $B$ indexed by two edges in (3). The conditional density is proportional to $\exp(-\HHs)$, with
+\[
+    \HHs=\beta\sum_{\{x,y\}}\big(1-\ip{Z_x}{A_{xy}Z_yB_{xy}^*}\big).
+\]
+Include each bond with at least one end in $\BB$ once, using the fixed time links on the collar. The scalar is independent of the orientation chosen.
+
+Every spatial link here differs from identity by $\OO(\eps s)$. Insert a step into the coordinate order of the path from the center by at most $C s$ elementary swaps. For $Z_x$ slide the time link along the reverse coordinate path and then out to the frozen anchor, at the same cost. Each swap costs the chord of one plaquette. This proves
+\[
+             Z_x-I,\ A_{xy}-I,\ B_{xy}-I=\OO(\eps s),           \tag{7}
+\]
+including the needed frozen variables. There is no maximum over the cube in this notation. The constants are uniform for each specified site or bond.
+
+\parttitle{8}{An exact variance identity}
+Let $\partial_{xi}$ be left differentiation of $Z_x$ by $T_i$ in the chosen frame. Define
+\[
+  D_i=\sum_x p_x\partial_{xi},\quad S_i=D_i\HHs,\qquad
+  W=\eps^2\sum_i S_i T_i Z,\qquad
+  K=\frac{\eps^2}{d}\sum_i D_i^2\HHs .
+\]
+We reserve $S_i$ for the derivative of the positive action. For every smooth test $f$, integration by parts under the conditional law gives $\CE[S_i f]=\CE[D_i f]$. In particular, with $\mu=\CE Z$,
+\[
+  \CE W=-\eps^2h\CF\mu,\qquad
+  \CE[WZ^*]=0,\qquad
+  \CE|W|^2=d\eps^2\CE K .                                    \tag{8}
+\]
+The last equality uses $\CE S_i^2=\CE D_i^2\HHs$ and orthonormality of the $T_iZ$.
+
+Define $J_R=\beta\,\E|\delta(Z-W)|^2/(2d)$. Expanding the conditional variance using (8) yields the exact equation
+\[
+ J_R=A_R+\E K-\frac{2h}d\E\ip{\mu}{\CF\mu}
+                   -\frac{\eps^2h^2}d\E|\CF\mu|^2 .            \tag{9}
+\]
+When $\CF=dI$ this takes the form
+\[
+               (1+d h/\beta)^2 A_R
+                =J_R+2h+d h^2/\beta-\E K .                    \tag{10}
+\]
+This identity also gives a method to estimate a small correction without subtracting two independent large estimates. The analytic use of (9) is to reduce the number of terms needed in perturbing the measure.
+
+\parttitle{9}{Scaled coordinates and the first derivative}
+Let $\Pi$ be orthogonal projection to $\Lie$. Define $u_x=\eps^{-1}\Pi(Z_x-I)$, with $a_{xy}$ and $b_{xy}$ defined likewise for $A_{xy}$ and $B_{xy}$. All have size $\OO(s)$ and reversing a spatial edge changes the sign of its coordinate. For example,
+\[
+                  Z_x=I+\eps u_x+\eps^2 u_x^2/2+
+                                          \OO(\eps^3s^3).     \tag{11}
+\]
+Indeed the square of a skew-Hermitian matrix is orthogonal to $\Lie$, so projection of the chord agrees with the local logarithm up to cubic order in the chord. The resulting Taylor inequalities extend with a larger constant off a small chart by compactness and (7).
+
+For one incident face write $a=a_{xy}$ and $b=b_{xy}$. Its ordered word in the derivative at $x$ is $Z_x B_{xy}Z_y^* A_{xy}^*$. Put $[X,Y]_0=[X,Y]/2$. Projecting its increment by (11) gives $\eps P_{xy}+\eps^2 V_{xy}+\OO(\eps^3s^3)$, with
+\[
+ \begin{split}
+ P_{xy}&=u_x+b-u_y-a,\\
+ V_{xy}&=-[u_x,u_y]_0+[u_x,b-a]_0+[u_y,a+b]_0-[b,a]_0 .
+ \end{split}                                                    \tag{12}
+\]
+The second-order skew part of a product is the sum of half commutators in order. The single-plaquette bound gives $P_{xy}=\OO(1)$. Since $\ip{T_i}{Q}=-\tau(T_i Q)$, the sign in the derivative is
+\[
+ \eps\partial_{xi}\HHs
+       =\sum_{y\sim x}\ip{T_i}{P_{xy}+\eps V_{xy}}
+                                             +\OO(\eps^2s^3). \tag{13}
+\]
+
+\parttitle{10}{The linear conditional problem}
+Let $m_x=u_x$ on the outer collar and solve
+\[
+              \sum_{y\sim x}(m_x-m_y+b_{xy}-a_{xy})=0
+                                    \qquad (x\in\BB).
+\]
+These are exterior quantities. Set $\xi_x=u_x-m_x$ and $P^0_{xy}=m_x-m_y+b_{xy}-a_{xy}$. Thus $\xi$ is zero on the collar and $P=P^0+\nabla\xi$ where $(\nabla\xi)_{xy}=\xi_x-\xi_y$. In particular
+\[
+       \sum_{x\in\BB}p_x\sum_{y\sim x}P_{xy}=\xi_0.
+\]
+There is no nonlinear conditional-mean assertion about $m_x$.
+
+The inverse $H$ is entrywise nonnegative, bounded above by the infinite Green kernel, and has row sums at most $s^2/2$. Use the killed random walk representation for the first two statements. For the third, $(s^2-x_1^2)/2$ has Laplacian one with nonnegative boundary values on the collar. Also $\sum_x p_x^2\le C s$ by $g_3(x)\le C/(1+|x|)$. The kernel estimates are recalled in Section~24.
+
+Writing $\xi_{xi}=\ip{T_i}{\xi_x}$, (13) implies
+\[
+        \xi_{xi}=\sum_{y\in\BB} H_{xy}\eps\partial_{yi}\HHs
+                                      +\OO(\eps s^4).          \tag{14}
+\]
+Here $V_{xy}=\OO(s^2)$ by (7). The conditional score on the right is useful even with a growing number of integrated links. The covariance will follow by differentiating the marked coordinate in (14). This avoids estimating a normalization integral in dimension $d(2R+1)^3$.
+
+\parttitle{11}{Conditional moments without a dimension factor}
+Multiply (14) by $\xi_{xi}^{q-1}$ for even $q\ge2$ and integrate. Conditional integration by parts leaves only the site $x$ since the other coordinates are held fixed in $\partial_{yi}$. Moreover
+\[
+       \eps\partial_{yi}\xi_{xj}
+          =\Id_{x=y}\ip{T_j}{T_i Z_x}
+          =\Id_{x=y}\big(\Id_{i=j}+\OO(\eps s)\big).
+\]
+The derivative in the middle is absolutely bounded. With $v=\norm{\xi_{xi}}_{L^q}$ this proves
+\[
+                        v^q\le C_q v^{q-2}+C_q\eps s^4 v^{q-1}.
+\]
+Since $\eps s^4\le1$, it follows that $\xi_x=\OO(1)$, $m_x=\OO(s)$ and $P^0_{xy}=\OO(1)$.
+
+For each product of up to four coordinates of $\xi$, its conditional mean differs from the centered Gaussian moment with covariance
+\[
+                  \E_0\,\xi_{xi}\xi_{yj}=H_{xy}\Id_{i=j}        \tag{15}
+\]
+by $\OO(\eps s^4)$. To see this, apply (14) to the first factor. In the conditional integral the derivative can hit each other factor in turn. Its leading contribution is the corresponding pair in (15) times the conditional moment of the remaining factors. The derivative error is $\OO(\eps s)$ per choice, using $H_{xy}\le C$. The error of (14) costs $\OO(\eps s^4)$ by conditional averaging and H\"older. This gives the pairing rule by induction, including mean zero to the stated accuracy.
+
+All estimates hold at fixed sites with uniform constants, including repeated sites. For independent replicas apply the same estimates to the product of conditional moments. Exterior coefficients can be retained inside these calculations.
+
+\parttitle{12}{Removing the leading term}
+We first evaluate the two terms involving $\mu$ in (9). Since the conditional variance of $\CF^{1/2} Z$ is $d-\ip{\mu}{\CF\mu}$, (11) and (15) give
+\[
+ \begin{split}
+  \ip{\mu}{\CF\mu}&=d-\eps^2 h\,d\sigma+\OO(\eps^3s^4),\\
+           |\CF\mu|^2&=d\sigma+\OO(\eps^2).
+ \end{split}                                                    \tag{16}
+\]
+In the first line the variance of the linear part is computed with $\sum_i\ip{T_i}{\CF T_i}=\tau(\CF^2)$. In subtracting two copies the first-order difference is $\eps\delta\xi_0$ and the rest is $\OO(\eps^2s^2)$. Apply the same variance argument to $\CF Z$ for the second line. This proves
+\[
+   \beta(A_R-h)=\beta J_R-\beta(\E K-h)-\sigma h^2
+                                           +O(\eps s^4).      \tag{17}
+\]
+
+With $U=\sum_xp_x\sum_{y\sim x}V_{xy}$, (13) gives $W=(\eps\xi_0+\eps^2 U)Z+\OO(\eps^3s^5)$. Since $U=\OO(s^4)$,
+\[
+ \begin{split}
+   Z-W&=I+\eps m_0+\eps^2\Big(\frac{m_0^2-\xi_0^2}{2}-Y\Big)
+                                              +\OO(\eps^3s^5),\\
+     Y&=U+[\xi_0,m_0]_0 .
+ \end{split}                                                    \tag{18}
+\]
+The term with the squares is Hermitian. The variable $Y$ takes values in the Lie algebra. Their contributions to the squared norm of the replica difference add by orthogonality.
+
+\parttitle{13}{The linear and quadratic parts of the residual}
+For each internal edge $e=(x,y)$ use $J_e=2a_{xy}+P^0_{xy}$. Write $L_z'=(MJ)_z=\sum_{x\sim z}p_x J_{xz}$, using the antisymmetric extension to both orientations and zero weights outside. Apart from a function of $\omega$, the variable $Y$ of (18) is
+\[
+             \sum_z [\xi_z,L'_z]_0
+               -\sum_{e=(x,y)}(p_x-p_y)[\xi_x,\xi_y]_0 .       \tag{19}
+\]
+The second sum runs over internal edges once.
+
+To verify the linear coefficient at $z$, expand (12) with $u=m+\xi$. The vector in the second entry of $[\xi_z,\cdot]_0$ becomes
+\[
+ p_z\sum_{y\sim z}(b_{zy}-a_{zy}-m_y)
+  +\sum_{x\sim z}p_x(m_x+a_{xz}+b_{xz})+\Id_{z=0}m_0 .
+\]
+The first sum is $-6p_zm_z$ by the equation for $m$. Since $\sum_{x\sim z}p_x=6p_z-\Id_{z=0}$ this is $L'_z$. The two orientations of the quadratic term give the difference of $p$ values in (19).
+
+The sum of the $L^q$ norms of the linear coefficients is bounded by $C_q s^3$, using $\sum p_x\le C s^2$. The sum of the absolute quadratic coefficients is at most $Cs^2$. Thus the part in (19) is $\OO(s^3)$. Squaring the error in (18) and including its cross term costs $O(\eps s^8)$ in $\beta J_R$, since $\beta J_R$ uses $1/(2d\eps^4)$ times the mean squared difference.
+
+This estimate also explains why we kept the exterior inside the conditional moment calculation. The quantity $m_0$ need not be small on the scale of $\xi_0$. It cancels from the first-order term of the difference, while its commutator in the next order is required in the simplification of $L'_0$.
+
+\parttitle{14}{Evaluating the residual variance}
+For edges $e=(x,y)$ and $f=(v,w)$ write
+\[
+ Q=\sum_{e,f}(p_x-p_y)(p_v-p_w)
+                             (H_{xv}H_{yw}-H_{xw}H_{yv}).
+\]
+Use (15) for the variance of the coefficient in (18). Pairing errors cost $O(\eps s^{10})$ after summation, by the squared coefficient bounds in Section~13. We obtain
+\[
+\begin{split}
+ \beta J_R={}&\Big(\frac{\sigma}{2}-\frac{\kappa}{8}\Big)h^2
+     +\frac\kappa4 Q
+     +\frac{1}{4d}\sum_{z,v}H_{zv}\E\ip{L'_z}{\CA L'_v}
+     + O(\eps s^{10}).
+\end{split}                                                     \tag{20}
+\]
+Here the Gaussian calculation is conditional on the exterior vectors. We give details to fix all factors.
+
+For the Hermitian term $-\xi_0^2/2$, remove the pairing internal to each square. The two remaining pairings give $h^2/(2d)$ times the sum of squared symmetrized products in (1). For the quadratic part of (19), a pairing within one commutator vanishes. The direct pairing gives $\sum_{i,j}|[T_i,T_j]_0|^2/d=\kappa/4$ and the exchanged pairing has the opposite sign. This produces the determinant in $Q$.
+
+For the linear part use $\sum_i\ip{[T_i,X]}{[T_i,Y]}=\ip X{\CA Y}$. The linear and quadratic parts have zero mixed Gaussian moment. The factor $1/2$ in the definition by replica differences is canceled by doubling the variance. Thus the same formula would result from using centered squares with a single Gaussian draw.
+
+\topic{Normalization check}
+At $R=0$ the two edge sums vanish. In the defining $\SU(2)$ case the Hermitian part gives $h^2/2$. In quaternion coordinates this equals $\operatorname{Var}(|\xi_0|^2/2)/3$ for three independent real normal coordinates of variance $h$.
+
+\parttitle{15}{Expanding the Hessian}
+For an ordered bond put $Q_{xy}=A_{xy} Z_y B_{xy}^* Z_x^*$, with $Q_{xy}=I-\eps P_{xy}+\OO(\eps^2s^2)$. Define
+\[
+   c^0_{xy}=\tau(\CF Q_{xy})/d,\qquad
+   c^1_{xy}=\frac1d\sum_i\ip{T_i}{(\Ad_{A_{xy}}T_i)Q_{xy}}.
+\]
+Differentiating the conditional action twice gives
+\[
+               K=\sum_{x\in\BB}p_x^2\sum_{y\sim x}c^0_{xy}
+                               -\sum_{x,y\in\BB:\ x\sim y}p_xp_y c^1_{xy}.
+                                                               \tag{21}
+\]
+The last sum is ordered. The diagonal term is the same from either end because $\CF$ commutes with the group. At identity fields this expression is $p^t Lp=h$.
+
+For $a=a_{xy}$, $P=P_{xy}$ the expansions are
+\[
+ \begin{split}
+    c^0_{xy}&=1-\frac{\eps^2}{2d}\ip{P}{\CF P}+\OO(\eps^3 s^3),\\
+    c^1_{xy}&=c^0_{xy}-\frac{\eps^2}{2d}
+                        \ip{a}{\CA(a+P)}+\OO(\eps^3 s^3).
+ \end{split}                                                    \tag{22}
+\]
+For the first line use $\tau(\CF(I-Q_{xy}))=|\CF^{1/2}(I-Q_{xy})|^2/2$. For the second use the adjoint Taylor expansion with linear term $[a,T_i]$ and quadratic term $[a,[a,T_i]]/2$. The first-order scalar vanishes. For the mixed term use $\sum_i T_i[a,T_i]=\CA a/2$, obtained by expanding the double commutator and using $[\CF,a]=0$.
+
+\parttitle{16}{Averaging the Hessian}
+The single-plaquette covariance in Section~19 and (12) imply
+\[
+ \E\ip{P}{\CF P}=d\sigma/2+O(1/N+\eps s^2),\qquad
+ \E\ip P{\CA P}=d\kappa/2+O(1/N+\eps s^2).
+\]
+Indeed the leading coordinate of a plaquette has covariance $I/2$, and both forms are invariant under conjugation. The frame in which one measures an individual face may be changed without changing either form.
+
+For an internal $e=(x,y)$ put $r_e=H_{xx}+H_{yy}-2H_{xy}$ and $w_e=p_xp_y$. Since $P=P^0+\nabla\xi$, Section~11 gives
+\[
+               \E\ip{P^0_e}{\CA P^0_e}
+           =d\kappa\,(1/2-r_e)+O(1/N+\eps s^4).                 \tag{23}
+\]
+Here $P^0$ is exterior measurable and $\OO(1)$. Likewise, $P$ may be replaced by $P^0$ in the expectation of $\ip a{\CA P}$ at cost $O(\eps s^5)$.
+
+The $c^0$ terms of (21) combine with weights $(p_x-p_y)^2$ of sum $h$, including the collar. In the remaining part each bond appears twice with the same quadratic form. Since $\sum p_x^2\le Cs$, (22) yields
+\[
+ \begin{split}
+   \beta(\E K-h)
+      =-\sigma h/4+\frac1d\sum_e w_e\E\ip{a_e}{\CA(a_e+P^0_e)}
+                 +O(s/N+\eps s^6).
+ \end{split}                                                    \tag{24}
+\]
+The sign of the mixed term matters. The temporal orientation in (12) must also be used for $P^0$ here.
+
+\parttitle{17}{Eliminating gradients}
+The exterior field appears in (20) through $L'=MJ$ and in (24) through
+\[
+    4\ip a{\CA(a+P^0)}=\ip J{\CA J}-\ip{P^0}{\CA P^0}.
+\]
+Thus precisely the matrix $T$ of (2) occurs with a minus sign. We record its structure. For any real vector $v$ indexed by the internal edges,
+\[
+           v^t T v=\min_{\psi}\sum_{e=(x,y)} w_e
+                                   \big(v_e-(\psi_y-\psi_x)\big)^2 . \tag{25}
+\]
+Indeed $H$ is the inverse of $L$, so $(Mv)^tH(Mv)$ is the maximum over $f$ of $2f^tMv-f^tLf$. Write $f_x=p_x\psi_x$, which allows every $f$ by strict positivity of the column. Then
+\[
+ \begin{split}
+   f^tMv &=\sum_{e=(x,y)}w_e v_e(\psi_y-\psi_x),\\
+   f^tLf &=\sum_{e=(x,y)}w_e(\psi_y-\psi_x)^2+h\psi_0^2 .
+ \end{split}
+\]
+For the second identity expand each squared difference and use $Lp=\Id_0$. One can set $\psi_0=0$ by adding a constant, with no constraint on the edge differences. This proves (25).
+
+In particular $0\le T\le\diag(w)$ in the order of quadratic forms. Both the rows and columns of $T$ annihilate all gradients. Since $J_{xy}=a_{xy}+b_{xy}+m_x-m_y$, one can now replace $J$ everywhere inside the $T$ form by $a+b$. This step removes the conditional linear solution completely.
+
+\parttitle{18}{The formula before the exterior average}
+Combining (17), (20), (23) and (24) gives
+\[
+ \begin{split}
+ \beta(A_R-h)={}&\frac{\sigma h}4-
+                      \Big(\frac\sigma2+\frac\kappa8\Big)h^2\\
+        &+\frac\kappa4\Big(Q+\sum_e w_e(1/2-r_e)\Big)\\
+        &-\frac{1}{4d}\sum_{e,f}T_{ef}\E\ip{a_e+b_e}{\CA(a_f+b_f)}
+                          +O(s/N+\eps s^{10}).
+ \end{split}                                                    \tag{26}
+\]
+Only a second moment of the two adjacent spatial slices remains. To control accumulated error note that
+\[
+                          \sum_{e,f}|T_{ef}|\le C s^3 .         \tag{27}
+\]
+For this, let $c_x=\sum_e|M_{xe}|=\sum_{y\sim x}p_y$, with the column extended by zero. Then $\sum_x c_x^2\le C s$ and $\sum_{e,f}|(M^tHM)_{ef}|\le c^t H c\le C s^3$ by the row sum bound and symmetry. The diagonal term in (2) costs $O(s)$.
+
+We will show that in the sum of (26) the last quadratic term before the error can be replaced by $-\kappa V_R/4$ at cost $O(s^5/N)$. The replacement is a statement after summation against $T$. Individual spatial link coordinates in a path frame have a different covariance from a translation-invariant free vector potential.
+
+The signed part of (26) can already be traced to two contributions. The randomness of the linear coefficient in (19) produces a positive form with matrix $M^t H M$, whereas the Hessian produces the negative diagonal form. Their difference is the negative of the minimization in (25).
+
+\parttitle{19}{Two faces in one four-dimensional frame}
+Use a box about the lower center with the positive coordinate tree from its lowest corner as in \cite[Section 7]{per}, using scale $N$. Denote the frame maps by $Q_z$. Let $F_p$ be the Lie projection of the framed positive plaquette increment. For any two positive faces $p,q$ with base points within $N/4$ of the center, in fixed Lie directions $i,j$,
+\[
+ \eps^{-2}\E\ip{T_i}{F_p}\ip{T_j}{F_q}
+       =\Id_{i=j}\ip{c_p}{g_4*c_q}_{\ell^2}+O(1/N).           \tag{28}
+\]
+Here $c_p,c_q$ are their oriented boundary currents, extended to $\ZZ^4$. For $p=q$ the coefficient is $4(g_4(0)-g_4(\hat1))=1/2$.
+
+For detail, take the cutoff force in \cite[Sections 12--15]{per} for a single face $p$, with edge direction field $(K_N*c_p)T_i$. The cutoff $K_N$ agrees with $g_4$ at offsets of norm at most $N$ in the box norm, and the field has bounded supremum. By (20) there, the first scaled observation differs from the scaled action derivative by $O(1/N)$ in $L^2$. The second scaled observation has bounded $L^2$ norm. Apply (13) there with this second observation. The resulting derivative of the unscaled second face inserts the field at the four edges, giving the displayed main term.
+
+The frame recomputation contributes $O(\eps N)$ in $L^1$, since it is a commutator with the face increment and each tree path has length $O(N)$. Replacing the other framed links by identity costs $O(\eps N)$ by (8) of \cite{per}. The same force estimates hold with either face anywhere in the indicated inner box since all cutoffs remain inside the lifted box. These errors are $O(1/N)$.
+
+\parttitle{20}{From faces to spatial bonds}
+Conjugate the coordinates of Section~7 by the lower center frame from Section~19. The form with $\CA$ in (26) is unchanged by this common rotation. Each $a_e$ in this frame equals a signed sum of at most $C s$ scaled lower spatial face coordinates $F_p/\eps$, up to $\OO(\eps s^2 N)$. The analogous formula for $b_e$ uses the upper spatial faces.
+
+To see this, insert the extra edge into the coordinate path in Section~7 by elementary interchanges. A swap contributes one face or inverse, conjugated by a word of length $O(s)$, including the alignment path for the upper slice. In the frame of Section~19 every link on these words differs from identity by $\OO(\eps N)$, so removing the conjugations on a scaled increment costs $\OO(\eps s N)$ per face. Replacing the product by its linear sum costs $\OO(\eps s^2)$ after scaling, by the bound on individual face chords. Reversals, different starting corners and immediate cancellations obey the same bounds.
+
+In particular, by (28), the uncentered second moments of these sums differ from the free-field second moments by at most
+\[
+              C\big(s^2/N+\eps s^3 N\big)\le C' s^2/N           \tag{29}
+\]
+per pair of edges and color coordinates. This uses the $\OO(s)$ bound on the size of a sum. Inner-box room holds for all sufficiently large $N$ since $s\le N^{1/4}$.
+
+For the linear sums the signed boundaries add exactly to the current of the spatial coordinate path, then the extra bond and the reverse return path. Alignment paths there and back contribute zero current.
+
+\parttitle{21}{Which covariance survives}
+Realize the right side of (28) by a centered Gaussian field on positive lattice edges, independent between directions and colors and with covariance $g_4$ between base points in each direction and color. This representation of a positive covariance follows directly from the Fourier multiplier. The boundary current of a face applied to this field has covariance (28) without the error.
+
+On one slice let $X_e$ be the spatial component of that field. Section~20 identifies the linear sum for $e=(x,y)$ with
+\[
+                            X_e+\phi_x-\phi_y ,
+\]
+where $\phi_x$ is the field integral over the chosen spatial coordinate path to $x$. The second slice has its own such function. By (25), the terms with $\phi$ vanish in the form of (26), sample by sample. What remains is the sum of the two bare spatial fields on consecutive slices. Its covariance is exactly (3) times the identity on $\Lie$.
+
+The final contraction therefore gives
+\[
+ \frac1{4d}\sum_{e,f}T_{ef}\E\ip{a_e+b_e}{\CA(a_f+b_f)}
+                 =\frac\kappa4\tr(TB)+O(s^5/N).                \tag{30}
+\]
+Here we used (27) and (29) for the error, and $\tr_{\Lie}\CA=d\kappa$ for the main term. Gaussian realizability was used to express a quadratic form. There is no assumption that the full Wilson distribution in the exterior is Gaussian.
+
+Since $B$ is positive semidefinite, (25) implies $0\le V_R\le b(0)\sum w_e\le C s$. Thus the trace retained by removing gradients has at most linear growth in $s$.
+
+\parttitle{22}{The cancellation of two edge sums}
+Let $P_d=\diag(p)$, $F=P_dL-LP_d$. This skew matrix has off-diagonal entries $-(p_x-p_y)$ on adjacent sites and zero elsewhere. The definition of $Q$ gives
+\[
+ \begin{split}
+    Q&=\tfrac12\tr(F^t H F H)\\
+      &=\tr(H P_d L P_d)-\tr(P_d^2)
+        =\sum_{e=(x,y)}(p_x-p_y)^2 H_{xy}.
+ \end{split}                                                    \tag{31}
+\]
+For the first equality collect the two orientations of each of the two edges. For the second expand the trace cyclically and use $HL=LH=I$. The last equality uses $6H_{xx}-1=\sum_{y\sim x}H_{xy}$ with exterior entries zero.
+
+Now subtract $\sum w_e r_e$. The cross terms cancel, leaving
+\[
+ \begin{split}
+     Q-\sum_e w_e r_e
+      &=\sum_x p_x^2(6H_{xx}-1)
+                    -\sum_x p_x H_{xx}(6p_x-\Id_{x=0})\\
+      &=h^2-D_R,\qquad
+                   \sum_e w_e=3D_R-h/2 .
+ \end{split}                                                    \tag{32}
+\]
+The last identity follows from $p^tLp=h$.
+
+Inserting (30)--(32) into (26) proves (4). In simplifying the error we used $\eps s^{10}\le s^5/N$, which follows from $\eps\le N^{-3}$ and $s\le N^{1/4}$. This proves the expansion for general embeddings without assuming that the matrix $\CF$ is scalar.
+
+\parttitle{23}{Growth of the column norm}
+The separated sine basis on the interval of length $2s-1$ has functions $s^{-1/2}\sin(\pi j x/(2s))$ for sites $x=1,\ldots,2s-1$. At the center only odd $j$ contribute. Tensoring three intervals gives
+\[
+          D_R=s^{-3}\sum_{\substack{j\in\{1,3,\ldots,2s-1\}^3}}
+                 \left(4\sum_i\sin^2\frac{\pi j_i}{4s}\right)^{-2}.
+\]
+In particular,
+\[
+     D_R=c_{\Box}s+O(1),\qquad
+     c_{\Box}=\frac{16}{\pi^4}
+              \sum_{\substack{j_1,j_2,j_3\ge1\\\text{all odd}}}
+                                      \frac{1}{|j|^4}>0 .       \tag{33}
+\]
+Indeed the error in replacing the summand after multiplication by $s^{-4}$ by $16/(\pi^4 |j|^4)$ is $O(s^{-2}|j|^{-2})$ by Taylor's theorem and comparability of sine to its argument. Summing the error and the omitted tail costs $O(1/s)$ in $D_R/s$.
+
+To find the term of order $s$ in $V_R$, use a real field $J$ with covariance $B$ on all oriented positive spatial edges, extended by a sign on reversals. Only in Sections~23--26 is $J$ this auxiliary scalar field. Then
+\[
+                 V_R=b(0)(3D_R-h/2)-\E (MJ)^t H(MJ).           \tag{34}
+\]
+The restriction to the internal edges in $M$ is implicit. We will show that the second term being subtracted is $b(0)D_R+O(\log(2s))$.
+
+The norm $D_R$ is also the initial response to adding a constant to the diagonal of $L$. In fact the derivative at $z=0$ of $[(L+z I)^{-1}]_{00}$ equals $-D_R$ by the resolvent identity. Formula (36) below determines a coefficient of that order in the nonabelian theory. The identity alone gives no control of higher orders.
+
+\parttitle{24}{Decay and boundary estimates}
+For $j=3,4$ the kernel and its differences of fixed order $k$ obey
+\[
+                 |\nabla^k g_j(x)|\le C_k (1+|x|)^{2-j-k}.
+\]
+For instance decompose the multiplier into smooth dyadic shells at frequencies $\lambda$ near zero. After differencing and integrating by parts, each shell contributes $O_\ell(\lambda^{j-2+k}(1+\lambda|x|)^{-\ell})$ for every fixed $\ell$. Summation and the smooth part away from zero give the bound as in \cite[Section 12]{per}. We use these estimates also for the restriction in $b$.
+
+With $p$ extended by zero and every unoriented bond counted once in the whole space,
+\[
+      \sum_{\{x,y\}}(p_x-p_y)^2=h,\quad
+      \sum_{\{x,y\}}(p_x+p_y)|p_x-p_y|\le C\log(2s).            \tag{35}
+\]
+For the second bound use annuli $l\le|x|_\infty<2l$ for dyadic $l\ge4$. Take a cutoff $\eta$ supported on a doubled annulus, one on the annulus and its neighbors, with differences at most $C/l$. Pair the Laplacian of $p$ with $\eta^2 p$ to get zero, since the test vanishes at zero and off the cube. Expanding gives
+\[
+         \sum(\eta_xp_x-\eta_yp_y)^2
+                    =\sum p_xp_y(\eta_x-\eta_y)^2\le C/l
+\]
+by $p_x\le g_3(x)$. The annular sum of $p_x^2$ is $O(l)$, so Cauchy's inequality gives a constant per scale, also at a truncated annulus. The central region has bounded cost.
+
+\parttitle{25}{Separating the divergence}
+Define $D_x'=\sum_{y\sim x} J_{yx}$ on the full lattice. Its covariance is $\Delta b(x-y)$ with $\Delta$ the positive spatial Laplacian. For $x\in\BB$,
+\[
+          (MJ)_x=p_x D'_x+E_x,\qquad
+                    E_x=\sum_{y\sim x}(p_y-p_x)J_{yx}.
+\]
+Here using all neighbors is exact because $p_y=0$ outside. Let $a_x=\sum_{y\sim x}|p_y-p_x|$. By (35), $\sum a_x^2\le C$ and $\sum p_x a_x\le C\log(2s)$.
+
+The bound $|\E E_xE_y|\le C a_x a_y(1+|x-y|)^{-2}$ and $H_{xy}\le g_3(x-y)$ imply
+\[
+                     \E E^t H E\le C\log(2s).
+\]
+Indeed the remaining kernel $(1+|z|)^{-3}$ has sum at most $C\log(2s)$ on the difference cube, and the correlation of two translates of $a$ is bounded by its squared norm.
+
+For the cross term the covariance of $D'_x$ with any incident edge at $y$ is a difference of $b$, bounded by $C(1+|x-y|)^{-3}$. Consequently
+\[
+  \left|\sum_{x,y}p_x H_{xy}\E D'_x E_y\right|
+       \le C\sum_{x,y}p_x a_y(1+|x-y|)^{-4}
+       \le C'\log(2s).
+\]
+For the last bound one can use $\sum_x p_x(1+|x-y|)^{-4}\le C/(1+|y|)$ by splitting at $|x|=|y|/2$. On each dyadic annulus $\sum a_y/(1+|y|)\le C$ by the same annular energy bound as in (35).
+
+\parttitle{26}{The signed limit}
+It remains to evaluate
+\[
+                    \sum_{x,y\in\BB}p_xp_y H_{xy}\,\Delta b(x-y).
+\]
+The replacement of $H_{xy}$ by $g_3(x-y)$ costs $O(\log(2s))$. Indeed the nonnegative difference is at most $C/(s-|x|_\infty)$ by the exit representation with pole at $x$, and likewise at $y$. Use $2p_xp_y\le p_x^2+p_y^2$ and summability of $\Delta b$. The sum of $p_x^2/(s-|x|_\infty)$ is $O(\log(2s))$ by the pointwise Green bound, summing on cube shells.
+
+After replacement, extend $p$ by zero. The correlation $\sum_x p_xp_{x-z}$ equals $D_R$ minus half the squared norm of the translation difference. That square is bounded by $C\min(s,|z|^2)$ by (33), (35) and telescoping. Its sum against $|g_3(z)\Delta b(z)|\le C(1+|z|)^{-5}$ is $O(\log(2s))$. Finally $\sum_z g_3(z)\Delta b(z)=b(0)$ by summation by parts. The boundary terms vanish by Section~24.
+
+We conclude from (34) that
+\[
+ \begin{split}
+            V_R&=2b(0)D_R+O(\log(2s)),\\
+       \Lambda_R&=\frac{\kappa}{8}\big(2-16g_4(0)\big)D_R
+                                                  +O(\log(2s)).
+ \end{split}                                                    \tag{36}
+\]
+Here $b(0)=4g_4(0)-1/4$ since the Green equation gives $8(g_4(0)-g_4(\hat 4))=1$. This proves (5). The estimates concern the coefficient before sending the inverse coupling to any specified physical scale.
+
+\parttitle{27}{The conditional covariance as a matrix}
+For the line result (6) we need an estimate before averaging over $\omega$. The first-order matrix approximation is
+\[
+        I-\mu\mu^*=\eps^2 h\CF+\OO(\eps^4s^6).                 \tag{37}
+\]
+To prove it, let $D_X$ be the derivative with simultaneous left directions $p_x X$ for a fixed unit $X\in\Lie$. The Hessian satisfies $\eps^2 D_X^2\HHs=h+\OO(\eps^2s^3)$. In fact the diagonal factors have the form $\tau(-X^2 Q_{xy})$ and the mixed ones $\ip{X}{(\Ad_{A_{xy}}X)Q_{xy}}$. Each factor differs from one by $\OO(\eps^2s^2)$ because the first derivatives vanish by $\tau(X^2P)=0$ and $\ip X{[a,X]}=0$. The weights in absolute value sum to $O(s)$.
+
+Conditional integration by parts for $D_X$ and polarization now give $\eps^2\CE[S_iS_j]=h\Id_{i=j}+\OO(\eps^2s^3)$. Since $Z$ is unitary,
+\[
+                   \CE[WW^*]=\eps^2 h\CF+\OO(\eps^4s^3).
+\]
+On the other hand, the matrix covariance of $Z-W$, with the adjoint on the right, is $\OO(\eps^4s^6)$ by (18)--(19). By (8) the exact same covariance is
+\[
+       I+\CE[WW^*]-(I+\eps^2 h\CF)\,\mu\mu^*\,(I+\eps^2 h\CF).
+\]
+Multiplying on both sides by the inverse of $I+\eps^2 h\CF$ proves (37). This argument prevents an error of order $\eps^3$ per step, which would be too large in estimating the line by direct second-order multiplication.
+
+\parttitle{28}{Accumulating the conditional means}
+Assume $\CF=dI$. Denote the successive conditional means of the original links by $\mu_j$, $X_i=\mu_1\cdots\mu_i$, $X_0=I$. The conditional product is $X_\ell$ because each plaquette involves time links from at most one step. The conditional law in each cube is the one already studied. Its exterior parameters are frozen in the larger conditioning as well.
+
+Put $v=1-dh/\beta$ and $\delta_j=\mu_j\mu_j^*-vI$. By (37), $\delta_j=\OO(\beta^{-2}s^6)$, valid also in the original frames. By (4) and translation symmetry,
+\[
+           \E\tau(\delta_j)=-d\beta^{-2}\big(\Lambda_R+O(s^5/N)\big).
+\]
+The relation $X_iX_i^*=vX_{i-1}X_{i-1}^*+X_{i-1}\delta_i X_{i-1}^*$ and contraction give $X_iX_i^*-v^iI=\OO(i\beta^{-2}s^6)$. The same bound holds for $X_i^*X_i-v^iI$ by equality of singular values. Taking the normalized trace in the recurrence, using cyclicity and Cauchy's inequality, yields
+\[
+    \E|X_\ell|^2=v^\ell+\ell v^{\ell-1}\E\tau(\delta_1)
+                                      +O(\ell^2\beta^{-4}s^{12}).
+\]
+For $t\le t_0$, expand $v^\ell=\ee^{-dht}(1-d^2 h^2t/(2\beta)+O_{t_0}(t/\beta^2))$. The quadratic error divided by $t/\beta$ is $O_{t_0}(s^{12}/\beta)=O_{t_0}(s^5/N)$. This proves (6) without a decorrelation hypothesis on the exterior.
+
+The test is unchanged by gauge transformations at intermediate times, which cancel inside the product. At the two endpoints only unitary changes of the squared norm occur.
+
+\parttitle{29}{The first negative coefficient for unitary groups}
+In the defining $\Uu(n)$ case, summing over the orthonormal skew-Hermitian basis of diagonal matrices and pairs of opposite matrix units gives
+\[
+         \sum_i T_i X T_i=-n\,\tr(X)I
+\]
+for complex matrices $X$. Indeed the off-diagonal pairs contribute $-n(X_{jj}E_{kk}+X_{kk}E_{jj})$ for $j<k$ and the diagonal direction contributes $-n X_{jj}E_{jj}$. Removing $\ii I$ adds $X$ to the sum for $\SU(n)$. Substitution gives the constants in Section~2.
+
+Write $\lambda_R$ for $\Lambda_R$ of $\SU(2)$ and $F_R=\lambda_R+u_R=2u_R+D_R-2V_R$. Then
+\[
+    \Lambda_R^{\SU(n)}=\frac{n^2}{4} F_R-u_R,\qquad
+    \Lambda_R^{\Uu(n)}=\frac{n^2-1}{4} F_R+u_R .               \tag{38}
+\]
+The interval calculations below imply these first negative radii.
+\begin{center}
+\begin{tabular}{@{}lr@{}}
+\toprule
+Group in its defining embedding & First $R$\\\midrule
+$\SU(2)$ & 10\\
+$\SU(3)$ & 11\\
+$\SU(n)$ for $n\ge4$ & 12\\
+$\Uu(2)$ & 16\\
+$\Uu(3)$ & 14\\
+$\Uu(n)$ for $4\le n\le162$ & 13\\
+$\Uu(n)$ for $n\ge163$ & 12\\
+\bottomrule
+\end{tabular}
+\end{center}
+The small positive contribution for $\Uu(1)$ persists at every radius. These statements concern the first crossing and do not require monotonicity of the correction.
+
+\parttitle{30}{Two tests with different signs}
+\includegraphics[width=\linewidth]{signs.pdf}
+\legend{The defining $\SU(2)$ coefficients from (4) and (6). Markers are at integer radii. Segments connect the plotted values for readability. The two annotated radii are the first negatives in their respective series.}
+
+For example at radius 12 the conditional link variance lies below its leading value for sufficiently large $N$, while the expected squared conditional mean of the line lies below the exponential prediction as well. The latter comparison has a minus sign in (6). Its correction changes sign only after adding $3h^2/2$ to $\lambda_R$.
+
+The large-radius argument for either coefficient uses the weighted norm $D_R$. Deleting the $-2V_R$ term in (4) would predict a positive correction for all radii, contradicting the nonabelian large-radius limit. Removing spatial gradients still leaves a transverse contribution of linear order in the radius.
+
+\parttitle{31}{The bounded cases that decide the table}
+The following are enclosures with absolute error less than $2\cdot10^{-6}$ per entry, rounded here for display. The column $F_R$ at radius 12 is given more precisely below.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$R$ & $h$ & $\lambda_R$ & $F_R$ & $\Gamma_R^{\SU(2)}$\\\midrule
+0 & 0.166667 & 0.055556 & 0.083333 & 0.097222\\
+1 & 0.215686 & 0.082443 & 0.113105 & 0.152224\\
+2 & 0.228956 & 0.084128 & 0.115156 & 0.162759\\
+3 & 0.235107 & 0.078249 & 0.109388 & 0.161161\\
+4 & 0.238703 & 0.069263 & 0.100449 & 0.154731\\
+5 & 0.241072 & 0.058645 & 0.089855 & 0.145819\\
+6 & 0.242754 & 0.047044 & 0.078268 & 0.135438\\
+7 & 0.244010 & 0.034798 & 0.066030 & 0.124109\\
+8 & 0.244985 & 0.022103 & 0.053340 & 0.112129\\
+9 & 0.245763 & 0.009081 & 0.040322 & 0.099680\\
+10 & 0.246399 & -0.004186 & 0.027057 & 0.086882\\
+11 & 0.246928 & -0.017644 & 0.013602 & 0.073816\\
+12 & 0.247376 & -0.031251 & -0.000005 & 0.060541\\
+13 & 0.247759 & -0.044980 & -0.013732 & 0.047097\\
+14 & 0.248091 & -0.058807 & -0.027559 & 0.033516\\
+15 & 0.248382 & -0.072717 & -0.041468 & 0.019823\\
+16 & 0.248638 & -0.086695 & -0.055446 & 0.006036\\
+17 & 0.248866 & -0.100732 & -0.069483 & -0.007831\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $R=12$ the interval $F_R\in[-4.71548,-4.70452]\,10^{-6}$ suffices even for the boundary between $\Uu(162)$ and $\Uu(163)$. The program checks the signs in (38) before display rounding. For a given $R$, dependence on $n^2$ in (38) is affine. Thus endpoint checks together with the sign of $F_R$ cover all integers $n$. For example at radius 15 the $\Uu(2)$ coefficient still exceeds $0.000147$.
+
+\parttitle{32}{An integer certificate for the inverse}
+The programs \cod{tests/tube\_trace.py} and \cod{tube\_trace.rs} evaluate (2)--(4). Here are details of the error bounds. Translate the cube to $1,\ldots,l-1$ on each axis, $l=2s$. Use a periodic array $g$ of side $2l$ in three dimensions, stored as integers in units $2^{-60}$ and even and permutation symmetric by construction. A pair of Fourier approximations proposes the table. What matters is the exact integer test that the range of $\Delta g-\Id_0$ is $w\,2^{-60}$ with $w\le64$.
+
+For interior $x,y$ form the signed image sum
+\[
+         \widetilde H_{xy}=
+          \sum_{\nu\in\{-1,1\}^3}
+           \nu_1\nu_2\nu_3\,g(x-\nu y) .
+\]
+The notation $\nu y$ means coordinatewise multiplication. This vanishes on each boundary plane by evenness. The column Laplacian differs from $\Id_y$ by at most $4w\,2^{-60}$, since there are four positive and four negative signs and only the unreflected source is inside the cube. The row bound of Section~10 gives the error in the entries. Round the image sum to units $2^{-41}$. The resulting $\widehat H$ has
+\[
+            |H_{xy}-\widehat H_{xy}|\le
+                     \eta=2 w s^2\,2^{-60}+2^{-42}.             \tag{39}
+\]
+This includes the column $\hat p$ used for the weights. The numerical quality of a Fourier transform is unnecessary once the residual is checked. The code checks the range of the integer inputs before the additions, and uses overflow checks for the Rust products.
+
+\parttitle{33}{An error bound for the contracted trace}
+The diagonal part of the trace is $b(0)(3D_R-h/2)$. For the rest compute $\tr(M^t H M B)$ with the rounded entries. Cross-axis covariances vanish. The three directions give equal sums. For parallel edges with endpoints $(x,y)$ and $(v,w)$ the factor multiplying $b(x-v)$ is
+\[
+        p_y p_w H_{xv}+p_x p_v H_{yw}
+                    -p_y p_v H_{xw}-p_x p_w H_{yv}.
+\]
+The Rust program sums the rounded integer products in units $2^{-123}$. For the first edge it uses reflections of all coordinates and exchange of the two transverse coordinates, checking the orbit counts. The second edge runs over all edges of the same direction. The final bins are the ordered absolute coordinate differences up to permutation.
+
+Write $n_s=|\BB|$, $a=\sum\hat p_x+n_s\eta$, $d_+=\sum\hat p_x^2+2a\eta$ and $B_*=\sum_{|z|_\infty\le2R} b(z)$. Then $D_R\le d_+$, and the error in the rounded contraction is at most
+\[
+                    12 B_*\,\eta\,(d_++2\cdot0.26\, a).         \tag{40}
+\]
+Indeed in changing the Green entry, sum the two column factors for each fixed displacement by Cauchy's inequality. In changing either column, use the bound $0.26$ on the exact and rounded Green entries and the mass bound $a$ on the other column. For each fixed displacement each endpoint of either edge occurs at most once in that sum. The factor 12 covers the three axes and four terms. We use positivity of $b$ from the heat integral. The remaining operations, including (39)--(40), use ball arithmetic.
+
+\parttitle{34}{Computing the four-dimensional kernel}
+The covariance computations use the recursion of Vohwinkel described by L\"uscher and Weisz \cite{coord}. Away from the origin, at nonnegative coordinates $x$, write $k=\sum_i x_i$. Then
+\[
+ g_4(x+\hat j)=g_4(x-\hat j)
+        +\frac{2x_j}{k}\left(4g_4(x)-\sum_i g_4(x-\hat i)\right).
+                                                               \tag{41}
+\]
+Indeed $g_4(x+\hat j)-g_4(x-\hat j)$ is $x_j$ times a common function of $x$ by integrating the log of the Fourier denominator by parts. The singularity is integrable and the inner boundary term vanishes. Sum the four differences and use harmonicity to get (41).
+
+To compute a target with a largest coordinate at least two, decrement such a coordinate to choose $x$. Every child in (41), after sorting absolute values, has a smaller sum of the excesses $(x_i-1)_+$ than the target. Only the five base values at vectors of zeros and ones are needed. Recursive amplification makes the precision of these values important.
+
+For these five use \cod{wilson\_green.py} with the positive Bessel series and explicit tail enclosure of \cite[Sections 27--28]{per}. The compact cutoff is now $512$, the tail order $160$ and the precision 2200 bits. The same inequalities apply since the Chebyshev degrees here are at most one and the full tail polynomial degree is below the cutoff. Small offsets are compared with the direct integral. The code requires a radius below $10^{-120}$ in each final $b(z)$ before contraction. These tight individual balls leave the dominant error in (40).
+
+\parttitle{35}{Separate computational checks}
+The script \cod{tests/tube\_green.py} solves the Dirichlet problem over the rationals after grouping the sites by signed coordinate permutations. At radii zero through six it checks the equations on the ungrouped lattice, the energy, and the sine sum for $h$. Examples are
+\[
+             h_0=\frac16,\quad h_1=\frac{11}{51},\quad
+             h_2=\frac{68}{297},\quad h_3=\frac{39635978}{168587283}.
+\]
+It also checks a quaternion form of the mixed Hessian in (21) on rational examples.
+
+A second implementation in \cod{tests/tube\_sine.py} forms the entire inverse by separated sines and directly sums over pairs of edges in all three directions. It uses a numerical Bessel integral with a leading tail approximation. It checks the trace cancellation (32), and at the smallest sizes sums the determinants in $Q$ directly. Representative floating values are
+\[
+ \begin{array}{r@{\quad}rr}
+    R&V_R&\lambda_R\\
+    9 & 0.16870924029 & 0.00908125107\\
+   10 & 0.19061555411 &-0.00418619771\\
+   12 & 0.23466643804 &-0.03125126737
+ \end{array}
+\]
+This route agrees with the intervals but is used only as a numerical cross-check.
+
+The file \cod{formal/TubeResponse.lean} verifies finite identities, including the cyclic trace cancellation in (31), the algebra of gradient removal, and the reduction to the group constants. It takes the differential and analytic inputs as assumptions where needed. The interval program is separate from the formal proofs.
+
+\parttitle{36}{Measuring the residual with two copies}
+For the defining $\SU(2)$ law, use unit quaternions with the ordinary Euclidean metric. Here $d=3$ and the three imaginary basis elements are orthonormal. Along with $Z',W',K'$ from the second draw, define
+\[
+ \begin{split}
+     X&=\frac{\beta}{6}|\delta Z|^2,\qquad
+     Y=\frac{\beta}{6}\ip{\delta Z}{\delta(Z-W)},\\
+     B'&=\frac{\beta}{6}|\delta(Z-W)|^2,\qquad \bar K=(K+K')/2 .
+ \end{split}
+\]
+Three estimates with the same target $A_R$ for exact conditional sampling are
+\[
+           X,\qquad\frac{h+Y}{1+3h/\beta},\qquad
+                \widehat A=\frac{B'+2h+3h^2/\beta-\bar K}{(1+3h/\beta)^2}.
+                                                               \tag{42}
+\]
+For the middle estimate use $\ip ZW=0$ and $\CE W=-3h\mu/\beta$. The last one is (10). By (18)--(22), for fixed $R$ the deviations of these three estimates from $h$ are respectively $\OO(1)$, $\OO(\beta^{-1/2})$ and $\OO(\beta^{-1})$. Thus the last variance is $O_R(\beta^{-2})$. This order concerns the estimator on an exact pair, with exterior variability included.
+
+The quaternion code in \cod{numerics/tube\_replica.py} transports the directions from the lower center. The upper alignment is unnecessary for measuring (42) since the norm and inner product cancel it. The script compares score and Hessian values to complex matrix derivatives and changes the gauge of an entire pair. Across the four check radii all three discrepancies were below $3\cdot10^{-15}$ in the reported run.
+
+\parttitle{37}{A direct Wilson sampling diagnostic}
+The table reports $\beta(\widehat A-h)$ on a periodic $10^3\times8$ lattice. It uses 96 chains per coupling, 32 each starting at identity, a fixed commuting field, and independent Haar. There were 768 initial cycles and 48 measurement times eight cycles apart. A cycle is a heat bath followed by two overrelaxation sweeps. At each measurement two copies use different random streams in the free cube for 32 such cycles with the exterior fixed. They start from the same links. The main chain resumes from its unaltered state.
+
+\begin{center}\small
+\begin{tabular}{@{}r rrrr@{}}
+\toprule
+$\beta$ & $R=0$ & $R=1$ & $R=2$ & $R=3$\\\midrule
+12&0.0603(3)&0.0903(5)&0.0907(11)&0.0875(19)\\
+48&0.0567(3)&0.0842(6)&0.0869(12)&0.0832(21)\\
+192&0.0561(3)&0.0832(6)&0.0852(12)&0.0770(20)\\
+768&0.0554(3)&0.0834(5)&0.0829(13)&0.0778(22)\\\midrule
+$\lambda_R$&0.05556&0.08244&0.08413&0.07825\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+Average the three start means equally, using the square root of the sum of their estimated squared errors divided by three. Parentheses give one such standard error on the last digits. The unit of replication is a chain, averaging time layers and measurements inside it.
+
+The last row is for a limit in which all periods grow. The fixed box cannot meet the scale assumptions of (4). The short conditional runs need not give exact samples either. The table checks the size and sign of an effect where it is accessible to these simulations. The signs at radii 9 and above come from an analytic formula and interval calculations.
+
+\parttitle{38}{Repeat sampling and estimator precision}
+The series also measures at six conditional cycles. Among 96 combinations of coupling, radius, start and cycle count, five had a late-half minus early-half change of more than 2.5 estimated standard errors in absolute value for $\beta(\widehat A-h)$. These were selected for a repeat with fresh seeds, 64 chains per start, 1536 initial cycles and 96 measurements 12 cycles apart. Here are signed changes divided by the estimated error of the within-chain difference averaged across chains.
+\begin{center}\small
+\begin{tabular}{@{}rrrlrr@{}}
+\toprule
+$\beta$ & $R$ & Cycles & Start & Series & Repeat\\\midrule
+12 &1&32 & commuting & 2.80&$-1.86$\\
+48 &1&32 & identity & 3.32&1.29\\
+192 &3&32 & identity &$-2.58$&$-0.13$\\
+768 &2&6 & identity &$-2.84$&$-0.75$\\
+768 &3&32 & Haar &$-2.67$&$-0.33$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The largest difference of the two full means for these selected settings was below 2.34 combined standard errors, at $\beta=768$, $R=2$. The screening and repeat are diagnostics. They provide no convergence guarantee.
+
+A separate longer run at $\beta=192$, $R=3$ used 64 conditional cycles and 32 chains per start. From identity, the three estimates (42) gave $0.235888$, $0.235390$, $0.235508$, with estimated standard errors $0.001586$, $0.000124$, $0.0000132$. The last estimated standard error is smaller than the first by a factor of about 120. The estimators use the same two draws. This factor refers to sampling error on that run and does not include bias or the cost of computing the derivatives.
+
+\parttitle{39}{Scope and references}
+The conditional effective quadratic form in (25) removes vertex gradients from a pair of spatial slices. The negative term surviving that removal is proportional to a sum of squared Lie brackets. It explains the different large-radius signs at the level of the first coefficient.
+
+The growing-radius bound in (4) stops well short of the scale at which the linear growth of $|\Lambda_R|$ could compete with the finite-size correction to the Dirichlet Green function. A proposed resummation on that scale would need higher-order control. In particular (36) gives no proof of a physical screening length or of a mass gap \cite{clay}.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript. In particular Sections 3--4, 7--16 and 27--28.
+\bibitem{grady} M. Grady, \href{https://arxiv.org/abs/0907.4102}{Is SU(2) lattice gauge theory a spin glass?}, arXiv:0907.4102. We use the two-copy setup without a conclusion about phases.
+\bibitem{multi} M. L\"uscher and P. Weisz, \href{https://arxiv.org/abs/hep-lat/0108014}{Locality and exponential error reduction in numerical lattice gauge theory}, arXiv:hep-lat/0108014.
+\bibitem{coord} M. L\"uscher and P. Weisz, \href{https://arxiv.org/abs/hep-lat/9502017}{Coordinate space methods for the evaluation of Feynman diagrams in lattice field theory}, arXiv:hep-lat/9502017.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

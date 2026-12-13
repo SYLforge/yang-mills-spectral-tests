@@ -21,7 +21,7 @@ def require(ok):
 
 
 @lru_cache(maxsize=None)
-def bessel_series(n, M):
+def bessel_series(n, M, T=T):
     # I_n(Tx) up through x^M.
     v = arb(1)
     for k in range(1, n+1):
@@ -43,7 +43,7 @@ def chebyshev(n):
 
 
 @lru_cache(maxsize=None)
-def laplace(n):
+def laplace(n, T=T, J=J):
     # exp(-t) I_n(t) as t^(-1/2) times a polynomial in 1/t.
     require(0 <= n <= MAX)
     p = arb.pi()
@@ -64,7 +64,7 @@ def laplace(n):
 
 
 @lru_cache(maxsize=None)
-def body(d):
+def body(d, T=T):
     M = 2*d*T
     a = arb(d*T)
     small = (-a).exp()
@@ -80,17 +80,17 @@ def body(d):
 
 
 @lru_cache(maxsize=None)
-def green(indices):
+def green(indices, T=T, J=J):
     d = len(indices)
     require(d in (3, 4))
-    M, moment, err = body(d)
+    M, moment, err = body(d, T)
     compact = arb_poly([1])
     tail = arb_poly([1])
     point = arb(0)
     integrated = arb(0)
     for n in indices:
-        compact = (compact*bessel_series(n, M)).truncate(M+1)
-        poly, r, e = laplace(n)
+        compact = (compact*bessel_series(n, M, T)).truncate(M+1)
+        poly, r, e = laplace(n, T, J)
         tail = tail*poly
         u = r/(arb(T)**J * arb(T).sqrt())
         v = e*(-arb(T)).exp()

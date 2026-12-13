@@ -51,6 +51,7 @@ TITLES = {
     "columns": ("Joint diffusion", "A conditional diffusion limit for Wilson lines and a threshold for continuous paths"),
     "grid-law": ("Wilson grids", "Joint holonomies on a Wilson grid and the leading perimeter coefficient"),
     "grid-information": ("Information", "A plaquette approximation and a sharp test for sparse Wilson observations"),
+    "tube-response": ("Conditional variance", "A sign change in the first correction to conditional Wilson link fluctuations"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1870,6 +1871,47 @@ def information_curve(path):
     c.save()
 
 
+def conditional_sign(path):
+    c=Canvas(str(path),pagesize=(500,254),invariant=1)
+    c.setTitle("Separate sign changes of the SU(2) corrections")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    label(c,10,232,"First correction",11,INK,"Helvetica-Bold")
+    x=lambda a: 48+25*a
+    y=lambda a: 106+550*a
+    for t in [-.10,-.05,0,.05,.10,.15]:
+        c.setLineWidth(1.15 if t==0 else .45)
+        c.setStrokeColor(HexColor(MUTED if t==0 else RULE))
+        c.line(x(0)-6,y(t),x(17)+6,y(t))
+        label(c,34,y(t)-3,f"{t:.2f}",8,MUTED,anchor="right")
+    for i in range(18):
+        label(c,x(i),28,str(i),8,INK,anchor="center")
+    label(c,260,8,"Cube radius R",9,INK,"Helvetica-Bold",anchor="center")
+    # R = 0 through 17, from the intervals in tests/tube_trace.py.
+    link=[0.055556,0.082443,0.084128,0.078249,0.069263,0.058645,0.047044,0.034798,0.022103,0.009081,-0.004186,-0.017644,-0.031251,-0.044980,-0.058807,-0.072717,-0.086695,-0.100732]
+    line=[0.097222,0.152224,0.162759,0.161161,0.154731,0.145819,0.135438,0.124109,0.112129,0.099680,0.086882,0.073816,0.060541,0.047097,0.033516,0.019823,0.006036,-0.007831]
+    for tag,color,vals,offset in [("One link",SEA,link,226),("Line product",WARM,line,346)]:
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(1.6)
+        c.line(offset,235,offset+19,235)
+        label(c,offset+26,232,tag,9,color,"Helvetica-Bold")
+        for i in range(17):
+            c.line(x(i),y(vals[i]),x(i+1),y(vals[i+1]))
+        c.setFillColor(HexColor(color))
+        c.setStrokeColor(HexColor("#FFFFFF"))
+        c.setLineWidth(.75)
+        for i,v in enumerate(vals):
+            if color==SEA:
+                c.circle(x(i),y(v),3.25,stroke=1,fill=1)
+            else:
+                c.rect(x(i)-2.8,y(v)-2.8,5.6,5.6,stroke=1,fill=1)
+    label(c,x(10)-5,y(link[10])-17,"10",9,SEA,"Helvetica-Bold",anchor="right")
+    label(c,x(17),y(line[17])-17,"17",9,WARM,"Helvetica-Bold",anchor="center")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2032,6 +2074,8 @@ def build(key, scratch, target, cached):
         two_cells(work/"shared-edge.pdf")
     if key == "grid-information":
         information_curve(work/"signal.pdf")
+    if key == "tube-response":
+        conditional_sign(work/"signs.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

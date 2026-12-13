@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A sign change in the first correction to conditional Wilson link fluctuations**](papers/tube-response.pdf) · [TeX](papers/tube-response.tex) · [Lean](formal/TubeResponse.lean) · [Intervals](tests/tube_trace.py) · [Sampling](numerics/tube_replica.py)
+
+Freeze all links except a spatial cube of parallel links in one time step. For compact connected matrix groups we propose a formula for the first correction to the scaled conditional variance of the center link. Its large-radius term is negative for nonabelian groups and vanishes for tori, whose correction stays positive. In the defining SU(2) case the first negative coefficient is at radius 10 for one link and 17 for attenuation along a line. These statements use a [local Maxwell estimate](papers/perimeter.pdf) and address a short-distance fluctuation.
+
+The correction is a thermodynamic weak-coupling coefficient at each fixed radius. The interval calculation checks the finite formulas, while the Wilson simulations measure small cubes at finite coupling and volume.
+
 [**A plaquette approximation and a sharp test for sparse Wilson observations**](papers/grid-information.pdf) · [TeX](papers/grid-information.tex) · [Lean](formal/GridInformation.lean) · [Gauge average](tests/gauge_density.py) · [First surfaces](tests/cube_support.py)
 
 Observe the straight transports on an open four-dimensional grid of spacing $r$ inside the periodic lattice. We propose a relative entropy comparison to a small plaquette perturbation of independent Haar measure, uniform in the grid size. For SU(2) the comparison law is Wilson at parameter $4\exp(-6g(0)r/\beta)$. This description is specific to the retained straight products.
@@ -169,6 +175,30 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check conditional variances
+
+Use Python 3.12, NumPy 2.5.5, python-flint 0.9.0 and a Rust compiler on the path. The interval driver compiles [the integer contraction](tests/tube_trace.rs) in a temporary directory with overflow checks. The separate sine calculation needs SciPy 1.18.1 and roughly 5 GiB of available memory.
+
+```sh
+python -I -B tests/tube_green.py
+python -I -B tests/tube_trace.py
+python -I -B tests/tube_sine.py
+```
+
+The interval driver uses five high-precision Green integrals and a coordinate recursion. The table in Section 29 follows from the signs in Equation (38), checked before rounding. The test only requires three-dimensional Dirichlet inverses and scalar infinite-volume Green values.
+
+With the optional CuPy setup described below, run the following at the repository root.
+
+```sh
+python -I -B numerics/tube_replica.py --check
+python -I -B numerics/tube_replica.py --pilot
+python -I -B numerics/tube_replica.py --series
+python -I -B numerics/tube_replica.py --long
+python -I -B numerics/tube_replica.py --repeat
+```
+
+The first command checks spatial frames, complex derivatives, gauge changes and frozen links. The series compares multiple starting fields and two conditional run lengths on one periodic lattice. The longer run is a separate experiment. The repeat uses fresh seeds on the settings singled out in Section 38. No finite run guarantees equilibrium or conditional independence.
 
 ## Check the sparse-grid calculation
 
@@ -636,6 +666,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/TubeResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/GridInformation.lean
 lake env lean ../yang-mills-spectral-tests/formal/GridHeat.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColumnProcess.lean
@@ -685,6 +716,14 @@ python -I -B formal/bridge/joint.py --wilson ../OpenAI-YM-20261104 --mathlib ../
 ```
 
 The launcher checks the source manifest and module hashes. It builds 9,997 upstream modules in the dependency graph of `Comparators.Existence.Solution`. A separate copy of the pinned proof is generated in the scratch directory, retaining the witness and adding the grid estimate. The final statement `ColdTrace.wilsonTests` includes `run.Realizes free` and `FixedGrids run.family` for the same construction and tests on each prescribed refinement. The full route checks 70 axiom lists across 12 local modules, allowing only `propext`, `Classical.choice` and `Quot.sound`. With `--kernel` it also replays the local modules over their imports with `leanchecker`. Expect `PASS 9997 upstream modules 12 extensions module replay`. If interrupted, use `--resume` only on your own unchanged build with trusted outputs. No upstream comparators, separate matching theorem or formal verification of the point-word and spatial arguments are included.
+
+After a full build, an optional, memory-intensive replay imports `WilsonCriterion` and passes the imported constant map to the same Lean kernel in an empty environment. With the same Lean binaries on `PATH`, from the repository root run
+
+```sh
+python -I -B -c "import os,subprocess as sp; from pathlib import Path; p=Path('../spectral-full').resolve(); m=Path('../spectral-test-mathlib/.lake').resolve(); dirs=[p/'lib',m/'build/lib/lean',*[x/'.lake/build/lib/lean' for x in sorted((m/'packages').iterdir()) if x.is_dir()]]; sp.run(['leanchecker','-v','--fresh','WilsonCriterion'],cwd=p/'extensions',env=dict(os.environ,LEAN_PATH=os.pathsep.join(map(str,dirs))),check=True)"
+```
+
+We reran the full build from public commit `b77ecfce` on Linux. The SHA-256 digests of all 9,997 upstream objects agreed with the first build using the same versions and caches. The additional `--fresh` replay exited successfully. This is a check of a particular formal dependency graph. It supplies neither an independent checker implementation nor a positive gap estimate.
 
 ## Typeset the manuscripts
 
