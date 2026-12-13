@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Two rotation tests for magnetic order and spin stiffness**](papers/spin-response.pdf) · [TeX](papers/spin-response.tex)
+
+For classical spins on even tori with nearest-neighbor weight $\exp(K s_x\cdot s_y)$ we propose a bound on each nonzero Fourier mode using the correlation of an isolated bond. Two coupled rotations give stronger order and stiffness bounds in 12 cases. The three-dimensional sufficient couplings include $0.4758$ for XY spins, $0.7255$ for Heisenberg spins and $0.9771$ for unit quaternions. A separate charge-shift argument gives a finite-size lower bound on the dimensionless helicity modulus. These thresholds are sufficient conditions. The argument does not identify a microscopic superconducting transition.
+
 [**Electric flux in compact U(1) and the correlation length of the XY model**](papers/xy-transfer.pdf) · [TeX](papers/xy-transfer.tex)
 
 Fix the temporal Wilson coupling $K$ and vary the spatial coupling $\kappa$. We propose that the best simultaneous area coefficient in free volume equals the axial inverse correlation length of the three-dimensional XY model. On cubic spatial tori the energy of a winding per unit length tends to that same number for **any** $\kappa_L\to\infty$. The statement includes the thermal sector weights at arbitrary time lengths. The analytic identities in Sections 1–14 are separate from the computer-assisted estimate of at least $\log(2001/2000)$ through $K=7/16$. The walk calculation also gives a simple cubic connective constant bound of $4.7267$. The compact Abelian result concerns charged sectors at fixed lattice spacing.
@@ -73,6 +77,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the spin order and stiffness bounds
+
+Use Python 3.12 with its standard library.
+
+```sh
+python -I -B tests/spin_bounds.py
+python -I -B tests/spin_replay.py
+python -I -B tests/spin_triples.py
+```
+
+The first proves the Green integral ceilings by integer moments and checks the angular inequality by continued fractions, interval subdivision and a quadratic sign test. The second replays the original two rotation blocks with integer enclosures of the Bessel series. It uses a probability tail from degree 36. The third compares sphere contractions and checks the sign of three-spin terms at bounded degrees. The [Lean file](formal/SpinResponse.lean) covers 15 finite statements. Neither the numerical programs nor the analytic argument as a whole have been formalized.
 
 ## Check the XY current and compact U(1) estimates
 
@@ -323,6 +339,7 @@ lake env lean ../yang-mills-spectral-tests/formal/OneLayer.lean
 lake env lean ../yang-mills-spectral-tests/formal/FixedExterior.lean
 lake env lean ../yang-mills-spectral-tests/formal/Wire.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxXY.lean
+lake env lean ../yang-mills-spectral-tests/formal/SpinResponse.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

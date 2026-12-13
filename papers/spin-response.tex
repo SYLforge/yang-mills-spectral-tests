@@ -1,0 +1,591 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\XX}{\mathcal X}
+\newcommand{\La}{\Lambda}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\D}{\mathcal D}
+\newcommand{\F}{\mathcal F}
+\newcommand{\UU}{\mathcal U}
+\newcommand{\SSS}{\mathcal S}
+\newcommand{\Q}{\mathcal Q}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\w}{\widehat}
+\newcommand{\bb}{\mathbf b}
+\newcommand{\be}{\mathbf e}
+\newcommand{\vv}{\mathbf v}
+\newcommand{\eeps}{\epsilon}
+\linespread{1.29}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{Two rotation tests for magnetic order\\and spin stiffness}
+\synopsis{On the cubic lattice, a perturbation of the bond kernel by two different rotations gives a quantitative lower bound on order in the classical $O(N)$ model. A separate transfer argument converts a lower bound on the zero Fourier mode into positive response to a twist. Neither argument requires assuming a critical exponent.}
+
+Let $s_x$ be a unit vector in $\RR^N$ with uniform reference measure. Use weight $\exp(Ks_x\cdot s_y)$ once per nearest-neighbor bond on the even periodic $d$-dimensional cube $\La$ of side $L$. Put $V=L^d$,
+\[
+  M_L=\E\left|\frac{1}{V}\sum_x s_x\right|^2,
+  \qquad Y_L=-\frac{L^2}{V}
+       \left.\frac{\dd^2}{\dd\theta^2}\log\Z_L(\theta)\right|_{\theta=0},
+\]
+where $\theta$ twists a fixed two-plane of the spins across one spatial seam.
+
+\begin{theorem}\label{main}
+For each table entry $K_*$ and every $K\ge K_*$, with $m_*=1/200000$,
+\[
+       \liminf_L M_L\ge m_*,
+       \qquad \liminf_L Y_L\ge 2K m_*^2/N^2 .
+\]
+\[
+\begin{array}{rrrrr}
+\toprule
+ d &N=2&N=3&N=4&N=10\\\midrule
+ 3 &0.4758&0.7255&0.9771&2.4927\\
+ 4 &0.30363&0.45755&0.6119&1.5407\\
+ 5 &0.22898&0.3442&0.45956&1.1528\\\bottomrule
+\end{array}
+\]
+\end{theorem}
+\readnote{AI-assisted draft for review. The decimals are exact sufficient conditions, checked using rational inequalities. The entries do not estimate critical couplings to the displayed precision. Section~1 gives a weaker analytic result for all $d\ge3,\ N\ge2$. The spin model alone contains no dynamical gauge field or microscopic model of a material.}
+
+\parttitle{1}{A bound valid in every dimension above two}
+Use $L\ge 4$, $D=2d$ neighbors, momenta $p\in (2\pi/L)(\ZZ/L\ZZ)^d$, and
+\[
+ \lambda(p)=2\sum_{j=1}^d(1-\cos p_j),\qquad
+ \w G(p)=\frac1V\E\left|\sum_x\ee^{\ii p\cdot x}s_x\right|^2,
+ \qquad I_d=\int_{[-\pi,\pi]^d}\frac{2}{\lambda(p)}\frac{\dd p}{(2\pi)^d}.
+\]
+Thus $\w G(0)=VM_L$ and $V^{-1}\sum_p\w G(p)=1$.
+
+\begin{theorem}\label{simple}
+Write $\nu=(N-2)/2$ and $r=I_{\nu+1}(K)/I_\nu(K)$, using modified Bessel functions in this ratio. For $K>0$, $N\ge2$,
+\[
+  \lambda(p)\w G(p)\le r^{-1}-r<N/K\qquad(p\ne0).
+\]
+In $d\ge3$ this gives
+\[
+        \liminf_L M_L\ge 1-\tfrac12 I_d(r^{-1}-r).
+\]
+Whenever the last right side is positive, Theorem~\ref{stiff} below gives strictly positive limiting lower stiffness as well.
+\end{theorem}
+
+The coefficient depends only on the correlation across a single isolated bond, with both endpoint spins free. The map $K\mapsto r$ is strictly increasing because it is the mean cosine under a one-bond exponential tilt and its derivative is the variance. Thus the sufficient condition improves strictly on $K>N I_d/2$ in every stated pair of dimensions, by continuity even on an interval below that value.
+
+The Green integral is finite for $d>2$. The corresponding sum with zero omitted converges by Riemann integration outside a small ball. Inside radius $\epsilon$, dyadic shells and $\lambda(p)\ge c|p|^2$ give a uniform $O(\epsilon^{d-2})$ bound on the omitted contribution.
+
+\parttitle{2}{What the second rotation changes}
+The Fr\"ohlich--Simon--Spencer argument \cite{fss,bis} uses reflection positivity to control nonzero modes. Qiu's work on Ising spins \cite{qiu} combines rotations and local relations. The unrefereed manuscript by Eriksson \cite{eri} gives a Hilbert space rotation for continuous spins and describes a closure with the one-site quadrupole. We derive the needed rotation inequality below, retaining its covariance with a second perturbation.
+
+For neighboring spins $s,t$ put $c=s\cdot t$. Use vector functions on the directed bond
+\[
+          b_0(s,t)=s-t,\qquad b_1(s,t)=(1+c)(s-t).
+\]
+The local sums $\xi_i(x)=\sum_{y\sim x} b_i(s_x,s_y)$ have zero total. The first one is the positive lattice Laplacian of the spin. The two functions lead to a $2\times2$ matrix inequality at every momentum. Testing only the first component gives Theorem~\ref{simple} after a comparison in angular momentum.
+
+\medskip
+\includegraphics[width=\linewidth]{spin-tests.pdf}
+\legend{The first test uses one inverse Laplacian. In the second test the extra factor of $1/\lambda$ makes the spin variance appear directly. Both tests keep the same local bond data.}
+
+\topic{Why this particular second function}
+At one site the vector $\xi_1$ splits into a radial part and two tangential gradients. Spherical integration by parts leaves a quadratic expression involving three spins. A positive monomial expansion bounds this expression for all $N$. The two momentum tests then give linear inequalities on a common probability law of harmonic degrees on one bond.
+
+\parttitle{3}{The bond feature space}
+Use real spherical harmonics for probability measure on the unit sphere. Let $Y_{nj}$ be an orthonormal basis of degree $n$, of dimension $h_n$. The normalized zonal functions satisfy
+\[
+     \sum_{j=1}^{h_n} Y_{nj}(s)Y_{nj}(t)=h_n P_n(s\cdot t),
+         \qquad P_n(1)=1,\quad |P_n|\le1 .
+\]
+This follows from invariance of the projection kernel, its trace and Cauchy--Schwarz. For $N=2$ use $P_n(\cos\theta)=\cos(n\theta)$. Put
+\[
+      a_n=\Gamma(N/2)(2/K)^\nu I_{n+\nu}(K)>0 .
+\]
+The kernel $k(c)=\exp(Kc)$ acts by $a_n$ on degree $n$. For instance, represent a harmonic by a symmetric traceless tensor. In its integral against $(s\cdot t)^{n+2j}$, every tensor leg must pair to one of those factors. Pairings at a uniform spin of degree $2m$ carry denominator $N(N+2)\cdots(N+2m-2)$, by Gaussian polar decomposition. With the exponential coefficient the sum is
+\[
+      a_n=\sum_{j\ge0}
+        \frac{\Gamma(N/2)(K/2)^{n+2j}}{j!\,\Gamma(n+j+N/2)} .
+\]
+Hence $v(s)=(\sqrt{a_n}Y_{nj}(s))_{nj}$ belongs to the real Hilbert sum and $\ip{v(s)}{v(t)}=k(c)$.
+
+\topic{Multiplication by one coordinate}
+Put $\alpha_n^-=n/(2n+N-2)$, $\alpha_n^+=1-\alpha_n^-$, with $\alpha_0^-=0$. Multiplication by $c$ gives
+\[
+       c P_n(c)=\alpha_n^- P_{n-1}(c)+\alpha_n^+ P_{n+1}(c).
+\]
+This is the normalized Gegenbauer recurrence \cite{dlmf}, with the zero term omitted. Equivalently the two possible degrees follow from the harmonic decomposition of a coordinate times a harmonic. The coefficients follow by evaluating the value and first derivative at one, using $P_n'(1)=n(n+N-2)/(N-1)$.
+
+\parttitle{4}{Generators and the cost of rotating a bond}
+For $i=0,1$ write $f_0=1,\ f_1=1+c$ and
+\[
+        B_{0n}=a_n,\qquad B_{1n}=a_n+a_n'.
+\]
+These are the eigenvalues of $k f_i$. Let $X_j$ denote coordinate multiplication and $\Pi_n$ harmonic projection. Define real skew matrices for coordinate $j$ by their blocks from degree $n$ to $m$,
+\begin{equation}
+     \Pi_m A_{ij}\Pi_n
+         =\frac{B_{im}-B_{in}}{\sqrt{a_n a_m}}\Pi_m X_j\Pi_n .
+                                                       \label{gen}
+\end{equation}
+For now restrict both indices to $\le R$ and act by zero on the rest. We only use exponentials of bounded matrices. In the limit the kernel $\ip{A_{ij}v(s)}{v(t)}$ is $k(c)b_i(s,t)_j$, by expanding the two multiplication terms.
+
+Define a real symmetric matrix $\D$ on a single nearest-neighbor bond by
+\begin{equation}
+ \D_{il}=\E\left[ b_i\cdot b_l+
+          \frac1{k(c)}\sum_j\ip{A_{ij}v(s)}{A_{lj}v(t)}\right].
+                                                          \label{cost}
+\end{equation}
+This uses the limits of the actions on the features. To justify them, only adjacent degrees are coupled. With $r_n=a_{n+1}/a_n$, the series gives
+\[
+       1/r_n=(2n+N)/K+r_{n+1},\qquad
+       a_n'/a_n=n/K+r_n .
+\]
+Thus the block norms have at most polynomial growth for fixed $N,K$. The dimension $h_n$ grows at most polynomially, while $a_n$ decays factorially. Truncated actions and their squares converge uniformly on $v(s)$. The positive lower bound $\exp(-K)$ for the original kernel permits division when taking the first two derivatives at zero. No infinite-dimensional rotation flow is required.
+
+\parttitle{5}{A matrix infrared inequality}
+For a fixed spin coordinate $j$ and real two-vector $u$ use $A=\sum_i u_i A_{ij}$ with the finite truncation. For arbitrary real site parameters $h_x$, replace each occurrence of $v(s_x)$ in each bond by $\exp(h_x A)v(s_x)$. The resulting integral is at most the original partition function.
+
+\begin{proof}
+Among assignments of the finitely many chosen values of $h$, maximize the integral and break ties by minimizing the number of disagreeing neighboring parameters. This maximum is positive since a constant assignment works. If a bond disagrees, reflect through it and the opposite parallel cut, between layers. The crossing factors are inner products of real features. Thus the integral is an inner product of two half-integrals in the tensor product over crossing bonds. The squared norms correspond to copying each half to the other by reflection. By Cauchy--Schwarz both copies also attain the maximum. The two copies together double the count of disagreements strictly inside the two halves and have none on the cuts. One must have fewer disagreements. This contradiction proves the assertion.
+\end{proof}
+
+Differentiate twice at $h=0$ in direction $h$. On one bond the derivative of the log weight is the feature derivative divided by $k$, times $h_x-h_y$. The second derivative is minus the sum of the squared first ratio and $\ip{Av(s_x)}{Av(s_y)}/k$, times $(h_x-h_y)^2$. Sum the resulting inequalities over $j$ and remove the truncation. The first derivatives combine into the divergence sums. With $X_i(p)=V^{-1/2}\sum_x \ee^{\ii p\cdot x}\xi_i(x)$ this gives
+\begin{equation}
+        \E |u_0 X_0(p)+u_1 X_1(p)|^2
+                     \le \lambda(p) u^\top\D u .           \label{matrix}
+\end{equation}
+Indeed take the real and imaginary parts of each plane wave in turn. Each undirected bond was counted once. The $u$ used at a fixed momentum may depend on that momentum.
+
+\parttitle{6}{A common law of angular momenta}
+Remove the bond in \eqref{cost}. The remaining integrated density of its two spins is proportional to a function $B(c)$. It is a sum of powers of $c$ with nonnegative coefficients. Expand the other exponentials and apply sphere pairings to all other sites. The paired strands form cycles or join endpoint indices, contributing powers of $N$, one or $c$. Absolute convergence follows for example by expanding in coordinates on a finite graph and bounding the sum by the exponential with absolute coordinate products. At equal spins the sum is finite.
+
+The zonal recurrence then gives $B=\sum h_n b_n^* P_n$ with $b_n^*\ge0$. Write
+\[
+ \pi_n=\frac{h_n a_n b_n^*}{\sum_m h_m a_m b_m^*}.
+\]
+This is a probability law, by orthogonality. For $l=1,2,3$ the mean of $c^l$ in the original model is the $\pi$ average of $a_n^{(l)}/a_n$. Individual ratios may exceed one. We use these only in linear combinations.
+
+\topic{Evaluating the matrix}
+Let $d_{il}(n)$ be the contribution of degree $n$ to $\D_{il}$. For its first term in \eqref{cost} use $2(1-c)f_i f_l$ with the moment rule just given. Add
+\begin{equation}
+  \sum_{m=n\pm1}\alpha_{n,m}
+       \frac{(B_{in}-B_{im})(B_{ln}-B_{lm})}{a_n a_m},
+ \qquad \alpha_{n,n\pm1}=\alpha_n^\pm .                   \label{blocks}
+\end{equation}
+To verify the contraction, $\sum_j X_j\Pi_m X_j$ has kernel $h_m c P_m(c)$, hence acts diagonally with eigenvalue $\alpha_{n,m}$ on degree $n$. This also follows by taking the zonal inner product with $P_n$ and moving the factor $c$ to that polynomial. In the expectation the $k$ denominator cancels the original bond. Consequently $\D_{il}=\sum_n\pi_n d_{il}(n)$ with the same $\pi$ throughout.
+
+\parttitle{7}{One coefficient is largest at degree zero}
+From \eqref{blocks}, with $g_n=a_n'/a_n=\alpha_n^+ r_n+\alpha_n^-/r_{n-1}$, we find
+\[
+ d_{00}(n)=\alpha_n^+(1/r_n-r_n)
+              -\alpha_n^-(1/r_{n-1}-r_{n-1}).
+\]
+Put $b=2n+N-1$ and $v_b=(1/r_n-r_n)/b$. The ratio $r_n$ is the free one-bond mean in dimension $N+2n$. This follows from the formula for the degree-zero eigenvalue there. Thus $0<r_n<1$ and $r_n'>0$. Using $r_n'=1-r_n^2-b r_n/K$ gives
+\[
+        v_b>1/K,\qquad
+        v_b'=-\sqrt{4+b^2v_b^2}\,(v_b-1/K).
+\]
+For $b'>b$, $v_{b'}<v_b$ at small positive $K$, since $Kv_b\to (b+1)/b$. At a first contact the derivative of the larger-index function would be strictly smaller. Hence no such contact occurs.
+
+Now $\alpha_n^+ b-\alpha_n^-(b-2)=N-1$. For $n\ge1$ we conclude
+\[
+ d_{00}(n)\le (N-1)v_b\le (N-1)v_{N-1}=d_{00}(0).
+\]
+Finally $r_n>r_{n+1}$ follows from the same Riccati equation, comparing the two increasing ratios near zero and then at a possible first contact. In particular $d_{00}(0)=N/K+r_1-r_0<N/K$.
+
+\topic{Proof of Theorem~\ref{simple}}
+Write $S(p)=V^{-1/2}\sum_x\ee^{\ii p\cdot x}s_x$. Since $X_0=\lambda S$, taking $u=(1,0)$ in \eqref{matrix} gives $\lambda\w G\le\D_{00}$. Average the preceding coefficient estimate with $\pi$ and sum over nonzero momenta. This proves the theorem.
+
+\parttitle{8}{Two tests of the same matrix}
+Use $d_0=\D_{00},\ e=\D_{01},\ f=\D_{11}$, $g=\E c$, $h=\E c^2$ and
+\[
+     P=d_0-D(1-g),\qquad Q=e-D(1-h).
+\]
+Because $s_x\cdot b_0=1-c$ and $s_x\cdot b_1=1-c^2$, Parseval gives
+\[
+   V^{-1}\sum_p \operatorname{Re}\E\, \overline{S(p)}\cdot(X_0(p),X_1(p))
+                                =D(1-g,1-h).
+\]
+In particular this is a local quantity for both components.
+
+\topic{First test}
+For constants $a,b$, use $u=(1-a,-b)$ in \eqref{matrix}. Divide by $\lambda$, average over all nonzero modes with denominator $V$, and use $X_0=\lambda S$. Add the nonnegative omitted term $u^\top\D u/V$ on the upper side. Discard the nonnegative term $\E|aX_0+bX_1|^2/\lambda$ on the lower side. This gives
+\begin{equation}
+        0\le P-2(aP+bQ)+a^2d_0+2ab e+b^2 f =: F.          \label{first}
+\end{equation}
+
+\topic{Second test}
+Use $u=(1/\lambda,-z)$ directly in \eqref{matrix} for $p\ne0$. With $J_L=V^{-1}\sum_{p\ne0}1/\lambda(p)$, $R=\E|\xi_1(0)|^2$, we get
+\begin{equation}
+ 0\le M_L+d_0J_L-1-2zQ+z^2(D f-R)+2ze/V.                  \label{second}
+\end{equation}
+We used $V^{-1}\sum_p\lambda(p)=D$ and $X_i(0)=0$. The term $2ze/V$ restores the correct count of the cross terms. The entries of $\D$ are bounded at fixed $K,N$ uniformly in $L$ by Section~4. Thus this correction vanishes, and $J_L$ may be replaced by $I_d/2$ with error tending to zero.
+
+\parttitle{9}{A local second moment}
+At a site with spin $s$, write its neighbors as $w_1,\ldots,w_D$ and put
+\[
+   H=\sum_i w_i,\qquad T=\sum_i w_i w_i^\top,\qquad
+           \Pi=I-ss^\top.
+\]
+Then $\xi_1=(D-s^\top T s)s-\Pi H-\Pi T s$. Hence
+\[
+  R=D^2-2D^2 h+\E|Ts|^2+\E|\Pi H|^2+
+                     2\E(\Pi H)\cdot(\Pi T s).
+\]
+Given the neighbors, the density of $s$ is proportional to $\exp(Ks\cdot H)$. Integrate by parts on the sphere with the functions $s\cdot H$ and $s^\top T s$. Their ordinary spherical Laplacians are $-(N-1)s\cdot H$ and $2\Tr T-2N s^\top T s$. Their gradients are $\Pi H$ and $2\Pi T s$. Thus
+\[
+  \E|\Pi H|^2=\frac{N-1}{K}Dg,\qquad
+  \E(\Pi H)\cdot(\Pi T s)=\frac{D(Nh-1)}{K}.
+\]
+
+Write $Z_i=w_i w_i^\top-I/N$. In the next section we show
+\[
+                     \E\,s^\top Z_i Z_j s\ge0
+                        \qquad(i\ne j).
+\]
+Expand $T=DI/N+\sum_i Z_i$. Using $Z_i^2=(1-2/N)w_iw_i^\top+I/N^2$ on the diagonal gives
+\[
+       \E|Ts|^2\ge(1+2(D-1)/N)D h-D(D-1)/N^2 .
+\]
+Combining the three relations proves $R\ge B(g,h)$, with
+\begin{align}
+ B(g,h)={}&D^2-D(D-1)/N^2+(1-2D+2(D-1)/N)D h \notag\\
+             &+(N-1)Dg/K+2D(Nh-1)/K .                  \label{bound}
+\end{align}
+No factorization or independence of distinct neighbors is being assumed.
+
+\parttitle{10}{Three spins and two traceless tensors}
+Keep $s,w_i,w_j$ and integrate the other sites. The same pairing argument as in Section~6 gives a nonnegative sum of monomials $x^a y^b u^c$ in
+\[
+             x=s\cdot w_i,\qquad y=s\cdot w_j,\qquad u=w_i\cdot w_j .
+\]
+Here and just in this section $a,b,c$ denote nonnegative integers. By symmetry we can fix $s$ along the first coordinate. We must integrate
+\begin{equation}
+   (x^2-1/N)(y^2-1/N)+xy(u-xy)                             \label{triple}
+\end{equation}
+against each monomial and product sphere measure. The second term has nonnegative integral by expanding $u$ and $u-xy$ in coordinates. Each factor is a positive sum of coordinate monomials, and every uniform sphere moment is nonnegative.
+
+For the first term the answer is zero unless $a,b,c$ have the same parity. In the other cases integrate in $w_i$ first. The integral of $x^a u^c$ at fixed $y$ is a polynomial
+\[
+     F_{ac}(y)=\sum_m
+     \frac{a!c!}{m!\,2^{(a+c-2m)/2}
+      ((a-m)/2)!((c-m)/2)!\,D_{(a+c)/2}}\,y^m,
+ \quad D_r=\prod_{l=0}^{r-1}(N+2l),
+\]
+where $0\le m\le\min(a,c)$ and $a-m,c-m$ are even. This counts pairings having $m$ cross pairs.
+
+In particular $y^b F_{ac}(y)$ is a nonzero nonnegative mixture of even powers. The monomial normalization is positive. Under the resulting normalized marginal the mean of $y^2$ is at least $1/N$, since tilting by even powers increases this mean. Integrating $w_j$ first proves the same assertion for the algebraic mean of $x^2$. We have not treated $x^a y^b u^c$ as a joint probability density when the powers are odd.
+
+\parttitle{11}{Positive covariance at fixed powers}
+On the common indices the ratios of coefficients of $F_{a+2,c}$ to those of $F_{ac}$ are
+\[
+             \frac{(a+2)(a+1)}{(a+2-m)(N+a+c)} .
+\]
+They increase with $m$. Any new numerator index is larger than the old ones. It follows that $F_{a+2,c}(y)/F_{ac}(y)$ increases with $y^2$ after cancelling the common parity factor. For example, cross multiply at two positive arguments and pair terms with indices $m<l$. Both the coefficient determinant and the ordered-power difference are nonnegative.
+
+Averaging the ratio with $y^b F_{ac}(y)$ gives the normalized integral of $x^2$. Averaging its product with $y^2$ gives that of $x^2 y^2$. The covariance is nonnegative by the one-variable increasing-function inequality. Together with the two lower bounds on the means this proves the first term in \eqref{triple} has nonnegative integral. Summation proves the claim in Section~9. The argument works on any finite ferromagnetic graph.
+
+\topic{A direct check}
+The program \texttt{spin\_triples.py} compares coordinate integration with zonal multiplication. If $t^a=\sum_n A_{an}P_n(t)$, the integral of $x^a y^b u^c$ at three independent sites equals
+\[
+                    \sum_n A_{an}A_{bn}A_{cn}/h_n^2 .
+\]
+This follows by multiplying the three projection kernels around a triangle. The script checks this evaluation directly through total degree nine. It checks both the sign of \eqref{triple} and the cross-multiplied covariance for every same-parity triple of exponents in $\{0,\ldots,20\}^3$ for the four values of $N$. There are 880 direct comparisons and 9324 same-parity tests. The preceding proof has no degree cutoff.
+
+\parttitle{12}{Reduction to scalar inequalities}
+Let $a,b,z$ be real and $t\ge0$. Form the following affine expression in the data of one bond:
+\begin{equation}
+  U=\frac{\overline I_d}2 d_0-1-2zQ+z^2(Df-B(g,h))+t F,
+                                                       \label{test}
+\end{equation}
+where $\overline I_d\ge I_d$, $F$ is from \eqref{first} and $B$ from \eqref{bound}. Since $d_0\ge0$, \eqref{first} and \eqref{second} imply
+\[
+                        0\le M_L+U+o(1).
+\]
+The term $o(1)$ is allowed to depend on $N,K,d$ and the four test constants. No limit of the bond data is needed.
+
+In degree $n$ substitute
+\[
+ g_n=a_n'/a_n,\quad H_n=a_n''/a_n,\quad
+          d_{00}(n),\quad d_{01}(n),\quad d_{11}(n)
+\]
+for $g,h,d_0,e,f$, respectively. Denote the resulting value by $U_n$. Section~6 gives $U=\sum_n\pi_n U_n$. In particular a uniform upper bound $U_n\le-m_*$ proves the order assertion of Theorem~\ref{main}.
+
+\topic{Parameters}
+The table of four rational constants in Section~17 was chosen by numerical exploration at the lower endpoints. Its verification is purely by substitution. In particular the minimization used in choosing parameters has no bearing on the bound. Two procedures check the same test. One reduces each degree to a ratio and proves a sign for an infinite tail. The other uses the original blocks and controls the probability of large degrees.
+
+\topic{Large couplings}
+Set $K^+=N\overline I_d/2+10^{-4}$. For $K\ge K^+$, Theorem~\ref{simple} gives $\liminf M_L\ge 1-N\overline I_d/(2K^+)\ge m_*$ in each row. It remains to check a compact interval $[K_*,K^+]$ in each case. The proof uses no monotonicity of $O(N)$ order in the coupling.
+
+\parttitle{13}{A single Bessel ratio in each degree}
+For this computation write $l=n(n+N-2)$ and put
+\[
+       r=r_n,\qquad s=r+(2n+N-2)/K,\qquad A=1/(rs)-1.
+\]
+For $n>0$ we have $s=a_{n-1}/a_n$. In all degrees
+\[
+       g_n=n/K+r,\qquad H_n=1+l/K^2-(N-1)g_n/K.
+\]
+The first formula is from Section~4 and the second follows from the series by the Bessel differential equation. The simplified block formulas are
+\begin{align*}
+ d_{00}(n)&=(N-2)/K+(g_n+(N-2)/K) A,\\
+ d_{01}(n)&=(N-1)(1+g_n)/K+l A/K^2,\\
+ d_{11}(n)&=2(N-1)(1+g_n)/K
+          +(l A-N^2+1)g_n/K^2+(N+2)l/K^3 .
+\end{align*}
+To see this, the second generator uses
+\[
+    B_{1n}-B_{1,n+1}
+                =\big(n a_n+(n+N-1)a_{n+1}\big)/K.
+\]
+In the spin term of $d_{11}$ replace $c^3$ by
+\[
+    a_n'''/a_n=(1+l/K^2)g_n-2l/K^3
+                    -(N-1)H_n/K+(N-1)g_n/K^2 .
+\]
+Insert these in \eqref{blocks}, clearing $(2n+N-2)rs$. The three polynomial identities are also checked in Lean. For $N=2,n=0$ use only the upper neighbor, which gives the same formulas.
+
+Since $r_n'>0$, the Riccati identity gives $1/r_n-r_n>(2n+N-1)/K$. Consequently
+\[
+         A=\frac{2+K(r_{n+1}-r_n)}{2n+N-2+Kr_n}>0.
+\]
+For $n>0$ it is less than $2/(2n+N-2)$. The bounds $r_n\le K/(2n+N)$ and $H_n\ge0$ follow directly from the series.
+
+\parttitle{14}{Checking intervals and the tail}
+The program \texttt{spin\_bounds.py} expands $U_n$ in the order $1,g_n,H_n,d_{00}(n),d_{01}(n),d_{11}(n)$. The last five coefficients have respective signs $+,-,+,-,+$ for the tested bounds. Only the coefficients of $1,g_n,H_n$ vary with $K$. Replacing each with its maximum on an interval is valid since $g_n,H_n\ge0$.
+
+\topic{Degrees below 12}
+For $K\in[A_0,A_1]$ enclose $r_n$ using the endpoint ratios, since $r_n'>0$. At each endpoint start with $0\le r_{27}\le K/(54+N)$ and propagate the two bounds down the continued fraction in Section~4. Round the final bounds outward on the grid $10^{-18}$. Section~13 then gives intervals by ordinary rational arithmetic. Bisect if needed. Every compact interval in the table is covered by successful tests. The 12 rows together used 1596 subintervals with maximum subdivision depth 16.
+
+\topic{Degrees at least 12}
+On the full $[A_0,A_1]=[K_*,K^+]$ use the polynomials
+\begin{align*}
+ g_n &\le G=n/A_0+A_1/(24+N),\\
+ H_n &\ge 1+l/A_1^2-(N-1)G/A_0,\qquad
+ d_{00}(n)\le N/A_0,\\
+ d_{01}(n)&\ge (N-1)(1+n/A_1)/A_1,\\
+ d_{11}(n)&\le 2(N-1)(1+G)/A_0+2nG/A_0^2+(N+2)l/A_0^3 .
+\end{align*}
+The last inequality uses $l A<2n$. This yields an upper polynomial $P(n)$ of degree at most two. The program checks $P(12)\le-m_*$, $P(13)\le P(12)$ and $P(14)-P(13)\le P(13)-P(12)$. Hence the required upper bound persists at every subsequent integer. The calculation proves a sign for each degree regardless of the probability law in the cavity.
+
+\parttitle{15}{A second calculation with the original blocks}
+The program \texttt{spin\_replay.py} uses the same constants and Green ceilings, and a different computation of the angular part. It uses a fixed grid of step $10^{-18}$ with interval operations rounded outward by integer division. Put
+\[
+    S_n=\sum_{j\ge0}\frac{(K^2/4)^j}{j!\prod_{r=1}^j(n+\nu+r)} .
+\]
+Then $r_n=K S_{n+1}/((2n+N)S_n)$. For the sum through term 15 the remaining tail is bounded by that last term since subsequent ratios are at most $1/2$. Use both endpoints for $S_n$. Compute the moment ratios from
+\[
+    A_{n,0}=1,\qquad
+    A_{n,i+1}=\sum_{m=n\pm1}\alpha_{n,m}(a_m/a_n)A_{m,i}.
+\]
+These represent $a_n^{(i)}/a_n$ by zonal multiplication. Use \eqref{blocks} directly. Subdivision is per degree, so passing one degree on an interval does not require testing it again on the children.
+
+\topic{An alternative tail}
+Since $|P_n|\le1$, $b_n^*\le b_0^*$. Hence
+\[
+     \pi_n\le h_n\frac{a_n}{a_0}
+         \le \binom{n+N-1}{n}\prod_{i=0}^{n-1}\frac{K}{2i+N}
+         \le K^n/n! .
+\]
+The dimension bound uses all homogeneous polynomials. In the table $1/5<K<2.53$ on the compact intervals. Each adjacent ratio in three successive multiplications starting at degree $n$ is bounded by $160(n+1)$. Indeed $r_j\le1$ and $1/r_j\le(2j+N)/K+1$ for $j\le n+2$. Consequently $|A_{n,i}|\le[160(n+1)]^i$ for $i\le3$.
+
+\parttitle{16}{Bounding the size of a large-degree term}
+On any adjacent pair $n,m$ with $R=a_m/a_n$, both $R$ and $1/R$ are at most $160(n+1)$. Also $|B_{in}/a_n|,|B_{im}/a_m|\le161(n+1)$ for either generator. The contribution of that pair to \eqref{blocks}, before multiplying by $\alpha$, is bounded in modulus by
+\[
+       (161(n+1))^2(2+R+1/R)<10^7(n+1)^3 .
+\]
+The spin term contributes at most $4\cdot10^7(n+1)^3$ using the moment bounds. The constants $a,b,z,t$ have modulus at most one, $D\le10$ and $N\le10$. Substituting in \eqref{first}, \eqref{bound} and \eqref{test} gives
+\[
+      |U_n+501\cdot10^{-8}|\le 10^{11}(n+1)^3 .
+\]
+For $n\ge36$ multiply this by $(2.53)^n/n!$ and use the decreasing successive ratios, which are below $1/2$. Twice the first term is below $10^{-8}$.
+
+\topic{Recovering the common margin}
+The second program verifies $U_n\le-501\cdot10^{-8}$ through degree 35. Adding the bound on the tail gives $\sum_n\pi_n U_n\le-1/200000$ as required. The checks with this method used 1212 combinations of a degree and an interval. Both programs use the analytic reduction of Sections~3--12.
+
+\topic{Scope of the finite procedures}
+The reduction bounds a linear functional on an unknown distribution of degrees, without sampling any lattice. An error in the reduction could survive both numerical checks. The derivation of the mixed matrix, the local moment inequality and the zero-mode counting in \eqref{second} warrant separate review.
+
+\parttitle{17}{Test constants for reproduction}
+Use exactly the decimal values in the table. The parameters $a,b$ specify a constant linear combination of the two rotations, $z$ specifies the correction to the inverse Laplacian, and $t$ is the nonnegative multiplier of the first inequality.
+\begingroup\small
+\[
+\setlength{\arraycolsep}{5pt}
+\begin{array}{rrrrrrr}
+\toprule
+ d&N&K_*&a&b&z&t\\\midrule
+3&2&.4758&-.102517&.142795&.0308058&.1013762\\
+3&3&.7255&-.146090&.154418&.0308630&.0876730\\
+3&4&.9771&-.159463&.151008&.0279450&.0753904\\
+3&10&2.4927&-.016364&.013178&.0014751&.0108941\\
+\midrule
+4&2&.30363&-.058316&.095852&.0172906&.0514611\\
+4&3&.45755&-.086967&.107608&.0195436&.0513530\\
+4&4&.6119&-.102771&.113304&.0205271&.0506499\\
+4&10&1.5407&-.117395&.108480&.0186591&.0419008\\
+\midrule
+5&2&.22898&-.040051&.069915&.0108481&.0309526\\
+5&3&.3442&-.059707&.078315&.0125680&.0321457\\
+5&4&.45956&-.071010&.082892&.0135417&.0327191\\
+5&10&1.1528&-.090123&.087921&.0146551&.0319854\\
+\bottomrule
+\end{array}
+\]
+\endgroup
+\topic{Green ceilings}
+Only upper bounds are needed, and the same ones are used in the large-coupling argument and the compact-interval calculations.
+\[
+\begin{array}{rrr}
+ \toprule
+   d&\overline I_d&\text{computed upper, rounded up}\\
+ \midrule
+   3&0.50546203&0.5054620200\\
+   4&0.30986679&0.3098667811\\
+   5&0.23126164&0.2312616262\\
+ \bottomrule
+\end{array}
+\]
+The last column is given for checking the normalization. The middle column enters the test. In all dimensions we use a Laplacian eigenvalue $2\sum_j(1-\cos p_j)$ and place the factor of two in the definition of $I_d$.
+
+\parttitle{18}{An upper integral by integer moments}
+Write $u(t)=\exp(-t) I_0(t)$. A Laplace transform of $1/\sum_j(1-\cos p_j)$ gives $I_d=\int_0^\infty u(t)^d\dd t$. Split at $T=24$.
+
+\topic{Compact interval}
+For a uniform angle $\phi$, the $j$th moment of $2(1-\cos\phi)$ is $\binom{2j}{j}$. With $M_1(j)$ this number, form the moments of the sum of $d$ independent copies by
+\[
+                M_{d+1}(j)=\sum_{k=0}^j \binom jk M_1(k)M_d(j-k).
+\]
+Taylor's formula for $\exp(-x)$ at nonnegative $x$ with even last degree gives the upper integral
+\[
+            \sum_{j=0}^{800} \frac{T(-T/2)^j M_d(j)}{(j+1)!}.
+\]
+The program uses a common factorial denominator. No floating-point cancellations enter.
+
+\topic{Infinite interval}
+Use $u(t)=\pi^{-1}\int_0^2\exp(-tx)\dd x/\sqrt{x(2-x)}$. Bound $x\ge1$ by $\exp(-t)$ in the integral against probability measure. On $0\le x\le1$ use the binomial series for $(1-x/2)^{-1/2}$ through $j=12$ with its last term doubled, since subsequent terms decrease at least geometrically with ratio $1/2$. Extend each integral to infinity. This gives
+\[
+ u(t)\le P(t)+\ee^{-t},\quad P(t)=(2\pi t)^{-1/2}\sum_{j=0}^{12}
+      \frac{\binom{2j}j(2j)!}{32^j j!}\,c_j t^{-j},
+       \qquad c_j=1+\one_{\{j=12\}} .
+\]
+Check $P(T)\le1$, integrate $P(t)^d$ by powers and add $(2^d-1)\exp(-T)$. Use a degree-eight lower sum for $\exp(1)$, and $\pi>3.1415926535$ by the alternating series for $16\arctan(1/5)-4\arctan(1/239)$. Lower square roots are enclosed by integer squaring.
+
+\parttitle{19}{Converting order to twist response}
+Let $A=L^{d-1}$ be the number of sites in a slice perpendicular to coordinate one. Fix the plane of spin coordinates one and two and set
+\[
+      S_j=\frac{1}{A}\sum_{x_1=j}(s_x^1+\ii s_x^2),\qquad
+      C=\E|S_0|^2,\qquad \delta=C-\E\overline S_0 S_{L/2}.
+\]
+The last expectation is real by symmetry. By convexity and rotation invariance $C\ge 2 M_L/N$. Section~7 gives
+\begin{align*}
+  \delta&=\frac{2}{NV}\sum_{k=1}^{L-1}
+        (1-(-1)^k)\w G(2\pi k/L,0,\ldots,0)\\
+    &\le \frac{2}{KV}\sum_{k=1}^{L-1}
+          \frac{1-(-1)^k}{2(1-\cos(2\pi k/L))}
+      =\frac{L}{4K A}.
+\end{align*}
+The last sum is $L^2/8$. One proof expands the squared geometric sum of length $L/2$ at all $L$ roots of unity, then removes the trivial root and divides by two.
+
+\begin{theorem}\label{stiff}
+For $K>0$, $N\ge2$ the finite-volume estimates are
+\[
+   Y_L\ge\frac{K C^2}{2}-\frac{L C}{4A}
+        \ge \frac{2K M_L^2}{N^2}-\frac{L}{4A}.
+\]
+\end{theorem}
+In particular positive $\liminf M_L$ is sufficient for positive $\liminf Y_L$ when $d>2$. The loss in this argument comes from bounding the norm of a slice average by one. The estimate does not predict a critical scaling law.
+
+\topic{An axial two-point consequence}
+Using all spin coordinates, the correlation of two opposite slice averages is at least $M_L-NL/(8K A)$. It is the average over transverse displacements of the spin two-point function at axial separation $L/2$. Each term is at most the one at zero transverse displacement, as also follows from the transfer argument below.
+
+\parttitle{20}{An integer slice charge}
+Use a transfer $T$ in coordinate one. Its kernel on the product sphere measure of a slice is $\exp(K\sum_x s_x\cdot t_x)$ times a square root of each transverse weight at each end. The product notation here pairs corresponding sites in successive slices. The harmonic expansion or the power series gives a positive trace-class operator. Indeed the diagonal feature norm squared is bounded and integrable. Rotations in the chosen plane commute with $T$.
+
+In a simultaneous basis let $q_i\in\ZZ$ be the circle charges, $\tau_i$ the nonnegative eigenvalues and $w_i=\tau_i^L/\Tr T^L$. This basis exists by the Fourier projections of the compact circle action and the compact self-adjoint spectral theorem in each subspace. Choose charge sign so that multiplication $S$ by the complex slice average raises charge by one. It is normal, with $S^*S\le I$, and
+\[
+          S_{ji}\ne0\ \Longrightarrow\ q_j=q_i+1 .
+\]
+The normalized partition function with seam twist is $\sum_i w_i\exp(\ii q_i\theta)$, up to an immaterial reversal of sign. It is even. Its second moment $H=\sum_i w_i q_i^2$ is finite, with $Y_L=LH/A$. For example smoothness of the twisted integral and Fatou applied to $(1-\cos(q\theta))/\theta^2$ first give finiteness. Domination then gives the derivative formula.
+
+\topic{The two slice correlations}
+Inserting $S$ and $S^*$ at the two indicated positions yields
+\[
+          C=\sum_{ij} w_i |S_{ji}|^2,\qquad
+          C-\delta=\sum_{ij}\sqrt{w_i w_j}\,|S_{ji}|^2 .
+\]
+For the point-spin version, the transverse translations commute with the transfer. The same sum acquires phases of modulus one when one insertion is translated. Alternatively use Cauchy--Schwarz on the two factors $T^{L/4} S T^{L/4}$. This proves the axial comparison used at the end of Section~19.
+
+\parttitle{21}{The charge shift estimate}
+Use normality to write
+\[
+          C=\sum_{ij}(w_i-w_j)
+                    \frac{q_i+q_j}{2}|S_{ji}|^2 .
+\]
+For each index $i$, its outgoing and incoming squared norms are equal, and their charge factors differ by one. Absolute convergence follows from the second moment. Split $w_i-w_j$ into the product of the difference and sum of the square roots. Cauchy--Schwarz now gives
+\begin{align*}
+ C^2&\le \left[\sum_{ij}(\sqrt{w_i}-\sqrt{w_j})^2 |S_{ji}|^2\right]\\
+ &\hspace{12mm}\cdot\left[\sum_{ij}(\sqrt{w_i}+\sqrt{w_j})^2
+                  \left(\frac{q_i+q_j}{2}\right)^2 |S_{ji}|^2\right]\\
+ &\le 2\delta(4H+C) .
+\end{align*}
+Indeed the second square bracket is bounded by replacing the squared sum by $2(w_i+w_j)$. At index $i$ this gives
+\[
+       2((q_i+1/2)^2+(q_i-1/2)^2)=4q_i^2+1
+\]
+times $w_i(S^*S)_{ii}$. Drop $S^*S$ only on the quadratic term. With the upper bound on $\delta$ in Section~19 this proves Theorem~\ref{stiff} and completes Theorem~\ref{main}.
+
+\medskip
+\includegraphics[width=\linewidth]{spin-charges.pdf}
+\legend{The slice observable changes charge by one. Its squared norm in a thermal state supplies $C$. The overlap of the two square-root weighted insertions supplies the opposite-slice correlation $C-\delta$.}
+
+\parttitle{22}{Consequences and boundaries of the claim}
+\topic{Thermodynamic order}
+For any fixed $K$ in the table, the squared norm of the mean spin has expectation at least $m_*-o(1)$ and is bounded by one. For each $0<r<\sqrt{m_*}$ the probability that its norm is at least $r$ is bounded away from zero at large $L$. Conditional on nonzero norm the orientation is uniform by symmetry. Thus the first coordinate exceeds any $r'<r$ with probability bounded below for all large even $L$. Add a field $h>0$ in that direction. The excess log partition function per site has lower limit at least $hr'$. Existence of the pressure follows from the finite-range box comparison, as changing all bonds between boxes costs at most $K$ per bond in log partition function. Convexity gives a right derivative at zero of at least $\sqrt{m_*}$.
+
+\topic{Three-dimensional XY spins}
+For the circle, $Y_L$ is the current winding variance divided by $L$. The upper estimate in the companion paper \cite{xy} makes it vanish exponentially for $0<K\le7/16$. The present proof gives
+\[
+       \liminf_{L\ {\rm even}}Y_L\ge K/(2\cdot200000^2)
+                        \quad\text{for }K\ge0.4758 .
+\]
+The interval between the two sufficient conditions remains. By the identity between winding rate and free inverse correlation length in \cite{xy}, the latter must vanish throughout the second range. The role of phase stiffness in classical phase models of superconductors is discussed in \cite{carlson}. Connecting any of the present couplings to a particular material would require a separate physical model.
+
+\topic{Four-component spins}
+For unit quaternions $s,t$, the dot product is $\operatorname{Re}\Tr(s t^{-1})/2$ in the fundamental representation. This is the spin kernel in an SU(2) gauge layer at trivial spatial links. The $O(4)$ bound gives a test for an attempted uniform estimate on such layers. Extending a conclusion about the spins to fluctuating gauge links requires further work.
+
+\parttitle{23}{Reproduction}
+The code uses Python 3.12 with the standard library only. From the repository root run
+\begin{quote}\ttfamily\small
+python -I -B tests/spin\_bounds.py\\
+python -I -B tests/spin\_replay.py\\
+python -I -B tests/spin\_triples.py
+\end{quote}
+All three scripts print a JSON object with a status field. An exception is a failed check. No saved estimate of the critical coupling, measured magnetization or floating-point integration is read.
+
+\topic{Selected formal statements}
+The file \texttt{formal/SpinResponse.lean} uses Lean 4.32.0 and the Mathlib revision in the repository instructions. It checks the three polynomial reductions and the circle exception, the weighted comparison for the isolated-bond coefficient, a finite covariance inequality and the traceless-product identity. It also checks the algebra of the local cost, of the linear combination, of the final averaging step and of the charge shift, including the Cauchy--Schwarz estimate for finite sums. The interval programs, harmonic analysis, reflection positivity and infinite-volume arguments are outside the formalization.
+
+\topic{How to separate the arguments}
+The explicit isolated-bond theorem uses Sections~1, 3--7 and requires no table. The stiffness estimate uses that theorem and Sections~19--21. In particular it can be tested with a magnetization bound obtained by a different method. To verify the numerical improvement, first check \eqref{matrix}, \eqref{first}, \eqref{second} and \eqref{bound}, then check the two angular procedures. The test constants may be replaced by any choices for which the affine inequality and the coupling coverage are verified.
+
+\topic{Limitations}
+The lower bounds can be small near the tabulated endpoints. The proof gives lower limits through even periods. It neither establishes equality of different definitions of a critical point in every model nor evaluates the full helicity modulus as a function of the coupling.
+
+\parttitle{24}{Related work}
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{fss} J. Fr\"ohlich, B. Simon and T. Spencer, \href{https://doi.org/10.1007/BF01608557}{Infrared bounds, phase transitions and continuous symmetry breaking}, Commun. Math. Phys. 50 (1976), 79--85.
+\bibitem{bis} M. Biskup, \href{https://arxiv.org/abs/math-ph/0610025}{Reflection positivity and phase transitions in lattice spin models}, math-ph/0610025.
+\bibitem{qiu} Z. Qiu, \href{https://arxiv.org/abs/2611.31872}{Upper and lower bounds for the critical point of the three-dimensional Ising model}, arXiv:2611.31872, Sections 6--7.
+\bibitem{eri} L. Eriksson, \href{https://airr.science/papers/ARR-2026-48GFRR3CV681G88B/}{Hilbert-space commutator-rotation infrared bounds, exact Bessel Tur\'an-defect decomposition, and certified breaking of the 1976 Fr\"ohlich--Simon--Spencer barrier for $d$-dimensional $O(N)$ spin models}, AI-assisted preprint, December 2026. The posting identifies itself as not peer reviewed.
+\bibitem{dlmf} NIST, \href{https://dlmf.nist.gov/18.9}{Digital Library of Mathematical Functions, Section 18.9}, recurrence relations for classical orthogonal polynomials.
+\bibitem{xy} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/3576033ec3cd9985884831bd4fbcc8c4207679da/papers/xy-transfer.pdf}{Electric flux in compact U(1) and the correlation length of the XY model}, companion review draft.
+\bibitem{carlson} E. W. Carlson, S. A. Kivelson, V. J. Emery and E. Manousakis, \href{https://arxiv.org/abs/cond-mat/9902077}{Classical phase fluctuations in high temperature superconductors}, cond-mat/9902077.
+\end{thebibliography}
+\endgroup
+
+\topic{Attribution}
+The rotation technique and the idea of combining a local identity with a zero-mode bound have precedents in \cite{qiu,eri}. The points proposed for review here include the comparison in degree via $v_b$, the use of two rotations in a common matrix, the local three-spin bound, and the conversion to helicity through a unit-charge multiplication operator. We give the arguments explicitly without depending on numerical certificates from the preprints. No priority or external verification is claimed.
+\end{document}

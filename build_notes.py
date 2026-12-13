@@ -35,6 +35,7 @@ TITLES = {
     "fixed-exterior": ("Gibbs measures", "Wilson measures with arbitrary exterior links"),
     "wires": ("SU(2) lattice theory", "Open paths and winding loops in an SU(2) transfer"),
     "xy-transfer": ("Compact U(1)", "Electric flux and the XY correlation length"),
+    "spin-response": ("Continuous spins", "Two rotation tests for magnetic order and spin stiffness"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -896,6 +897,77 @@ def xy_streets(path):
     c.save()
 
 
+def spin_tests(path):
+    c = Canvas(str(path), pagesize=(500, 156), invariant=1)
+    c.setTitle("Mixed tests in Fourier space")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    label(c, 8,141,"A    TWO SITE SUMS",9,MUTED,"Helvetica-Bold")
+    label(c,253,141,"B    TESTING EACH NONZERO MODE",9,MUTED,"Helvetica-Bold")
+
+    def vec(x,y,u,v,scale,col,thick):
+        import math
+        c.setLineWidth(thick)
+        c.setStrokeColor(HexColor(col))
+        c.line(x,y,u,v)
+        a = math.atan2(v-y,u-x)
+        for b in (-.49,.49):
+            c.line(u,v,u-scale*math.cos(a+b),v-scale*math.sin(a+b))
+
+    p = (91,77)
+    for x,y in ((11,77),(91,21),(174,77),(91,113)):
+        c.setLineWidth(.7)
+        c.setStrokeColor(HexColor(RULE))
+        c.line(*p,x,y)
+    for x,y,dx,dy,col in [(11,77,24,4,WARM),(91,21,18,16,WARM),
+                          (174,77,-10,23,WARM),(91,113,23,9,WARM),(91,77,16,19,SEA)]:
+        c.setFillColor(HexColor(INK))
+        c.circle(x,y,2.2,stroke=0,fill=1)
+        vec(x,y,x+dx,y+dy,5,col,1.8)
+    label(c,90,6,"each neighbor contributes a difference",9,MUTED,"Helvetica","center")
+    c.setStrokeColor(HexColor(RULE))
+    c.setLineWidth(.65)
+    c.line(216,10,216,125)
+    for y,t,a,b,col in [(105,"1","constant vector","control the local gradient",SEA),
+                         (50,"2","inverse Laplacian","retain the spin variance",WARM)]:
+        c.setFillColor(HexColor(col))
+        c.circle(260,y,11,stroke=0,fill=1)
+        label(c,260,y-3.4,t,10,"#FFFFFF","Helvetica-Bold","center")
+        label(c,285,y+2,a,11,INK,"Helvetica-Bold")
+        label(c,285,y-13,b,10,MUTED)
+    c.showPage()
+    c.save()
+
+
+def spin_charges(path):
+    c = Canvas(str(path), pagesize=(500,120), invariant=1)
+    c.setTitle("The charge-raising multiplication operator")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    for i,tag in enumerate(("q - 1","q","q + 1")):
+        x = 72+178*i
+        c.setStrokeColor(HexColor(SEA if i==1 else RULE))
+        c.setLineWidth(1.1)
+        c.setFillColor(HexColor("#DAEFE8" if i==1 else "#F0F4F6"))
+        c.roundRect(x-55,30,110,62,4,fill=1,stroke=1)
+        label(c,x,65,tag,14,INK,"Times-Italic","center")
+        label(c,x,46,("source sector","both roles","target sector")[i],9,MUTED,"Helvetica","center")
+    for x,col in ((135,WARM),(313,SEA)):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(1.7)
+        c.line(x,60,x+52,60)
+        c.line(x+46,55,x+52,60)
+        c.line(x+46,65,x+52,60)
+        label(c,x+26,73,"S",13,col,"Times-Italic","center")
+    label(c,160,10,"incoming",9,WARM,"Helvetica-Bold","center")
+    label(c,340,10,"outgoing",9,SEA,"Helvetica-Bold","center")
+    label(c,250,108,"THE TWO SQUARED NORMS AT q AGREE",9,MUTED,"Helvetica-Bold","center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -954,6 +1026,9 @@ def build(key, scratch, target, cached):
     if key == "xy-transfer":
         xy_cuts(work/"xy-cuts.pdf")
         xy_streets(work/"xy-streets.pdf")
+    if key == "spin-response":
+        spin_tests(work/"spin-tests.pdf")
+        spin_charges(work/"spin-charges.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
