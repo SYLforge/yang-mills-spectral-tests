@@ -37,6 +37,7 @@ TITLES = {
     "xy-transfer": ("Compact U(1)", "Electric flux and the XY correlation length"),
     "spin-response": ("Continuous spins", "Two rotation tests for magnetic order and spin stiffness"),
     "anisotropic": ("Electric sectors", "Eight low states on an anisotropic SU(2) Wilson lattice"),
+    "finite-loss": ("Spectral theory", "How many exceptions can a relativistic gap test tolerate?"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1048,6 +1049,69 @@ def winding_lines(path):
     c.save()
 
 
+def boost_bands(path):
+    """A massive orbit and the corresponding positive sign interval."""
+    from math import exp, sqrt
+    c = Canvas(str(path), pagesize=(500,150), invariant=1)
+    c.setAuthor("")
+    c.setTitle("Open energy intervals and independent subspaces")
+    for x,name in [(4,"A    ENERGY ON A MASS SHELL"),(266,"B    TEST MULTIPLIER")]:
+        label(c,x,137,name,9,MUTED,"Helvetica-Bold")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+
+    def line(a,b,col,width=0.75,dash=()):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+
+    def plot(fn,aa,bb,style):
+        p=c.beginPath()
+        p.moveTo(*fn(aa))
+        for j in range(1,181):
+            p.lineTo(*fn(aa+(bb-aa)*j/180))
+        c.setLineWidth(1.9)
+        c.setDash([])
+        c.setStrokeColor(HexColor(style))
+        c.drawPath(p)
+
+    def orbit(r):
+        return 30+132*r,18+86*sqrt(.30**2+r*r)
+
+    def pulse(s):
+        v=exp(-1.6*s)
+        return 278+147*s,55+385*(1-v)*(v-exp(-1.6))
+
+    for j in range(5):
+        a,b=[.46,.59,.69,.765,.823,.86][j:j+2]
+        c.setFillColor(HexColor(["#D2E9E5","#E6F3F0"][j%2]))
+        c.rect(30,18+86*a,173,86*(b-a),stroke=0,fill=1)
+        c.rect(pulse(a)[0],55,pulse(b)[0]-pulse(a)[0],69,stroke=0,fill=1)
+    line((30,18),(30,126),MUTED)
+    line((30,18),(224,18),MUTED)
+    line((30,104),(221,104),MUTED,.7,(3,3))
+    label(c,20,101,"d",11,INK,"Times-Italic","right")
+    label(c,20,42,"m",11,SEA,"Times-Italic","right")
+    label(c,20,122,"E",11,INK,"Times-Italic","right")
+    label(c,222,4,"momentum",9,MUTED,"Helvetica","right")
+    plot(orbit,0,sqrt(1-.3**2),SEA)
+    plot(orbit,sqrt(1-.3**2),1.18,WARM)
+    c.setFillColor(HexColor(SEA))
+    c.circle(*orbit(0),2.4,stroke=0,fill=1)
+    line((278,17),(278,126),MUTED)
+    line((278,55),(487,55),MUTED)
+    line((425,22),(425,120),MUTED,.7,(3,3))
+    label(c,278,40,"0",9,MUTED,"Helvetica","center")
+    label(c,430,69,"d",11,INK,"Times-Italic")
+    label(c,487,61,"E",11,INK,"Times-Italic","right")
+    plot(pulse,0,1,SEA)
+    plot(pulse,1,1.37,WARM)
+    label(c,382,4,"shading marks the same subintervals",8.7,MUTED,"Helvetica","center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1112,6 +1176,8 @@ def build(key, scratch, target, cached):
     if key == "anisotropic":
         rounded_paths(work/"rounding.pdf")
         winding_lines(work/"winding-lines.pdf")
+    if key == "finite-loss":
+        boost_bands(work/"boost-bands.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

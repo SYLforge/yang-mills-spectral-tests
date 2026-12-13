@@ -1,0 +1,477 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.36}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\Ha}{\mathcal H}
+\newcommand{\bo}{\mathcal O}
+\newcommand{\W}{\mathcal W}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\D}{\mathcal D}
+\newcommand{\m}{m_{d,t}}
+\newcommand{\rank}{\operatorname{rank}}
+\newcommand{\Ran}{\operatorname{Ran}}
+\newcommand{\cl}{\operatorname{cl}}
+\newcommand{\dist}{\operatorname{dist}}
+\newcommand{\co}{\operatorname{co}}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\ddp}{\dd^3p}
+\newcommand{\alphaF}{\mathcal A}
+\begin{document}
+\pdfbookmark[1]{Two gap tests}{intro}
+\noteheading{How many exceptions can a\\relativistic gap test tolerate?}
+\synopsis{Consider a candidate gap $d>0$ in a four-dimensional relativistic theory. On the field domain it suffices to compare three imaginary-time returns, with an arbitrarily small uniform error and any finite number of exceptional directions at each precision. On Euclidean point data a violation in even one vacuum phase produces a positive fraction of exceptional directions among spatial translates of a fixed observation.}
+
+Let $H$ be the positive-energy generator, $t>0$ fixed, $G_z(s)=\ip{z}{\ee^{-sH}z}$ and
+\[
+  D(z)=G_z(t)-G_z(2t)-\ee^{-td}\big[G_z(0)-G_z(t)\big].
+\]
+The first criterion is
+\[
+   \forall\eps>0\quad\exists k<\infty,\ F:\Ha\to\CC^k
+   \quad D(z)\le \eps\norm z^2+\norm{Fz}^2
+                  \quad(z\in\D)
+\]
+with $F$ bounded and linear. No uniform bound on $k$ or $\norm F$ is needed.
+
+An equivalent test at $d=(\log 4)/t$ uses a single fraction,
+\[
+      G_z(t)-G_z(2t)\le \tfrac3{16} G_z(0)+\norm{Fz}^2.
+\]
+We also prove that at sufficiently short times the Wilson stress trace violates the uncorrected test, uniformly across phases.
+
+The second criterion uses the unselected Wilson correlations. It allows sparse violations in matrices on $N$ observation sites, even with unbounded size. If a phase fails the proposed bound, a fixed test on a bounded time interval forces at least $cN$ eigenvalues above a fixed positive threshold. This holds for \emph{every} set of $N$ sites at a prescribed minimum separation.
+
+\topic{What has been checked}
+Lean proofs give the first equivalence, the vacuum ray, and a joint statement with an all-orders fixed-grid bound on one construction in \cite{wil}. The passage to point words, spatial counting and the bounds on errors in finite boxes are analytic arguments.
+
+\readnote{AI-assisted draft for independent review. A proof that a positive $d$ passes either test in the continuum Wilson theory is missing. This paper does not establish the Yang--Mills mass gap \cite{clay}.}
+
+\parttitle{1}{One time step and the invariant threshold}
+Write $p=(\bp,E)$ with time last, $p^2=E^2-|\bp|^2$. Translations have spectral measure $P$ in the forward cone $E\ge|\bp|$. We use the convention $\ee^{\ii p\cdot X}$ with the Euclidean pairing of dual and coordinate components. Assume the strongly continuous Poincar\'e action, translation spectrum and vacuum conditions of W0--W2 in \cite{wil}, with common dense field domain $\D$. Let
+\[
+   \BB_d=\{p\ne0:p^2<d^2\},\qquad
+   Q_d=P\{0<E<d\}.
+\]
+Here and below $\CC\vac$ is the line spanned by the normalized vacuum. A mass exactly at $d$ is allowed.
+
+\begin{theorem}\label{first}
+$P\{0\}$ has range $\CC\vac$. For each fixed $d,t>0$ the following conditions are equivalent.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item[(i)] $P(\BB_d)=0$.
+\item[(ii)] $Q_d=0$.
+\item[(iii)] $\dim\Ran Q_d<\infty$.
+\item[(iv)] $D(z)\le0$ for every $z\in\D$.
+\item[(v)] The finite-dimensional error criterion on the first page holds, with the maximum norm on $\CC^k$.
+\end{enumerate}
+One may use any dense subset of the Hilbert space for the tests in (iv) and (v).
+\end{theorem}
+
+\topic{Conventions}
+By the spectral theorem $D(z)=\int\m(E)\dd\mu_z$ where $\mu_z(B)=\norm{P(B)z}^2$ and
+\[
+    \m(E)=(1-\ee^{-tE})(\ee^{-tE}-\ee^{-td}),\qquad E\ge0.
+\]
+It is positive precisely on $(0,d)$ and kills the vacuum. No division by the norm of a centered vector is involved. The assertions concern all vectors in a dense test set. Three numbers for one prescribed vector would in general be insufficient.
+
+\parttitle{2}{Moving the spectral support}
+\topic{Vacuum}
+A vector supported at $p=0$ has constant translation matrix element equal to its squared norm. Unitarity makes it translation invariant. W0 gives a multiple of the vacuum. Conversely the invariant unit vacuum has characteristic function $1$, hence spectral measure $\delta_0$. The cone implies $P\{E=0\}=P\{0\}$.
+
+\topic{Boosts in the dual coordinates}
+Let $g$ be a proper orthochronous Lorentz transformation on coordinates. Conjugation of translations implies that the spectral measure of $U(g)^{-1}z$ is the pushforward of $\mu_z$ by $g^{\mathsf T}$. This follows by equality of the characteristic functions on all spacetime translations. A real symmetric boost carries the support to the boosted support.
+
+Here is the explicit choice used in the proof. Write $e$ for the time unit, $[x,y]=2x^0 y^0-x\cdot y$, and $R_w x=x-2[w,x]w/[w,w]$. For a future unit timelike $u$, set $B_u=R_{e+u}R_e$. Each reflection has determinant $-1$. The product preserves the forward cone, sends $e$ to $u$ and is Euclidean symmetric. Indeed with $u=(\mathbf b,a)$ the matrix is
+\[
+ B_u=\begin{pmatrix}
+ I+\mathbf b\mathbf b^{\mathsf T}/(1+a)&\mathbf b\\
+ \mathbf b^{\mathsf T}&a
+ \end{pmatrix}.
+\]
+Suppose $p\ne0$ is in the closed forward cone with $p^2<d^2$. If $r=|\bp|=0$ it is already in the open energy band. Otherwise take $\ell=d/(E+r)$ and
+\[
+      u=\left(\frac{\ell-\ell^{-1}}{2}\,\frac{\bp}{r},
+                 \frac{\ell+\ell^{-1}}{2}\right).
+\]
+The new energy is $(d^2+p^2)/(2d)\in(0,d)$. This includes null momenta. A support point in the open invariant set would therefore give positive mass in the open energy band for some vector. The converse uses $p^2\le E^2$. This proves (i)$\Leftrightarrow$(ii).
+
+\parttitle{3}{Many independent directions}
+\begin{center}\includegraphics[width=.99\linewidth]{boost-bands.pdf}\end{center}
+\legend{\tagtext{Figure 1.} An orbit can enter every open energy interval above a given positive energy. On a closed subinterval inside the test band the multiplier is bounded below by a positive number. The energy subdivision can be repeated indefinitely.}
+
+If $Q_d\ne0$, there is a support point of some $\mu_z$ with energy $E_*\in(0,d)$. Choose $E_*\le a<b<d$. For any target energy $s>E_*$, a boost gives a support point at $s$. Indeed use $u=(r\mathbf v,\sqrt{1+r^2})$ with a spatial unit vector $\mathbf v$ satisfying $\mathbf v\cdot\bp\ge0$. The new energy is continuous in $r\ge0$, starts at $E_*$ and is unbounded.
+
+Subdivide $(a,b)$ into countably many disjoint open subintervals of positive length, ignoring endpoints. Their projections are all nonzero. Choosing a nonzero vector from each gives an infinite orthogonal family in the range of $P\{a<E<b\}$. This proves (iii)$\Rightarrow$(ii), with the converse immediate.
+
+\topic{Finite errors}
+On this subspace $D(z)\ge c\norm z^2$ with
+\[
+        c=(1-\ee^{-ta})(\ee^{-tb}-\ee^{-td})>0 .
+\]
+Apply (v) with $\eps=c/2$. Both sides are continuous in the vector and the domain is dense. Thus $F$ must be injective on an infinite-dimensional subspace, a contradiction. Finally (ii) implies (iv) by the sign of $\m$, and (iv) implies (v) with $F=0$. This proves Theorem~\ref{first}. \hfill$\square$
+
+\parttitle{4}{Equivalent errors and a sharp limitation}
+\topic{Compact exceptions}
+One can replace the right side of (v) by $\eps\norm z^2+\norm{K_\eps z}^2$ for a compact operator $K_\eps$ into any Hilbert space. If the gap fails, the unit vectors of an orthogonal sequence from Section~3 converge weakly to zero. Their images converge in norm to zero, which contradicts the same lower bound. Conversely zero operators suffice for a gap. More generally it suffices to bound the form by $\eps\norm z^2$ on a closed subspace of finite codimension for each $\eps$, testing a dense subset of that subspace.
+
+\topic{Fixed residual error}
+Let $m_*$ be the infimum of positive spectral energies, taken as $+\infty$ if there are none. For a nonnegative fixed $\eta$ the inequality
+\[
+     D(z)\le\eta\norm z^2+\norm{Kz}^2
+\]
+with some compact $K$ is equivalent to
+\[
+     \sup_{E>m_*}\m(E)\le\eta
+\]
+with the empty case understood. Necessity follows by choosing a closed interval above $m_*$ with $\m>\eta$ and repeating the argument in Section~3. Sufficiency follows by continuity, the zero of the multiplier at the origin and the spectral theorem.
+
+In particular put $\rho=\ee^{-td}$ and let $0\le\eta<(1-\rho)^2/4$. Solving the quadratic gives the exact condition
+\[
+       m_*\ \ge\ -\frac1t\log
+       \left(\frac{1+\rho-\sqrt{(1-\rho)^2-4\eta}}2\right).
+\]
+Even a single sufficiently small uniform error, with any compact correction, gives a strictly positive lower bound. At or above the displayed error threshold the test is automatic. This conclusion uses boosts to reach an interval on which the multiplier is large. Positivity of the transfer alone would allow support arbitrarily close to zero to escape a test with fixed error.
+
+\readnote{The fixed-error formula and the compact-operator variant are analytic corollaries. The Lean statement uses the quantified finite-dimensional form.}
+
+\parttitle{5}{A fixed fraction with no vacuum subtraction}
+There is a particularly simple alternative to the adjustable test. It asks for one time step and a fixed relative error. It involves no estimate of the mean of an operator.
+
+\begin{theorem}\label{fixedpulse}
+Let $t>0$. For $r=\ee^{-td}<1/2$ the condition $P(\BB_d)=0$ is equivalent to the existence of $k<\infty$ and a bounded linear $F:\Ha\to\CC^k$ such that
+\[
+ G_z(t)-G_z(2t)\le r(1-r)\norm z^2+\norm{Fz}^2
+                    \qquad(z\in\D).
+\]
+In the forward implication one can set $F=0$. In particular
+\[
+ \boxed{\quad m_*\ge\frac{\log 4}{t}
+ \quad\Longleftrightarrow\quad
+ G_z(t)-G_z(2t)\le\frac3{16}\,G_z(0)\quad(z\in\D).\quad}
+\]
+The boxed test remains equivalent with a finite-dimensional error as above.
+\end{theorem}
+
+\begin{proof}
+Set $x=\ee^{-tE}$. The multiplier $x(1-x)$ vanishes at $E=0$ and is at most $r(1-r)$ for $E\ge d$. Conversely if there is a support energy $E_*\in(0,d)$ choose
+\[
+   \max(E_*,(\log 2)/t)<a<b<d .
+\]
+On $a<E<b$ the multiplier is bounded below by
+$\ee^{-tb}(1-\ee^{-tb})>r(1-r)$. Section~3 gives an infinite-dimensional subspace there, impossible under the proposed inequality. Take $r=1/4$ for the last assertion.
+\end{proof}
+
+For $r=1/4$ the excess is positive only for $(\log(4/3))/t<E<(\log 4)/t$. The interval near zero that this test misses would matter without Lorentz symmetry. A two-level system with a sufficiently small nonzero energy passes this inequality at the chosen $t$. Such a system lacks the required boost orbits.
+
+\parttitle{6}{One Wilson construction}
+We use the mathematical statement of the pinned Wilson proof \cite{wil}. The input group is a \cod{GaugeGroup} satisfying \cod{IsSimple} as defined there. Denote the period index by $p$, the mesh index by $N$ and the family by $C$. For any strictly increasing choice of period indices, the construction chooses a further strictly increasing subsequence and a hierarchy. All claims on such hierarchies below concern these choices. No uniqueness or exhaustiveness of possible limits is assumed.
+
+\begin{theorem}\label{joint}
+There is one pair consisting of a Maxwell reference and a Wilson construction for which all of the following hold.
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item The pair satisfies \cod{Wilson.Construction.Realizes}.
+\item For every finite list of tokens and every sufficiently fine base mesh $m$ there exists $B\ge0$ such that for every sufficiently late $p$, then every sufficiently late $N$, there is a grid inclusion $\iota$ from mesh $m$ to mesh $N$ at period $p$, with
+\[
+  \left|\mathbb E_{N,p}\prod_{j=1}^{n}
+          O_{\alpha_j}(\iota x_j)\right|\le B^n .
+\]
+This holds simultaneously for all $n$, all choices from the list with repetitions and all pairwise distinct sites on the base grid.
+\item On every indicated hierarchy, the selected theory and every reconstructed phase satisfy Theorems~\ref{first} and \ref{fixedpulse} on their field domains. The short-distance assertions of Section~7 hold in the same hierarchy.
+\end{enumerate}
+\end{theorem}
+
+The order in the second statement matters. The arity is quantified \emph{after} choosing the cutoffs. The constant can depend on the base mesh and the finite list. It gives neither a bound at coincident sites nor a bound uniform in $m$. The site map is the lattice ratio embedding and the moments are the actual finite Wilson moments. Their estimate has no time decay factor.
+
+\parttitle{7}{An actual short-time rejection}
+Use the Euclidean trace of the grade-four stress tensor, subtracting the \emph{selected} one-point value times the unit throughout. Let $S_i(s)$ be the real part of its two-point function at spatial coincidence and time separation $s$, with $i$ either a character or the unselected mixture. In these formulas $t\downarrow0$ is taken inside a continuum hierarchy.
+
+\begin{theorem}\label{early}
+For $a,b>0$ and arbitrary choices $i=i(t)$,
+\[
+          \frac{S_i(bt)}{S_i(at)}\longrightarrow(a/b)^8.
+\]
+For all sufficiently small $t>0$, simultaneously for every such $i$,
+\[
+ S_i(10t)>0,\quad
+ S_i(11t)-S_i(12t)>\frac{233}{1000}S_i(10t).
+\]
+In particular the uncorrected $3/16$ test fails on the point observation at imaginary time $5t$. Its left side divided by its squared norm tends to
+\[
+   (10/11)^8-(5/6)^8
+      =\frac{84227662109375}{360040606269696}
+      =0.23393934\ldots
+\]
+\end{theorem}
+
+\begin{proof}
+Let $w(t)=t^8\log^2(1/t)$. The selected limit of $w(t) S_i(t)$ is $A=3\dim\mathrm{Lie}(G)/\pi^4>0$ by \cod{TraceTest}. The phase comparison \cod{FixedFields.PhaseBound}, applied to the two fixed insertions at the unit time pair with parameter $1/2$, bounds the difference after multiplication by $w$ by
+\[
+                     2t^{1/2}\log^2(1/t)\longrightarrow0.
+\]
+This includes the mixture. Since $w(t)/w(at)\to a^{-8}$ the asserted ratios follow. Uniformity follows also by choosing an offending index at each bad time. The point-vector interpretation is established in Sections~9--10.
+\end{proof}
+
+This excludes overly large proposed lower bounds. The small-time cutoff in the assertion has no numerical value here. Neither a positive lower bound on the gap nor its absence follows.
+
+\parttitle{8}{How the Lean proofs fit together}
+The Wilson family must have both the continuum reconstruction and the fixed-grid estimate. Conjoining two separate existence results would not provide this. Here is the construction used for Theorem~\ref{joint}.
+
+\topic{Grid estimate}
+The internal premises called \cod{Makes} and \cod{Wcmain} give the centered reflection estimates for a finite book of insertions. At each occupied base cell choose the reflected token by undoing the cell orientation. The root test for that token is at most $B$, with a common tail for the finite list of labels and orientations. Placing the tests in distinct cells bounds the product by the product of these root tests. The identities for reflection and isotropy return exactly the original labels at the ratio embedding. These steps are checked in \cod{ColdTrace.subgrid} (file \cod{AllSeparated.lean}) and \cod{FullGrid.lean}.
+
+\topic{Same witness}
+The launcher reads the pinned proof of \cod{YangMills.jointExistence} into a separate directory. It gives the theorem a fresh name, strengthens its conclusion and attaches the grid proof at the line issuing the witness. The required internal estimates come from the very run used in the original proof. No new premise is introduced. The original source and challenge files stay unchanged.
+
+\topic{Same phases}
+For each requested sequence \cod{Realizes} supplies the chosen continuum limit. The selected Wightman axioms follow from its reconstruction. For any package of reconstructed phases, the axioms in each phase follow from its \cod{PhaseSource}. The same limit supplies the trace law and the ultraviolet estimate used in Section~7. This proves the joint assertion. \hfill$\square$
+
+\topic{Scope}
+The vacuum identity is standard. The upstream development contains internal zero-energy results, including \cod{all\_plant} in the file \cod{Vacuum.lean} under \cod{YM/EveryPhase}. Here the argument uses only the exposed Hilbert-space interface. The rest of this paper, including the interpretation of point words, is analytic and outside this Lean proof.
+
+\parttitle{9}{Point words from the ordered tube}
+Fix a hierarchy and one phase. Use the following data from \cod{PhaseSource}. For each ordered list of physical labels the wave is continuous in space and complex times, holomorphic when the imaginary parts are strictly increasing, and bounded on each slice uniformly in real positions. The bounds are locally uniform in the ordered heights by \cod{sliceGrowth}. On approaching height zero along each ordered ray the boundary is a joint tempered distribution, agreeing on tensor tests with the same field vacuum expectations. Translations act trivially on labels. These facts let us use Euclidean point data without assuming a restriction of a field to a time-zero surface. Compare the Euclidean reconstruction framework of \cite{os}.
+
+Let $w$ be a finite list of labels with spatial positions and imaginary times
+$0<h_1<\cdots<h_l$. We also allow real time parts $x_j^0$. Choose a Schwartz function $K$ on spacetime whose Fourier transform is real, even, smooth, compactly supported and one near zero. Normalize $\int K=1$. Then $K_R(X)=R^4K(RX)$ has an entire extension, real on the real slice. For fixed $R$ its translates by bounded imaginary vectors decay faster than any power on the real slice. Form the ordinary field word on the vacuum with tests
+\[
+       Y\longmapsto K_R(Y-X_j-\ii h_j e)
+\]
+in list order. Denote the resulting vector by $v_R(w)$. For an empty word use the vacuum.
+
+\topic{Inner products}
+In $\ip{v_R(w)}{v_{R'}(w')}$ the left labels are reversed and replaced by adjoints. Conjugation reverses the sign of the left heights. The concatenated heights $H$ are strictly increasing. With $W$ the wave for this combined list and $Y$ denoting all real coordinates, the inner product equals
+\[
+  \int W(Y+\ii H e)\prod_j K_{R_j}(Y_j-X_j)\dd Y ,
+\]
+where $R_j$ is the cutoff on the corresponding side. The notation adds imaginary parts to times only. The next page justifies the contour displacement and the removal of all cutoffs.
+
+\parttitle{10}{The contour and the semigroup}
+\topic{Moving all heights}
+For $0<u\le1$, integrate $W(Y+\ii uH e)$ against the product of kernels at
+$Y_j-X_j+\ii(u-1)H_j e$. The result is constant in $u$. Indeed on compact subintervals all time derivatives needed here are uniformly bounded by Cauchy estimates and the slice bounds. Differentiation gives the integral of a sum of real time derivatives of the product times $\ii H_j$. Each integral vanishes by rapid decay.
+
+As $u\downarrow0$ the tests converge in Schwartz space to the product defining the two word vectors after the adjoint operation. Along any sequence tending to zero the slice functionals are equicontinuous by the uniform boundedness principle for the Schwartz Fr\'echet space, since they converge pointwise on tests. Thus the moving test is legitimate. The boundary and tensor identities give the desired formula at $u=1$.
+
+\topic{Point vectors}
+Let the cutoffs go to infinity independently. The kernels have uniformly bounded $L^1$ norms and form approximate identities. Continuity and boundedness of the slice give convergence to $W(X+\ii H e)$. Applying this to the four terms of a squared difference gives a norm limit $v(w)$. It is continuous in the ordered configurations by the same inner product formula. Real translations of a whole word are implemented by $U$ by test covariance.
+
+Write $w+s$ for adding $s\ge0$ to every imaginary height. Then
+\[
+                   v(w+s)=\ee^{-sH_{\rm time}}v(w),
+\]
+where $H_{\rm time}$ is the energy generator denoted elsewhere by $H$. Indeed, pair with any point vector and add a common complex number to the right times. The wave is holomorphic in the upper half-plane and continuous to its real boundary. On the real line the matrix element agrees with that of time translation. The positive spectrum gives the continuous holomorphic extension of the latter. Reflection across the zero boundary of their difference gives equality. To infer the vector identity it suffices to use the density established next, which does not need this semigroup identity.
+
+\parttitle{11}{Density in any open time interval}
+Fix a nonempty open interval $I\subset(0,\infty)$. Allow all ordered word lengths, all spatial positions and heights in $I$, with real time parts zero. Their point vectors together with the vacuum have dense span.
+
+\topic{Analytic continuation}
+For fixed positions and labels $v(w)$ is holomorphic in the complex times on the tube $0<\Im z_1<\cdots<\Im z_l$. It is locally norm bounded by the formula for its squared norm. Pairings with all point vectors allowing all real parts are holomorphic. This extends to their closed span by local uniform approximation and to all vectors by orthogonal projection onto that span. A vector orthogonal to the stated words therefore pairs to zero on the entire tube. For uniqueness, take a product of disjoint ordered open subintervals of $I$, use the one-variable identity theorem in each variable, and continue through the connected tube.
+
+\topic{Returning to ordinary words}
+Let $f_j$ be Schwartz tests with compactly supported smooth Fourier transforms. Integrate $v_R(w)$ over all real $X_j$ against $\prod_j f_j(X_j+\ii h_j e)$ at fixed ordered heights. By linearity this gives the ordinary word with tests
+\[
+     \int f_j(X+\ii h_j e)K_R(Y-X-\ii h_j e)\dd X
+                        =(f_j*K_R)(Y).
+\]
+Move the contour of $X+\ii h_j e$ back to the real axis, using the same rapid decay. The exchange with the field word is justified by continuity in the test functions. In detail the squared norm of a difference of word vectors expands into joint tempered boundary functionals on tensor products of tests. This gives joint continuity, hence a continuous multilinear map. For fixed $R$ the translated tests grow at most polynomially in Schwartz seminorms.
+
+For large $R$ the convolution equals $f_j$ exactly. On the other hand $\norm{v_R(w)}$ is bounded uniformly in $R,X$ by the slice estimate and kernel $L^1$ norms. Dominated convergence puts each such word in the closed span. The chosen tests are dense in Schwartz space by smooth Fourier truncation. Cyclicity now proves the assertion. Label coverage and the common adjoint ensure that one may use the original tokens and their star tokens throughout.
+
+\parttitle{12}{An observable on a finite set of sites}
+Fix $t,d>0$ and any nonempty open intervals $I,J\subset(0,\infty)$. Use a point word $w$ from Section~11 with heights in $I$. Write $w^\dagger$ for its reflection to negative times with reversed order and adjoint labels. Let
+\[
+ C_w(s,\bx)
+    =\langle w^\dagger\, (w+s)_{\bx}\rangle_{\rm mix},\qquad s\ge0 ,
+\]
+where the right word is translated in space by $\bx$. These are ordinary separated moments in the unselected hierarchy. Choose a finite filter
+$h(E)=\sum_{\alpha=1}^l c_\alpha\ee^{-u_\alpha E}$ with $u_\alpha\in J$ and set
+\[
+    L(s,\bx)=\sum_{\alpha,\beta}\overline{c_\alpha}c_\beta\,
+                C_w(s+u_\alpha+u_\beta,\bx).
+\]
+On distinct sites $X=(\bx_1,\ldots,\bx_N)$ set $L_s=[L(s,\bx_j-\bx_i)]_{ij}$.
+Use either one of the two Hermitian tests
+\begin{align*}
+ A_X &= L_t-L_{2t}-\ee^{-td}(L_0-L_t),\\
+ A_X^\circ &= L_t-L_{2t}-r(1-r)L_0,\qquad r=\ee^{-td}<1/2 .
+\end{align*}
+Each uses bounded time data when $I,J$ are bounded. The filter length is finite in each observation, with no common upper bound. One may restrict the shifts to a countable dense subset of $J$ and the coefficients to complex rationals.
+
+\begin{theorem}\label{spatial}
+Fix a minimum separation $\delta>0$ and either applicable test. If every phase has gap at least $d$, the matrix is negative semidefinite for every observation and every set of sites. Otherwise there exist a \emph{single} $w$, a \emph{single} finite filter and constants $c,\tau>0$ such that for every $N$ and every choice of sites at distances at least $\delta$, the matrix has at least $cN$ eigenvalues greater than $\tau$.
+\end{theorem}
+
+\parttitle{13}{A small amount of spectral weight suffices}
+Let $\mu_{i,w}$ be the joint spectral measure of $v_i(w)$ in phase $i$. By Sections~9--10,
+\[
+     C_{i,w}(s,\bx)=\int\ee^{-sE+\ii\bp\cdot\bx}\dd\mu_{i,w}.
+\]
+For each $w$ the masses are bounded uniformly by continuity at $s=0,\bx=0$ on the compact character space. The measures of $x=\ee^{-E}\in[0,1]$ depend weakly continuously on $i$ since their nonnegative integral moments do. Use uniform polynomial approximation. A nonnegative continuous test of $x$ with strictly positive integral in one phase thus has positive average by full support.
+
+\topic{Joint average}
+There is a finite positive mixture measure $\mu_w$ with the same formula for $C_w$. To see measurability on joint momentum space, first test against finite linear combinations of $\ee^{-jE+\ii\bp\cdot\bx}$, $j\ge0$ integral and $\bx$ rational. These form a self-adjoint algebra containing constants and generating the Borel sets. The scalar energy variable separates energies, and the countable family of spatial characters separates spatial points and recovers the coordinates by limits at zero. The bounded monotone class theorem gives measurability for bounded Borel tests. Integrating the measures now uses the mixture identity on separated correlations.
+
+\topic{Finding one word}
+Write $f$ for the multiplier of the chosen matrix, either $\m$ or $\ee^{-tE}(1-\ee^{-tE})-r(1-r)$. If the gap fails in one phase, $P\{f>0\}\ne0$ in that phase by Sections~2--5. By density of the span some individual word has positive spectral mass in this open band. The vacuum cannot contribute. Test inside the band by a nonnegative continuous function of $x$ and use the preceding continuity argument. Thus $\mu_w\{f>0\}>0$ even if the offending phase has mixture probability zero.
+
+If the gap holds in all phases, the matrices are negative semidefinite by the sign of $f$, directly from the spectral formula, for arbitrary filters.
+
+\parttitle{14}{Selecting energy and spreading momentum}
+\topic{Selecting a filter}
+Finite linear combinations of $\ee^{-uE}$ for $u$ in any dense subset of $J$ are dense in $L^2$ of the energy marginal of $\mu_w$. An orthogonal function defines a finite complex measure by multiplication. Its Laplace transform vanishes on $J$ by continuity and then on the right half-plane by holomorphy. All positive integral moments of $x=\ee^{-E}$ vanish, and the zeroth follows by dominated convergence at zero time. Polynomial approximation proves uniqueness. Approximate the indicator of $\{f>0\}$ to obtain a fixed $h$ with
+\[
+          s_0=\int f(E)|h(E)|^2\dd\mu_w>0.
+\]
+Boundedness of $f$ allows a small perturbation to rational coefficients.
+
+\topic{Absolute continuity in three spatial components}
+In any of the phases let $B$ be a three-dimensional Lebesgue null Borel set. Then for every vector the joint mass of $\{\bp\in B,\ E>0\}$ is zero. Here is a direct argument covering singular invariant-mass distributions as well as sharp mass shells.
+
+Apply three consecutive axial boosts of rapidities $s_1,s_2,s_3$, in that order on dual momenta. At each step the transformed spatial component on that axis is
+\[
+ p'_j=\cosh(s_j)p_j+\sinh(s_j)E_{\rm prev}.
+\]
+Its partial derivative in $s_j$ is the new positive energy. Later boosts leave earlier spatial components unchanged. On every nonzero forward momentum the map from the three rapidities to the three output momenta has triangular Jacobian with positive diagonal. It is a local diffeomorphism, so the preimage of $B$ is null.
+
+Integrate the indicator first over a rapidity box about zero and then over the spectral measure. By Fubini and the orbit law of Section~2 almost every boosted vector has zero projection onto the specified set. Strong continuity of the action and boundedness of that fixed projection give the same at zero rapidity. This proves the assertion. Integration over the characters preserves it.
+
+\parttitle{15}{Counting eigenvalues on arbitrary site sets}
+Push forward $f|h|^2\mu_w$ onto spatial momenta. Write it as the difference of the pushforwards of the two sign parts, $\sigma_+-\sigma_-$. The positive part is absolutely continuous since $f(0)\le0$. Both measures are finite. With $\omega_i(\bp)=\ee^{-\ii\bp\cdot\bx_i}$ the matrix in question is
+\[
+       A=\int\omega\omega^*\,\dd(\sigma_+-\sigma_-),\qquad
+       \tr A=N s_0 .
+\]
+
+\topic{Removing a small tail}
+Truncate the density of $\sigma_+$ in height and outside a ball, losing mass less than $s_0/4$. Let $B$ be the positive matrix from the retained density and $R$ the positive remainder. Thus $A\le B+R$ and $\tr R\le Ns_0/4$. There is a bound $B\le M\one$ independent of the sites and their number.
+
+Indeed, take $\phi$ smooth supported inside the ball of radius $\delta/3$, with nonzero integral. Finitely many translates in momentum of $|\widehat\phi|^2$, multiplied by a sufficiently large constant, dominate the retained bounded compactly supported density. Each majorant has a Fourier transform supported at distances at most $2\delta/3$. Its contribution to $B$ as a majorant matrix is therefore a fixed multiple of the identity. This proves the claimed bound.
+
+\topic{The count}
+Let $P_+$ project onto the eigenvalues greater than $\tau=s_0/4$ and $k=\rank P_+$. Then
+\[
+  Ns_0=\tr(P_+ A)+\tr((1-P_+)A)
+       \le Mk+Ns_0/4+N\tau .
+\]
+Hence $k\ge Ns_0/(2M)$. This proves Theorem~\ref{spatial}. \hfill$\square$
+
+The count has no large-box qualification. For a fixed observation one can use arbitrary irregular arrays, and no summability of the original spatial correlations or uniform rate of clustering was required. The constants may depend on the failing theory, the test and the site separation.
+
+\parttitle{16}{Reading the criterion on finite Wilson data}
+Fix $w$, $h$ and the finite configuration $X$. Each entry of the matrices on page~\pageref{spatial} is a fixed finite linear combination of separated moments. Tokens can be chosen for all labels by \cod{Reconstructed.covers} and \cod{represents}. Use \cod{AdjointOn.respects} and the common phase adjoint for the left sides. Evaluate on nearby lattice nodes and take the Hermitian part if necessary. The limit giving $A$ is
+\[
+              A=\lim_{k\to\infty}\lim_{n\to\infty}
+                       A^{\rm lat}_{n,p_k}.
+\]
+Here $p_k$ is the prescribed refined sequence and $n$ the mesh index. The configurations lie inside the period patch for all large $k$. At fixed $k$, \cod{FixedPointReturns.fixedPeriod} gives the inner limit as the node positions approach the specified points. Next \cod{ContinuumLimit.pointwise} gives the outer one. Entrywise convergence implies norm convergence at fixed matrix size.
+
+\begin{cor}\label{rank}
+Pick any sequence of site sets $X_N$ with $N$ distinct sites at mutual distances at least $\delta$. For every fixed word and filter let $\widetilde A_N$ be the limiting matrix plus a Hermitian perturbation
+\[
+       R_N+B_N+Q_N,\quad \rank R_N=o(N),\quad
+       \norm{B_N}_{\rm op}=o(1),\quad \norm{Q_N}_1=o(N)
+\]
+where the last norm is the trace norm. The common gap bound holds if and only if for every observation and every $\tau>0$
+\[
+           \liminf_{N\to\infty}N^{-1}
+          \#\{\lambda(\widetilde A_N)>\tau\}=0.
+\]
+\end{cor}
+Split $Q_N$ at any fixed positive spectral tolerance. Its large part has rank $o(N)$. A rank-$k$ change alters a count at a fixed threshold by at most $k$, by intersecting test spaces with its kernel. A norm error shifts the threshold by at most that error. Apply Theorem~\ref{spatial} with room to halve a positive threshold. In the gap case the limit exists and is zero.
+
+\parttitle{17}{A dangerous interchange of limits}
+One cannot replace fixed observation size in Section~16 by the full period without controlling the size of exceptional eigenvalues. Consider the finite cyclic group of order $M^2$. Use the translation-invariant matrix
+\[
+          K_M(j,k)=\one_{\{j\equiv k\pmod M\}} .
+\]
+Its positive eigenvalues are $M$ repeated $M$ times. Their count is sublinear in $M^2$. Yet every fixed finite matrix on distinct integer sites becomes the identity for all sufficiently large $M$. All its eigenvalues are one. The same example works in three dimensions by tensoring with identities. This is a warning about an inference on matrices, without a claim that this sequence is a Wilson correlation.
+
+\topic{A sufficient replacement}
+Let $A_L$ be Hermitian translation-invariant matrices on finite tori of $V_L$ sites at a fixed physical spacing. Suppose their entries at each fixed displacement converge to the corresponding test values of the desired hierarchy. Iterated mesh limits may already have been taken. If for every $\tau>0$
+\[
+  \#\{\lambda(A_L)>\tau\}=o(V_L),\qquad
+       \tr[(A_L)_+^q]=O(V_L)\quad\text{for some }q>1 ,
+\]
+the positive trace divided by $V_L$ tends to zero. Indeed split at $\tau$, bound the high part by H\"older and then let $\tau\downarrow0$. The positive part is translation invariant. Each of its entries is bounded by its constant diagonal, hence tends to zero. Every limiting finite matrix is therefore negative semidefinite.
+
+Even just $(A_L)_{00}\le o(1)$ for all word filters is sufficient, by the positive diagonal $s_0$ obtained in Section~14 whenever the gap fails. The preceding discussion explains what would be needed to infer such a bound from a count on a growing torus. The ultraviolet estimate in Section~7 does not give this information.
+
+\parttitle{18}{A uniform example with arbitrarily many sites}
+The actual short-distance observation has a stronger property. Use the vacuum-cancelling matrix $A_X$ of Section~12 with $d=(\log 4)/t$, the single centered trace at height $5t$ and no filter ($h=1$). Write $S$ for the same two-point function as in Section~7.
+
+\begin{theorem}\label{many}
+For all sufficiently small $t>0$, in every phase and in the mixture, take any finite subset $X$ of $(64t)\ZZ^3$. Then
+\[
+               A_X\ \ge\ \frac{2}{25}\, S(10t)\one .
+\]
+The small-time threshold is independent of the number and positions of the sites in this grid.
+\end{theorem}
+
+\topic{Radial representation}
+The trace of the stress tensor is a Euclidean scalar by the rotation law in \cod{StressWardLaws.tensor}, contracted using orthogonality. The centering is subtraction of a constant field. Its two-point function is radial by rotation covariance of the raw trace, translation invariance and the unit insertion law. Translation invariance for real spatial shifts follows from Section~10 and for a common imaginary time shift from holomorphy and real translation invariance. The same holds for one-point functions. Thus a spatial displacement $x$ and time separation $s$ give $S(\sqrt{s^2+|x|^2})$.
+
+For $s>2a>0$ the point vector at height $a$ gives the integral $\int\ee^{-(s-2a)E+\ii\bp\cdot x}\dd\mu_a$. Thus $S\ge0$, $S'\le0$ and
+\[
+        S''(s)+\frac3s S'(s)
+         =\int (E^2-|\bp|^2)\ee^{-(s-2a)E}\dd\mu_a\ \ge0 .
+\]
+Use the four-dimensional Laplacian at $x=0$. All derivatives are justified by $|\bp|\le E$ and the positive time buffer. For the mixture one may use the averaged measure. Equivalently the matrix inequality can be integrated after proving it for individual phases.
+
+\parttitle{19}{A summable bound from the cone}
+Set $F(u)=S(tu)/S(10t)$. The quantity $-u^3F'(u)$ is nonnegative and nonincreasing by the radial differential inequality. For $u>10$, integrate this bound from $10$ to $u$ to obtain
+\[
+    -F'(u)\le\frac{200}{u^3(1-100/u^2)} .
+\]
+For a nonzero displacement write $R=|x|/t\ge64$ and $G(s)=F(\sqrt{R^2+s^2})$. For $10\le s\le12$ this yields
+\[
+         0\le-G'(s)\le \frac{200s}{R^4(1-100/64^2)}.
+\]
+The off-diagonal entry divided by $S(10t)$ equals
+\[
+       [G(11)-G(12)]-\tfrac14[G(10)-G(11)].
+\]
+Its absolute value is bounded by the larger of the two nonnegative terms, hence by $2400/R^4$. There are $24j^2+2$ lattice points at maximum norm $j$ in $\ZZ^3$. The total absolute off-diagonal row sum is at most
+\[
+ \frac{2400}{64^4}\sum_{j\ge1}\frac{24j^2+2}{j^4}
+ \ \le\ \frac{2400}{64^4}\left(48+\frac83\right)
+ \ <\ \frac{8}{1000}.
+\]
+We used integral comparison after the first summand. The normalized diagonal tends uniformly to
+\[
+       (10/11)^8-(10/12)^8-\tfrac14\big[1-(10/11)^8\big]
+            =0.100566\ldots
+\]
+and exceeds $9/100$ for small $t$. The row sum bound proves Theorem~\ref{many}. \hfill$\square$
+
+For each fixed $t$ and finite set the mixed inequality persists with a smaller margin on fine lattices along the iterated limits of Section~16. The infinite-volume row estimate is not asserted uniformly on finite tori. No Gram matrix at a single finite regulator supplies a continuum gap.
+
+\parttitle{20}{Reproduction and references}
+\topic{Lean}
+Use \cod{formal/bridge/joint.py} with the pinned Wilson and Mathlib trees and Lean 4.32.0 as specified in the accompanying README. The short route uses seven upstream modules. It checks the following results against the public interfaces, taking the hypotheses of each theorem as inputs.
+\begin{center}\small
+\begin{tabular}{@{}ll@{}}\toprule
+File & Main statements in \cod{ColdTrace}\\\midrule
+\cod{ThreeTimes.lean} & \cod{threeTimes}, \cod{domainCriterion}\\
+\cod{Orbit.lean} & \cod{invariantCriterion}, \cod{massCriterion}\\
+\cod{InfiniteBand.lean} & \cod{infiniteSlice}, \cod{finiteBandCriterion}\\
+\cod{VacuumRay.lean} & \cod{vacuumRay}\\
+\cod{FiniteLoss.lean} & \cod{finiteLossCriterion}\\
+\cod{Pulse.lean} & \cod{pulseCriterion}, \cod{threeSixteenths}\\
+\cod{Early.lean}, \cod{AllEarly.lean} & \cod{early}, \cod{allEarly}\\\bottomrule
+\end{tabular}
+\end{center}
+The full route builds the 9,997-module dependency graph of the pinned existence proof and adds the grid argument, the strengthened witness proof and \cod{ColdTrace.wilsonTests} from \cod{WilsonCriterion.lean}. The launcher checks the axiom lists of 70 declarations in 12 local modules. The optional kernel step replays the local modules over their imported dependencies. These runs do not execute the upstream comparators, build the separate perturbative matching theorem, or verify the interpretation of the axioms as a complete solution of the Clay problem.
+
+\topic{Exact checks}
+The script \cod{tests/finite\_loss.py} checks rational constants, runs finite transfer examples, and verifies the rank counterexample of Section~17. The spatial and point-word arguments are supplied for review as proofs in this manuscript.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{wil} Yang--Mills group, \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317}{Wilson Yang--Mills comparators}, revision \cod{c1bb5a5566b2}. See the existence solution and the declarations in \cod{lean/YangMills}.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\bibitem{os} K. Osterwalder and R. Schrader, \href{https://projecteuclid.org/journals/communications-in-mathematical-physics/volume-31/issue-2/Axioms-for-Euclidean-Greens-functions/cmp/1103858969.pdf}{Axioms for Euclidean Green's functions}, Commun. Math. Phys. 31 (1973), 83--112.
+\end{thebibliography}
+\endgroup
+\end{document}

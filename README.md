@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**How many exceptions can a relativistic gap test tolerate?**](papers/finite-loss.pdf) · [TeX](papers/finite-loss.tex) · [Lean](formal/bridge/WilsonCriterion.lean)
+
+Write $G_z(t)=\langle z,\exp(-tH)z\rangle$. A relativistic gap of at least $(\log 4)/t$ is equivalent to $G_z(t)-G_z(2t)\le (3/16)G_z(0)$ on the full field domain. The same conclusion holds if a single finite-dimensional quadratic correction is allowed. At short times the centered stress trace of the Wilson construction violates the uncorrected bound, uniformly in all phases and in the unselected mixture. Its normalized difference tends to $0.23393934\ldots$.
+
+The [full Lean check](#check-the-spectral-and-wilson-theorems) connects these statements and an all-orders fixed-grid estimate to one witness from the pinned existence proof. The analytic part of the manuscript explains the point-vector interpretation. Among separated spatial translates of one filtered observation, a failure of the proposed gap in any phase forces a positive fraction of eigenvalues above a fixed threshold. The proof of this spatial statement is in Sections 9–16. No positive gap for the Wilson theory is asserted.
+
 [**Eight low states on an anisotropic SU(2) Wilson lattice**](papers/anisotropic.pdf) · [TeX](papers/anisotropic.tex)
 
 We study the three spatial center cuts of a periodic $L^3$ section, with $L$ even. Let the temporal coupling be $K\ge1.011$ and the spatial coupling be $\kappa$. If $\kappa/(L^2(1+\log L)^3)\to\infty$, all eight sector energies tend to zero in lattice units. The proposed argument also controls the static potential and finite-time sector weights. At fixed $K\ge0.9771$ and faster spatial growth, it bounds the lightest odd energy and a static pair energy by $(9/2)\log L+O(1)$. Section 26 includes an elementary bound when $K/L\to\infty$, including some isotropic boxes. These are nonlocal states detected by winding lines. The estimates do not settle the neutral or continuum gap.
@@ -371,6 +377,31 @@ python -I -B formal/bridge/check.py --wilson ../OpenAI-YM-20261104 --mathlib ../
 ```
 
 The script lists 73 direct Mathlib imports, checks source revisions and Wilson module hashes, builds the subset and elaborates `ColdTrace.allSeparated`, `ColdTrace.finiteMoments` and `ColdTrace.subgrid`. The third statement places the quantifier over arities inside the joint tail of the two regulators. Expect `PASS`. The program checks the implication from `Makes` and `Wcmain`. The upstream comparators and the derivation of those inputs are outside this replay. The upstream source is not bundled.
+
+## Check the spectral and Wilson theorems
+
+The elementary rational checks use just Python 3.12 and the standard library.
+
+```sh
+python -I -B tests/finite_loss.py
+```
+
+The [Lean launcher](formal/bridge/joint.py) has a short route with seven upstream modules and eight local modules. It proves the spectral and uniform short-time implications under their stated hypotheses. Use the pinned Mathlib and Wilson checkouts from the two preceding sections, with trusted Mathlib caches and LF endings in the Wilson checkout. Start at the root of this repository. Put the `bin` of Lean 4.32.0 on `PATH`, or supply absolute paths via `--lean` and `--kernel`. Use Python 3.12+. The short route needs 29 direct Mathlib imports.
+
+```sh
+python -I -B formal/bridge/joint.py --wilson ../OpenAI-YM-20261104 --roots
+python -I -c "import subprocess as sp,sys; a=sp.check_output([sys.executable,'-I','-B','formal/bridge/joint.py','--wilson','../OpenAI-YM-20261104','--roots'],text=True).splitlines(); sp.run(['lake','exe','cache','get',*a],cwd='../spectral-test-mathlib',check=True)"
+python -I -B formal/bridge/joint.py --wilson ../OpenAI-YM-20261104 --mathlib ../spectral-test-mathlib --scratch ../spectral-quick --kernel
+```
+
+The optional full route needs the entire Mathlib cache, a fresh scratch directory and substantial resources. Reserve at least 12 GiB free for the scratch tree alone, in addition to the upstream tree, Lean toolchain and Mathlib cache. For a long Linux build, put the sources and cache on a fast local filesystem with a high file descriptor limit. The upstream [notes](https://github.com/yang-mills-group/OpenAI-YM-20261104/blob/c1bb5a5566b2bad9d593980d470439f815895317/NOTES.md) describe their separate verification environment.
+
+```sh
+(cd ../spectral-test-mathlib && lake exe cache get Mathlib.lean)
+python -I -B formal/bridge/joint.py --wilson ../OpenAI-YM-20261104 --mathlib ../spectral-test-mathlib --scratch ../spectral-full --full --jobs 5 --kernel
+```
+
+The launcher checks the source manifest and module hashes. It builds 9,997 upstream modules in the dependency graph of `Comparators.Existence.Solution`. A separate copy of the pinned proof is generated in the scratch directory, retaining the witness and adding the grid estimate. The final statement `ColdTrace.wilsonTests` includes `run.Realizes free` and `FixedGrids run.family` for the same construction and tests on each prescribed refinement. The full route checks 70 axiom lists across 12 local modules, allowing only `propext`, `Classical.choice` and `Quot.sound`. With `--kernel` it also replays the local modules over their imports with `leanchecker`. Expect `PASS 9997 upstream modules 12 extensions module replay`. If interrupted, use `--resume` only on your own unchanged build with trusted outputs. No upstream comparators, separate matching theorem or formal verification of the point-word and spatial arguments are included.
 
 ## Typeset the manuscripts
 
