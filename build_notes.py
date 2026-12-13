@@ -36,6 +36,7 @@ TITLES = {
     "wires": ("SU(2) lattice theory", "Open paths and winding loops in an SU(2) transfer"),
     "xy-transfer": ("Compact U(1)", "Electric flux and the XY correlation length"),
     "spin-response": ("Continuous spins", "Two rotation tests for magnetic order and spin stiffness"),
+    "anisotropic": ("Electric sectors", "Eight low states on an anisotropic SU(2) Wilson lattice"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -968,6 +969,85 @@ def spin_charges(path):
     c.save()
 
 
+def rounded_paths(path):
+    c = Canvas(str(path), pagesize=(500, 187), invariant=1)
+    c.setTitle("Two lifts on the nested grids of period 13")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    label(c,5,174,"NEIGHBORING STARTS AT PERIOD 13",9,MUTED,"Helvetica-Bold")
+    label(c,491,174,"one possible pair of paths",9,MUTED,"Helvetica","right")
+
+    def point(j,x):
+        return 64+32*x, 143-31*j
+
+    for j in range(5):
+        l = 2**(4-j)
+        a,b = point(j,0),point(j,13)
+        label(c, 6,a[1]-3,"level "+str(j),9,MUTED)
+        c.setStrokeColor(HexColor(RULE))
+        c.setLineWidth(.7)
+        c.line(*a,*b)
+        for u in range(l+1):
+            p = point(j,(u*13)//l)
+            c.setFillColor(HexColor(MUTED))
+            c.circle(*p,2.1,stroke=0,fill=1)
+    for x in range(14):
+        a,b=point(0,x)
+        label(c,a,b+8,str(x),8,MUTED,"Helvetica","center")
+    for points,col in [([(0,5),(1,4),(2,6)],WARM),
+                       ([(0,6),(1,6),(2,6),(3,6),(4,0)],SEA)]:
+        c.setLineWidth(2)
+        c.setStrokeColor(HexColor(col))
+        c.setFillColor(HexColor(col))
+        pts = [point(*k) for k in points]
+        for p,q in zip(pts,pts[1:]):
+            c.line(*p,*q)
+        for p in pts:
+            c.circle(*p,3.6,stroke=0,fill=1)
+    label(c,274,89,"same lift from here on",9,SEA,"Helvetica-Bold")
+    label(c,65,3,"0",9,SEA,"Helvetica","center")
+    label(c,480,3,"13",9,MUTED,"Helvetica","center")
+    label(c,320,3,"the two end labels agree on the torus",9,MUTED,"Helvetica","center")
+    c.showPage()
+    c.save()
+
+
+def winding_lines(path):
+    c = Canvas(str(path), pagesize=(500, 132), invariant=1)
+    c.setTitle("A covariant field compares two loops")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    label(c,5,120,"ONE CIRCUIT AT TWO CONSECUTIVE TIMES",9,MUTED,"Helvetica-Bold")
+    for i in range(9):
+        x=48+49*i
+        c.setLineWidth(1)
+        c.setStrokeColor(HexColor(RULE))
+        c.line(x,34,x,95)
+    for y,col,name in [(34,SEA,"U"),(95,WARM,"V")]:
+        c.setLineWidth(1.9)
+        c.setStrokeColor(HexColor(col))
+        c.setFillColor(HexColor(col))
+        label(c,23,y-4,name,12,col,"Times-Italic","center")
+        c.line(48,y,440,y)
+        for i in range(9):
+            x=48+49*i
+            c.circle(x,y,2.9,stroke=0,fill=1)
+            if i<8:
+                c.line(x+21,y+3,x+26,y)
+                c.line(x+21,y-3,x+26,y)
+    for x in (48,440):
+        c.setStrokeColor(HexColor(INK))
+        c.setLineWidth(2)
+        c.line(x,41,x,88)
+    for x in (39,451):
+        label(c,x,62,"v",11,INK,"Times-Italic","center")
+    label(c,244,6,"both vertical ends represent the same spatial site",9,MUTED,"Helvetica","center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1029,6 +1109,9 @@ def build(key, scratch, target, cached):
     if key == "spin-response":
         spin_tests(work/"spin-tests.pdf")
         spin_charges(work/"spin-charges.pdf")
+    if key == "anisotropic":
+        rounded_paths(work/"rounding.pdf")
+        winding_lines(work/"winding-lines.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

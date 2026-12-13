@@ -1,0 +1,657 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\E}{\mathbb E}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\HH}{\mathbb H}
+\newcommand{\La}{\Lambda}
+\newcommand{\LL}{\mathcal L}
+\newcommand{\zz}{\mathcal Z}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\qq}{\mathcal Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\ddelta}{\mathfrak d}
+\newcommand{\x}{\mathbf x}
+\newcommand{\e}{\mathbf e}
+\newcommand{\A}{\mathcal A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\I}{\mathcal I}
+\newcommand{\Id}{\operatorname{Id}}
+\newcommand{\F}{\mathcal F}
+\newcommand{\Pp}{\mathsf P}
+\newcommand{\Rp}{\mathcal R}
+\newcommand{\rhot}{\rho}
+\newcommand{\Vac}{\Omega}
+\linespread{1.26}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{Eight low states on an anisotropic\\SU(2) Wilson lattice}
+\synopsis{A covariant spin mode between two successive spatial configurations controls the change of a Wilson line going around the torus. At large spatial coupling the changes are small enough to produce a low state in each electric sector. The estimates use positive transfers and an average over paths on successively coarser grids.}
+
+On a spatial cube of side $L$ use pure $\SU(2)$ Wilson theory with coefficient $\kappa$ on spatial plaquettes and $K$ on temporal plaquettes, with normalized trace. The three center cuts label sectors $S\subseteq\{1,2,3\}$. Write $E_S$ for the lowest energy in each, measured above the vacuum in lattice units. Let
+\[
+      I_3=\int_{[-\pi,\pi]^3}\frac{\dd p}{(2\pi)^3\sum_i(1-\cos p_i)},
+          \qquad J=1+\log L .
+\]
+\begin{theorem}\label{eight}
+Fix $K_0>2I_3$ and allow $K\ge K_0$. Along even $L\to\infty$ with $\kappa/(L^2 J^3)\to\infty$, every sector satisfies
+\[
+ E_S\le C\left[\frac{J}{L}+
+                 \left(\frac{L^2 J^3}{\kappa}\right)^{2/11}\right] .
+\]
+The constant depends only on $K_0$. The bound holds as soon as $L$ and $\kappa/(L^2 J^3)$ are sufficiently large.
+\end{theorem}
+
+One may take $K_0=1.011$ by the Green integral estimate in \cite{spin}. We also obtain an upper bound on the static potential for large spatial coupling and a lower bound on the thermal weight of each sector.
+
+\readnote{AI-assisted proof proposed for independent review. Section~26 also gives an elementary estimate when $K/L$ diverges, including certain isotropic boxes. The low states are detected by operators going around the spatial circles. No conclusion about distinct local vacuum phases or the continuum mass gap follows.}
+
+\parttitle{1}{Static charges and finite temperatures}
+Write $W_s(a,b)$ for the mean normalized trace around a rectangle of time extent $a$ and axial spatial length $b$ at periodic time length $s$. We also write $s=\infty$ for the vacuum with fixed spatial section. All constants below are uniform in $K\ge K_0$ unless stated otherwise.
+
+\begin{theorem}\label{potential}
+For $L,\kappa$ large, even $L$, set $R=\min(L,\sqrt\kappa)$. For $1\le b\le L/2$, $1\le a\le s-1$ at $s\ge4$, or any positive $a$ at $s=\infty$,
+\[
+ W_s(a,b)\ge \exp\left[-Ca\left(1+
+                \frac{b(1+\log R)^{3/2}}{R}\right)\right] .
+\]
+In the regime of Theorem~\ref{eight} this strengthens to $\exp(-Ca)$ for the same sizes. In particular the static energy seen by these strings stays bounded even at separation $L/2$ in that regime.
+\end{theorem}
+For fixed $K,\kappa$ large as in the theorem, passing to any periodic thermodynamic limit first gives an upper bound $C(1+\log\kappa)^{3/2}/\sqrt\kappa$ on the fundamental area coefficient. This does not preclude a small positive coefficient at each finite coupling.
+
+\begin{theorem}\label{sectors}
+Let $p_s(S)$ denote the fraction of the ordinary thermal trace in sector $S$ and set $\eps_L=J/L+(L^2J^3/\kappa)^{2/11}$. In the regime of Theorem~\ref{eight}, at all integer $s\ge4$,
+\[
+       \sqrt{p_s(S)}\ \ge\
+            \frac{2^{-|S|}}{\sqrt8}-C\sqrt{s\,\eps_L}.
+\]
+\end{theorem}
+The limit with $s\,\eps_L\to0$ can thus have contributions from all eight sectors even at diverging time lengths. We do not claim equality of their weights.
+
+\parttitle{2}{One temporal layer}
+Identify the group with the unit quaternions. Write $w(q)=\operatorname{Re}\Tr(q)/2$, the real scalar coordinate, and use the Euclidean distance on $\HH\simeq\RR^4$. In particular $|q-1|^2=2(1-w(q))$ on the group. Each positively oriented bond has a link, and the reversed bond has the inverse. Use product probability Haar, with one weight $\exp(\beta_p w(U_p))$ per geometric plaquette. Here $\beta_p=K$ or $\kappa$ as appropriate.
+
+Let $\mu$ be the normalized spatial measure on the periodic section $\La$ with coefficient $\kappa$ only. On $L^2(\mu)$ the kernel of the time transfer $T$ is
+\[
+  D(U,V)=\int\exp\left(K\sum_{e=(x,y)}
+                   w(g_x V_e g_y^{-1} U_e^{-1})\right)\prod_x\dd g_x .
+\]
+Set $n=L^3$. The $g_x$ are unit four-vectors, and each summand inside is
+\[
+       g_x\cdot R_e g_y,\qquad R_e q=U_e q V_e^{-1}.
+\]
+The $R_e$ are orthogonal with $R_{\bar e}=R_e^{-1}$. Write $Z_0$ for this spin partition function with all rotations trivial. The largest eigenvalue of $T$ is $\lambda_0$. Our basic cost is
+\begin{equation}
+                         F=\log(Z_0/\lambda_0).               \label{F}
+\end{equation}
+It is invariant under a common normalization of the two kernels. In \eqref{F} the spatial probability measure matters. A comparison to $Z_0$ is useful because it includes the spin entropy of the entire box. Comparing to the maximum integrand would lose a term proportional to volume.
+
+\topic{Plan}
+We first turn a bound on $F$ into bounds on energies. We then estimate $F$ itself using only the three-dimensional spatial Wilson law. There is no gauge fixing of a continuum field in this argument.
+
+\parttitle{3}{The transfer and its symmetries}
+The transfer is positive semidefinite and trace class. To see this first use unweighted spatial Haar. The product convolution with kernels $\exp(K w(U_e V_e^{-1}))$ is positive by the nonnegative Taylor series of the dot-product kernel. Integrating the $g_x$ implements the commuting orthogonal projection onto spatial gauge invariants. The spatial weight acts by a positive multiplier on both sides on passage from $L^2(\mu)$ to unweighted Haar. The kernels are continuous and the positive trace is the integral of the diagonal. Equivalently use the summable squared feature norms of the product convolution.
+
+The integral kernel is strictly positive pointwise. The largest eigenvalue is simple with a normalized positive eigenfunction $\Omega$, by positivity improvement. Both are invariant under spatial gauge symmetries, translations and multiplication of a whole seam of links in a given direction by $-1$. For these center actions on functions write $C_i$, $1\le i\le3$. They commute with one another and with $T$. The eigenvalue of $C_i$ in sector $S$ is $(-1)^{\one_{i\in S}}$. If $\lambda_S$ denotes the transfer norm there, put
+\[
+                 E_S=-\log(\lambda_S/\lambda_0).
+\]
+The norm is taken on the full sector, with the zero operator on nonphysical states. The thermal partition function in our normalization is $\Tr T^s$.
+
+\topic{A probability for adjacent sections}
+At finite $s$ we use the joint law
+\[
+       \dd\nu_s(U,V)=
+       \frac{D(U,V)T^{s-1}(V,U)}{\Tr T^s}\dd\mu(U)\dd\mu(V).
+\]
+For $\nu_\infty$ replace $T^{s-1}(V,U)/\Tr T^s$ by $\Omega(V)\Omega(U)/\lambda_0$. With either choice give $g$ the conditional spin law from Section~2. These measures are translation invariant. In the vacuum limit the normalization and convergence follow by the spectral theorem at fixed section.
+
+\parttitle{4}{Gaussian domination with arbitrary rotations}
+For any orthogonal connection on the spatial torus set
+\[
+ (P_i f)(x)=R_{x,x+\e_i}f(x+\e_i),\qquad
+ \LL=\sum_i(2-P_i-P_i^*),\quad
+ (f,\LL f)=\sum_{e=(x,y)}|f_x-R_e f_y|^2 .
+\]
+The inner product sums over sites with no volume factor. Denote the bottom eigenvalue by $\mu_R\ge0$ and the integrand of $D$ by $W_R(g)$. For any real vector field $h$,
+\begin{equation}
+  \int W_R(g)\exp((g,\LL h))\dd g
+       \le Z_0\exp((h,\LL h)/(2K)).                         \label{gauss}
+\end{equation}
+\begin{proof}
+Use Gaussian domination as in \cite{fss,bis}, including the connections in the reflection argument. In the equivalent shifted form the edge weights, up to a common factor $\exp K$, are
+\[
+   \exp\big(-K|(g_x+a_x)-R_e(g_y+a_y)|^2/2\big),\qquad a=-h/K .
+\]
+Maximize the product integral over assignments from the finite set of site values and from the finite set of desired rotations, their inverses and identity. Among maximizers minimize the number of bonds with nonidentity rotation or disagreeing site shifts.
+
+Reflect through such a bond and the opposite parallel cut. The crossing weights form an inner product of two tensor-valued features, with unitaries on one side. Indeed the Gaussian of a difference has an orthogonal group action on its feature space by the exponential series for the dot product with the two radial multipliers. Apply Cauchy--Schwarz to the integrated tensors. The two squared norms correspond to copying each half by reflection and putting identity rotations on the cuts. Use inverses on interior bonds if orientation changes.
+
+Both copies must also be maximizers, but one has strictly fewer defects since the cut defects disappear and each interior defect is counted twice in total. Hence a maximum has none, proving \eqref{gauss}.
+\end{proof}
+
+\parttitle{5}{Heat traces and a spin projection}
+By \eqref{gauss} at zero, $D\le Z_0$ and $F\ge0$. For $u>0$ we have
+\begin{equation}
+  \Tr(\LL+u)^{-1}\le 4\sum_p\frac{1}{\ell(p)+u}
+             \le4(n B_L+1/u),                              \label{heat}
+\end{equation}
+where $\ell(p)=2\sum_i(1-\cos p_i)$ at periodic momenta and
+$B_L=n^{-1}\sum_{p\ne0}1/\ell(p)\to I_3/2$. Indeed the expansion of the exponential of the covariant adjacency matrix is a walk sum. Every closed walk contributes the trace of an orthogonal map, at most four. Integrate the heat-trace comparison against $\exp(-ut)$. For the Riemann-sum limit bound small momentum shells as in \cite{spin}.
+
+For $\eta>0$ set $A_\eta=\eta(\LL+\eta)^{-1}$. Diagonalize $\LL$ with eigenvalues $l$. Insert independent centered Gaussian coordinates of $h$ into \eqref{gauss} with variances $aK\eta/[l(l+\eta)]$ for $l>0$ and zero on the kernel. Here $0<a<1$. Integrating gives
+\[
+  \int W_R(g)\exp\left(\frac{aK\eta}2(g,(1-A_\eta)g)\right)\dd g
+       \le Z_0\prod_{l>0}(1-a\eta/(l+\eta))^{-1/2}.
+\]
+The logarithm of the product is at most
+\[
+                  \frac{2a}{1-a}(\eta n B_L+1),
+\]
+by $-\log(1-x)\le x/(1-a)$ for $0\le x\le a$ and \eqref{heat}. The coefficient includes the four real coordinates of a quaternion. The Gaussian input never inverts a zero eigenvalue.
+
+The projection estimate is useful even if the spin system has no exact common constant section. A very small eigenvalue of $\LL$ means that the two spatial link configurations can nearly be related by a field of quaternion intertwiners.
+
+\parttitle{6}{Two estimates from the partition cost}
+Since $K_0>2I_3$, fix $a>0$ small and $c>0$ so that for all large $L$,
+\[
+                   \frac{4B_L}{K_0(1-a)}\le1-2c .
+\]
+As $(g,g)=n$, Section~5 gives the pointwise bound
+\begin{equation}
+  \int W_R(g)\exp\big(-aK\eta(g,A_\eta g)/2\big)\dd g
+               \le Z_0\exp(C-acK\eta n).                  \label{point}
+\end{equation}
+For $\mu_R>0$ choose $\eta=c\mu_R$, so $\norm{A_\eta}\le c$. The left side is at least $D\exp(-acK\eta n/2)$. Thus with $b=ac^2/2$,
+\[
+                  D(U,V)\exp(b K n\mu_R)\le Z_0\exp C .
+\]
+This bound includes $\mu_R=0$ by Section~4.
+
+\topic{Averaging}
+If a nonnegative insertion has integral against $W_R$ at most $Z_0 B$ for all $U,V$, its expectation in the joint law is at most $B\exp F$. For finite time use
+\[
+      \frac{\ip{1}{T^{s-1}1}}{\Tr T^s}\le1/\lambda_0.
+\]
+For infinite time use $\int\Omega\dd\mu\le1$. From the preceding bound on $D$ and Jensen's inequality,
+\begin{equation}
+                  \E_{\nu_s}\mu_R\le C(F+1)/(K n).          \label{bottom}
+\end{equation}
+Similarly average \eqref{point} and apply Jensen. For $\eta=C'(F+1)/(Kn)$ with $C'$ sufficiently large we get
+\begin{equation}
+                       \E(g,A_\eta g)/n\ge c.              \label{project}
+\end{equation}
+No lower bound on an individual spin partition function with arbitrary rotations was needed.
+
+\parttitle{7}{A line around the torus}
+Let $H_i^x(U)$ be parallel transport from $x$ around a full coordinate circle $i$ and back to $x$. Put $f_i^x(U)=w(H_i^x(U))$. For fixed $U,V$ we claim
+\begin{equation}
+       \frac1n\sum_x |f_i^x(U)-f_i^x(V)|^2\le C L^2\mu_R.    \label{change}
+\end{equation}
+Take a bottom eigenvector $v$ of $\LL$ with $(v,v)=n$. The scalar field $r_x=|v_x|$ has gradient energy at most $n\mu_R$ since transport is isometric. The scalar Poincar\'e inequality with first positive eigenvalue $4\sin^2(\pi/L)$ gives
+\[
+ \sum_x(r_x-1)^2=2n(1-\bar r)
+    \le 2n(1-\bar r^2)\le C L^2 n\mu_R .
+\]
+For unit quaternions $q,u,t$ the difference of scalar parts of $u,t$ is at most $|u q-q t|$ by conjugation. Therefore $r_x |f_i^x(U)-f_i^x(V)|$ is at most $|(P_i^L v-v)_x|$. Use the trivial bound two on the line difference, the last variance estimate and
+\[
+             \norm{P_i^L v-v}\le L\norm{P_i v-v}
+                            \le L\sqrt{n\mu_R}
+\]
+to obtain \eqref{change}. Here it is essential that transport acts by a left and a right quaternion multiplication.
+
+Translation invariance, \eqref{bottom} and telescoping the product now give, with $f=\prod_{i\in S} f_i^0$,
+\begin{equation}
+                \E_{\nu_s}|f(U)-f(V)|^2\le C(F+1)/(KL).
+                                                               \label{osc}
+\end{equation}
+We used $|f_i^x|\le1$. We will need a lower bound on the squared norm of the trial function.
+
+\medskip
+\includegraphics[width=\linewidth]{winding-lines.pdf}
+\legend{Transport the bottom mode around one circle. A small error in the return controls the change of the normalized trace from one time to the next.}
+
+\parttitle{8}{Conditioning on transverse observables}
+The following positivity statement holds under the spatial measure and also under the full periodic Wilson law. Slice along a coordinate axis and let $H$ be the holonomy around that axis through $x$. Tilt by any bounded nonnegative gauge-invariant function $B$ with positive expectation depending only on the transverse links in the starting slice. The resulting law of $H$ has a positive-definite density on the group.
+
+\begin{proof}
+By successive gauge changes set the inter-slice links to identity except at the last seam. The remaining inter-slice variables are the circle holonomies with product Haar before the action is included. Use the unprojected transfer $Q$ on the transverse slice, with the positive central convolutions and slice multipliers now relative to the chosen direction. It is positive and commutes with site gauge transformations. Integrate out the remaining seam variables except the one at $x$. This inserts the orthogonal projection $P$ onto invariance at the other sites.
+
+Up to normalization the density at $h$ is
+\[
+                      \Tr(B Q^L P\,\rho_x(h)),
+\]
+or the form with the inverse argument. Here $L$ is the length of the chosen direction and $\rho_x$ is the gauge action at $x$. Indeed the seam performs a gauge change on one end in the trace. Multiplication by $B$ commutes with the gauge action. By cyclicity this is the trace of $\rho_x(h)$ against the positive trace-class operator $B^{1/2}Q^L P B^{1/2}$. This proves positive definiteness.
+\end{proof}
+
+It follows in particular that every irreducible character has nonnegative mean by Haar projection in the tensor product with that representation. The same representation of the density also proves positivity on arbitrary test functions by integrating $\rho_x$ against the test function and its adjoint.
+
+This argument allows one to impose restrictions on the other two lines through $x$ before considering the chosen direction. No independence or commutativity of the three holonomies is assumed.
+
+\parttitle{9}{Norms, small balls and the variational principle}
+The character identity $4w(h)^2=1+\chi_{\rm adj}(h)$ and Section~8 imply
+\begin{equation}
+                        \E_s f^2\ge 4^{-|S|}.              \label{norm}
+\end{equation}
+Apply the result to one direction with the squared factors from the others as $B$. They all lie in the corresponding transverse slice. Iterate and also pass to infinite time at fixed spatial size.
+
+For later use define under the spatial law
+\[
+    \A_\delta=\{U:\ |H_i^0(U)-1|\le\delta,\ i=1,2,3\}.
+\]
+For $0<\delta\le1$ we have
+\begin{equation}
+                        \mu(\A_\delta)\ge c_1\delta^9.       \label{small}
+\end{equation}
+For one line let $b$ be the indicator of the group ball of radius $\delta/2$. The convolution of $b$ with its reflected function is supported on the ball of radius $\delta$ and bounded by $\int b$. Its mean under the tilted law of Section~8 is at least $(\int b)^2$ by positivity on the mean-zero part of $b$. Thus the probability is at least $\int b\ge c_2\delta^3$. Iterate with the remaining ball indicators as transverse observables.
+
+\topic{A trial state}
+Multiplication of $\Omega$ by $f$ puts the state in sector $S$. From symmetry of $\nu_\infty$ and the eigenvalue equation,
+\[
+  1-\lambda_S/\lambda_0\le
+       \frac{\E_{\nu_\infty}|f(U)-f(V)|^2}{2\E_\infty f^2}
+             \le C(F+1)/(K L).
+\]
+When the last expression is small this also bounds the energy up to a factor of two. Thus it suffices to make $F$ small compared with $K L$.
+
+\parttitle{10}{A finite-time consequence}
+Take a joint eigenbasis of $T$ and the three center operators, with nonnegative eigenvalues $t_i$ of $T$ and weights $w_i=t_i^s/\Tr T^s$. Let $f_{ji}$ denote matrix entries of multiplication by $f$. For $s\ge2$,
+\begin{align*}
+ \sum_{ij}(\sqrt{w_i}-\sqrt{w_j})^2|f_{ji}|^2
+       &\le \frac{s^2}{4(s-1)}
+                  \E_{\nu_s}|f(U)-f(V)|^2 .
+\end{align*}
+Indeed
+\[
+ (x^{s/2}-y^{s/2})^2\le\frac{s^2}{4(s-1)}
+                  (x-y)(x^{s-1}-y^{s-1})
+\]
+by Cauchy--Schwarz on the derivative over the interval. The right-hand difference, summed against $|f_{ji}|^2$ and divided by $\Tr T^s$, gives the stated mean square by trace expansion.
+
+Let $P_0$ project onto the sector with all three signs positive. The sum of $w_i |f_{ji}|^2$ over $i$ in that sector and $j$ in sector $S$ equals $\Tr(P_0 f^2 T^s)/\Tr T^s$. This is at least $4^{-|S|}/8$. In fact $P_0$ is the average of the eight group elements and each term in the trace is nonnegative by pointwise kernel positivity. Keep the identity and use \eqref{norm}. The sum with $w_j$ in place of $w_i$ is at most $p_s(S)$ by $\norm f_\infty\le1$. The triangle inequality and \eqref{osc} give
+\[
+       \sqrt{p_s(S)}\ge 2^{-|S|}/\sqrt8
+                -C\sqrt{s(F+1)/(K L)}.
+\]
+All sums converge by boundedness of $f$ and trace class. This estimate also shows why a variational bound on individual energies need not be the only accessible thermal information.
+
+\parttitle{11}{Static charges from an averaged spin correlation}
+With $P_i$ from Section~4, the conditional spin formula for a one-time-step rectangle says
+\[
+                  W_s(1,b)=\E(g,P_i^b g)/n .
+\]
+The sum over initial sites is harmless by translation invariance. Let $v=A_\eta g$ for $\eta$ in \eqref{project}. Then
+\[
+    \norm v\le\sqrt n,\qquad
+    (v,\LL v)\le \eta n/4 ,
+\]
+by the scalar bound $l\eta^2/(l+\eta)^2\le\eta/4$. Set $B_m=m^{-1}\sum_{j=0}^{m-1}P_i^j$. For $m\le L/2$ with $m\sqrt\eta$ sufficiently small,
+\[
+  \E(v,B_m g)/n\ge c-\frac{(m-1)\sqrt\eta}{4}\ge c/2 ,
+\]
+using $\norm{(P_i^*)^j v-v}\le j\sqrt{\eta n}/2$. Hence
+\begin{equation}
+    \frac1m+\frac{2}{m^2}\sum_{b=1}^{m-1}(m-b)W_s(1,b)
+             =\E\norm{B_m g}^2/n\ge c^2/4.                 \label{fejer}
+\end{equation}
+For large $m$ this implies $W_s(1,b_0)\ge c^2/16$ at some $b_0\ge c^2m/32$. Indeed shorter distances, including zero, contribute at most $1/m+c^2/16$. All constants are independent of $s$.
+
+\topic{Extending one rectangle}
+Wilson rectangle means are nonnegative and log convex in either extent up to a full period, with value one at extent zero. To bound shorter rectangles below, the other end of the finite interval is important. The function need not be symmetric about half a period.
+
+\parttitle{12}{Log convexity through a full period}
+Fix a transverse path connecting two sites $x,y$, and let the propagation extent be $a$ on an axis of period $P$. In the transfer description let $J$ multiply a scalar function by the parallel transport along the path, using the normalized Hilbert--Schmidt norm for matrix values. This is an isometry. If $Q$ is the transfer with a fundamental and an antifundamental index at $x,y$, the rectangle is
+\[
+        \frac{\Tr(T^{P-a} J^* Q^a J)}{\Tr T^P},
+                      \qquad 0\le a\le P .
+\]
+Here $T$ is the ordinary transfer along the chosen axis. The endpoint action of the site gauge group rotates the two indices. Averaging it together with the links is again an orthogonal projection commuting with the unprojected convolution. Thus $Q$ is positive and trace class as in \cite{lus,wires}. Expanding the trace inserts the two end paths and the time lines of the two indices. The same formula works for a transverse path ending where it starts, by keeping both indices there.
+
+In eigenbases the numerator is a nonnegative sum of $t_i^{P-a}q_j^a |J_{ji}|^2$, with exponent zero giving one. This gives log convexity by H\"older, including the endpoints. All values are at most one by the normalized trace definition. At $s=\infty$ use the limit at fixed spatial section.
+
+For $b<b_0$ use $b_0$ between $b$ and $L$. Since $W_s(1,L)\le1$,
+\[
+             W_s(1,b)\ge W_s(1,b_0)^{(L-b)/(L-b_0)}
+                            \ge W_s(1,b_0)^2.
+\]
+For $b>b_0$ use $b_0$ between $0$ and $b$ to get the lower bound $W_s(1,b_0)^{b/b_0}$. Finally apply log convexity in time starting at zero. Section~11 gives
+\begin{equation}
+       W_s(a,b)\ge\exp[-C a(1+b/m)] .                       \label{static}
+\end{equation}
+
+\parttitle{13}{The spatial estimates we need}
+Let $\mu$ again denote just the spatial Wilson law. Our comparison of $\lambda_0$ with $Z_0$ uses unit quaternions $q_x$ approximating a parallel field. Define
+\[
+       \F(U)=\min_{q\in\SU(2)^\La}
+                      \sum_{e=(x,y)} |q_x-U_e q_y|^2 .
+\]
+This is a continuous gauge-invariant function of the links. The following two bounds will be proved in Sections~14--20. All constants in these bounds are numerical.
+
+\begin{lemma}\label{frames}
+Let $4\le R\le L$ and $J_R=1+\log R$. Then
+\begin{align}
+ \E_\mu\F/n &\le C(J_R^3/\kappa+R^{-2}),                 \label{costfree}\\
+ \E_\mu[\F\mid\A_\delta]/n
+    &\le C\left(J^3/(\kappa\,\mu(\A_\delta))+
+                               \delta^2/L^2\right)           \label{costpin}
+\end{align}
+for $0<\delta\le1/100$ in the second inequality.
+\end{lemma}
+
+\topic{Why a small parallel-field cost suffices}
+Change gauge independently in $U,V$ to attain the respective minima. This leaves $D$ unchanged by a change of spin variables. Under the untwisted spin law the mean of $g_x\cdot R_e g_y$ is $G(e)\Tr_{\RR^4} R_e/4$ by rotation invariance. Here $G(e)$ denotes the nearest-neighbor mean dot product. Left and right quaternion multiplication give $\Tr_{\RR^4} R_e/4=w(U_e)w(V_e)$. It follows by Jensen and $1-uv\le(1-u)+(1-v)$ on $[-1,1]^2$ that
+\[
+               D(U,V)/Z_0\ge
+               \exp[-K(\F(U)+\F(V))/2] .
+\]
+For any event $A$ of positive probability $p$, use $\one_A/\sqrt p$ as a trial function for $T$ and apply Jensen once more. This gives
+\begin{equation}
+                      F\le\log(1/p)+ K\E_\mu[\F\mid A].
+                                                              \label{trial}
+\end{equation}
+
+\parttitle{14}{Rectangles of the spatial law}
+First, for a single spatial plaquette $p$,
+\[
+                       \E_\mu w(U_p)\ge 1-4/\kappa .
+\]
+To see this, remove its weight. Each character $\chi_j(U_p)$ has nonnegative mean in the remaining measure. Reflect the even torus through the middle of the plaquette between two site layers. Set crossing bonds to identity by gauge change and use the positive central kernels on all crossing squares, with the missing factor one. The character of the missing plaquette is also a positive kernel, by unitarity. The integral is therefore a squared norm.
+
+For the restored weight the harmonic expansion of \cite{spin} for $N=4$ reads
+\[
+     \exp(\kappa w(U_p))=
+        \sum_{j\ge0}(j+1)a_j(\kappa)\chi_j(U_p),
+        \qquad a_j(\kappa)=2 I_{j+1}(\kappa)/\kappa ,
+\]
+where $\chi_j$ has dimension $j+1$. Indeed the normalized zonal polynomial on the three-sphere is $\chi_j/(j+1)$. The ratios $a_j/a_0$ increase weakly in $\kappa$, being products of increasing isolated-bond ratios. Differentiating the log of the integral with respect to this one coupling now gives the lower bound $a_0'/a_0=I_2/I_1\ge\kappa/(4+\kappa)$. The last inequality follows from the recurrence and $I_3(\kappa)/I_2(\kappa)<1$.
+
+By Section~12 applied to the spatial theory, for any coordinate rectangle of sides $r,t$ between one and $L$ inclusive, its holonomy $H$ satisfies
+\begin{equation}
+               \E_\mu|H-1|^2\le C rt/\kappa .               \label{rect}
+\end{equation}
+Indeed use log convexity from zero to amplify the one-square lower bound $(\kappa/(4+\kappa))^{rt}$. The same estimate applies to rectangles drawn in the covering lattice and then projected to the torus, with inverses or changes of base point allowed.
+
+\parttitle{15}{A hierarchy of paths}
+Lift the lattice to $\ZZ^3$ with periodic links. Let $h=\lceil\log_2 L\rceil$. In each coordinate use the nested sets
+\[
+     G_j=\left\{\left\lfloor \frac{kL}{2^{h-j}}\right\rfloor:
+                      k\in\ZZ\right\},\qquad 0\le j\le h .
+\]
+Then $G_0=\ZZ$, $G_h=L\ZZ$ and at level $j\ge1$ the gaps are between $2^{j-1}$ and $2^j$. All rules commute with translation by $L$. From a vertex at level $j-1$, round each coordinate independently to the neighboring points of $G_j$, with linear interpolation probabilities giving the original coordinate as mean. Leave an exact grid point unchanged. Walk to the new vertex along coordinates in order. This stage has at most three straight segments of length at most $2^j$.
+
+\medskip
+\includegraphics[width=\linewidth]{rounding.pdf}
+\legend{In one coordinate use the same uniform draw for the two roundings. The order is preserved and the expected distance is unchanged. In three coordinates the paths coalesce as soon as all three rounded coordinates agree.}
+
+Starting at $x$, the possible ancestors at level $j$ are the at most eight corners around $x$ on that grid. This follows from nesting. Starting at two neighboring lifts $x,y$, use common independent uniform draws for the two paths at each coordinate and level. Once the two lifts meet they stay together. The order of the differing coordinates is preserved and their expected difference remains one. Therefore
+\begin{equation}
+     \Pr(\text{not met by level }j)\le 2^{1-j} .             \label{meet}
+\end{equation}
+Here this probability concerns the interpolation rule only and is independent of the links.
+
+\parttitle{16}{Comparing the products of two paths}
+Compare paths from the same site, or from adjacent sites joined by their bond. At each level connect their current lifts by a straight-segment path in coordinate order. Choose the initial connector to be the starting bond, or the empty path for equal starts. The loop made from two single-stage paths and the old and new connectors has at most twelve straight segments. All segment lengths at stage $j$ are at most $C2^j$, by the ancestor property. Each loop closes in the covering lattice.
+
+Swap adjacent segments on distinct axes until those on each axis are together. Every swap changes the transport by a conjugated coordinate rectangle, up to the base point, and we may split lengths larger than $L$ into a bounded number of pieces. Parallel segments on the same line cancel after concatenation. Thus \eqref{rect}, the triangle inequality and isometry of multiplication give
+\[
+        \left(\E_\mu|H_{\rm stage}-1|^2\right)^{1/2}
+                       \le C\, 2^j/\sqrt\kappa .
+\]
+No independent-plaquette assumption occurs here. To make the telescoping explicit, let $P_j,Q_j$ be the two partial path products and $B_j$ the connector from the endpoint of the first to that of the second. The matrices $P_j B_j Q_j^{-1}$ differ at successive stages by a quantity of norm $|H_{\rm stage}-1|$. Thus
+\begin{equation}
+          \norm{P_j B_j-B_0 Q_j}_{L^2(\mu)}
+                              \le C\,2^j/\sqrt\kappa .        \label{compare}
+\end{equation}
+This holds for each fixed choice of paths. Conditional on an event of probability $p$ the right side is multiplied by at most $p^{-1/2}$.
+
+If the lifts meet, $B_j=1$. At level $h$ even distinct ending lifts project to the base point. The connector consists of a bounded number of coordinate lines around that point. On $\A_\delta$ it differs from identity by at most $C\delta$. For two paths with the same starting lift, at most three such lines occur.
+
+\parttitle{17}{Averages with separate endpoint labels}
+For each level $j$ and site $x$, let $z_j(x)$ be the vector of quaternion path averages, with a separate coordinate for each endpoint modulo $L$. More precisely the coordinate at $v$ is the expectation of $P_j$ times the indicator that the endpoint projects to $v$. The expectation here is over the rounding rule. This is well defined on the torus by periodicity. We have $\norm{z_j(x)}\le1$ and $\norm{z_0(x)}=1$.
+
+Stop the construction at level $m<h$ for \eqref{costfree}, using the ordinary spatial law with $p=1$. For \eqref{costpin} take $m=h$ and use the law conditional on $\A_\delta$, with $p=\mu(\A_\delta)$. In this and the next two sections use $\E_*$ and $\Pr_*$ for the chosen law. For every $j\le m$,
+\begin{equation}
+        \Pr_*(\norm{z_j(x)}<1/4)\le C\,4^j/(\kappa p) .    \label{smallz}
+\end{equation}
+To prove this, choose one reference path for each of the at most eight possible labels of positive probability. Replacing every product by its reference gives a vector with norm at least $1/\sqrt8$, by Cauchy--Schwarz applied to the label probabilities.
+
+When $j<h$, two possible endpoints with the same label must be the same lift, since the two corners in each coordinate, if different, are less than $L$ apart. By \eqref{compare} and averaging, the root mean square error of the replacement is at most $C\,2^j/\sqrt{\kappa p}$. At $j=h$ we may need to include an endpoint connector. Insert it first, changing the vector in norm by at most $3\delta$. The remaining root mean square error satisfies the same bound. Since $1/\sqrt8-3/100>1/4$, Markov's inequality proves \eqref{smallz}.
+
+This separation of labels allows cancellation within a label. We control the frequency of large cancellations before normalizing anything.
+
+\parttitle{18}{A derivative estimate for the averaged paths}
+For neighboring sites $x,y$ and $U=U_{xy}$ acting on the left in every coordinate, there are nonnegative functions $E_j$ of the links such that
+\begin{align}
+   \norm{z_j(x)-U z_j(y)}&\le E_j+C u_j 2^{-j},\notag\\
+                  \E_* E_j^2&\le C j^2/(\kappa p).           \label{diff}
+\end{align}
+Use $u_j=1$ except at $j=h$ in the conditional construction, where $u_h=\delta$. For $j=0$ take $E_0=0$.
+
+\topic{Proof}
+Couple the two paths as in Section~15. When they first meet at level $l\le j$, the remaining steps are identical and the two labels agree. Their product difference has the same norm as at level $l$. The conditional $L^2$ estimate \eqref{compare} is $C2^l/\sqrt{\kappa p}$ for each of these choices. Their total probability is at most $C2^{-l}$ by \eqref{meet}. Use the triangle inequality in $L^2$ on the average of the differences over paths. The resulting root mean square is at most $C/\sqrt{\kappa p}$ for this level. Sum over $l\le j$.
+
+For paths still separate at $j<h$, use the bound two on the norm of the labeled difference, multiplied by their probability $O(2^{-j})$. At the last level $j=h$ the labels agree even on this event. Inserting the connector then costs $C\delta$ pointwise before averaging. The error of the connected comparison costs an additional $C/\sqrt{\kappa p}$ in root mean square after averaging. This gives \eqref{diff}.
+
+\topic{Where the power of the mesh enters}
+The probability of failing to meet is used on the path average before taking the second moment over the links. Taking a mean square over individual paths first would lose a power of the mesh.
+
+\parttitle{19}{Combining the levels}
+Choose a fixed Lipschitz cutoff $\theta(r)$ taking value $\pi/2$ for $r\le1/8$, value zero for $r\ge1/4$, and linear between. Set $\theta_j(x)=\theta(\norm{z_j(x)})$ for $1\le j\le m$. Define nonnegative weights
+\[
+  b_j=\sin\theta_{j+1}\prod_{l=1}^j\cos\theta_l\quad(0\le j<m),
+      \qquad b_m=\prod_{l=1}^m\cos\theta_l.
+\]
+They have squared sum one. A positive $b_j$ requires $\norm{z_j}>1/8$, including at zero by convention. Further,
+\[
+ \sum_{j=0}^m(b_j(x)-b_j(y))^2
+           \le\sum_{j=1}^m(\theta_j(x)-\theta_j(y))^2 .
+\]
+Indeed splitting off the first angle gives squared chord distance on the circle plus the squared distance of the remaining unit vectors multiplied by the two cosines. Iterate.
+
+Form $Z(x)=\bigoplus_{j=0}^m b_j(x) z_j(x)$, of norm between $1/8$ and one. In the angle difference at level $j$, the fine residual term $C u_j2^{-j}$ in \eqref{diff} need only be counted if at least one endpoint has norm below $1/4$. Thus by \eqref{smallz} and the Lipschitz bound,
+\[
+         \E_*|\theta_j(x)-\theta_j(y)|^2
+                  \le C(j^2+1)/(\kappa p).
+\]
+Similarly for $j<m$ a term $b_j(y)^2\norm{z_j(x)-U z_j(y)}^2$ requires $\norm{z_{j+1}(y)}<1/4$. Its mean is bounded by the same expression with a larger constant. For $j=m$ retain the final residual. Expanding each difference into weight and vector changes proves
+\begin{equation}
+     \E_*\norm{Z(x)-U Z(y)}^2\le C\left(
+           \frac{(m+1)^3}{\kappa p}+u_m^2 4^{-m}\right).      \label{vector}
+\end{equation}
+
+\parttitle{20}{Rounding to unit quaternions}
+For fixed links take independent standard real four-dimensional Gaussians $g_\alpha$ indexed by the direct-sum coordinates. Form
+\[
+  X_x=\sum_\alpha Z_\alpha(x)g_\alpha,\qquad q_x=X_x/|X_x|,
+\]
+using quaternion products in the displayed order. The variance of $X_x$ in each coordinate is $\norm{Z(x)}^2$ and its covariance matrix is scalar, by orthogonality of left multiplication by unit quaternions. The same is true for $X_x-U X_y$ with variance $\norm{Z(x)-U Z(y)}^2$.
+
+By the triangle inequality followed by H\"older,
+\begin{align*}
+ \E_g|q_x-U q_y|^2
+   &\le4\,\E_g\big(|X_x-U X_y|^2/|X_x|^2\big)\\
+   &\le4\,(\E_g |X_x-U X_y|^6)^{1/3}
+                       (\E_g |X_x|^{-3})^{2/3}\\
+   &\le C\norm{Z(x)-U Z(y)}^2 .
+\end{align*}
+The inverse third moment exists in dimension four and is uniformly bounded because $\norm{Z(x)}\ge1/8$. No independence of the two fields at adjacent sites is required.
+
+The minimum in $\F$ is bounded by this randomized average after summing over bonds. Integrate \eqref{vector}. Choosing $m=\min(h-1,\lfloor\log_2 R\rfloor)$ gives $2^m\asymp R$ and \eqref{costfree}. Taking $m=h$ in the second construction gives \eqref{costpin}. This proves Lemma~\ref{frames}.
+
+\topic{Why the last mesh is different}
+Stopping one scale short of the last one keeps separate coordinates for different ends. Going to the final point reduces the last derivative error by the factor $\delta$ but requires the probability estimate for $\A_\delta$. We use the two versions for different conclusions.
+
+\parttitle{21}{The cost at two scales}
+Put $R=\min(L,\sqrt\kappa)$ in \eqref{costfree}. With no conditioning, \eqref{trial} gives
+\[
+                   \frac{F+1}{K n}\le C(1+\log R)^3/R^2 .
+\]
+In Section~11 choose $m$ of order $R/(1+\log R)^{3/2}$ with a sufficiently small fixed coefficient. This proves the first assertion of Theorem~\ref{potential} by \eqref{static}.
+
+For the winding result put $X=L^2 J^3/\kappa$. From \eqref{trial}, \eqref{small} and \eqref{costpin},
+\[
+     \frac{F+1}{K L}\le C\left(
+       \frac{1+|\log\delta|}{K L}+\frac{X}{\delta^9}+\delta^2\right).
+\]
+Choose $\delta=\max(L^{-1},X^{1/11})$, which is at most $1/100$ for sufficiently large $L$ and sufficiently small $X$. Then
+\begin{equation}
+                 (F+1)/(K L)\le C(J/L+X^{2/11}).             \label{result}
+\end{equation}
+This gives Theorems~\ref{eight} and \ref{sectors} by Sections~9 and 10. In this case $\eta L^2\to0$ for the choice in Section~6. We can take $m=L/2$ in \eqref{fejer}. This proves the second assertion of Theorem~\ref{potential}.
+
+\topic{A consequence for the thermal count}
+In the regime \eqref{result} put $r_s=\Tr T^s/\lambda_0^s$. Since at least one eigenstate occurs in each of the eight mutually orthogonal sectors, for some fixed $C$ and all $s\ge1$,
+\[
+  \frac{(\Tr T^s)^2}{\Tr T^{2s}}\ge r_s\ge
+                   1+7\exp(-C s\,\eps_L).
+\]
+The first step follows by bounding each normalized eigenvalue to the power $2s$ by its $s$th power. The inequality gives no upper bound on the number of additional low states.
+
+\parttitle{22}{A second regime from order of the four-spin model}
+There is a different comparison that works below the threshold $2I_3$ at the cost of a faster growth condition on $\kappa$. Define $E_i^{\rm odd}=\min_{S\ni i}E_S$ and let $E_{x,y}^{\rm pair}$ denote $-\log(\norm Q/\lambda_0)$ for the two-index transfer of Section~12 in time. It is the lowest energy with those two static charges.
+
+\begin{theorem}\label{second}
+For fixed $K\ge0.9771$ and $\kappa/(L^5 J)\to\infty$, at large even $L$ we have
+\[
+   E_i^{\rm odd},\ E_{0,(L/2)\e_i}^{\rm pair}
+                         \ \le\ \tfrac92\log L+C_K .
+\]
+Also $\Tr T^s/\lambda_0^s\le C_K L^{9/2}$ for every $s\ge1$. For $K>2I_3$ in the same regime, Theorem~\ref{eight} improves to $E_S\le C_K J/L$.
+\end{theorem}
+
+\topic{A small spatial set}
+Choose a small fixed $\gamma>0$. Under $\mu$ require $\A_\delta$ with $\delta=\gamma L^{-1/2}$ and
+\[
+            |U_p-1|\le \rho=\gamma L^{-5/2}
+                          \quad\text{on every plaquette}.
+\]
+Call this event $B$. Its probability is at least $c_\gamma L^{-9/2}$ for all large $L$. Indeed the ball event alone has that lower bound. With a single plaquette factor removed, the normalization for restoring it is at least its Haar integral by the reflection proof of Section~14. That integral is at least $c\kappa^{-3/2}\exp\kappa$ for $\kappa\ge1$, by using a ball of radius $\kappa^{-1/2}$. Thus the probability that any plaquette violates the condition is at most
+\[
+          C L^3\kappa^{3/2}\exp(-\kappa\rho^2/2)
+                       =o_\gamma(L^{-9/2}).
+\]
+The last comparison is uniform beyond any sequence with $\kappa/(L^5 J)\to\infty$.
+
+\parttitle{23}{A pointwise version of the path construction}
+On $B$ every coordinate rectangle of sides $r,t$ has distance from identity at most $rt\rho$, by successively sweeping its interior plaquettes, preserving multiplication order up to conjugation. Repeat Section~16 with the pointwise error $C4^j\rho$ at level $j$ in \eqref{compare}. The stage errors sum geometrically.
+
+In the final average $z_h(x)$ there is only one label. All path products from $x$ are within $C(L^2\rho+\delta)$ of one another by the connector argument, so its norm is at least $1/2$ for large $L$. For a neighboring pair the paths first meeting at $j$ cost at most $C2^{-j}4^j\rho$ in the average. The remaining probability is $O(1/L)$ with cost $C(L^2\rho+\delta)$ per pair. Thus
+\[
+                  |z_h(x)-U_{xy}z_h(y)|\le C(L\rho+\delta/L).
+\]
+Normalize this single quaternion field pointwise. No random projection is needed here. The resulting field $q_x(U)$ is measurable, and in this gauge
+\begin{equation}
+       \sum_{e=(x,y)}|1-q_x(U)^{-1}U_e q_y(U)|^2
+             \le C(L^5\rho^2+L\delta^2)\le C\gamma^2 .       \label{near}
+\end{equation}
+
+By Section~13, $D(U,V)\ge Z_0\exp(-C K\gamma^2)$ throughout $B\times B$. Hence $\lambda_0\ge c_{K,\gamma} L^{-9/2} Z_0$ and $F\le\tfrac92\log L+C_{K,\gamma}$. Since $\Tr T\le Z_0$ and normalized eigenvalues are at most one this gives the upper trace assertion of Theorem~\ref{second}. For $K>2I_3$, Section~9 now gives the sharper bound on all sector energies. We proceed without that last restriction on $K$.
+
+\parttitle{24}{An odd line at the trivial spatial field}
+At $U=V=I$ the temporal kernel is the ordinary three-dimensional $O(4)$ partition function. At $U=I,\ V=C_i I$ it has an antipodal seam, where $C_i$ also denotes the center action on configurations. Use the spin transfer in direction $i$. The difference
+\[
+      \frac{D(I,I)-D(I,C_i I)}{2Z_0}
+\]
+is the fraction of the spin thermal trace at length $L$ odd under simultaneous spin inversion. This follows by inserting inversion on the seam and subtracting.
+
+By \cite[Sections 19--20]{spin}, at $K\ge0.9771$ the scalar product correlation of the two spins at axial distance $L/2$ is bounded below by a positive constant for large even $L$. The proof uses the full angular estimate of that paper. A single coordinate has one fourth of this correlation and changes sign under inversion. For its multiplication operator $X$, the opposite-point correlation is
+\[
+             \sum_{ij}\sqrt{w_i w_j}|X_{ji}|^2 ,
+\]
+using normalized thermal weights $w$ of the spin transfer. Only opposite parities contribute. By Cauchy--Schwarz in the two parity blocks and $\norm X\le1$, the sum is bounded by $2\sqrt{p(1-p)}$ if $p$ is the odd fraction. Thus $p$ has a positive lower bound.
+
+\topic{A neighborhood with positive odd kernel}
+Use a real feature map $\Phi$ for the positive kernel $D$, with $\norm{\Phi(U)}^2\le Z_0$. It exists pointwise by the convolution and projection construction. From \eqref{near} and the Jensen estimate,
+\[
+      \norm{\Phi(U)-\Phi(I)}^2\le C K\gamma^2 Z_0
+                                                    \qquad (U\in B).
+\]
+Simultaneous cut symmetry gives the same bound for the two images under $C_i$. Therefore $\tfrac12(D(U,V)-D(U,C_i V))\ge c_K Z_0$ on $B\times B$ for sufficiently small fixed $\gamma$. This is the kernel of the odd projection of the transfer. Testing with the normalized indicator of $B$ proves the odd bound in Theorem~\ref{second}.
+
+\parttitle{25}{A trial state with two static charges}
+Let $x=0,\ y=(L/2)\e_i$. Use the normalized Hilbert--Schmidt inner product on matrices and the vector function
+\[
+             Y(U)=\one_B(U)\,q_x(U)q_y(U)^{-1}.
+\]
+Its squared norm is $\mu(B)$. The two-charge transfer has insertion $A\mapsto g_x A g_y^{-1}$. In the quadratic form at $U,V\in B$ change spin variables to $g'_z=q_z(U)^{-1}g_z q_z(V)$. Both spatial fields become the representatives in \eqref{near}. The insertion is exactly $g'_x\cdot g'_y$ after the two trial factors are included. This direct computation only uses the full projected transfer. Any nonphysical part of a trial vector is harmless for a lower bound on its norm as an operator.
+
+The relative entropy of the ordinary spin law with respect to this rotated conditional law is
+\[
+ \log(D(U,V)/Z_0)
+    + K\sum_e G(e)\big(1-w(U'_e)w(V'_e)\big)
+           \le C K\gamma^2 ,
+\]
+by $D\le Z_0$ and \eqref{near}. Pinsker's inequality thus changes the expectation of any observable bounded in modulus by one by at most $C\sqrt K\,\gamma$. Apply this to the spin dot product, whose unrotated mean has a fixed positive lower bound. Shrink $\gamma$ at fixed $K$ if necessary. The matrix quadratic form is at least $c_K Z_0\mu(B)^2$. Dividing by $\mu(B)$ and using $\lambda_0\le Z_0$ proves Theorem~\ref{second}.
+
+\topic{Which energy is bounded}
+This last estimate concerns the extremal eigenvalue with two sources. It does not require proving that a particular Wilson line has overlap with its top eigenspace. The rectangle estimate in Theorem~\ref{potential} concerns the actual line observable, with the additional hypothesis $K_0>2I_3$.
+
+\parttitle{26}{A short estimate for large temporal coupling}
+There is a useful additional regime requiring no estimate of $F$. For $s\ge4$ and in the vacuum, remove a single temporal plaquette. The reflection proof in Section~14 can be made across its \emph{spatial} extent. Thus its normalized mean is at least $K/(4+K)$. Log convexity along space gives
+\[
+                 W_s(1,L)\ge (K/(4+K))^L .
+\]
+For a unit spin $g_x$ and the two spatial holonomies, the scalar-part difference in Section~7 is bounded by $|g_x-(P_i^L g)_x|$. Consequently
+\[
+ \E_{\nu_s}|f_i^x(U)-f_i^x(V)|^2\le 2(1-W_s(1,L))\le 8 L/K.
+\]
+Use the product bound and Section~9. For $k=|S|\ge1$ this gives
+\[
+       1-\lambda_S/\lambda_0
+       \le 4^k k^2\big(1-(K/(4+K))^L\big)
+       \le 4^{k+1} k^2 L/K .
+\]
+Section~10 gives the thermal estimate with $L/K$ in place of $\eps_L$ and another constant. In particular the eight sector energies approach zero if $K/L\to\infty$, with no large spatial coupling required.
+
+\topic{Isotropic boxes}
+This last conclusion includes isotropic boxes when the common coefficient grows faster than the lattice period. It does not cover a continuum limit with period growing exponentially in the coefficient. The earlier argument has a distinct use. It gives low states when the temporal coefficient stays fixed above $2I_3$ while the spatial coefficient grows. In this case the one-plaquette test becomes ineffective.
+
+The two energy estimates give bounds on lattice eigenvalue ratios. To interpret them in physical units one must specify the time spacing and divide the energy by it. A small energy in lattice units need not be small after this conversion.
+
+\parttitle{27}{What the finite checks cover}
+From the repository root run with Python 3.12 and its standard library
+\begin{quote}\ttfamily\small
+python -I -B tests/spatial\_paths.py\\
+python -I -B tests/spatial\_heat.py
+\end{quote}
+\texttt{spatial\_paths.py} uses exact linear interpolation on all one-dimensional grids of side $4$ through $96$, including the seam and a translated starting pair. It checks $30\,874$ stage laws from $68\,696$ parent pairs. The three-dimensional coupling for adjacent sites changes only one coordinate, so these checks also test the rounding rule used there.
+
+On four small cubes the program uses noncommuting link configurations with entries among the 24 unit Hurwitz quaternions. It computes the product around each line in two ways, checks the scalar-part inequality for unit starting vectors and compares the ordered product of the stage loops with the final connector. The checks include $5376$ lines, of which $2989$ have two holonomies that do not commute. The input links are fixed algebraic examples. They are not draws from the Wilson measure.
+
+\texttt{spatial\_heat.py} checks the real trace and the orthogonality of all 576 left-right rotations of those quaternions. For the covariant adjacency matrix $A=6-\LL$, integer matrix powers give the following examples.
+\[
+\begin{array}{rrrr}
+\toprule
+ L &\dim A&\Tr(2A)^4 &4\Tr(2A_{\rm scalar})^4\\\midrule
+ 4&256&269184&393216\\
+ 6&864&914688&1244160\\\bottomrule
+\end{array}
+\]
+The full checks go through powers 12 and 10 respectively and include 2511 exact tests of the scalar inequality in Section~10. The arguments for all sizes are analytic.
+
+\topic{Formal checks}
+\texttt{formal/SpatialModes.lean} checks eleven algebraic statements, including the spectral filter bound, variance step, line comparison, an estimate for transferring sector mass, cutoff recursion, short-side interpolation and the choice of pinning scale. The formal statements do not prove the functional-integral results or Lemma~\ref{frames} in full.
+
+\parttitle{28}{What remains at weak coupling}
+Grady \cite{grady} discusses the relation between a limit of large spatial coupling and four-component spin layers. On a periodic section near-flat plaquettes alone do not set the three global holonomies. Our variational estimates give a cost for restricting the holonomies and for choosing a frame at large but finite coupling. No continuity of a thermodynamic order parameter at infinite coupling is assumed.
+
+The opposite end is accessible by positive path estimates \cite{wires}. For $K\le0.841$ those estimates give a positive asymptotic lower bound on energy per winding length, independent of the positive spatial Wilson multiplier. Theorem~\ref{second} here gives a vanishing energy per length for $K\ge0.9771$ at the stated growth rate of $\kappa$. There is no identification of a phase boundary at fixed $\kappa$.
+
+Theorem~\ref{eight} supplies an upper bound on the full gap because the vacuum is neutral. Nothing in the proof gives a matching lower or upper bound on the gap \emph{within} the neutral sector. The distinction between center properties and local decay is important in applications of confinement criteria such as \cite{chat}.
+
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{fss} J. Fr\"ohlich, B. Simon and T. Spencer, \href{https://doi.org/10.1007/BF01608557}{Infrared bounds, phase transitions and continuous symmetry breaking}, Commun. Math. Phys. 50 (1976).
+\bibitem{bis} M. Biskup, \href{https://arxiv.org/abs/math-ph/0610025}{Reflection positivity and phase transitions in lattice spin models}, math-ph/0610025.
+\bibitem{lus} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{grady} M. Grady, \href{https://arxiv.org/abs/1210.1794}{Toward a proof of long range order in 4-d SU(N) lattice gauge theory}, arXiv:1210.1794.
+\bibitem{chat} S. Chatterjee, \href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement}, arXiv:2006.16229.
+\bibitem{spin} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/7720878456641f51ca8ff54d5bf678b8addc6f65/papers/spin-response.pdf}{Two rotation tests for magnetic order and spin stiffness}, companion review draft, Sections 1, 18--20.
+\bibitem{wires} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/7720878456641f51ca8ff54d5bf678b8addc6f65/papers/wires.pdf}{Open paths and winding loops in an SU(2) transfer}, companion review draft, Sections 2, 12 and 14.
+\end{thebibliography}
+\endgroup
+\end{document}

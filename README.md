@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Eight low states on an anisotropic SU(2) Wilson lattice**](papers/anisotropic.pdf) · [TeX](papers/anisotropic.tex)
+
+We study the three spatial center cuts of a periodic $L^3$ section, with $L$ even. Let the temporal coupling be $K\ge1.011$ and the spatial coupling be $\kappa$. If $\kappa/(L^2(1+\log L)^3)\to\infty$, all eight sector energies tend to zero in lattice units. The proposed argument also controls the static potential and finite-time sector weights. At fixed $K\ge0.9771$ and faster spatial growth, it bounds the lightest odd energy and a static pair energy by $(9/2)\log L+O(1)$. Section 26 includes an elementary bound when $K/L\to\infty$, including some isotropic boxes. These are nonlocal states detected by winding lines. The estimates do not settle the neutral or continuum gap.
+
 [**Two rotation tests for magnetic order and spin stiffness**](papers/spin-response.pdf) · [TeX](papers/spin-response.tex)
 
 For classical spins on even tori with nearest-neighbor weight $\exp(K s_x\cdot s_y)$ we propose a bound on each nonzero Fourier mode using the correlation of an isolated bond. Two coupled rotations give stronger order and stiffness bounds in 12 cases. The three-dimensional sufficient couplings include $0.4758$ for XY spins, $0.7255$ for Heisenberg spins and $0.9771$ for unit quaternions. A separate charge-shift argument gives a finite-size lower bound on the dimensionless helicity modulus. These thresholds are sufficient conditions. The argument does not identify a microscopic superconducting transition.
@@ -77,6 +81,15 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the spatial path and transfer identities
+
+```sh
+python -I -B tests/spatial_paths.py
+python -I -B tests/spatial_heat.py
+```
+
+Use Python 3.12 with the standard library. The first script checks the coupled rounding law, connector products and quaternion holonomies. The second checks real rotations, closed-walk traces and the scalar time inequality. They use deterministic algebraic examples. [SpatialModes.lean](formal/SpatialModes.lean) covers eleven finite statements. The asymptotic claims require the analytic arguments of the manuscript. Its lower threshold at $0.9771$ also uses the four-component case below.
 
 ## Check the spin order and stiffness bounds
 
@@ -340,6 +353,7 @@ lake env lean ../yang-mills-spectral-tests/formal/FixedExterior.lean
 lake env lean ../yang-mills-spectral-tests/formal/Wire.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxXY.lean
 lake env lean ../yang-mills-spectral-tests/formal/SpinResponse.lean
+lake env lean ../yang-mills-spectral-tests/formal/SpatialModes.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
