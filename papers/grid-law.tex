@@ -1,0 +1,573 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.52}
+\setlength{\parskip}{.58em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathrm d}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\Ca}{c_\rho}
+\newcommand{\ar}{a_\rho}
+\newcommand{\Fr}{\mathcal F_R}
+\begin{document}
+\pdfbookmark[1]{A law on a growing lattice grid}{intro}
+{\linespread{1.15}\noteheading{Joint holonomies on a Wilson grid\\and the leading perimeter coefficient}}
+\synopsis{We propose a joint weak-coupling law for a finite grid of straight transports. Parallel edges at bounded lattice distances retain a correlated heat distribution. Intersections and shared edges require a consistent choice of vertex frames. We also give a quantitative estimate of rectangular expectations well beyond lengths of order the bare inverse coupling.}
+
+Let $G\subset{\rm U}(N)$ be a fixed compact connected matrix group. Use the four-dimensional periodic Wilson measure with density proportional to $\exp(\beta\sum_p\Rea\tr U_p/N)$ against product Haar probability. Each plaquette is counted once. All periods are even and at least four, with minimum $D$. Let $\beta\to\infty$.
+
+Start with one rectangle of integer sides $s,t$, each at most $D/8$. For a fixed unitary irreducible representation $\rho$ write $W_\rho$ for the expected normalized real character and $F_\rho=-\log W_\rho$. Let $c_\rho$ be the Casimir for the normalized real matrix metric, and $g$ the cubic lattice Green function specified in Section~1.
+
+\begin{theorem}\label{rect}
+If $x=\min(s,t)\to\infty$ and $x=o(\beta^{3/2})$, then
+\[
+       \boxed{\quad F_\rho(s,t)=\big(c_\rho g(0)+o(1)\big)
+                                          \frac{s+t}{\beta} .\quad}
+\]
+For $y=\max(s,t)=o(\beta^{9/8})$, allowing also bounded $x\ge1$, we have the additive estimate
+\[
+       F_\rho(s,t)=\frac{\Ca}{\beta}\left[g(0)(x+y)-y\,g(x\hat1)\right]+o(1).
+\]
+\end{theorem}
+
+There is no growth restriction on the longer side in the first statement other than the indicated geometry.
+
+\readnote{AI-assisted manuscript for independent review. Both the argument here and the companion results it uses require scrutiny. All lengths are in lattice units. No positive continuum mass gap is asserted.}
+
+\parttitle{1}{A comparison law on a finite grid}
+Choose a fixed finite ordered list of integers on each coordinate axis. Allow the integers to vary with $\beta$, preserving strict order. The number of entries in each list stays fixed, with at least one per axis. The vertices are their Cartesian product. Join consecutive points along each axis by one positively oriented edge. Its Wilson matrix is the product of the original links on that straight segment. Write $\ell_e$ for its length. Assume $D\to\infty$ and each total span is at most $D/8$.
+
+Use the inner product $\Rea\tr(X^*Y)/N$ on the Lie algebra, an orthonormal basis $(T_a)$ and the conventions
+\[
+     -\sum_a\D\rho(T_a)^2=\Ca I,\quad \ar=\Ca g(0),\quad
+     g(z)=\int_{[-\pi,\pi]^3}
+             \frac{\ee^{\ii p\cdot z}}{4\sum_i\sin^2(p_i/2)}
+                                        \frac{\dd^3 p}{(2\pi)^3}.
+\]
+Assign random matrices as follows.
+\begin{enumerate}
+\item Group parallel edges with exactly the same longitudinal interval into one family. Use independent random inputs for distinct families.
+\item For a family, take the matrix motions $\dd B_i=\sum_a B_i T_a\circ\dd W_i^a$ starting at identity, in the Stratonovich convention. If $z_i\in\ZZ^3$ are the transverse coordinates, the driving Brownian motions have covariance
+\[
+      \E W_i^a(u)W_j^b(v)=\delta_{ab}\min(u,v)g(z_i-z_j).
+\]
+Read $B_i$ at $\ell_e/\beta$ to get $Z_e$. This covariance is positive by Fourier integration.
+\item Choose independent Haar matrices $H_v$ at all vertices, independently of $Z$. On edge $e=(v,w)$ use $H_v Z_e H_w^*$. On its reversal use the adjoint of that same matrix.
+\end{enumerate}
+
+\parttitle{2}{The joint statement}
+\begin{theorem}\label{graph}
+For every continuous function of the grid matrices, the difference of its expectations under the Wilson law and the comparison of Section~1 tends to zero. The laws may both vary with $\beta$. If $\liminf_\beta\min_e\ell_e/\beta>0$, the difference of the joint densities against product Haar tends uniformly to zero, and so does the total variation distance.
+\end{theorem}
+
+For any fixed finite collection of coordinate polygons fitting the span assumption, include all turning coordinates and use the same edge every time it is traversed. After passing to a subsequence if necessary the incidence pattern is fixed. Thus the weak assertion applies to intersecting and retraced polygons.
+
+For instance, when all gaps grow in lattice units, different parallel edges at a fixed scaled length become independent before the vertex rotations. For a simple loop whose total scaled perimeter tends to $p<\infty$, the limiting normalized real character is $\exp(-\ar p/2)$. Two loops using a common edge can still be correlated. The numerical sections give a calculation of this effect.
+
+If all gaps grow faster than $\beta$, the joint density tends uniformly to one. This statement about bare, unrenormalized transports on a fixed number of edges allows a direct conditional proof using only one-link estimates. We give it in Sections~5--6. The interesting case for identifying lengths is where some $\ell_e/\beta$ have positive finite limits.
+
+\topic{Separated and nearby lines}
+When the transverse distance between two parallel segments stays bounded, the corresponding off-diagonal covariance can survive. For example, two longitudinal edges of scaled length one at transverse distance one in $\SU(2)$ have a relative fundamental trace with limiting expectation $\exp(-1/2)$ after closure by short transverse segments. Independent motions would give $\exp(-3g(0))$, about $0.46851$.
+
+\parttitle{3}{The two quantitative regimes}
+For $x=\min(s,t)$ and $y=\max(s,t)$, abbreviate the signed error by
+\[
+                   E=F_\rho(s,t)-\ar (s+t)/\beta .
+\]
+The following bounds specify the uniformity in Theorem~\ref{rect}. The notation $C$ allows dependence on $G$, its embedding and $\rho$. For all sufficiently large $\beta$ we prove
+\[
+ \begin{split}
+ E &\ge -C\frac{s+t}{\beta\sqrt{\min(x,\beta)}},\\
+ E &\le C\left(v x^{-1/8}+u+\sqrt{uv}\right)
+                    \quad(x\le\beta),\\
+ &\hspace{28mm} v=x/\beta,\qquad u=y/(\beta\sqrt{x}),\\
+ E &\le C\frac{y}{\beta}
+         \left(\beta^{-1/8}+\sqrt{x/\beta^{3/2}}+
+                                   x/\beta^{3/2}\right)
+                    \quad(x\ge\beta).
+ \end{split}                                         \tag{1}
+\]
+The middle line also holds through $x\le C_0\beta$, with a constant depending on fixed $C_0$.
+
+In the middle bound, division by $(s+t)/\beta$ gives an upper bound $C x^{-1/8}$. In the last line the same division gives $o(1)$ for $x=o(\beta^{3/2})$. The lower bound has the required relative precision as $x\to\infty$.
+
+For $y=o(\beta^{9/8})$ and $x\ge\sqrt\beta/2$ the error $E$ tends to zero by the same display. Indeed $u=o(\beta^{-1/8})$ when $x\le\beta$ in this range, and the factor $y/\beta$ in the last line is $o(\beta^{1/8})$. Also $y\,g(x\hat1)/\beta=o(1)$ here. Smaller widths require the interaction term in the additive formula. Section~9 gives an example where this term has a nonzero limit.
+
+\parttitle{4}{Why the grid needs a perimeter calculation}
+The proof has three main steps.
+\begin{enumerate}
+\item Compare a charged trial line with a straight line. The squared norm of the trial and its inner product with the straight line are estimated by thin loops. The trial is close to optimal for propagation. This gives the rectangle law including its first perimeter coefficient.
+\item Condition on links outside thin disjoint tubes. For a long edge the conditional mean in each representation is approximately a group matrix times a heat attenuation. Several nearby parallel edges require a single correlated heat operator. Their centers are compared using the conditional estimate of \cite{columns}.
+\item The remaining group rotations around elementary cells have products close to identity. This is forced by the rectangle law and the normalization in the second step. Sorting coordinate paths then removes all such rotations up to vertex gauges.
+\end{enumerate}
+
+Diffusion models for Wilson loops precede this work \cite{diffusion}. The construction of a law on paths by assembling finite graphs is also familiar from two-dimensional holonomy fields \cite{levy}. Here we study bare links of the ordinary four-dimensional Wilson law under a simultaneous change of lengths, periods and coupling. The time parameter in the comparison uses edge length. We do not assert a two-dimensional area formula.
+
+For the nonperturbative inputs we rely on the proofs in \cite{per,stack,static,coulomb,columns}. We indicate the particular estimates required and prove the changes of range and geometry used here. We claim no priority for the perturbative perimeter coefficient. The question is whether the original integral admits errors small enough to identify the limiting joint distributions.
+
+\parttitle{5}{An estimate valid at every exterior field}
+Consider one link with all others fixed. For any unitary irreducible representation $\rho$,
+\[
+                \norm{\E[\rho(U)\mid{\rm rest}]}_\op
+                              \le(1+\Ca/(6\beta))^{-1/2}.       \tag{2}
+\]
+The same estimate applies to the tensor of representations on several parallel links in one layer, conditional on the remaining links, with $6$ replaced by $12$ and $\Ca$ replaced by the sum of Casimirs.
+
+To prove this write the conditional density as a constant times $\exp(-\beta S)$, with $S$ the sum of $1-\Rea\tr U_p/N$ over the incident faces. For left multiplication by $\exp(t A)$ on one link, a face has second derivative at most $|A|^2$ since $-A^2$ is positive semidefinite. Here $|A|^2=\tr(A^* A)/N$. If two selected links occur in a face, its upper bound is $(|A|+|B|)^2\le2(|A|^2+|B|^2)$ by the matrix Cauchy inequality on the mixed term. Each link meets six faces.
+
+The score $\beta\dot S$ has mean zero and covariance $\beta\,\E\ddot S$ by twice differentiating the Haar integral. Its Gram matrix on orthonormal Lie directions is thus at most $6\beta I$ or $12\beta I$. For a unit vector $v$ let $f$ be the random representation applied to $v$ and $Y=\E f$. Integration by parts gives $\E[f\beta\dot S]=X Y$ for the corresponding generator $X$. Summing the squared covariances gives $(\sum\Ca)|Y|^2$. Bessel's inequality bounds this by $12\beta(1-|Y|^2)$ or its single-link version. This proves both assertions.
+
+\parttitle{6}{From operator norms to densities}
+A single straight segment of length $l$ has conditionally independent links once all links off it are frozen. No plaquette sees two of them. Thus for its conditional density $p_l$ against Haar,
+\[
+                \norm{p_l-1}_\infty\le
+               \sum_{\rho\ne1} d_\rho^2(1+\Ca/(6\beta))^{-l/2},
+                                                               \tag{3}
+\]
+where $d_\rho=\dim\rho$. The bound follows from Fourier inversion whenever the right side converges. Consecutive layers of a family of parallel lines work similarly, with the tensor bound of Section~5. Inserting fixed unitary factors at the ends does not affect the estimate.
+
+For $l\ge\delta\beta$ with $\delta>0$ fixed and $\beta$ sufficiently large, the series has a summable majorant independent of $\beta$. In fact for any fixed $k$, split the exponent into $k$ equal pieces, each at least one. Bernoulli's inequality then gives a bound $(1+\delta\Ca/(12k))^{-k}$. Use the standard compact Laplacian count \cite{weyl}, with multiplicity $d_\rho^2$ in Peter--Weyl, taking $k>\dim G/2$. On a product group use its dimension and the sum of the Casimirs. The same reasoning allows arbitrary fixed numbers of derivatives with a larger $k$.
+
+A nontrivial representation has positive Casimir by connectedness. Reserving half of the exponent for this first positive spectral value gives a bound $C\exp(-c l/\beta)$ for (3) if $l\ge\beta$ at sufficiently large $\beta$. This part of the conclusion is uniform even over the frozen links. At fixed positive scaled length the remaining distribution must still be identified.
+
+The same argument gives a summable Fourier majorant for product Brownian motion on a fixed number of sites with uniformly positive covariance. For a set of distinct transverse lattice sites, the Green matrix is bounded below by $I/12$ by Fourier integration, since the Laplacian symbol is at most 12.
+
+\parttitle{7}{A number for the uniform one-link bound}
+For $\SU(2)$ the irreducibles of dimensions $j+1$ have Casimirs $j(j+2)$ in this convention. If $l\ge b\beta$ and $\beta\ge1$ with $b\ge4$ even, (3) is at most
+\[
+     \sum_{j\ge1}(j+1)^2\big(1+j(j+2)/6\big)^{-b/2}.
+\]
+Use $(1+u/\beta)^\beta\ge1+u$. Separate the first two terms, and for $j\ge3$ use $1+j(j+2)/6\ge(j+1)^2/6$. The result is bounded by
+\[
+ 4(2/3)^{b/2}+9(3/7)^{b/2}
+       +6^{b/2}\left(4^{2-b}+\frac{4^{3-b}}{b-3}\right).
+\]
+At $b=64$ this is less than $10^{-5}$ and at $b=128$ it is less than $2.5\cdot10^{-11}$. The inequalities hold for any values of the links off the line. They apply to a single product of links, including one about a full period if the links are used just once. They do not allow conditioning on some additional measurement involving those same links.
+
+\topic{Independent products}
+For a fixed number of noninteracting segments one can freeze everything except their interiors. Remove a bounded number of links near shared endpoints so no plaquette sees two of the remaining links. If each remaining length divided by $\beta$ diverges, the product density tends uniformly to one, even after multiplication by arbitrary frozen endpoint factors. The same argument with (2) for groups of interacting parallel links handles nearby segments that are integrated together.
+
+This elementary estimate will also control high representation labels in the full finite-length comparison. It requires no assertion concerning mixing with respect to spatial distance.
+
+\parttitle{8}{Analytic inputs to the rectangle proof}
+Write $C_k(B)$ for the expectation with a covariant spatial matrix $B$ on two slices separated by $k$ steps, parallel transported at the two endpoints, as in \cite[Sections 3--4]{static}. Use the normalized matrix Hilbert--Schmidt inner product. We take the real bilinear part for mixed forms. Write $\norm B_p$ for the norm of its size under the periodic slice law. In particular $C_0(B)=\norm B_2^2$. In the following, $B$ in the representation $\rho$ always transforms as an open line in that representation.
+
+For clarity the spectral expression, with time period $m$, is
+\[
+               C_k(B)=\frac{\tr(T^{m-k}J_B^* Q^k J_B)}{\tr T^m}.
+\]
+Here $T,Q$ are the scalar and covariant projected Wilson transfers and $J_B$ denotes multiplication by $B$. Positivity gives $C_k(B)\ge0$ and
+\[
+               C_k(B)\ge C_0(B)\big(C_1(B)/C_0(B)\big)^k        \tag{4}
+\]
+for nonzero $B$ by log convexity. For the straight line $J$ of length $s$ this gives $C_t(J)=W_\rho(s,t)$. Log convexity holds in both lengths by changing the propagation axis. Positivity for large $\beta$ follows from the one-plaquette estimate and interpolation from length zero on each axis.
+
+We also use the following two facts of \cite[Sections 19--25]{per}. First, the cost in root mean square of replacing a path in the cover by another with the same endpoints, for a bounded number of coordinate legs of length at most $r\le D$, is $C\sqrt{r/\beta}$. Second, the one-step cost $2(C_0(B)-C_1(B))$ is bounded above by the sum of the mean squared ambient polynomial derivatives of orders $j\ge1$ with weights $\beta^{-j}/j!$.
+
+\parttitle{9}{When an additive perimeter formula fails}
+Suppose $1\le x\le\sqrt\beta/2$, $x\le y$ and both sides are at most $D/8$. Then $x\le\min(D,\sqrt\beta)/2$. The two-charge estimate in \cite[Theorem 2]{coulomb} applied with time $y$ gives
+\[
+  F_\rho(x,y)=\Ca\big(g(0)-g(x\hat1)\big)\frac{y}{\beta}
+       +O\left(\frac{x}{\beta}
+                 +\frac{y}{\beta\min(\sqrt y,\sqrt\beta)}\right). \tag{5}
+\]
+The volume factor disappears here since $D\ge8 y$. If $y=o(\beta^{9/8})$ this gives the additive formula on the first page, since $x/\beta\to0$. Together with (1) this covers all widths.
+
+The interaction term cannot be dropped uniformly. For example take $x=\lfloor\beta^\theta\rfloor$, $0<\theta<1/8$, and $y=\lfloor\beta x\rfloor$, increasing the periods accordingly. The cubic Green function satisfies $x g(x\hat1)\to 1/(4\pi)$. Therefore
+\[
+                 F_\rho(x,y)-\ar(x+y)/\beta
+                                             \longrightarrow-\Ca/(4\pi).
+\]
+For nontrivial $\rho$ the relative statement about the logarithm still holds, but exponentiating a purely additive perimeter prediction would miss a fixed factor in the expectation.
+
+For the proof at larger widths we need thin rectangles for which the short connector may have more than one leg. We next record the estimates with that geometry before returning to straight lines.
+
+\parttitle{10}{A contraction estimate at adjustable radius}
+Put $L=\min(D,\sqrt\beta)$. For one propagation direction, let a pair of endpoints have maximum coordinate separation $d$ on the spatial torus. For integers $1\le R\le L/128$ with $d\ge 8R$, the following estimate will be used for any bounded covariant line $B$,
+\[
+ C_k(B)\le\exp(-\ar k/\beta)
+       \left(\norm B_2^2+\big(\exp(C k/(\beta R))-1\big)\norm B_\infty^2\right).
+                                                               \tag{6}
+\]
+This is the two-box argument of \cite[Sections 6--10]{static}. We recall the dependence on the periods, as we do not require $D\ge\beta$.
+
+In each of the two disjoint spatial cubes of radius $R$, integrate the links pointing in the propagation direction, conditional on the exterior. For one layer the mean of the representation at the center of one cube has operator norm at most
+\[
+       \exp\left(-\frac{\ar}{2\beta}
+                         +\frac{C}{\beta R}+\frac{C X}{\beta}\right).
+                                                               \tag{7}
+\]
+Here $X$ is a nonnegative sum of the squared errors of the transported directions and conditional squared temporal plaquette defects. The weights are products of neighboring equilibrium potentials and have sum at most $C R$. The directions use spatial links within distance $2R$ of the center. The $1/R$ error in the rate before division by $\beta$ is the truncation of the equilibrium potential.
+
+Use \cite[Eq.~(5)]{coulomb} at scale $L$ for every list of translated errors and Jensen over the weights. This gives $\E\exp(c L^2\sum_{j\le k} X_j/R)\le\ee^k$ after a change of constants. The bound includes the two centers. At exponent $C/\beta$ the resulting cost is $\exp(C' k R/(\beta L^2))\le\exp(C' k/(\beta R))$. Integrate the product in (7), keeping the unit term of the error exponential separate, to obtain (6).
+
+\parttitle{11}{The four sides at once}
+Take $R$ of order $\sqrt{\min(x,\beta)}$ with a sufficiently small proportionality constant, rounding down and taking $x$ large for this argument. It satisfies the requirements in Section~10. On each of the four sides trim $8R$ links at both ends. Use (7) on every remaining step, with a transverse cube normal to that side.
+
+The selected link sets on opposite sides have no joining plaquette by the separation condition. For perpendicular sides the free layers are at least $8R$ from the corresponding corner hyperplane, and the transverse supports extend by at most $2R$. Hence no plaquette sees two of the four tubes, and the spatial links used for the transported directions are frozen. Along one tube the individual layers are conditionally independent. Thus the normalized trace is bounded by the product of the operator norms after the conditional integrations. The frozen parts have unitary transport.
+
+For each side the moment calculation after (7) works unchanged. Conditional expectations of the temporal defects use the common exterior. Combine the four exponentials by H\"older with exponents four. This gives
+\[
+      F_\rho(s,t)\ge \frac{\ar(s+t)}{\beta}
+                        -C\left(\frac{R}{\beta}
+                                    +\frac{s+t}{\beta R}\right).
+                                                               \tag{8}
+\]
+The first error is the length removed from the ends. Since $R^2\le s+t$, this proves the first bound in (1). Bounded $x$ can be included by increasing $C$ and using $F_\rho\ge0$.
+
+\topic{Why four integrations are useful}
+For comparable lengths, integrating only the two longest sides loses a contribution of the same order as the one retained. The four integrations use no estimate on the state of links at the corners, apart from unitarity.
+
+\parttitle{12}{A version of the charged trial bound}
+Let $J$ now be a direct spatial connector of at most three legs, ordered by axis, with separation $d$ in maximum norm. Suppose $d\le D/8$, $d\le C_0\beta$. Choose a sufficiently large dyadic integer $R\le L/128$ with $K R\le d$ for a fixed large $K$. Put $w$ equal to the largest dyadic integer at most $\sqrt{dR}$. There is an average $P$ of contractions with that covariance such that
+\[
+ \begin{split}
+     \norm{P-J}_2^2&\le C d/\beta,\quad p_*=\norm P_2^2,\\
+     C_1(P)&\ge (1-\ar/\beta)p_* - C/(\beta R).
+ \end{split}                                         \tag{9}
+\]
+The representation factors of each individual path are unitary.
+
+This follows from \cite[Sections 11--22]{static} with the following changes. Use the same independent early walks, each from a source out to scale $R$. Continue by successive cubes of radii $2R,\ldots,w$, sharing the final uniform offset $X$ in the centered cube of radius $w$. The middle is now the translate of the entire direct connector. Each of its at most three legs has mean incidence bounded above by $C/w^2$ per edge, as two transverse coordinates are prescribed. Thus the later expected counts still have squared norm at most $C(1/R+d/w^2)$, and supremum at most $C/R^2$. The deterministic squared counts sum to at most $C(d+w\log(2w))\le C'\beta$ since $w\le C\beta^{3/4}$. The exponential used to sum higher derivatives is bounded with constants depending on $C_0$.
+
+All comparisons of the direct connector with its translate require only a bounded number of swaps of segments of length at most $C d$. Replacing the two walks by direct paths to their final offsets still costs at most $C\sqrt{w/\beta}$ in root mean square.
+
+\parttitle{13}{The early derivative and the thin loop}
+To make explicit why the coefficient of $p_*$ is unchanged, condition the average on the two early walks and denote it by $P_\gamma$. With identical choices of all later points two such paths differ only near the sources. Hence $\norm{P_\gamma-P}_2\le C\sqrt{R/\beta}$. For each source the signed gradient of the pole Green function, oriented outward, is approximated in $\ell^2$ to $C/\sqrt R$ by the early mean counts $f$. The first derivative confined to that source has squared norm in mean bounded by
+\[
+                    \Ca\sum_e f_e\,\E_\gamma
+                             [I_e(\gamma)\norm{P_\gamma}_2^2].
+\]
+Here $I_e$ is the early occurrence indicator. This is the Casimir and Cauchy argument of \cite[Eq.~(31)]{static}. Subtract $p_*$ inside the sum. Replacing the outside $f$ of that difference by the pole gradient costs at most $C/\sqrt\beta$. The gradient then telescopes along each path to $g(0)+O(1/R)$, and $\E_\gamma\norm{P_\gamma}_2^2-p_*=O(R/\beta)$. The result is at most $\Ca g(0)p_*+O(1/R)$ before summing the two sources. The remaining terms use just the counts in Section~12, so (9) follows.
+
+Let $F_h(k)$ denote the negative logarithm for this connector, with displacement $h$. If $d=|h|_\infty$ is at most a sufficiently small constant times $\beta$, then
+\[
+  \left|F_h(k)-\frac{\ar k}{\beta}\right|
+        \le C\left(\frac{d}{\beta}+
+                 \frac{k}{\beta\min(d,\sqrt\beta)}\right).      \tag{10}
+\]
+Take $R$ comparable to $\min(d,\sqrt\beta)$ with a small constant as $D\ge8d$. Then $p_*\ge1/4$. Apply (4), (6), (9) and the return comparison proved on the next page. For bounded $d$ the preliminary one-step estimate on $J$ suffices.
+
+\parttitle{14}{A return comparison}
+Use the quadratic form
+\[
+                 D_k(B)=\norm B_2^2-\ee^{\ar k/\beta} C_k(B).
+\]
+For $u=k/(\beta R)\le1$ and $p_*$ bounded below, (4), (6), (9) imply
+\[
+       D_k(B)\ge-Cu\norm B_\infty^2,\qquad D_k(P)\le C u .      \tag{11}
+\]
+Set $E_0=J-P$. By positivity $D_k(E_0)\le\norm{E_0}_2^2\le C d/\beta$. Since $\norm{P-E_0}_\infty\le3$, the parallelogram identity yields
+\[
+         D_k(J)=2D_k(P)+2D_k(E_0)-D_k(P-E_0)
+                                          \le C(u+d/\beta).
+\]
+For $d/\beta$ small enough, take a logarithm up to $k_0=\lfloor c\beta R\rfloor$ with $c>0$ small. This gives the upper estimate in (10) for such $k$. For $k>k_0$ within the period, extend the estimate by concavity of $F_h$ and $F_h(0)=0$. The extra contribution $(k/k_0)d/\beta$ is at most $C k/(\beta R)$. The lower estimate follows directly from (6). This proves (10).
+
+For larger $d/\beta$ we will use a mixed estimate. For real numbers $z_1,z_2$,
+\[
+     D_k(z_1 P+z_2 E_0)+C' u(z_1^2+z_2^2)\ge0
+\]
+by (11) and the suprema of $P$ and $E_0$. Apply Cauchy in this two-dimensional form. Writing $D_k(P,E_0)$ for the associated real pairing, we obtain
+\[
+                   |D_k(P,E_0)|\le C\sqrt{u(d/\beta+u)}.       \tag{12}
+\]
+
+\parttitle{15}{How much of a line the trial retains}
+Take a straight line $J$ of length $s\to\infty$, $s\le C_0\beta$. In (9) choose $R$ dyadic of order $\sqrt s$ with small enough constant depending on $C_0$. Then $w\asymp s^{3/4}$. Write $v=s/\beta$. We claim that in the slice inner product
+\[
+         \norm P_2^2=\ee^{-\ar v}+O(vs^{-1/8}),\qquad
+           \Rea\ip J P=\ee^{-\ar v}+O(vs^{-1/8}).             \tag{13}
+\]
+For the first use two independent sets of paths, for the second one path and one zero offset. All individual transports are unitary. Their normalized real inner product is one minus half the squared matrix distance. The distance has $L^2$ norm $O(\sqrt{s/\beta})$ uniformly over the paths, by the same comparisons as (9).
+
+Replace the walks at both ends by direct connectors in the slice. Move the middle segments so their longitudinal coordinates run from zero to $s$, preserving their transverse offsets. The changes at each end are local. Indeed an initial axial displacement can be interchanged with the transverse connector legs, and then cancels against the corresponding axial part of the middle line. The argument also works for negative offsets by collinear cancellation on the cover. For the pair of lines now replace the two short paths through the original endpoint by a direct path between the offsets, in identical coordinate order at the two ends.
+
+The total cost of these changes in $L^2$ distance between relative products is $O(\sqrt{w/\beta})$, using Section~12 and rectangles of side lengths at most $C w$. To compare squared distances use $|u^2-v^2|\le|u-v|(u+v)$ and Cauchy. The error on the normalized trace is at most
+\[
+                  C\sqrt{ws}/\beta\le C' v s^{-1/8}.
+\]
+A direct absolute estimate on the trace difference would be weaker on small loops.
+
+\parttitle{16}{Averaging over short transverse differences}
+After these changes the relative loop has propagation length $s$ and two translates of one short connector. Write $h$ for the transverse difference of the two offsets and $d=|h|_\infty$. Both when one offset is zero and when the offsets are independent, we have
+\[
+           d\le2w,\qquad \Pr(h=a)\le C/w^2,\qquad
+                     \E(1+d)^{-1}\le C/w .
+\]
+The last estimate sums $O(j+1)$ possible differences on shell $j$. The remaining case $d=0$ has exactly unit relative trace.
+
+Apply (10) for each $d\ge1$. We have $2w=o(\beta)$ and $2w\le D/8$ eventually. Since both exponents in the comparison of $\exp(-F_h(s))$ with $\exp(-\ar v)$ are nonpositive, the average error is at most
+\[
+                  C\left(\frac w\beta+\frac{s}{\beta w}
+                                          +\frac{s}{\beta\sqrt\beta}\right).
+\]
+This includes $d=0$ by its probability and $1-\exp(-\ar v)\le\ar v$. The bound is $O(vs^{-1/8})$, proving (13).
+
+\topic{The important lower bound}
+For $s\le C_0\beta$, (13) gives a positive lower bound on $\norm P_2^2$ depending only on $C_0$ and the representation for sufficiently large $s$. We may therefore use (11)--(12) without imposing small $v$. In addition,
+\[
+                    \Rea\ip P{J-P}=O(vs^{-1/8}).
+\]
+One consequence is that the part lost in the single replacement $J\to P$ has small inner product with the trial at the same slice. We still have to estimate the mixed form at the target time. The squared distance between $J$ and $P$ alone can be of order one for $s$ of order $\beta$.
+
+\parttitle{17}{Sharp propagation and extension by concavity}
+Use $k=t$, $s=x\le C_0\beta$, $t=y\ge x$, with $R$ as in Section~15. Then $t/(\beta R)$ is comparable to $u$ of (1). By positivity of $C_t(E_0)$ and (11)--(13), for sufficiently small $u$,
+\[
+ \begin{split}
+     \ee^{\ar t/\beta} W_\rho(s,t)
+       &\ge p_* -D_t(P)+2\Rea\ip P{E_0}-2D_t(P,E_0)\\
+       &\ge \ee^{-\ar v}-C\left(v s^{-1/8}+u+\sqrt{uv}\right).
+ \end{split}                                         \tag{14}
+\]
+For large $s$ and small $u$ the last error is less than half the leading term. Take a logarithm to prove the middle bound in (1). If $u$ exceeds this fixed threshold, use concavity in $t$ from zero and apply (14) at $t_0=\lfloor c\beta\sqrt s\rfloor$. The factor $t/t_0$ is at most $C u$ and all terms at $t_0$ besides $\ar t_0/\beta$ are bounded. This proves the same upper bound. Bounded $s$ uses $F_\rho(s,t)\le st F_\rho(1,1)\le C st/\beta$.
+
+Finally suppose $y\ge x\ge\beta$. At first lengths $b=\lfloor\beta\rfloor$ and $b'=\lfloor b/2\rfloor$ use respectively the upper and lower bounds of (1) with second length $x$. Their errors are bounded on the needed sides by $C(\beta^{-1/8}+\sqrt{x/\beta^{3/2}}+x/\beta^{3/2})$. For $y\ge b$, concavity gives
+\[
+ F_\rho(y,x)\le F_\rho(b,x)+
+         \frac{y-b}{b-b'}\big(F_\rho(b,x)-F_\rho(b',x)\big).
+\]
+The linear part extends exactly. The error increases by a factor at most $C y/\beta$. This proves (1) and Theorem~\ref{rect}. \hfill$\square$
+
+\parttitle{18}{Preparing the grid}
+We prove Theorem~\ref{graph} along arbitrary extracted subsequences. Take a further subsequence so each scaled coordinate gap has a limit in $[0,\infty]$ and each unscaled gap is constant or tends to infinity. Call an interval short if its scaled limit is zero, active otherwise. In a parallel family over an active interval group its transverse points into clusters whose pairwise differences are fixed. Distinct clusters separate to diverging distances. In the limiting comparison these clusters are independent by the decay of $g$.
+
+Choose an integer $R$ larger than twice the maximal fixed cluster diameter plus four. About one anchor site of each cluster take a transverse spatial cube of radius $R$ for that family's axis as time. At every step along the active interval except its first and last $4R$ steps, integrate all links parallel to the axis with base transverse site in this cube. Freeze the remaining links in the four-dimensional lattice. Denote the exterior by $\Fr$. The words spatial and temporal in the local analysis always refer to this choice of axis.
+
+\includegraphics[width=\linewidth]{grid-tubes.pdf}
+\legend{Schematic projection. The gap between the top two horizontal lines stays fixed. The two lines are integrated jointly. The collars at grid vertices keep perpendicular integration regions apart. Short edges stay frozen.}
+
+This construction is made for fixed $R$ and sufficiently large $\beta$. In estimates below a vanishing error in the two limits means that the upper limit of its $L^1$ norm as $\beta\to\infty$ tends to zero when $R\to\infty$. We specify when a bound is also uniform in deterministic partial intervals.
+
+\parttitle{19}{Independent blocks and their rotations}
+No plaquette sees two different integration blocks. For a given axis, distinct parallel clusters with the same interval are eventually more than $2R+2$ apart. Along that axis a face cannot contain links at two different longitudinal steps pointing in the axis direction. For two distinct axes, the interior of one interval stays at least $4R$ from every grid level of that axis. The other tube stays within $R$ of such a level. This separation also keeps the transverse links needed for local frames outside the other blocks. Conditional integration consequently factors over the layers of each cluster and over all clusters. Every grid link outside the indicated interior products is frozen.
+
+For a cluster let $C_i(j)$ be the transverse coordinate connector from the anchor to site $i$ on slice $j$. Use a fixed shortest order of the transverse legs. These connectors and the spatial links in a collar of the cube are frozen on the slices bounding each integrated layer. If $k_{ij}$ is the temporal link at site $i$, use framed variables
+\[
+                       \widetilde k_{ij}=C_i(j)k_{ij} C_i(j+1)^*.
+\]
+For any fixed tuple of representations $\rho_i$ in the cluster, write $M_j$ for the conditional mean of $\bigotimes_i\rho_i(\widetilde k_{ij})$. The empty choices at any sites mean trivial representations.
+
+We need actual group rotations against which the mean can be compared. The same rotations must work for all representations under test. Section~20 obtains individual framed centers $v_{ij}\in G$. Put $U_j=\bigotimes_i\rho_i(v_{ij})$. The conditional evolution of $M_j$ will include both these unknown unitary factors and an explicit positive contraction.
+
+\parttitle{20}{Centering the conditional laws}
+Use $X_{ia}=\D\rho_i(T_a)$ acting on the appropriate tensor factor. In a fixed cluster let $g_R$ be the inverse Dirichlet Laplacian on its transverse cube and put
+\[
+      A_R=\tfrac12\sum_{i,l,a} g_R(z_i,z_l) X_{ia}^* X_{la},
+       \qquad A=\tfrac12\sum_{i,l,a} g(z_i-z_l) X_{ia}^* X_{la}.
+\]
+Then $\norm{A_R-A}_\op\le C/R$. There are choices of the centers such that
+\[
+           M_j=(I-A_R/\beta)U_j+E_j,\qquad
+                       \E\norm{E_j}_\op=o_R(1/\beta),          \tag{15}
+\]
+where the little-oh is in $\beta$ at fixed $R$. We spell out the first moment in this application of \cite[Sections 9--11]{columns}.
+
+In the indicated frames use a frozen time link in the collar to align the two anchor frames by a common right rotation on each $\widetilde k_{ij}$. The neighboring spatial and frozen temporal links then approach identity in every fixed $L^p$ at order $O_{p,R}(1/\sqrt\beta)$ by plaquette moments and a fixed number of swaps. The probability of leaving a chosen small parameter neighborhood is $O_{p,R}(\beta^{-p/2})$. At identity parameters the unique minimum of the conditional action is constant identity, with Dirichlet Laplacian Hessian. For nearby parameters it continues smoothly with a uniform action separation from the outside of a small chart.
+
+Let the site minima in the original frames be $a_i$, including the inverse alignment. Write the link as $\exp(Y_i)a_i$ in the chart and use zero for $Y_i$ on its exponentially unlikely complement. Let $m_i$ be its conditional mean in the Lie algebra. Take $v_{ij}=\exp(m_i)a_i$. On bad parameter sets make an arbitrary measurable choice.
+
+\parttitle{21}{The matrix expansion and the long-time case}
+At fixed $R$ the conditional moments of $\sqrt\beta Y_i$ on good parameter sets have bounded absolute moments of each fixed order. Their joint covariance approaches $g_R$ times the Lie algebra identity, in mean over the parameters. This is the finite-dimensional Laplace estimate of \cite[Section 11]{columns}, in left coordinates after alignment. Expand the tensor action of $\exp(Y_i)$ and multiply on the right by the action of $\exp(-m_i)$. The first-order term cancels exactly after averaging. In second order the cross product with the mean subtracts its square, leaving
+\[
+          \tfrac12\sum_{i,l,a,b}
+            \operatorname{Cov}_{\Fr}(Y_i^a,Y_l^b) X_{ia}X_{lb}.
+\]
+No commutativity of distinct generators at one factor is needed. We are expanding the exponential of their sum, and the product of the two first-order means is a matrix square. The third absolute moments cost $O_R(\beta^{-3/2})$ on the good set. The omitted chart and bad parameters cost $o_R(1/\beta)$ in mean. This proves (15). The choices of $a_i,m_i$ used only group variables.
+
+If a longitudinal interval has scaled limit infinity, the product Fourier coefficient of all its integrated steps tends to zero for every tuple with at least one nontrivial irreducible factor. Indeed (2) with $12$ applies to the simultaneous time links at the marked sites given the others in the layer. Averaging over those others preserves the bound. Multiply the bounds over independent layers and include the frozen collars. Thus the conditional joint law on that cluster tends to independent Haar in the sense of continuous tests, uniformly in the exterior. The comparison in Section~1 does likewise by the positive covariance lower bound of Section~6.
+
+Henceforth we consider only active intervals of finite scaled length. All their step counts are at most $T\beta$ for some fixed $T$. The infinite-length edges may be removed when analyzing the remaining centers.
+
+\parttitle{22}{Center products at two nearby sites}
+Fix two sites of one cluster. Use the tensor product of $\rho,\bar\rho$ at these sites, with identity vector $\xi$ of unit norm in matrix notation. The operator $A$ has $\xi$ as eigenvector with eigenvalue
+\[
+                      h=\Ca\big(g(0)-g(z_i-z_l)\big).
+\]
+For a product over an interval write $M_{[a,b)}=M_a\cdots M_{b-1}$ and likewise for $U$. The conditional comparison of \cite[Eq.~(19)]{columns} gives
+\[
+    \limsup_{\beta\to\infty}
+      \sup_{a,b}\E\norm{M_{[a,b)}\xi-\ee^{-h(b-a)/\beta}\xi}
+                                                    \le C_T/\sqrt R . \tag{16}
+\]
+The supremum is over deterministic partial intervals of the integrated steps. We explain why the conditioning is compatible.
+
+For this family choose its longitudinal direction as time and its transverse anchor as the root in the cited estimate. Include all sites in the cluster, allowing trivial factors. The connectors there are precisely the $C_i$. Framing at the initial slice removes the initial embedding and the final connector gives the terminal embedding on $\xi$. One may choose a horizon in that orientation at least as large as the relevant step count and within its period, since the interval fits within one eighth of the period. The estimate is uniform over starting positions by stationarity.
+
+The other tubes do not enter the conditional expectation of this particular product. Its value is a function only of the frozen links neighboring this cluster and its transverse frames. Equivalently, integrating this cube in every layer of its own orientation gives the same product of conditional matrices on the partial interval. Thus the unconditional mean of the norm in (16) is identical to the one in the one-direction estimate.
+
+\parttitle{23}{Extracting the center rotations}
+It follows from (15) that
+\[
+         U_j-M_j=\beta^{-1} A M_j+E'_j,\qquad
+   \E\norm{E'_j}_\op\le C/(\beta R)+o_R(1/\beta).
+\]
+Indeed, replace $A_R$ by $A$ and replace $U_j$ on the right by $M_j$ at cost $O_R(\beta^{-2})$ in mean. Telescope a difference of products on $\xi$ from Section~22. With $a$ fixed and $X_b=U_{[a,b)}\xi$, we obtain
+\[
+ X_b=M_{[a,b)}\xi+
+       \frac{1}{\beta}\sum_{j=a}^{b-1}
+         U_{[a,j)} A M_{[j,b)}\xi+\text{error}.
+\]
+The expected error norm is at most $C_T/R+o_R(1)$ by contraction. Applying (16) to the suffixes gives
+\[
+ X_b=\ee^{-h(b-a)/\beta}\xi+
+       \frac{h}{\beta}\sum_{j=a}^{b-1}
+                    \ee^{-h(b-j)/\beta} X_j+\text{error},       \tag{17}
+\]
+where the supremum of the expected error norms has upper limit at most $C_T'/\sqrt R$. The factors preceding those suffixes are unitary, so independence of prefix and suffix is unnecessary.
+
+The constant sequence $X_j=\xi$ obeys (17) with a uniform $O_T(1/\beta)$ error by the geometric sum. Subtract and iterate the scalar inequality for the expected norms. The maximum is at most the residual bound times $(1+h/\beta)^{T\beta}\le\ee^{hT}$. This proves
+\[
+        \limsup_{\beta\to\infty}\sup_{a,b}
+                  \E\norm{U_{[a,b)}\xi-\xi}\le C_T''/\sqrt R. \tag{18}
+\]
+Apply this to the finitely many irreducible constituents of the defining representation. In the common frames the products of centers at any two sites of this cluster are close in matrix norm in the two limits.
+
+\parttitle{24}{Putting the joint noise on the left}
+Return to an arbitrary fixed tensor of representations on the cluster. By (18), for every deterministic partial interval the tuple of center products is close to a tuple with one common entry at all the sites. Since $A$ commutes with a common rotation, for every prefix $P_j=U_{[a,j)}$,
+\[
+          \limsup_{\beta\to\infty}\sup_j\E\norm{P_j A P_j^*-A}_\op
+                                                      \le C_T/\sqrt R .
+\]
+Use bounded derivatives on the compact group to pass the matrix estimate to the fixed representations.
+
+For the entire integrated interval $[a,b)$ replace each step of (15) by $(I-A/\beta)U_j$. The error after multiplication is at most $C_T/R+o_R(1)$ in mean by contraction. Move the unitary factors to the right. The resulting product before $U_{[a,b)}$ consists of the factors
+\[
+                            I-P_j A P_j^*/\beta .
+\]
+Replacing $P_j A P_j^*$ by $A$ costs at most $C_T'/\sqrt R$ in upper limit by telescoping. Consequently, up to an error vanishing in the two limits,
+\[
+                  M_{[a,b)}=
+                       \exp\big(-(b-a)A/\beta\big)\,U_{[a,b)}.  \tag{19}
+\]
+The exponential is precisely the Fourier coefficient of the joint Brownian increments for the cluster. This follows from the Stratonovich equation, with the tensor It\^o correction $-A$.
+
+In matrix language, on the integrated interval the conditional comparison has the correlated Brownian matrices on the left of the framed center products. Equation (19) supplies this assertion at every fixed tuple of representation labels. It does not identify the unframed centers with identity.
+
+\parttitle{25}{Undoing the frames}
+For each finite active edge let $V_i$ be the product of the frozen collars and its interior centers, undoing the transverse frames at the ends of the integrated interval. For a short edge let $V_i$ be its actual transport. These are group elements measurable in the exterior. If $D_i$ denotes the initial frozen collar of an active edge, put $K_i=D_i C_i(a)^*$. By (19) the original edge conditional comparison is
+\[
+                           K_i Z_i K_i^* V_i,                   \tag{20}
+\]
+with the correlated $Z_i$ of its cluster. Replacing the interior duration by the whole scaled length has vanishing cost for fixed $R$ by the continuity of the finite-dimensional heat semigroups. Short edges keep just $V_i$.
+
+The preceding statements apply jointly. Indeed conditionally the families and clusters are independent. For fixed finite-dimensional matrix tests, telescoping a tensor product of contractions costs at most the sum of the errors. In the comparison process the omitted covariances between clusters tend to zero since the transverse distances diverge. For finite scaled lengths the relevant matrix exponentials therefore converge to the separate cluster exponentials. For the other intervals use Section~21.
+
+The remaining question is how the factors $K_i,V_i$ in (20) act. If $i$ is not the anchor $l$ of its cluster, the matrix $K_i K_l^*$ differs in root mean square by $O_R(1/\sqrt\beta)$ from the connector from the initial vertex of $i$ to that of $l$ in the initial transverse plane. Indeed the two paths form a loop with a bounded number of fixed-size coordinate legs at fixed $R$. The transverse connector consists entirely of short edges of the grid, since the transverse displacement is fixed. Use the coordinate order consistent with the transverse frames, reversing the anchor-to-site connector as needed.
+
+\parttitle{26}{Flatness of the center products}
+Remove the edges with infinite scaled lengths. Consider a remaining elementary face of the grid, with center product $V_{\partial f}$ using the usual reversals. We claim
+\[
+                 \lim_{R\to\infty}\limsup_{\beta\to\infty}
+                                   \E|V_{\partial f}-I|^2=0.    \tag{21}
+\]
+There are three cases.
+
+\topic{Both intervals short}
+All factors are the original edge matrices. The perimeter estimate in \cite{per} gives (21) since the sum of lengths is $o(\beta)$.
+
+\topic{One interval active and the other fixed in lattice units}
+The two long sides belong to one cluster. By (18) their full interior center products in the common transverse frames approach each other. At the initial collar the connector from either long side to the other differs from $K_i K_l^*$ by a term going to zero by the argument of Section~25, using the common anchor for both. The final collar has the same property with the appropriate reversed path. All these transverse connectors have bounded length at fixed $R$. Cancel the collars and frames. The discrepancy in the loop is bounded by the sum of the connector errors and the difference of the two framed products. This proves (21).
+
+\topic{An active interval and a transversely diverging interval}
+Now every integrated edge in the face belongs to a distinct cluster. For a single edge, $A=\ar I/2$ and the conditional mean of its image under $\rho$ differs from $\exp(-\ar\ell_e/(2\beta))\rho(V_e)$ by an error vanishing in the two limits. A short edge can be given the same factor since it tends to one. Multiply by conditional independence and take the normalized real trace. The result has exactly the attenuation of Theorem~\ref{rect}, as made explicit next.
+
+\parttitle{27}{A common gauge for the entire grid}
+In the last case of Section~26, with face side lengths $s,t$,
+\[
+   W_\rho(s,t)=\ee^{-\ar(s+t)/\beta}
+             \E\frac{\Rea\tr\rho(V_{\partial f})}{d_\rho}
+                        +\text{error}.
+\]
+The error tends to zero in the two limits. Both lengths diverge, each is $O(\beta)$, and the attenuation is bounded below by a positive constant. Theorem~\ref{rect} therefore forces the last expectation to tend to one in those limits. Applying this to all constituents of the defining representation yields (21) by $|V-I|^2=2(1-\Rea\tr V/N)$.
+
+Each connected component left by removing infinite intervals is a rectangular grid. From its smallest corner to each vertex $v$ choose the path in a fixed axis order, and let $H_v'$ be its product of centers. By (21),
+\[
+                   H_v' V_e (H_w')^*\longrightarrow I
+                    \quad\text{for }e=(v,w)                     \tag{22}
+\]
+in the same mean square sense. Indeed the path to $v$ followed by $e$ can be reordered into the path to $w$ by a bounded number of elementary swaps in the coarse grid. Each swap costs the defect of one face in (21). The number of swaps here depends on the fixed combinatorial grid.
+
+For the $K_i$ of any finite active cluster, let $v_i$ be its initial grid vertex and $l$ the anchor index. The last comparison in Section~25 and (22), applied to the short transverse connector, give
+\[
+                     H_{v_i}' K_i-H_{v_l}' K_l\longrightarrow0 .
+\]
+Thus after rotating by $H_v'$ all the left noise factors of that cluster in (20) are conjugated by asymptotically the same group element. The Brownian tensor law is unchanged by a common conjugation, by the adjoint invariance in its definition.
+
+\parttitle{28}{Conditional expectations and arbitrary tests}
+Let $f$ be a continuous function of all edge products invariant under independent group transformations at the vertices. With $\mathcal B_\beta(f)$ the expectation for the law of Section~1, we have shown
+\[
+            \lim_{R\to\infty}\limsup_{\beta\to\infty}
+                  \E\left|\E[f\mid\Fr]-\mathcal B_\beta(f)\right|=0.
+                                                               \tag{23}
+\]
+To detail the passage, first use polynomials in matrix entries and their conjugates. Conditional integrations of these polynomials use finite tensor products of the fixed representations. Equations (19)--(20) and the infinite-interval assertion give the comparison up to errors vanishing in mean. The $H_v'$ are exterior measurable, so we may use them after this comparison by invariance of $f$. Equation (22) and the common conjugation for each cluster then remove the exterior factors. An independent Haar edge is unaffected even by different rotations at its ends. Uniform polynomial approximation on the compact product and averaging over gauges extend the calculation to continuous invariant functions.
+
+For any continuous $f$, average it over independent Haar gauge transformations at the grid vertices. Its full Wilson expectation is unchanged since arbitrary choices there extend to site gauges on the original lattice. The averaged test is invariant. Its value in the comparison law is precisely the expectation for the random vertex factors in Section~1. This proves the weak assertion of Theorem~\ref{graph} along the extracted subsequence. Since every subsequence admits the extractions used, the assertion follows for the full family.
+
+The conditional assertion (23) is stronger for invariant tests. It also applies to conditioning on less information, such as retaining just the links away from neighborhoods of the active edges with radii tending to infinity, by contraction. We do not assert conditional convergence to the independently gauge-averaged law for frame-dependent tests.
+
+\parttitle{29}{Upgrading to convergence of the densities}
+For the final assertion of Theorem~\ref{graph}, assume that all edge lengths are at least $\delta\beta$ with $\delta>0$. Eventually one may leave free the interiors of all edges after removing two links at each end and freeze all other links. No face contains two free links. Indeed, different parallel intervals are widely spaced in the transverse directions or collinear, and perpendicular interiors stay away from the grid levels of the other axis. The free links are conditionally independent.
+
+For a tuple of irreducibles $(\rho_e)$ the operator norm of the joint Fourier coefficient is bounded by
+\[
+                 \prod_e (1+c_{\rho_e}/(6\beta))^{-(\ell_e-4)/2}.
+\]
+This follows from (2), including the frozen end multipliers, and survives averaging over the frozen links. As in Section~6 these bounds times $\prod_e d_{\rho_e}^2$ have a common summable majorant for large $\beta$. For the comparison law, the bound $g\ge I/12$ as a matrix on each family gives a majorant using $\exp(-\delta\sum_e c_{\rho_e}/24)$. Haar vertex factors do not increase the bound.
+
+At each fixed tuple the differences of coefficients tend to zero by the weak assertion. The summable majorants give uniform convergence of the difference of the absolutely convergent Fourier series. These series are the densities by uniqueness of Fourier coefficients. This proves Theorem~\ref{graph}. \hfill$\square$
+
+\topic{A limit on the argument}
+Short edges can concentrate on lower-dimensional constraints after quotienting by the gauge group. In that case weak convergence of all continuous tests need not imply a density estimate on the full product. The positive lower bound on the scaled edge lengths was used for the summable majorant.
+
+\parttitle{30}{Two squares with a common edge}
+For a concrete implication, take the fundamental representation of $\SU(2)$, $w(U)=\tr U/2$, and two adjacent squares each of side $\ell$ with $\ell/\beta\to1$. They share a single edge $e$. The limiting comparison on this grid has independent heat matrices before the vertex rotations. Those rotations cancel in the traces.
+\[
+           m=\ee^{-3g(0)/2},\qquad y=\ee^{-g(0)}.
+\]
+Each matrix has mean $m I$. Given the shared matrix, the six remaining matrices are independent, and the two conditional means of the traces are both $m^3 w(Z_e)$. Reversal gives the same real normalized trace. Thus for the two traces $X,Y$,
+\[
+ \begin{split}
+        \E X&=m^4,\qquad
+        \E XY=m^6(1+3 y^4)/4,\\
+        \operatorname{Cov}(X,Y)
+             &=\tfrac14 m^6(1-y)^2(1+2y+3y^2)>0.
+ \end{split}                                         \tag{24}
+\]
+The second moment of the shared trace follows by decomposing the tensor square into spins zero and one. Numerically the expectation of one square tends to $0.21950373$, the product expectation to $0.05377636$, and the covariance to $0.00559447$.
+
+\includegraphics[width=\linewidth]{shared-edge.pdf}
+\legend{Each outside segment is used once. The middle segment contributes a second moment. Replacing it with independent copies would set the covariance to zero.}
+
+\parttitle{31}{Checks and scope}
+The program \cod{tests/grid\_heat.py} expands scalar parts of quaternion words into their four real coordinates. For the first and second moments the input is the diagonal moment matrix of one heat variable. The program integrates the resulting monomials by rational arithmetic for six collections of edge parameters and four relative positions or orientations of the common variable. It checks (24) in the corresponding unequal-length form. The Green function values for the displayed numbers are enclosed separately by Arb.
+
+The program also evaluates upper bounds for the tails of (3). In \cod{formal/GridHeat.lean} the checks include two rational bounds in Section~7, a mixed quadratic inequality, an extrapolation step, telescoping products in a ring and the shared covariance factorization. The noncommuting identity used to expand a difference of products is formalized for arbitrary length. These checks do not formalize the conditional Laplace expansion, the long-loop lower bound or the grid law as a whole.
+
+\topic{Interpretation}
+If a fixed physical segment contains a number of lattice steps growing much faster than $\beta$, the unmodified segment loses its nontrivial Fourier modes. This says nothing by itself about the fate of renormalized or smoothed observables at that distance. The area coefficient at fixed $\beta$, a positive physical tension and the vacuum mass-gap question \cite{clay} cannot be inferred from convergence of these bare grid transports.
+
+The constants implicit in the grid convergence can depend on the number of vertices. A growing grid requires counting many Fourier coefficients, most of which vanish by gauge invariance. Even when single-edge distributions are close to Haar, a large collection can retain a detectable signal.
+
+\parttitle{32}{Dependencies and references}
+Sections~8--17 use the matrix derivative bound, simultaneous moment control and the construction of the current from the companion manuscripts. The second part of the argument also uses the conditional time comparison in \cite{columns}. The finite rectangular procedure is performed before passing to a limit. No equality of infinite-volume Gibbs states or continuum constructions is assumed.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript. See Sections 3--6 and 19--26.
+\bibitem{stack} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2c4935c0dfc7f0e321630b1dc4ed37d4f92d322/papers/stacks.pdf}{Simultaneous fluctuations of parallel rectangles in Wilson lattice theory}, companion review manuscript. See Sections 15--19.
+\bibitem{static} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2d9e76270dc031b3ff394f90ae072a79b351c81/papers/static.pdf}{Static charge energies and an upper bound on the Wilson area coefficient}, companion review manuscript. See Sections 5--26.
+\bibitem{coulomb} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2588fe15afa42f2685fed52485eb9ebda1655822/papers/coulomb.pdf}{A Coulomb force limit from the four-dimensional Wilson measure}, companion review manuscript.
+\bibitem{columns} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2960a8493284c0631c62d9eec8dbee8f3ecc74cf/papers/columns.pdf}{A conditional diffusion limit for Wilson lines and a threshold for continuous paths}, companion review manuscript.
+\bibitem{diffusion} A. M. Brzoska, F. Lenz, J. W. Negele and M. Thies, \href{https://arxiv.org/abs/hep-th/0412003}{Diffusion of Wilson loops}, arXiv:hep-th/0412003.
+\bibitem{levy} T. L\'evy, \href{https://arxiv.org/abs/0804.2230}{Two-dimensional Markovian holonomy fields}, arXiv:0804.2230.
+\bibitem{weyl} W. M\"uller, \href{https://www.math.uni-bonn.de/people/mueller/papers/weyllaw.pdf}{Weyl's law in the theory of automorphic forms}, introductory discussion of the compact case.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

@@ -49,6 +49,7 @@ TITLES = {
     "static": ("Static charges", "Static charge energies and an upper bound on the Wilson area coefficient"),
     "coulomb": ("Lattice force", "A Coulomb force limit from the four-dimensional Wilson measure"),
     "columns": ("Joint diffusion", "A conditional diffusion limit for Wilson lines and a threshold for continuous paths"),
+    "grid-law": ("Wilson grids", "Joint holonomies on a Wilson grid and the leading perimeter coefficient"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1755,6 +1756,68 @@ def three_walks(path):
     c.save()
 
 
+def grid_tubes(path):
+    c=Canvas(str(path),pagesize=(500,172),invariant=1)
+    c.setTitle("Separated interior integrations on a rectangular grid")
+    c.setAuthor("")
+    c.setLineWidth(.65)
+    c.setLineCap(1)
+    xs=[41,249,456]
+    ys=[27,116,129]
+    for a,b in zip(xs,xs[1:]):
+        c.setStrokeColor(HexColor(SEA))
+        c.setFillColor(HexColor("#D6EDE9"))
+        for y,h in [(18,18),(106,33)]:
+            c.roundRect(a+33,y,b-a-66,h,5,stroke=1,fill=1)
+    for x in xs:
+        c.setFillColor(HexColor("#FFF0E1"))
+        c.setStrokeColor(HexColor(WARM))
+        c.roundRect(x-8,52,16,36,4,stroke=1,fill=1)
+    c.setLineWidth(1.25)
+    c.setStrokeColor(HexColor(INK))
+    for x in xs:
+        c.line(x,ys[0],x,ys[-1])
+    for y in ys:
+        c.line(xs[0],y,xs[-1],y)
+    c.setFillColor(HexColor(INK))
+    for x in xs:
+        for y in ys:
+            c.circle(x,y,2.9,fill=1,stroke=0)
+    label(c,146,149,"parallel pair",10,SEA,"Helvetica-Bold","center")
+    label(c,352,149,"next interval",10,SEA,"Helvetica-Bold","center")
+    label(c,146,69,"frozen exterior",10,MUTED,anchor="center")
+    label(c,264,69,"vertical interior",9,WARM,"Helvetica-Bold")
+    label(c,352,5,"single horizontal line",9,SEA,anchor="center")
+    c.showPage()
+    c.save()
+
+
+def two_cells(path):
+    c=Canvas(str(path),pagesize=(500,129),invariant=1)
+    c.setTitle("Two loops use one common edge")
+    c.setAuthor("")
+    for x in [123,250]:
+        c.setStrokeColor(HexColor(INK))
+        c.setFillColor(HexColor("#F2F7F7"))
+        c.setLineWidth(1.5)
+        c.rect(x,15,127,97,stroke=1,fill=1)
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(3.6)
+    c.line(250,15,250,112)
+    c.setFillColor(HexColor(INK))
+    for x in [123,250,377]:
+        for y in [15,112]:
+            c.circle(x,y,3,fill=1,stroke=0)
+    label(c,186,60,"X",16,SEA,"Helvetica-Bold","center")
+    label(c,314,60,"Y",16,SEA,"Helvetica-Bold","center")
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(.95)
+    c.line(250,89,399,89)
+    label(c,404,86,"shared edge",10,WARM,"Helvetica-Bold")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -1911,6 +1974,9 @@ def build(key, scratch, target, cached):
         midpoint_force(work/"midpoint.pdf")
     if key == "columns":
         three_walks(work/"meeting.pdf")
+    if key == "grid-law":
+        grid_tubes(work/"grid-tubes.pdf")
+        two_cells(work/"shared-edge.pdf")
         column_window(work/"column-window.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:

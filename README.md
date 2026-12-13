@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Joint holonomies on a Wilson grid and the leading perimeter coefficient**](papers/grid-law.pdf) · [TeX](papers/grid-law.tex) · [Lean](formal/GridHeat.lean) · [Shared edges](tests/grid_heat.py)
+
+We propose a joint approximation for a fixed number of coordinate segments in four dimensions. The edge matrices are heat increments with correlated inputs on nearby parallel edges, together with independent vertex gauges. The theorem includes intersecting polygons and requires each grid span to fit within one eighth of the shortest period. For lengths at least a fixed positive multiple of $\beta$ the paper gives a uniform density comparison.
+
+For a rectangle with short side $x\to\infty$, $x=o(\beta^{3/2})$, the proposed leading negative log expectation is $c_\rho g(0)(s+t)/\beta$. Additive accuracy on thin strips requires a separate Coulomb term. The proof uses the preceding Wilson estimates, including the [conditional diffusion](papers/columns.pdf) argument. This is a lattice weak-coupling statement.
+
 [**A conditional diffusion limit for Wilson lines and a threshold for continuous paths**](papers/columns.pdf) · [TeX](papers/columns.tex) · [Lean](formal/ColumnProcess.lean) · [Time reversal](tests/antisymmetric_links.py) · [Two rates](tests/column_rates.py)
 
 Consider several time lines with straight coordinate connectors to a common root in four-dimensional periodic Wilson theory. Observe $\lfloor\beta t\rfloor$ time steps. We propose a conditional approximation by relative group Brownian motions with spatial covariance given by the cubic lattice Green function. For maximum spatial reach $d=o(\beta)$ the approximation holds at any fixed number of times. The proposed condition for tightness of the entire interpolated path is $d\log\beta=o(\beta)$, with the volume and group assumptions in the paper.
@@ -157,6 +163,14 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the grid calculations
+
+```sh
+python -I -B tests/grid_heat.py
+```
+
+The test uses the Wilson Green function code with `python-flint==0.9.0`. It also integrates quaternion words in rational arithmetic and checks bounds for a line of links with the exterior frozen. [GridHeat.lean](formal/GridHeat.lean) checks the product expansion and algebraic comparisons.
 
 ## Check conditional propagation and SU(2) moments
 
@@ -600,6 +614,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/GridHeat.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColumnProcess.lean
 lake env lean ../yang-mills-spectral-tests/formal/CoulombForce.lean
 lake env lean ../yang-mills-spectral-tests/formal/StaticSlope.lean
