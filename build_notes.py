@@ -41,6 +41,7 @@ TITLES = {
     "checkerboard": ("Spatial sampling", "A sharp sampling threshold for the Wilson stress trace"),
     "log-rank": ("Mass-gap criteria", "Spatial rank at logarithmic time and a relativistic mass gap"),
     "neutral": ("Weak coupling", "Local neutral excitations at weak coupling in Wilson lattice gauge theory"),
+    "periodic": ("Periodic gauge fields", "The low spectrum of a periodic Wilson lattice at fixed spatial size"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1416,6 +1417,40 @@ def coupled_axes(path):
     c.save()
 
 
+def periodic_coefficient(path):
+    """Rounded points from tests/periodic_coefficient.py with a linear x axis."""
+    c=Canvas(str(path),pagesize=(500,158),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Sign of the first correction at fixed spatial period")
+    values=[.00127292,-.06062603,-.10234637,-.12323013,-.13341489,
+            -.13877340,-.14189381,-.14388093,-.14523529,-.14620554,
+            -.14692709,-.14747949,-.14791240,-.14825830,-.14853923]
+    X=lambda i:47+(i-2)*29
+    Y=lambda y:132+680*y
+    label(c,2,146,"COEFFICIENT",8,MUTED,"Helvetica-Bold")
+    label(c,495,146,"SPATIAL PERIOD",8,MUTED,"Helvetica-Bold","right")
+    for u in [0,-.05,-.1,-.15]:
+        c.setStrokeColor(HexColor(RULE))
+        c.setLineWidth(.5)
+        c.line(X(2)-5,Y(u),X(16)+6,Y(u))
+        label(c,34,Y(u)-3,f"{u:.2f}",9,MUTED,anchor="right")
+    c.setLineWidth(.85)
+    c.setStrokeColor(HexColor(WARM))
+    c.setDash(4,2)
+    c.line(X(2)-5,Y(-.1505233063),X(16)+6,Y(-.1505233063))
+    c.setDash()
+    label(c,462,26,"limit",9,WARM)
+    for i,b in enumerate(values,2):
+        c.setFillColor(HexColor(SEA if i!=2 else WARM))
+        c.circle(X(i),Y(b),2.9,stroke=0,fill=1)
+        label(c,X(i),7,str(i),9,INK,anchor="center")
+    label(c,62,118,"+0.001273",9,WARM,"Helvetica-Bold")
+    label(c,88,94,"-0.060626",9,SEA)
+    label(c,409,40,"-0.148539",9,SEA)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1491,6 +1526,8 @@ def build(key, scratch, target, cached):
     if key == "neutral":
         local_shift(work/"local-shift.pdf")
         coupled_axes(work/"coupled-axes.pdf")
+    if key == "periodic":
+        periodic_coefficient(work/"coefficient.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**The low spectrum of a periodic Wilson lattice at fixed spatial size**](papers/periodic.pdf) · [TeX](papers/periodic.tex) · [Lean](formal/SlowModes.lean) · [Quotient metric](tests/periodic_curl.py) · [Correction](tests/periodic_coefficient.py)
+
+For the exact isotropic transfer of a compact connected semisimple matrix group on a fixed periodic $L^3$ section, put $\varepsilon=\beta^{-1/3}/L$. We propose an error bound $C_L(\varepsilon e_j)^2$ for the approximation of the energy in each electric sector by $\varepsilon(e_j-e_0)$. Here $e_j$ are the invariant levels of the constant-mode matrix Hamiltonian, and the estimate applies throughout a low band. For fixed indices the paper gives an asymptotic expansion to all orders, the first correction and two-sided exponential bounds for nontrivial electric ground energies.
+
+The expansion and tunneling mechanism have a long history. The aim here is to justify error bounds at fixed regulator. The proof gives no uniform estimate as the spatial period increases. The coefficient of the first quadratic correction has opposite signs at period two and at every larger period. Its limit reproduces the corresponding one-loop value for SU(2).
+
 [**Local neutral excitations at weak coupling in Wilson lattice gauge theory**](papers/neutral.pdf) · [TeX](papers/neutral.tex) · [Lean](formal/NeutralCost.lean) · [Observable](tests/neutral_transport.py)
 
 For a fixed positive-dimensional compact matrix group with Wilson weight $\exp(\beta\,\mathrm{Re}\,\mathrm{Tr}(U_p)/N)$, we propose a volume-uniform upper bound $C_G\log(\beta)/\sqrt{\beta}$ on the first excited energy in the vacuum's center sector for large $\beta$ and sufficiently large even spatial periods. The bounded trial observable is supported on a contractible box. We also give neutral state counts, a lower bound on the normalized thermal trace, and a statement on the positive-energy part of a local spectral measure in infinite-volume limits.
@@ -103,6 +109,17 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the spectrum at fixed spatial size
+
+Use Python 3.12 with `numpy==2.5.5` and `python-flint==0.9.0`. From the repository root run
+
+```sh
+python -I -B tests/periodic_coefficient.py
+python -I -B tests/periodic_curl.py
+```
+
+The first command evaluates finite momentum sums in Arb, a rational majorant for all periods at least 16 and an infinite Bessel sum with tail bounds. The second is a floating-point diagnostic in real-space coordinates. It includes non-toral SO(3) holonomies, changes of local frame and a deliberately incorrect flat metric as a negative control. [SlowModes.lean](formal/SlowModes.lean) checks the block elimination algebra and selected estimates. These checks do not prove the full spectral expansion.
 
 ## Check the local neutral excitation estimates
 
@@ -421,6 +438,7 @@ lake exe cache get Mathlib/MeasureTheory/Integral/Bochner/Set.lean Mathlib/Measu
 lake env lean ../yang-mills-spectral-tests/formal/RankPressure.lean
 lake exe cache get Mathlib/Data/Nat/Choose/Basic.lean Mathlib/Data/Nat/Factorial/Basic.lean Mathlib/Algebra/Order/BigOperators/Ring/Finset.lean
 lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
+lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
