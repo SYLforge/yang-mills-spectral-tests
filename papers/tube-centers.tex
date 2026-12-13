@@ -1,0 +1,568 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.635}
+\setlength{\parskip}{.59em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\operatorname{proj}}
+\newcommand{\D}{\mathrm d}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\Ca}{c_\rho}
+\newcommand{\CE}{\E_{\rm in}}
+\newcommand{\ar}{a_\rho}
+\begin{document}
+\pdfbookmark[1]{A quantitative perimeter formula}{intro}
+{\linespread{1.13}\noteheading{A smaller error in the perimeter law\\for four-dimensional Wilson rectangles}}
+\synopsis{A trial line that spreads the field of two charges can lose much of its correlation with a straight line. We compare it to a product of local conditional means. Two uses of the comparison reduce the largest scale of every loop left in the error.}
+
+Fix a compact connected group $G\subset{\rm U}(N)$. Use the Wilson density
+\[
+              Z^{-1}\exp\big(\beta\sum_p \Rea\tr U_p/N\big)
+\]
+on a four-dimensional torus with even periods, minimum $D\ge4$. The reference measure is product Haar probability on positive links. Each plaquette occurs once. Let $F_\rho(s,t)$ be minus the log of the expected normalized real character of a coordinate rectangle for a fixed unitary irreducible $\rho$.
+
+\begin{theorem}\label{main}
+For integers $1\le s\le t\le D/8$ and sufficiently large $\beta$,
+\[
+ \boxed{\left|F_\rho(s,t)-\frac{\Ca}{\beta}
+     \big[(s+t)g(0)-t\,g(s\hat1)\big]\right|
+        \le C\left(\frac{\sqrt t}{\beta}+
+                \frac{t}{\beta^{3/2}}+\frac{st}{\beta^{5/2}}\right).}
+\]
+Here $g$ is the three-dimensional lattice Green function and $\Ca$ the Casimir in the metric below.
+\end{theorem}
+In particular the absolute error tends to zero if $t=o(\beta^{3/2})$ and $st=o(\beta^{5/2})$. For squares this permits sides $o(\beta^{5/4})$.
+
+\readnote{AI-assisted mathematical draft for independent review. The argument relies on earlier drafts for the same Wilson measure. All lengths are in lattice units. A lower bound on the continuum mass gap remains open.}
+
+\parttitle{1}{The coefficient and the range}
+Use the real Hilbert--Schmidt inner product $\ip AB=\Rea\tr(A^*B)/m$ in dimension $m$, and write $|A|^2=\ip AA$. The metric on $\Lie$, the Lie algebra of $G$, uses $m=N$. With $(T_i)$ orthonormal let
+\[
+    \sum_i\D\rho(T_i)^*\D\rho(T_i)=\Ca I,\qquad
+    g(x)=\int_{[-\pi,\pi]^3}
+      \frac{\ee^{\ii p\cdot x}}{4\sum_{i=1}^3\sin^2(p_i/2)}
+                            \frac{\dd^3p}{(2\pi)^3}.
+\]
+Put $\ar=\Ca g(0)$ and $b=b_\rho=\exp(-\ar/(2\beta))$. The perimeter contribution comes from $b^{2s+2t}$. At fixed $s$ the interaction term $-t\Ca g(s\hat1)/\beta$ is of the same order in $t$ as the contribution of the long sides. Omitting it would already give a wrong limit for $t/\beta\to1$.
+
+For $s=t\asymp\beta$, the error obtained in \cite[Section 3]{grid} is $O(\beta^{-1/8})$. Theorem~\ref{main} gives $O(\beta^{-1/2})$ there. For $s\to\infty$ and $s=o(\beta^{3/2})$ it also recovers the relative perimeter asymptotic with no upper cutoff on $t$ other than the geometry. We do not claim that the new error is optimal.
+
+\topic{Where the improvement occurs}
+The integration of a temporal tube gives a product of contractions. The first step is to show it almost attains the norm bound in every singular direction. We then average paths that spread at both ends. Conditional projection removes most of the variance of an individual path before a geometric comparison is needed. The point is to count close encounters of two paths, even if the tubes along different paths overlap.
+
+The Coulomb coefficient is familiar in lattice theory \cite{bali}. We keep the same normalization and the same Wilson weight in all the comparisons. In particular no limit in which the interaction has first been replaced by a quadratic form enters the proof.
+
+\parttitle{2}{Two intermediate results}
+For a positive link $e$ let $B_R(e)$ consist of the parallel links with starting sites in the transverse lattice cube of radius $R$ about its start, in the same layer. Write $\CE$ for expectation conditional on the complement. Set
+\[
+   M_\rho(e)=\CE\rho(U_e),\quad M(e)=\CE U_e,\quad
+   V_R(e)\in\arg\min_{v\in G}|M(e)-v|.
+\]
+Use a fixed measurable selection, and adjoints for reverse traversals. No covariance of the selection is needed. The kernel defining each mean uses only the links on plaquettes meeting the cube. We use dyadic $R\ge1$, $R\le\sqrt\beta/128$, $D\ge C_*R$ for a sufficiently large fixed $C_*$.
+
+\begin{theorem}\label{step}
+Uniformly over irreducible $\rho$, with $u=\Ca/\beta$,
+\[
+ \E\norm{M_\rho(e)-b_\rho\rho(V_R(e))}_\op
+                            \le C(u/R+u^{3/2}+u^2).
+\]
+For fixed $\rho$ the right hand side is at most $C_\rho/(\beta R)$.
+\end{theorem}
+
+Write $V_R(\gamma)$ for the ordered product along a path $\gamma$.
+\begin{theorem}\label{center}
+Fix $T>0$ and take $D\ge C_*$. For coordinate rectangles $\gamma$ of sides $s\le t\le\min(D/8,T\beta)$ take $R=R_t$ dyadic of order $\sqrt t$, with small fixed proportionality as specified in Section~11. Then
+\[
+                \E |V_R(\gamma)-I|^2\le C_T\sqrt t/\beta .
+\]
+\end{theorem}
+The first estimate concerns the mean of a single link given its exterior. The second concerns a product of functions of overlapping exteriors. Those functions need not be independent.
+
+\parttitle{3}{Inputs from the transfer argument}
+Pick one axis for propagation. A covariant spatial matrix $P$ between two sites transforms as an open path in $\rho$. For its values on two slices separated by $k$ steps put
+\[
+ C_k(P)=\E\ip{P_0}{\rho(U_l)P_k\rho(U_r)^*},
+                \qquad p_*=\E |P_0|^2,
+\]
+where $U_l,U_r$ transport the two sites forward. We recall the following inputs.
+\begin{enumerate}
+\item The scalar and two-charge projected transfers are positive. Thus $C_k\ge0$ is log convex from $C_0=p_*$, up to the period. For ordinary rectangles $F$ is separately concave and finite at large $\beta$ \cite[Section 8]{grid}.
+\item One has $2(p_*-C_1(P))\le\sum_{j\ge1}
+ \beta^{-j}\E|\nabla^jP|^2/j!$ for any ambient polynomial extension, with all ordered derivatives summed. In particular we can choose a polynomial extension of $\rho$ with zero normal derivative on $G$ \cite[Section 19]{static}.
+\item Closing two paths of boundedly many coordinate legs, each of length at most $l\le D$, in the cover gives $L^2$ distance at most $C\sqrt{l/\beta}$ \cite[Sections 19--25]{per}. We also use the $L^{\log(2\beta)}$ rectangle bound $C l^{3/4}\sqrt{\log(2\beta)/\beta}$ for $l\le D/8$ \cite[Section 24]{columns}.
+\end{enumerate}
+We use $\norm{\cdot}_p$ for probability norms of matrix sizes. A fixed representation is Lipschitz in the given chord metric. Sorting a bounded number of legs by axis transfers both rectangle bounds to the corresponding closed paths.
+
+\parttitle{4}{A power estimate with no period cost}
+Let $S$ average defining-representation transports with common endpoints in one slice. For the unoriented counts of each path assume
+\[
+       \max\sum_e N_e^2\le C_0 r,\qquad
+       \sum_e(\E_{\rm path} N_e)^2\le C_0,\quad 1\le r\le C_0\sqrt\beta .
+\]
+We claim that for any fixed $p<\infty$ the one-step change after transport of the endpoints satisfies $\norm{\Delta_1 S}_p\le C_p/\sqrt\beta$.
+
+Gauge the first temporal step to identity. As in \cite[Sections 19--20]{per}, the adjacent configurations $U,V$ have weight $K(U,V)B(U,V)$ against two copies of the slice measure. The kernel $K$ is the link Gaussian, and $B$ the complementary projected transfer. Both are positive semidefinite and pointwise nonnegative. Write $K=\ip{g_U}{g_V}$ and $B=\ip{f_U}{f_V}$ using real Hilbert spaces.
+
+For a real orthonormal coordinate $z$ of $S$ and $q=2\pm z$, take $n=\lfloor c\sqrt\beta\rfloor$ with $nr\le\beta$. Equations (4) and (10) of \cite{stack} supply vectors $l_V$ for the polynomial $q^n$ with
+\[
+  \ip{g_U}{l_V}=K(U,V)(q(U)/q(V))^n,\qquad
+   |\ip{l_U}{l_V}|\le \ee^{C n^2/\beta} K(U,V).
+\]
+Apply Cauchy to the integrals of $g_U\otimes f_U$ and $l_V\otimes f_V$. Their squared norms are at most the partition integral and $\ee^{C n^2/\beta}$ times it. Thus the ratio moment is bounded by a constant. The favorable sign gives a log ratio at least $|z(U)-z(V)|/3$. Sum over signs and coordinates, and integrate the resulting exponential tail.
+
+\parttitle{5}{Moments about a common center}
+Fix a frozen parallel link at distance $3R$ in the same layer. Take $S$ between the center and that site as in \cite[Sections 25--26]{columns}. For clarity, use successive independent uniform offsets in cubes of dyadic widths up to order $\sqrt R$, a translated straight middle and the reverse of the offset walk at the other end. At scale $j$ an edge has mean count at most $C/j^2$ and total counts are $O(j)$. The middle has length $3R$ and mean counts bounded by $C/R$. These estimates give the hypotheses of Section~4 with $r=O(R)$.
+
+On either slice the smallest singular value of $S$ exceeds $1/2$ except with probability $O_A(\beta^{-A})$ for every $A$. Indeed sorting the $O(\log(2R))$ legs against a straight reference costs at most
+\[
+              C\log^2(2R)\,R^{3/4}\sqrt{\log(2\beta)/\beta}
+\]
+in $L^{\log(2\beta)}$ by Section~3. This is bounded by a negative power of $\beta$. Apply Markov and use fixed dimension.
+
+Thus $U_e$ has an exterior-measurable predictor $S_0 U_{\rm frozen} S_1^{-1}$, set to zero if the singular value of $S_1$ is below $1/2$. Multiplication by $S_1^{-1}$ costs at most two, so Section~4 and conditional Jensen give
+\[
+      \norm{U_e-M}_p+\norm{U_e-V_R(e)}_p\le C_p/\sqrt\beta .
+                                                               \tag{1}
+\]
+The last inference uses $|M-V_R|\le |M-U_e|$. The nearest point exists by compactness. One may choose a Borel minimizer by nested subdivision of a compact box into closed subboxes. Choose the first subbox meeting the minimizers at each stage. Each meeting test compares minima on fixed compact sets, so is Borel.
+
+\parttitle{6}{The one-sided estimate}
+Let $g_R$ be the Green column at zero for the positive cubic Laplacian with zero exterior on $[-R,R]^3$. Put $p_x=g_R(x)/g_R(0)$. We use
+\[
+ g_R(0)=g(0)+O(1/R),\qquad \sum p_x^2\le C R,\qquad
+                     g(x)\le C/(1+|x|).
+\]
+These follow from the Green asymptotics and the maximum principle \cite[Sections 5--6]{static}.
+
+For each $X\in\Lie$ change the interior links by left multiplication by $\exp(\tau p_x N_x X)$, with $N_x$ averages of adjoint transports to the center in the lower spatial slice, $N_0=I$. Write $Z(X)$ for the derivative at zero of the negative log weight. The conditional score estimate \cite[Sections 7--9]{static} gives, for $|X|=1$,
+\[
+ \CE Z(X)=0,\quad \CE Z(X)^2\le\beta(1/g_R(0)+L),
+             \quad L\ge0,\qquad \E L\le C/R .               \tag{2}
+\]
+Here $L$ is common to the directions. To see the volume dependence, its terms are squared neighboring transport errors and conditional squared plaquette defects with weights $C p_xp_y$. Equations (5) of \cite{coulomb} and (12) of \cite{static} bound its mean by $CR/\min(D^2,\beta)$.
+
+By conditional integration by parts $\CE[(\rho(U_e)-M_\rho)Z(X)]=\D\rho(X) M_\rho$. Apply Bessel to the scores in an orthonormal basis, using (2) as a matrix bound, on each column direction. For fixed $\rho$ this gives
+\[
+ \norm{M_\rho}_\op\le\left(1+\frac{\Ca}{\beta(1/g_R(0)+L)}\right)^{-1/2},
+ \qquad \E(\norm{M_\rho}_\op-b)_+\le C/(\beta R).             \tag{3}
+\]
+
+\parttitle{7}{Testing every singular value}
+For bounded $R$, (5) below already follows from (1), since $\rho$ is Lipschitz, the conditional variance controls every squared singular-value deficit and $1-b=O(1/\beta)$. We now work with $R$ sufficiently large.
+
+Take the two sites $K R$ apart on a coordinate axis, with $K$ a sufficiently large fixed power of two and $C_*$ sufficiently large compared to $K$. A trial matrix $P$ in $\rho$ of operator norm at most one satisfies
+\[
+ C_1(P)\ge b^2 p_* -C/(\beta R),\qquad
+             \Pr\{\sigma_{\min}(P)<1/2\}\le C_A\beta^{-A}.
+                                                               \tag{4}
+\]
+The first estimate is (9) of \cite{grid}, since $b^2=1-\ar/\beta+O(\beta^{-2})$. We detail the high probability assertion in Section~8.
+
+Integrate the two disjoint temporal cubes with all spatial links frozen. For their means put $m_i=\max(b,\norm{M_i}_\op)$, $Q_i=M_i/m_i$ for $i=l,r$. By (3) the cost in expectation of replacing $m_l m_r$ by $b^2$ is $O(1/(\beta R))$. Pointwise,
+\[
+  2\ip{P_0}{Q_l P_1 Q_r^*}
+  \le |P_0|^2+|P_1|^2-
+          \frac{\tr(P_1^*(I-Q_l^*Q_l)P_1)}{\dim\rho} .
+\]
+Average, using stationarity and (4). On the good set the last trace dominates $\tr(I-Q_l^*Q_l)/4$. On its complement the normalized deficit is at most one. Thus
+\[
+       \E\norm{(M_\rho^*M_\rho)^{1/2}-b I}_\op
+                                      \le C_\rho/(\beta R).     \tag{5}
+\]
+We used $1-x\le1-x^2$ on $[0,1]$ and (3) once more. This argument does not divide by a realization of $P$ on a rare event.
+
+\parttitle{8}{Why the trial is usually invertible}
+We recall the early walks of \cite[Sections 12--16]{static}, also needed later. Each starts at its source and moves monotonically in each coordinate in a fixed orthant until it reaches a random site $z$, $R\le |z|_\infty\le2R$, with atoms of mass at most $C/R^3$. Orient edges outwards in their own coordinate. The mean counts $f$ and the outward drops $d g$ satisfy
+\[
+                  \norm{f-d g}_{\ell^2}\le C/\sqrt R,\qquad
+                  \norm f_{\ell^2}^2=g(0)+O(1/R).             \tag{6}
+\]
+Each walk is within $C\sqrt{R/\beta}$ in $L^2$ of the direct coordinate path to its endpoint.
+
+For the higher moment repeat the binary merging in that construction with the $3/4$ power bound of Section~3. Up to the first radius of order $R^{2/5}$ there are $O(R^{2/5})$ unit steps. Beyond, a dyadic shell of radius $j$ has $n_j=\lceil(R/j)^{2/3}\rceil$ ordered coordinate paths of length at most $Cj/n_j$. Pairing adjacent paths and straightening successively costs at most
+\[
+   C\sqrt{\log(2\beta)/\beta}
+   \sum_{2^k\le 2n_j}\frac{n_j}{2^k}
+              (2^k j/n_j)^{3/4}
+      \le C'\sqrt{\log(2\beta)/\beta}\ j^{3/4}n_j^{1/4}
+\]
+in $L^{\log(2\beta)}$. Pad with zero steps if necessary. The sum over shells is $O(R^{3/4}\sqrt{\log(2\beta)/\beta})$. The later paths for (4) have boundedly many legs since $K$ is fixed. Sorting against the direct line gives the same bound with a new constant. As in Section~5 this proves the second part of (4).
+
+\parttitle{9}{The conditional covariance}
+Return to the given embedding. Write $d=\dim G$, $V=V_R(e)$ and $Y=\pr_\Lie(U_e V^*-I)$. First variation of the nearest-point problem gives $\CE Y=0$, even at a tie. The trace of the conditional covariance $\Sigma=\CE(Y\otimes Y)$ satisfies
+\[
+       \tr\Sigma\le\CE|U_e-M|^2=1-|M|^2.
+\]
+Decompose the defining representation into irreducibles, counting multiplicity, and use (5) in each block. Since the dimension-weighted average of the Casimirs is $\sum_i |T_i|^2=d$,
+\[
+                    \E\tr(\beta\Sigma)\le d g(0)+C/R .         \tag{7}
+\]
+
+For a unit $X\in\Lie$, integration by parts gives
+\[
+        \CE[\ip XY Z(X)]=\ip X{X M V^*}\ge1-C|M-V|.
+\]
+By (2) and Cauchy this implies
+\[
+       \beta\Sigma\succeq \big[g(0)-C(R^{-1}+L+|M-V|)\big] I .
+\]
+Indeed one squares the positive part of the lower bound and uses $1/(a+x)\ge1/a-x/a^2$ for $a>0$, $x\ge0$. The error has expectation $O(1/R)$ by (1).
+
+For the eigenvalues $u_i$ of $\beta\Sigma$ use $\sum_i|u_i-g(0)|=\sum_i u_i-d g(0)+2\sum_i(g(0)-u_i)_+$. With (7) we obtain
+\[
+                  \E\norm{\beta\Sigma-g(0)I}_\op\le C/R .      \tag{8}
+\]
+The finitely many representations used for (7) are fixed by the embedding. The estimate now has no frequency parameter.
+
+\parttitle{10}{From covariance to all representations}
+The trivial representation needs no estimate. Every other representation has Casimir bounded away from zero, by the spectral gap of the Laplacian on the fixed connected compact group. Put $D_i=\D\rho(T_i)$. For $A\in G$ write $y=\pr_\Lie(A-I)$, $Y_\rho=\sum_i y_i D_i$. Then
+\[
+     \norm{\rho(A)-I-Y_\rho-\tfrac12Y_\rho^2}_\op
+                           \le C\Ca^{3/2}|A-I|^3.
+\]
+Indeed, in a fixed log chart $y=\log A+O(|A-I|^3)$, since the square of an anti-Hermitian matrix is Hermitian. Use $\norm{\D\rho(X)}_\op\le\sqrt{\Ca}|X|$ and the integral Taylor formula for the unitary exponential. Off the chart the estimate follows by enlarging the constant.
+
+Apply this to $U_e V^*$ and take conditional expectations. The linear term vanishes. In the quadratic term replace $\Sigma$ by $g(0) I/\beta$. The mean operator norm error is at most $C\Ca/(\beta R)$ by (8). The resulting matrix is $-\ar I/(2\beta)$. Use (1) with $p=3$ for the remainder and compare $1-\ar/(2\beta)$ to $b$. This proves Theorem~\ref{step}.\hfill$\square$
+
+\topic{Two kinds of uniformity}
+The bound is averaged over the exterior. There is also an everywhere bound $\norm{M_\rho}_\op\le(1+\Ca/(6\beta))^{-1/2}$ by conditioning further down to one link \cite[Section 5]{grid}. The latter is useful for high frequencies. It does not give (8).
+
+\parttitle{11}{Changing the radius along a straight line}
+For $l\ge1$ put $R_l=\max(1,\lfloor c\sqrt l\rfloor_2)$, where $\lfloor u\rfloor_2$ denotes rounding down to a dyadic power. Fix $c>0$ smaller than $1/C_*$ and $1/(128 K\sqrt{T+1})$. Then $R_l\le\sqrt\beta/128$ and $C_*R_l\le D$ in the length range of Theorem~\ref{center} at large $\beta$. Use this convention when the radius has a length subscript. In expressions $V_A$ the subscript $A$ is always a radius. We work for $D\ge C_*$. Theorem~\ref{main} for bounded $D$ follows immediately from the rough path estimate and boundedness of $g$.
+
+Let $\gamma$ be a straight path of length $l\le\min(T\beta,D/8)$, and take allowed radii $A\le B$. The mean $M_{\rho,A}(\gamma)$ conditional on the complement of all the $A$-cubes along it factors by layers. Telescoping Theorem~\ref{step} gives
+\[
+   \E |M_{\rho,A}(\gamma)-b^l\rho(V_A(\gamma))|
+                                            \le C l/(\beta A).
+\]
+The same bound holds for the mean square by boundedness. As the $B$-exterior is contained in the $A$-exterior, the mean square difference of the two conditional means is the difference of their squared norms in $L^2$. Each squared norm differs from $b^{2l}$ by at most $C l/(\beta A)$. Thus
+\[
+ \begin{split}
+   \norm{V_A(\gamma)-V_B(\gamma)}_2^2&\le C_T l/(\beta A),\\
+   \norm{U(\gamma)-V_B(\gamma)}_2^2&\le C_T l/\beta .
+ \end{split}                                                   \tag{9}
+\]
+Use $b^l\ge c_T>0$, sum over the defining blocks, and for the second line compare with the unprojected norm one.
+
+\parttitle{12}{A displaced line with two short ends}
+Work in three coordinates of a spatial slice. Call them axial, $u$ and $v$. Let $h$ denote the separation on the axial line, and let $t$ be the propagation length. Set $R=R_t$ and assume
+\[
+              K_0 R<h\le t\le\min(D/8,T\beta),\qquad
+                       w=\lfloor\sqrt{hR}\rfloor_2 .
+\]
+Take $K_0$ so large that $w\ge128R$ and $w\le h/128$.
+
+Use independent early walks of Section~8 at the two sources. From each early endpoint continue to points at scales $j=8R,16R,\ldots,w$. At scale $j$ choose the three coordinates uniformly in $[j,3j/2]\cap\ZZ$, relative to that source, with axial sign towards the other source. All choices are independent except that the final two transverse coordinates are shared. Move in the order axial, $u$, $v$. Join the final points by a straight middle and reverse the second walk.
+
+\includegraphics[width=\linewidth]{two-radii.pdf}
+\legend{Projection onto the axial and one transverse coordinate. The two endpoints of the middle have the same transverse offsets. All three coordinates are randomized during the approach to the middle.}
+
+Denote by $Y_\gamma$ the unitary path product in $\rho$ and by $P$ its average over these choices, independent of the Wilson field. The norm of $P$ as an operator is at most one.
+
+\parttitle{13}{The cost of one step of propagation}
+For the trial in Section~12 we claim
+\[
+                 C_1(P)\ge b^2 p_* -C/(\beta R).              \tag{10}
+\]
+Here are the details needed to apply \cite[Sections 18--22]{static} with the changed path distribution. All steps after the early walks are called late. The mean late counts $f_L$ have
+\[
+     \norm{f_L}_{\ell^\infty}\le C/R^2,\quad
+     \norm{f_L}_{\ell^2}^2\le C(1/R+h/w^2)\le C'/R,\quad
+                   \max_\gamma\sum N_e^2\le C h .
+\]
+Indeed, at scale $j$, two transverse coordinates fix an edge with probability at most $C/j^2$, using the earlier or later endpoint for each coordinate. For the first leg use the atom bound in Section~8 and its marginals. The middle uses its two shared coordinates. Sum the Euclidean norms over scales using total count $O(j)$ at each scale. The deterministic bound follows from the lengths and monotonicity on each of the boundedly many monotone pieces.
+
+For derivative orders $k\ge2$ use two independent paths to square each expected derivative. Assign the derivatives to ordered occurrences. If all are early, the expected overlap is bounded by (6) and each further overlap costs $C R$. Otherwise separate by the first late derivative location. Matching those two late occurrences costs $\norm{f_L}_{\ell^2}^2$ and other overlaps cost $C h$ each. Use the triangle inequality over the $k$ possible locations. Thus the squared derivative is at most $C^k(R^{k-1}+h^{k-1}/R)$. Summing with the weights of Section~3 costs $O_T(1/(\beta R))$ since $h\le T\beta$ and $R^2\le\beta$.
+
+\parttitle{14}{Keeping the factor given by the trial norm}
+For the first derivative the late part costs $C/R$ before the weight $\beta^{-1}$. Its cross term with the early part costs $C R\norm{f_L}_{\ell^\infty}\le C'/R$. The early supports at the two sources are disjoint.
+
+Fix both early walks $\eta$ and write $P_\eta$ for the average over later choices. By coupling all later points, the two resulting paths for any early choices differ only within $O(R)$ of each end. Section~8 and the rough path estimate give $\norm{P_\eta-P}_2\le C\sqrt{R/\beta}$. Thus
+\[
+  d_\eta=\norm{P_\eta}_2^2-p_*,\quad
+  |d_\eta|\le C\sqrt{R/\beta},\qquad
+                    \E_\eta d_\eta\le CR/\beta .
+\]
+Here the last mean is a variance.
+
+For one source, an early edge $e$ has indicator $I_e(\eta)$. An orthonormal tangent insertion moves back along the fixed early prefix by conjugation, or along the suffix for the second source. The squared derivative of that occurrence summed over directions is $\Ca I_e |P_\eta|^2$ by the Casimir and the zero normal derivative. Cauchy on paths using the edge bounds the integrated early contribution by
+\[
+                   \Ca\sum_e f_e\,\E_\eta[I_e(p_*+d_\eta)] .
+\]
+In the $d_\eta$ term replace $f_e$ by $d g(e)$ at cost $C/\sqrt\beta$ by (6). The sum now telescopes to $\E_\eta[(g(0)-g(z))d_\eta]=O(1/R)$. The total for both sources is at most $2\ar p_*+C/R$. With Section~13 this proves (10).
+
+\parttitle{15}{Comparing two copies of a trial}
+For any such $P$, separate log convexity in the propagation coordinate gives
+\[
+           C_t(P)\ge b^{2t}p_*-Ct/(\beta R).                   \tag{11}
+\]
+For $p_*>0$ apply $C_t/p_*\ge(C_1/p_*)^t$ and the tangent inequality for $z^t$ at $b^2$. For zero norm the estimate is immediate.
+
+Integrate the two full temporal tubes of radius $R$. They are disjoint with no joining plaquette, and the slice matrices are exterior-measurable. Replacing each product of means by $b^t$ times the corresponding product of centers costs $O(t/(\beta R))$ in expectation by Theorem~\ref{step}. Expanding a square in (11) yields
+\[
+     \norm{P_0-\rho(V_R(l))P_t\rho(V_R(r))^*}_2^2
+                                           \le C_T t/(\beta R). \tag{12}
+\]
+Here $l,r$ denote the temporal sides. We used $b^{2t}\ge c_T>0$.
+
+\topic{A first range of widths}
+If $K R\le h\le K_0 R$, use the trial of \cite[Section 12]{grid} instead. It satisfies (10) and has squared $L^2$ distance at most $C h/\beta$ from the straight line $J$. By (9) the same bound holds for its distance to $\rho(V_R(J))$. Thus (12) already proves Theorem~\ref{center} in this range by summing over the defining blocks.
+
+For $h<K R$ insert another long side displaced an additional $K R$ away from the strip. The two larger widths lie in $[K R,2K R]$. Their holonomies give the small one by cancellation and conjugation. This works when $2K R\le t$. The bounded remaining lengths use (9) and Section~3.
+
+\parttitle{16}{Which factors can be integrated together}
+We return to $h>K_0 R$. Call the portion through the first point at scale $8R$ the initial piece at each end. The remaining legs up to scale $w$ are the cap legs. Use
+\[
+                    r=\min(R,\lfloor\sqrt w\rfloor_2).
+\]
+In each cap leg omit $8r$ steps at both ends and select all other steps, using transverse cubes of radius $r$. On the middle omit $8R$ steps at both ends and use radius $R$. Omit a leg entirely if necessary. No initial step is selected.
+
+For each fixed path, distinct selected cubes have no common plaquette and no unselected occurrence on the path lies in a selected cube. We spell out the checks.
+\begin{itemize}
+\item Within a leg the cubes lie in distinct layers for the same orientation. A plaquette with two parallel links uses the same layer for both.
+\item In a cap all three coordinates progress monotonically after the early part, using the inward axial sign from the given source. In the varying coordinate of a selected leg, all previous legs end at or before its start, and all later legs begin at or past its end. The initial part stays behind the first point in each of these signed coordinates. The omitted distance exceeds the tube radii plus one lattice step.
+\item Selected middle steps are separated from both ends in the axial coordinate by the larger omission. Opposite caps are separated by at least $h-3w$. All separations hold on the torus since $h\le D/8$ and $w\le h/128$.
+\end{itemize}
+For a selected cap step and the larger middle cube the axial separation from the selected middle is the relevant check. None of these checks uses typical separations between independent paths.
+
+\parttitle{17}{A pair-dependent projection}
+Condition on the complement of a path's selected cubes. The resulting matrix $M_\gamma$ is $Y_\gamma$ with each selected factor replaced by its conditional mean at the prescribed radius. It is important to estimate
+\[
+                   \norm{\E_\gamma(Y_\gamma-M_\gamma)}_2
+\]
+rather than the typical norm of a single residual.
+
+Draw an independent path $\sigma$. From the selected steps of $\gamma$ remove every step whose lower endpoint is within distance $4\max(A,B)+3$ in maximum norm of a step of $\sigma$. Here $A$ and $B$ are the respective radii, zero at unselected steps. Use the positive orientation to define lower endpoints. Do the same in the other direction using the original selections. Write $M'_\gamma,M'_\sigma$ for the conditional means integrating only the remaining cubes.
+
+For the Wilson $L^2$ inner product one has the identity
+\[
+ \ip{Y_\gamma-M_\gamma}{Y_\sigma-M_\sigma}_{L^2}
+   =\ip{M'_\gamma-M_\gamma}{M'_\sigma-M_\sigma}_{L^2}.          \tag{13}
+\]
+Indeed $Y_\sigma-M_\sigma$ is measurable outside the remaining cubes of $\gamma$. A conditional factor depends only on plaquettes meeting its own cube. Condition there first. Then $M'_\gamma-M_\gamma$ is measurable outside the remaining cubes of $\sigma$ for the same reason. Condition a second time.
+
+This uses the locality of the functions defining the means. Mere disjointness of two lists of steps is insufficient if a variable integrated in one list enters a conditional mean for the other.
+
+\parttitle{18}{Counting the removed steps}
+Write $N(\gamma,\sigma)$ for the number removed on $\gamma$. By the tower property,
+\[
+   \norm{M'_\gamma-M_\gamma}_2^2
+      =\norm{M'_\gamma}_2^2-\norm{M_\gamma}_2^2
+                                \le C N(\gamma,\sigma)/\beta . \tag{14}
+\]
+To see the inequality, integrate the removed cubes one at a time. The increment of squared norm is a mean conditional variance. Its two outside factors are fixed contractions and the single-link mean variance is $O(1/\beta)$ by (1). All other integrated factors use disjoint plaquettes.
+
+We claim $\E_{\gamma,\sigma} N\le C_T R$. The actual path of a step on a reverse traversal has the same supporting line as its positive version.
+\begin{enumerate}
+\item Two cap legs at scales $j,k$ have expected contact length at most $Cr$. For perpendicular legs this holds deterministically. For parallel ones the possible length is $C\min(j,k)$ and one lateral coordinate of the larger leg must be within $Cr+3$ of a prescribed value. Its atoms have mass at most $C/\max(j,k)$ by independence between paths and the choice of endpoints.
+\item Initial pieces lie in cubes of radius $12R$. They can meet only boundedly many early scales of the other path, costing $O(R)$ in all.
+\item For a middle and a cap, only $j\ge c' w$ is possible because the middle has transverse coordinates at least $w$ and $w\ge128R$. For the boundedly many such legs use the perpendicular or parallel comparison above with $R$ instead of $r$.
+\item Two middles require a match in both transverse coordinates. Their expected contact length is at most $C h(R/w)^2\le C'R$.
+\end{enumerate}
+Summing costs $C(R+r\log^2(2t))\le C_T R$, since $w\le C t^{3/4}$, $r\le\sqrt w$ and $R\asymp\sqrt t$.
+
+\parttitle{19}{What remains after averaging the paths}
+By (13), (14) and Cauchy,
+\[
+       \norm{P-\E_\gamma M_\gamma}_2^2
+                              \le C\E_{\gamma,\sigma} N/\beta
+                              \le C_T R/\beta .
+\]
+Let $n_\gamma$ be the number originally selected on $\gamma$. Replace each conditional mean by $b$ times its representation center at the same radius. The $L^1$ cost is at most
+\[
+    C\left(\frac{h}{\beta R}+\frac{w}{\beta r}\right)
+                                               \le C_T R/\beta
+\]
+by Theorem~\ref{step}. Boundedness gives the same order of squared $L^2$ error.
+
+Straighten each early walk to its direct connector, leaving the move to the point at $8R$ unchanged. Write $\bar\gamma$ for this modified path. Replace all remaining raw factors by centers of radius $R$ and change all cap centers to that radius. We record the $L^2$ costs.
+\begin{itemize}
+\item Early straightening and the initial pieces cost $C\sqrt{R/\beta}$ by Section~8 and (9), as do the omissions on the middle.
+\item The omitted cap intervals cost $C\log(2t)\sqrt{r/\beta}$. For changing the radii on cap legs use (9) with a total cost at most $C_T\log(2t)\sqrt{w/(\beta r)}$.
+\end{itemize}
+Both latter terms are $O_T(\sqrt{R/\beta})$. Indeed $r\asymp_T\sqrt w$ and $\sqrt w\log^2(2t)\le C_T R$. We have proved
+\[
+          \norm{P-\E_\gamma b^{n_\gamma}
+                    \rho(V_R(\bar\gamma))}_2\le C_T\sqrt{R/\beta}.
+                                                               \tag{15}
+\]
+In particular $m=\E_\gamma b^{n_\gamma}\ge c_T>0$, since the length is at most $C h$.
+
+\parttitle{20}{Reducing the shorter side first}
+Write $H(h,t)$ for the supremum of $\sqrt\beta\,\norm{V_{R_t}(\partial Q)-I}_2$ over locations and choices of axes for a rectangle of sides $h\le t$. The law and periods stay fixed. Define $B(u)$ as the maximum of $H$ over rectangles of longest side at most $u$ in this range, adjoining zero. We show for sufficiently large $t$, $h>K_0R_t$,
+\[
+ H(h,t)\le C t^{1/4}+C\log^2(2t)\big(w^{1/4}+B(4w)\big)
+                   + C\max_{1\le a\le 2w} H(a,h).             \tag{16}
+\]
+All constants here may depend on $T$.
+
+To compare $\bar\gamma$ with $J$, reorder its two ends so each first walks in the transverse coordinates in order $u,v$, then axially to the middle. The two axial portions now complete the shifted straight segment of length $h$. Each end has $O(\log(2t))$ legs of length at most $2w$. Sorting by adjacent interchanges without first merging parallel legs costs $O(\log^2(2t))$ rectangle defects of maximum side at most $4w$. Collinear cancellations are exact for the field $V_R$, including steps originally taken out of order near a source.
+
+The shifted straight segment can be returned to $J$ by just two further rectangles of sides $h$ and $a\le 2w$. For each of these comparisons we can switch to the radius $R_l$ appropriate to its own longest side $l$ at cost $C l^{1/4}$ in the scaled norm by (9). The small loops thus cost at most $C(w^{1/4}+B(4w))$ each, the two longer ones at most $C(h^{1/4}+\max_a H(a,h))$ each.
+
+\parttitle{21}{Why the reduction closes}
+Insert the comparison of Section~20 into (15) at both ends of (12). Divide by the constant $m$. The result for each defining block bounds the defect of the rectangle in that representation, since all the centers are unitary. Sum the block estimates and use $\sqrt R+\sqrt{t/R}\le C_T t^{1/4}$. This proves (16).
+
+Only the last term of (16) might still involve the original longest side. Apply Section~15 or (16) again at $(a,h)$, according to the size of $a/R_h$. In the latter case the new middle offset $w'=\lfloor\sqrt{aR_h}\rfloor_2$ satisfies $w'\le a/128$. The two longer rectangles now have longest side $a\le2w$. Thus for large $t$, uniformly in $h\le t$,
+\[
+ H(h,t)\le C t^{1/4}
+       +C\log^2(2t)\big((C_1 t^{3/4})^{1/4}+B(C_1 t^{3/4})\big).
+                                                               \tag{17}
+\]
+There is no iterated coefficient in front of an unknown at length $t$.
+
+To finish, choose $t_0$ so that for $t\ge t_0$,
+\[
+ C_1 t^{3/4}<t,\qquad C C_1^{1/4}\log^2(2t)t^{-1/16}\le 1/2.
+\]
+For the finite initial range, (9) and the rough path bound give $H(h,t)\le K' t^{1/4}$ for some constant $K'$. Enlarge $K'$ to be at least $2C+1$. If the bound holds below $t$, (17) gives $H(h,t)/t^{1/4}\le C+(1+K')/2\le K'$. This proves Theorem~\ref{center}.\hfill$\square$
+
+\parttitle{22}{Restoring the raw rectangle}
+Take $T=2$. Write $W_\rho=\exp(-F_\rho)$. We may assume $t$ large, since the rough estimate suffices at bounded $t$. First let $K R_t\le s\le t\le 2\beta$. Omit $8R_t$ steps at each end of each side. The corresponding tubes along the remaining steps have no joining plaquettes and avoid the omitted portions, by the same axial separation used in Section~16. Write $n$ for the number retained.
+
+Theorem~\ref{step} replaces the integrated factors by their centers times $b$, with mean absolute cost $C t/(\beta R_t)$. Write $H'$ for the loop with the omitted links raw and the others replaced by centers. By (9) the $L^2$ distance from the entirely centered product is at most $C\sqrt{R_t/\beta}$. Hence
+\[
+        \E |\rho(H')-I|^2\le C\sqrt t/\beta
+\]
+by Theorem~\ref{center}. Using the real trace of a unitary matrix gives
+\[
+  W_\rho(s,t)= b^n \big(1-\tfrac12\E|\rho(H')-I|^2\big)
+                       +O\big(t/(\beta R_t)\big)
+             =b^{2(s+t)}+O(\sqrt t/\beta).
+\]
+Taking a logarithm costs a fixed factor in this range. The term $t\,g(s\hat1)$ is $O(\sqrt t)$.
+
+For $s<K R_t$, the potential estimate \cite[Eq.~(1)]{coulomb} gives
+\[
+        |\beta F_\rho(s,t)-t\Ca(g(0)-g(s\hat1))|
+                          \le C(s+t/\min(\sqrt\beta,\sqrt t)).
+\]
+Indeed $s\le\min(\sqrt\beta,D)/2$ by the choice of $c$ for large $t$. The bound is $O(\sqrt t)$ and adding $\ar s$ to the comparison costs the same. This proves the short range.
+
+\parttitle{23}{Long sides and concavity}
+The extension uses separate concavity in a finite torus. The analogous property of a static potential is classical \cite{bachas}. Let $y>2\beta$ and $x\le\beta$. The comparison
+\[
+          L(x,y)=\ar(x+y)/\beta-\Ca\,y\,g(x\hat1)/\beta
+\]
+is affine in $y$. At $y_1=\lfloor2\beta\rfloor$ and $y_0=\lceil\beta\rceil$ the errors are $O(1/\sqrt\beta)$ by Section~22. Extending the secant gives $F(x,y)\le L(x,y)+C y/\beta^{3/2}$.
+
+For a lower bound if $x\le\sqrt\beta/2$ use the potential estimate again. Otherwise integrate the four tubes at radius a sufficiently small multiple of $\sqrt\beta$. The lower bound (8) of \cite{grid} gives
+\[
+           F(x,y)\ge\ar(x+y)/\beta-C y/\beta^{3/2}.
+\]
+That bound uses an exponential moment of the one-sided errors, so it holds even when the expectation of the loop is exponentially small. This proves the two-sided estimate for $x\le\beta$.
+
+Now $y\ge x>\beta$ with $y>2\beta$. The same lower bound holds. At $x_1=\lfloor\beta\rfloor$ and $x_0=\lfloor\beta/2\rfloor$ the estimates just proved give errors $O(y/\beta^{3/2})$ relative to $\ar(x_i+y)/\beta$. The omitted interaction is $O(y/\beta^2)$. Extend this secant in $x$. The error grows by a factor at most $C(1+x/\beta)$. Restoring the interaction proves Theorem~\ref{main}.\hfill$\square$
+
+\parttitle{24}{Products of centers beyond the first range}
+One more consequence will be useful for finite grids. For a dyadic radius $1\le A\le\sqrt\beta/128$ with $D\ge C_* A$, and a rectangle of shorter side $s$ and longer side $A^2\le t\le D/8$, we claim
+\[
+          \E|V_A(\partial Q)-I|^2
+                    \le C\left(\frac t{\beta A}
+                               +\frac{st}{\beta^{5/2}}\right). \tag{18}
+\]
+The restriction $t\ge A^2$ matters here. Below that scale (9) and Theorem~\ref{center} would give $C\sqrt t/\beta$, which can exceed the first term of (18).
+
+First suppose $s\ge K A$. As in Section~22 use trimmed tubes and denote the number of retained factors by $n$. We may assume $t\le\beta A$, since otherwise boundedness suffices. The four-side moment estimate in \cite[Sections 10--11]{grid}, at radius $A$, gives
+\[
+               \E\left(\prod_{i=1}^n
+              \max(1,\norm{M_{\rho,i}}_\op/b)-1\right)
+                                       \le C t/(\beta A) .      \tag{19}
+\]
+For clarity, the expected normalized real trace alone would not suffice for the clipping operation. We need the larger expectation in (19), where a gain in one matrix norm cannot cancel a loss in another.
+
+In (19) each factor is bounded by the exponential of a nonnegative error in (7) of that draft. H\"older over the four sides bounds the expectation of the full product by $\exp(C t/(\beta A))$.
+
+\parttitle{25}{A relative comparison of means}
+Divide each retained factor by $b$. Clip each rescaled matrix to the unit operator ball by dividing by the corresponding maximum in (19). Restoring all divisors at once costs at most the left hand side of (19) in $L^1$. Replacing each clipped matrix by $\rho(V_A)$ costs $C/(\beta A)$ in $L^1$ by Theorem~\ref{step}, since clipping adds at most the original distance to the unitary target. The raw omissions are still present. Thus
+\[
+          |W_\rho(s,t)/b^n-\E\,\Rea\tr\rho(H')/\dim\rho|
+                                         \le C t/(\beta A).
+\]
+From Theorem~\ref{main}, $W_\rho(s,t)/b^n\ge1-C(t/(\beta A)+st/\beta^{5/2})$ since $t\ge A^2$ and $g\ge0$. Restore the omitted centers using (9), with squared cost $C A/\beta$. Sum over the defining blocks.
+
+For $s<K A$ and $t\ge2K A$ insert a parallel side as in Section~15. The new area term is $O(A t/\beta^{5/2})=O(t/(\beta A))$. If $t<2K A$ and $t\ge A^2$, lengths are bounded. Use the rough comparison in that case.
+
+The essential point in the long range is that the norm discarded by clipping is bounded in expectation for the whole product. An absolute error on the unscaled trace would be multiplied by $b^{-n}$.
+
+\parttitle{26}{A radius comparison for arbitrarily long lines}
+For a straight line $\gamma$ of length $l\le D/8$ one can also remove the $O(\beta)$ length restriction in the first line of (9) when $A\le B\le\sqrt\beta/128$ and $D\ge C_* B$. We obtain
+\[
+               \E |V_A(\gamma)-V_B(\gamma)|^2
+                                               \le C l/(\beta A). \tag{20}
+\]
+The claim is trivial for $l\ge\beta A$. Otherwise the same clipping proof as in Section~25, now on just one side, gives
+\[
+       \E |b^{-l} M_{\rho,F}(\gamma)-\rho(V_F(\gamma))|
+                                    \le C l/(\beta F),\quad F=A,B .
+\]
+Let $\mathcal B$ be the larger tube's exterior sigma field. By the tower property $M_{\rho,B}=\E[M_{\rho,A}\mid\mathcal B]$. Averaging the first approximation conditionally on $\mathcal B$ and subtracting the second therefore gives
+\[
+       \E|\E[\rho(V_A(\gamma))\mid\mathcal B]-
+                                \rho(V_B(\gamma))|\le C l/(\beta A).
+\]
+Take the inner product with $\rho(V_B(\gamma))$ and use unitary norms to obtain (20) after combining the defining blocks. Only a first moment was required for the rescaled products.
+
+The same method would give no small bound if $l$ were much larger than $\beta A$. In particular (18) and (20) are estimates at specified scales. They do not control arbitrarily long products to a prescribed small relative accuracy.
+
+\parttitle{27}{Two tests of the projection argument}
+The file \cod{tests/contact\_pairs.py} enumerates a ten-site binary spin ring. Its measure has positive integer nearest-neighbor weights. Path values are products of four noncommuting unit quaternions with rational coordinates. Conditional means are calculated by summing over all 1,024 configurations. The free sites of each path are separated, but free sites for different paths can be neighbors.
+
+All 100 ordered pairs obey (13), including 30 pairs with partial retention on the first path. The exact squared norm of the averaged residual divided by the upper bound from the two squared norms is about $0.17685$. As a negative control, removing only common sites and ignoring neighbors violates (13) for 50 pairs. This is an elementary model of locality, independent of the Wilson estimates.
+
+\topic{Testing the integer geometry}
+The file \cod{tests/tube\_geometry.py} treats legs as integer intervals. For 120 paths at six choices of $R$, including choices at extremes of the allowed coordinate ranges, it checks 349,800 ordered separations. The early part is enclosed in its full cube extended to the point chosen at $8R$. The code also compares 114 path pairs.
+
+If $X,Y$ are independent uniform integers on $n$ consecutive points,
+\[
+           \Pr(|X-Y|\le d)=1-\frac{(n-1-d)_+(n-d)_+}{n^2}
+\]
+for integer $d\ge0$. At $h=R^2$, $R=2^{32}$, $d=4R+3$ and $n=w/2+1$, the middle contact bound divided by $R$ is below $256$ with two coordinates. It exceeds one million with a single coordinate. This calculation concerns the probability of removal in this proof, not the size of a Wilson integral.
+
+\parttitle{28}{An exact one-link reference}
+Take $G=\SU(2)$ with its defining metric. For a single free link and all other links equal to identity the conditional density relative to Haar is proportional to $\exp(k\cos\theta)$, $k=6\beta$. The polar angle $\theta$ of the unit quaternion has Haar density $2\sin^2\theta/\pi$ on $[0,\pi]$. The mean normalized character of the representation of dimension $l+1$ equals
+\[
+                         B_l=I_{l+1}(k)/I_1(k).
+\]
+Indeed insert $\sin((l+1)\theta)/((l+1)\sin\theta)$ and integrate by parts in the cosine integral for $I_{l+1}$. In particular the mean scalar is $B_1$ and each imaginary component has second moment $B_1/k$ by a left-rotation integration by parts.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+$\beta$ & $\beta B_1/k$ & $k^2\operatorname{Var}(\cos\theta)$ & $B_1^\beta$\\
+\midrule
+8 & 0.16148604 & 1.48386808 & 0.77676546\\
+256 & 0.16650393 & 1.49951124 & 0.77873740\\
+8192 & 0.16666158 & 1.49998474 & 0.77879880\\
+262144 & 0.16666651 & 1.49999952 & 0.77880072\\
+\bottomrule
+\end{tabular}
+\end{center}
+The file \cod{tests/link\_heat.py} checks 256 low-spin comparisons, 64 comparisons for growing spin and 64 recurrence enclosures with Arb. For example $|B_l-\exp(-l(l+2)/(2k))|<2/k$ at the tested $l=\lfloor\sqrt{mk}\rfloor$, $1\le m\le4$ and $\beta=2^a$, $3\le a\le18$. The displayed decimals are rounded.
+
+This test at radius zero has leading variance $1/(6\beta)$. It illustrates why the infinite cubic coefficient $g(0)$ should not be inserted into a fixed one-link calculation.
+
+\parttitle{29}{Scope and dependencies}
+The file \cod{formal/TubeCenters.lean} checks twelve subsidiary statements, including the Hilbert space form of (13), the double sum over pairs, the propagation tangent inequality, the absorption step in (17) and a secant estimate. The Wilson input, geometric estimates and induction as applied to holonomies remain analytic arguments.
+
+A continuum construction and a strictly positive energy above the vacuum require control of other scales and observables \cite{clay}. A perimeter estimate in the weak-coupling window treated here cannot on its own establish either conclusion.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{99}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript. See Sections 3--6 and 19--26.
+\bibitem{stack} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2c4935c0dfc7f0e321630b1dc4ed37d4f92d322/papers/stacks.pdf}{Simultaneous fluctuations of parallel rectangles in Wilson lattice theory}, companion review manuscript. See Sections 4, 7--8 and 15--19.
+\bibitem{static} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2d9e76270dc031b3ff394f90ae072a79b351c81/papers/static.pdf}{Static charge energies and an upper bound on the Wilson area coefficient}, companion review manuscript. See Sections 5--26.
+\bibitem{coulomb} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2588fe15afa42f2685fed52485eb9ebda1655822/papers/coulomb.pdf}{A Coulomb force limit from the four-dimensional Wilson measure}, companion review manuscript.
+\bibitem{columns} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2960a8493284c0631c62d9eec8dbee8f3ecc74cf/papers/columns.pdf}{A conditional diffusion limit for Wilson lines and a threshold for continuous paths}, companion review manuscript.
+\bibitem{grid} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/a65d9f3a9e649f1f425568e9eab3e4152490f577/papers/grid-law.pdf}{Joint holonomies on a Wilson grid and the leading perimeter coefficient}, companion review manuscript. See Sections 3, 5--17 and 29.
+\bibitem{bali} G. S. Bali, \href{https://arxiv.org/abs/hep-ph/0001312}{QCD forces and heavy quark bound states}, Phys. Rep. 343 (2001) 1--136. See in particular Eq.~(4.53).
+\bibitem{bachas} C. Bachas, \href{https://doi.org/10.1103/PhysRevD.33.2723}{Concavity of the quarkonium potential}, Phys. Rev. D 33 (1986) 2723.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

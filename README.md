@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A smaller error in the perimeter law for four-dimensional Wilson rectangles**](papers/tube-centers.pdf) · [TeX](papers/tube-centers.tex) · [Lean](formal/TubeCenters.lean) · [Contact identity](tests/contact_pairs.py) · [Path geometry](tests/tube_geometry.py) · [One-link heat](tests/link_heat.py)
+
+For a coordinate rectangle with $1\le s\le t\le D/8$ we propose an absolute error of order $\sqrt t/\beta+t/\beta^{3/2}+st/\beta^{5/2}$ in the perimeter and Coulomb formula on page one. This gives a vanishing error for squares of side $o(\beta^{5/4})$. Two estimates concern a single link conditioned on a transverse cube and products of the resulting centers. Sections 24–26 also treat long lines.
+
+The proof uses the earlier [perimeter](papers/perimeter.pdf), [stack](papers/stacks.pdf), [static charge](papers/static.pdf), [force](papers/coulomb.pdf), [column](papers/columns.pdf) and [grid](papers/grid-law.pdf) drafts. It gives no nonzero lower bound on the string tension or the mass gap.
+
 [**Entry of magnetic flux in a symmetric multicomponent condensate**](papers/flux-entry.pdf) · [TeX](papers/flux-entry.tex) · [Lean](formal/FluxEntry.lean) · [Rational comparison](tests/branch_variance.py) · [Curvature trial](tests/projective_trial.py) · [Elliptic equation](tests/flux_entry.py)
 
 At any fixed finite number of components $k\ge2$ we propose a lower critical field and a linear induction law for the planar model on page one. Its slope involves an infimum of curvature variance over translation-invariant laws of projective maps. We give a one-sided estimate on the cubic correction to the energy and bounds $0.0401<V_2<0.214586020080265$ for the two-component variance.
@@ -199,6 +205,16 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the perimeter comparison
+
+```sh
+python -I -B tests/contact_pairs.py
+python -I -B tests/tube_geometry.py
+python -I -B tests/link_heat.py
+```
+
+The first test uses exact conditional means on a finite spin ring with rational quaternion products. Ignoring interactions with neighboring sites is a negative control. The second checks distances using integer intervals and exact close-encounter probabilities. The third uses python-flint for SU(2) at a flat exterior with one free link. The infinite-volume estimates in the paper require separate review.
 
 ## Check magnetic flux entry
 
@@ -746,6 +762,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/TubeCenters.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxEntry.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxCrossover.lean
 lake env lean ../yang-mills-spectral-tests/formal/GLResponse.lean

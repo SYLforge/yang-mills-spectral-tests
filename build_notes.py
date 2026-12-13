@@ -56,6 +56,7 @@ TITLES = {
     "gl-response": ("Superconductivity", "Magnetic response of a multicomponent Ginzburg-Landau condensate"),
     "flux-crossover": ("Magnetic response", "From imposed flux to a variable magnetic field in the large-component limit"),
     "flux-entry": ("Superconductivity", "Entry of magnetic flux in a symmetric multicomponent condensate"),
+    "tube-centers": ("Wilson rectangles", "A smaller error in the perimeter law for four-dimensional Wilson rectangles"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2087,6 +2088,52 @@ def entry_law(path):
     c.save()
 
 
+def two_radii(path):
+    c = Canvas(str(path), pagesize=(500,171),invariant=1)
+    c.setTitle("The displaced trial line")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    label(c,5,157,"A    TWO ENDS WITH INDEPENDENT STEPS",9,MUTED,"Helvetica-Bold")
+    def draw(a,b,color,width=1,dash=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+    def point(p,col):
+        c.setFillColor(HexColor(col))
+        c.circle(*p,2.7,stroke=0,fill=1)
+    mid = [(150,110),(361,110)]
+    for x in (22,478):
+        c.setFillColor(HexColor("#FBE9DA"))
+        c.rect(x-14,43,28,27,stroke=0,fill=1)
+    draw((22,57),(478,57),RULE,.9,(3,3))
+    draw((22,57),(22,110),RULE,.8,(2,2))
+    draw((478,57),(478,110),RULE,.8,(2,2))
+    draw((22,110),(478,110),RULE,.8,(2,2))
+    for x,y,side,end in [(22,57,1,150),(478,57,-1,361)]:
+        pts = [(x,y),(x+10*side,y),(x+10*side,64),(x+24*side,64),(x+24*side,73),
+               (x+51*side,73),(x+51*side,84),(x+82*side,84),(x+82*side,93),
+               (end,93),(end,110)]
+        for j,(a,b) in enumerate(zip(pts,pts[1:])):
+            draw(a,b,WARM if j<4 else SEA,2)
+        for j in (4,6,8,10):
+            point(pts[j],SEA)
+        point(pts[0],INK)
+    draw(*mid,INK,2.2)
+    point(mid[0],INK)
+    point(mid[1],INK)
+    label(c,255,122,"Middle, radius R",10,INK,"Helvetica-Bold","center")
+    label(c,255,65,"Straight connector J",9,MUTED,"Helvetica","center")
+    label(c,22,28,"First source",9,INK,"Helvetica","left")
+    label(c,478,28,"Second source",9,INK,"Helvetica","right")
+    for x,col,caption in [(97,WARM,"Initial walk and first offset"),(272,SEA,"Cap legs, radius r")]:
+        draw((x,10),(x+17,10),col,2)
+        label(c,x+23,7,caption,9,INK)
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2259,6 +2306,8 @@ def build(key, scratch, target, cached):
         flux_scales(work/"flux-scales.pdf")
     if key == "flux-entry":
         entry_law(work/"entry-law.pdf")
+    if key == "tube-centers":
+        two_radii(work/"two-radii.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
