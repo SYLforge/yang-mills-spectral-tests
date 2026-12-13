@@ -1,0 +1,698 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.43}
+\setlength{\parskip}{.5em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\rd}{\mathrm d}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\expo}{\mathrm{Exp}}
+\newcommand{\unif}{\mathrm{Unif}}
+\newcommand{\pp}{\varphi}
+\newcommand{\Euler}{\gamma_{\rm E}}
+\begin{document}
+\pdfbookmark[1]{A singular weak-coupling limit}{intro}
+{\linespread{1.15}\noteheading{Logarithmic corrections and the law of a\\full-period loop in SU(2) lattice theory}}
+\synopsis{On the symmetric four-dimensional torus the flat connections have a marginal singularity. We propose a direct calculation of its contribution to the Wilson measure, including the constant accompanying the logarithm. A commutator of two winding lines has a particularly simple non-Gaussian limit.}
+
+Fix $L\ge2$, use $\SU(2)$ on the periodic $L^4$ lattice with all four directions finite, and put $w(U)=\tr U/2$. Weight the positive links by independent Haar probability times $\exp(\beta\sum_p w(U_p))$, then normalize. Let $H_1,H_2$ be holonomies of straight lines winding once around distinct axes from a common site. Write
+\[
+             Y=\beta\big(1-w(H_1H_2H_1^{-1}H_2^{-1})\big).
+\]
+
+\begin{theorem}\label{law}
+At fixed $L$, as $\beta\to\infty$,
+\[
+                  \boxed{\quad Y\ \Longrightarrow\ U E,\quad
+          U\sim\unif[0,1],\quad E\sim\expo(1)
+                               \text{ independent}.\quad}
+\]
+For each positive integer $k$, $\E Y^k\to k!/(k+1)$. In particular $\E Y\to1/2$ and $\E Y^2\to2/3$. For $z>0$ the limiting Laplace transform is $\log(1+z)/z$.
+\end{theorem}
+
+The rate of approach matters. At $L=4$ our calculated two-term expression for $\E Y$ is approximately $0.5+16.01405/(\log\beta+4.79257)$. It is still near $1.25$ at $\beta=2^{24}$.
+
+\readnote{AI-assisted research draft for independent review. The asymptotic variable is the bare coupling at fixed four-torus. The estimates do not yield a continuum mass gap. The numerical coefficients and simulations are diagnostics.}
+
+\parttitle{1}{The shifted logarithm}
+Let $V=L^4$ be the number of sites. Use one positive link for each site and direction, keeping the parallel edges distinct for $L=2$. Count each plaquette once per site and coordinate pair. Set
+\[
+ S=\sum_p(1-w(U_p)),\qquad
+ Z(\beta)=\int\exp(-\beta S)\dd U,\qquad A=\frac{9V-3}{2}.
+\]
+The measure $\dd U$ is product Haar probability. Constants in all remainders can depend on $L$. Define $W_{a,b}$ to be the expected normalized trace of a coordinate rectangle of sides $1\le a,b\le L$, and $P_i=w(H_i)$ for a single winding.
+
+\begin{theorem}\label{cor}
+For some $C_L>0$ and $B_L$ given in Section~4,
+\[
+             Z(\beta)=C_L\beta^{-A}
+               \big(\log\beta+B_L+O(\beta^{-1/2})\big).
+\]
+Write $\ell_\beta=\log\beta+B_L$. There are explicit coefficients such that
+\[
+ \begin{split}
+ \beta(1-W_{a,b})&=c_{a,b}+D_{a,b}/\ell_\beta
+                           +O(\beta^{-1/2}/\ell_\beta),\\
+ \E\ee^{-zY}&=M(z)+D(z)/\ell_\beta
+                           +O_z(\beta^{-1/2}/\ell_\beta),\\
+ \E(1-|P_i|)&=D_P/\ell_\beta+o(1/\ell_\beta).
+ \end{split}                                                  \tag{1}
+\]
+Here $M(z)=\log(1+z)/z$ extended at zero. The transform formula holds for $z\ge0$ and can be differentiated at zero to any fixed order with the corresponding remainder estimate.
+\end{theorem}
+
+For the plaquette the two coefficients reduce to
+\[
+                c_{1,1}=\frac34-\frac1{4V},\qquad
+                D_{1,1}=-\frac1{6V}.
+\]
+The small factor $1/V$ in the second expression helps distinguish this observable from a large loop in the same box.
+
+\parttitle{2}{Why a logarithm occurs}
+The degree of degeneracy of a flat connection changes at the center. Away from the center there is a smooth manifold of minima. The Gaussian integral in the normal directions has a density proportional to $|\pp|^{-4}$ near a central quadruple, with four angular parameters $\pp$. At the center itself the normal description breaks down. Integrating the fast modes first leaves twelve variables whose potential starts at order four. The resulting radial and angular integral cuts off the logarithm at a radius of order $\beta^{-1/4}$ and contributes a finite term. Both descriptions are needed to get $B_L$.
+
+\topic{Earlier work}
+Coste, Gonz\'alez-Arroyo, Jurkiewicz and Korthals Altes \cite{coste} studied finite-box corrections from the zero modes. The critical dimension for the reduced bosonic integral is relevant here \cite{austing}. Asano and Nishimura \cite{asano} investigated the marginal $\SU(2)$ case and found slow logarithmic convergence in simulations. We claim no priority for the leading rectangular coefficient or the observation of this slow convergence.
+
+Our aims are to derive the limiting law and the normalized finite parts directly in the original link integral. The denominator shift, the coefficient multiplying the inverse logarithm, and the limiting mean are calculated separately. In particular the shift is determined without fitting the simulations.
+
+\topic{Two different tori}
+A spatial torus with an infinite time direction has a distinguished transfer ground state. Its small-coupling energy expansion \cite{periodic} does not apply to the present integral at fixed time period. Here all four periods stay equal. The local Maxwell comparison in \cite{perimeter} concerns the limit in which the minimum period also grows. At fixed $L$, the zero modes contribute even to the leading law of a finite loop.
+
+\parttitle{3}{Four angular variables}
+Let $\mathcal B=[-\pi,\pi]^4$. Opposite faces may be identified. Write $n\in\{0,\ldots,L-1\}^4$ and use
+\[
+ \begin{split}
+  p_i&=(2\pi n_i+\pp_i)/L,\qquad
+  d_i(p)=4\sin^2(p_i/2),\qquad \lambda_n(\pp)=\sum_i d_i(p),\\
+  R_a(p_i)&=\left|\sum_{k=0}^{a-1}\ee^{\ii k p_i}\right|^2 .
+ \end{split}
+\]
+For $\pp\ne0$ define the density
+\[
+ \mu_L(\pp)=
+  \frac1{L^4\lambda_0(\pp)^2}
+       \prod_{n\ne0}\left(\frac{\lambda_n(0)}{\lambda_n(\pp)}\right)^2 .
+                                                               \tag{2}
+\]
+Thus $\mu_L(\pp)=|\pp|^{-4}(1+O(|\pp|^2))$ near zero by sign symmetry and $\lambda_0(\pp)=|\pp|^2/L^2+O(|\pp|^4)$.
+
+For a rectangle in the first two directions set
+\[
+  Q_{a,b}(\pp)=\frac1V\sum_{n:\lambda_n(\pp)>0}
+       R_a(p_1) R_b(p_2)\frac{d_1(p)+d_2(p)}{\lambda_n(\pp)} .
+                                                               \tag{3}
+\]
+At $\pp=0$ omit the zero momentum. For $r\downarrow0$, $\omega\in S^3$,
+\[
+          Q_{a,b}(r\omega)=Q_{a,b}(0)
+                +\frac{(ab)^2}{V}(\omega_1^2+\omega_2^2)+O(r^2).
+                                                               \tag{4}
+\]
+The nonzero momentum sum has no linear term by reversing the momentum. In particular $Q_{L,L}(0)=0$. Indeed both geometric sums vanish unless $n_1=n_2=0$, when the numerator of the fraction is zero.
+
+\parttitle{4}{The finite parts in the formulas}
+For a function $f$ with $f(r\omega)=f_0(\omega)+O(r)$ uniformly near the origin put
+\[
+ \mathcal I(f)=\frac4{|S^3|}\lim_{\delta\downarrow0}\left(
+   \int_{\mathcal B\cap\{|\pp|>\delta\}}\mu_L f\dd\pp
+                  +\log\delta\int_{S^3} f_0(\omega)\dd\omega\right),
+                         \qquad |S^3|=2\pi^2.                  \tag{5}
+\]
+Here $\dd\omega$ is surface measure and the cutoff is Euclidean. The integral exists for bounded measurable functions with this expansion. The following coefficients give (1):
+\[
+\begin{split}
+ B_L&=\Euler-4-\log2+\mathcal I(1),\\
+ c_{a,b}&=\tfrac32 Q_{a,b}(0)+\frac{(ab)^2}{2V},\\
+ D_{a,b}&=\mathcal I\left(\tfrac12 Q_{a,b}(0)+Q_{a,b}-c_{a,b}\right)
+                                  -\frac{(ab)^2}{6V},\\
+ D_P&=\mathcal I\big(1-\cos(\pp_i/2)\big).
+\end{split}                                                     \tag{6}
+\]
+Here $\Euler$ is Euler's constant. The integral for $D_P$ converges absolutely. The one for $D_{a,b}$ is absolutely convergent after averaging over permutations of the axes, which preserves (5).
+
+The transform coefficient is
+\[
+      D(z)=\mathcal I\left((1+z Q_{L,L})^{-1}-M(z)\right)
+                     +D_{\rm c}(z)-M(z)D_{\rm c}(0),           \tag{7}
+\]
+where $D_{\rm c}$ is the reduced angular integral of Section~14. In particular the integral of the directional limit of the function in (7) over $S^3$ is zero, since $\omega_1^2+\omega_2^2$ is uniform on $[0,1]$. Keeping the spherical prescription in (5) is still necessary.
+
+\parttitle{5}{The regular set of minima}
+Identify the Lie algebra with $\RR^3$ using $\ii$ times the three Pauli matrices. These are orthonormal for the real inner product $\Rea\tr(A^*B)/2$, and $|[A,B]|=2|A\times B|$. Each plaquette action is $|U_p-I|^2/2$. All minima of $S$ have trivial plaquettes. Parallel transport from the origin gives a commuting quadruple of holonomies, which determines the configuration up to gauge transformations equal to identity at the origin.
+
+After a common conjugation write the four holonomies as $\diag(\ee^{\ii\theta_i},\ee^{-\ii\theta_i})$. The angles lie on the four-torus modulo simultaneous sign. Away from the 16 central quadruples at least one holonomy is noncentral. Its two eigenlines can be chosen smoothly and ordered locally. Since the other holonomies commute they are diagonal in the same frame. One may realize these data by constant links with angles $\theta_i/L$. The angles and the gauge orbit then describe a smooth manifold of flat connections with stabilizer a circle. Local inverse coordinates can be recovered from the eigenlines and transports on a tree.
+
+The gauge orbit has dimension $3V-1$. Including the four angles gives dimension $3V+3$ and codimension $9V-3$ in the full link space. Put $\pp_i=2\theta_i$ modulo $2\pi$ in the cell $\mathcal B$. This folds the 16 equivalent center regions together. All functions considered in (1) are invariant under these center shifts, as well as under the common Weyl reflection.
+
+The case of an individual factor $1-|P_i|$ permits an absolute value. It is continuous on the full configuration space and smooth near the central flat points. This will suffice for the stated remainder.
+
+\parttitle{6}{The Gaussian density on the regular set}
+At a flat configuration vary a positive link by $\exp(a_i(x))U_i(x)$. Denote the covariant shifts by $S_i b(x)=\Ad_{U_i(x)} b(x+\hat i)$. The plaquette differential is
+\[
+                        (S_i-1)a_j-(S_j-1)a_i .
+\]
+The four shifts commute. In the constant frame the eigenphases of their adjoint holonomies are $0,\pp,-\pp$. In each Fourier mode of one color, the differential is exterior multiplication by the vector $u$ of entries $\exp(\ii p_i)-1$. For a nonzero $u$ its squared singular values are $|u|^2$ three times and zero once. A zero vector has no nonzero singular values. Complexification counts real dimensions by listing all modes. This gives rank $9V-3$ away from the centers. The action is therefore nondegenerate normal to the regular manifold.
+
+Let $\Delta_{\rm ad}$ denote the scalar covariant Laplacian on Lie algebra valued vertex fields. The normal Hessian determinant is $(\det{}'\Delta_{\rm ad})^3$. The prime omits all zero eigenvalues. The orbit map has differential the covariant gradient, so the volume density for the gauge orbit supplies $(\det{}'\Delta_{\rm ad})^{1/2}$. The volume factor from quotienting the stabilizer is constant because the stabilizer in the constant frame is the same constant circle. The angular directions are horizontal constant Cartan variations, with metric $L^2 I_4$ in $\theta$. All these factors are in the original product metric.
+
+The leading Gaussian integration at a regular flat point thus leaves density proportional to $(\det{}'\Delta_{\rm ad})^{-1}$ against angular measure. The neutral color gives a constant and the two other colors give (2) up to a constant independent of $\pp$. The orbit chart multiplicities and Haar normalization are also constant. They cancel when the integral is divided by its leading logarithmic coefficient.
+
+\parttitle{7}{Regular loop insertions}
+Let $O=1-w(H_{a,b})$ for a rectangular loop. It is nonnegative, vanishes on flats and satisfies $O\le C_L S$ pointwise by multiplying plaquettes with suitable transports across the rectangle. The norm of the product defect is bounded by the sum of face defects and the square by $ab$ times the sum of their squares. This argument works in the cover for full periods too. Consider $S_z=S+zO$ for real $z$ in a compact interval extending slightly to the left of zero. Choose its lower endpoint so that $S_z\ge S/2$.
+
+Under the normal Gaussian at a flat point the linearized loop increment has covariance $Q_{a,b}(0)$ in the neutral color and $Q_{a,b}(\pp)$ in each of the perpendicular colors. To see it, sum the linearized curvature over the rectangle with flat parallel transports to the starting site. The row of the curl for the first two directions has squared norm $d_1+d_2$ and annihilates the gauge direction. Summing the transports multiplies the squared norm by $R_a R_b$. Fourier normalization gives $1/V$ and inverting the normal Hessian divides by $\lambda_n$. Opposite root phases give the same real covariance by reflection. The residual circle forces scalar covariance in the perpendicular plane.
+
+As the quadratic loop loss is half the squared linearized increment, adding $zO$ multiplies the regular normal integral by
+\[
+        m_z(\pp)=
+          (1+zQ_{a,b}(0))^{-1/2}(1+zQ_{a,b}(\pp))^{-1}.        \tag{8}
+\]
+In particular the response for $\beta O$ is $\tfrac12 Q_{a,b}(0)+Q_{a,b}(\pp)$. For the full-period loop the first factor in (8) is one. This calculation uses the normal Hessian of the action on the entire four-torus.
+
+\parttitle{8}{Coordinates at a central minimum}
+Near the identity divide by transformations fixed at the origin. They act freely since the value at one vertex determines a stabilizing transformation along a spanning tree. This gives a smooth compact quotient with a smooth positive density from Haar measure. Retain constant conjugation. The inverse function theorem gives coordinates by exponentiating ordinary divergence-free arrays, the orthogonal complement of the based gauge gradients at identity. Use
+\[
+              A_i(x)=X_i/\sqrt V+y_i(x),\qquad
+              \sum_x y_i(x)=0,\qquad X\in(\RR^3)^4 .
+\]
+Here $y$ is also divergence-free. Its dimension is $b=9(V-1)$. The coordinate density is smooth and positive. One may use the same construction at each central point by cut translation.
+
+Let $r=|X|$ and $\omega=X/r\in S^{11}$. The action in the exponential arrays has no linear term in $y$ for any constant $X$, by translation invariance and zero mean of $y$. Its $yy$ Hessian at zero, called $D$, is strictly positive by Section~6 applied to the nonzero momenta. At $y=0$,
+\[
+   S(X,0)=\frac{2}{V} r^4 w_0(\omega)+O(r^6),\qquad
+   w_0(\omega)=\sum_{i<j}|\omega_i\times\omega_j|^2.             \tag{9}
+\]
+Indeed a plaquette is a group commutator with leading increment $[X_i,X_j]/V$. The squared chord of this commutator is unchanged on negating both constant fields, giving the stated remainder.
+
+The zero set of $w_0$ is the rank-one manifold
+\[
+    \mathcal K=\{\,\omega_i=n_i u,\quad n\in S^3,\ u\in S^2\,\}
+                      \simeq(S^3\times S^2)/\{\pm1\}.
+\]
+The sign acts simultaneously. The six normal directions on $S^{11}$ are positive for the Hessian. At $n=(1,0,0,0)$ these are the three remaining rows perpendicular to $u$. Orthogonal invariance gives the general statement.
+
+\parttitle{9}{Eliminating the fast coordinates}
+For the rest of the proof use $a_1,a_2$ for the two side lengths to avoid confusion with the fast dimension $b$. Put $Q=Q_{a_1,a_2}(0)$, $\kappa=(a_1 a_2)^2/V$. The differential $J$ of the loop increment in $y$ at zero satisfies
+\[
+                            J D^{-1}J^*=Q I_3                 \tag{10}
+\]
+by the zero-background Fourier calculation of Section~7. In the constant variables the degree-two part of the increment is a signed vector $2a_1a_2(X_1\times X_2)/V$, denoted by $c(X)$.
+
+By the implicit function theorem the fast minimum of $S_z$ occurs at a smooth $y_z(X)=O(r^2)$ near zero. To compute the quartic term of the minimized action, complete the square in
+\[
+          \tfrac12\ip y{D y}+\tfrac z2 |Jy+c(X)|^2 .
+\]
+All omitted terms here, aside from the pure slow action of (9), have order at least five on $|y|=O(r^2)$. For example the loop increment has error $O(r^3+r|y|+|y|^2)$ after these two terms, and the pure action has no linear term in $y$. By (10) the minimum of the displayed expression is $z|c(X)|^2/(2(1+zQ))$.
+
+Consequently the minimized action can be written as
+\[
+   \frac2V r^4 W_z(r,\omega),\qquad
+   W_z(0,\omega)=w_0(\omega)+\xi\,|\omega_1\times\omega_2|^2,
+                   \quad \xi=\frac{z\kappa}{1+zQ}.            \tag{11}
+\]
+The leading fast Gaussian density at the origin is multiplied by $p_z=(1+zQ)^{-3/2}$ by (10).
+
+\parttitle{10}{Two uniform Laplace estimates}
+The function $W_z$ is smooth for signed $r$ near zero by Taylor's formula. For each sufficiently small $r$ its zero set in the angular variables is exactly $\mathcal K$. Indeed these directions give commuting constant fields with $y_z=0$. The Hessian normal to $\mathcal K$ is uniformly positive there by (11) and compactness, for $z$ in a fixed compact interval in the stated range. Away from a neighborhood of $\mathcal K$ positivity follows by continuity at zero. Shrink the negative interval if necessary.
+
+Use a smooth cutoff supported in the chart, one near zero. Integrate in the fast coordinates near $y_z(X)$. The resulting density in $\dd X$ has the form
+\[
+   \beta^{-b/2}\exp(-tW_z(r,\omega))
+       \big(A_z(r,\omega)+O(\beta^{-1})\big),\qquad
+                            t=2\beta r^4/V ,
+\]
+up to exponentially small tails. Take the cutoff radial in $X$ near the fast minimum. The smooth leading amplitude satisfies $A_z(0,\omega)=A_0(0)p_z$ independently of $\omega$. Here and below errors in amplitude expansions admit bounds for any prescribed finite number of parameter derivatives.
+
+For $t>0$ put
+\[
+              B_z(r,t)=t^3\int_{S^{11}}
+                     \ee^{-tW_z(r,\omega)}A_z(r,\omega)\dd\omega .
+\]
+The normal integration at $\mathcal K$ gives a smooth $b_z(r)$ such that
+\[
+ \begin{split}
+          B_z(r,t)&=b_z(r)+O(t^{-1})\quad(t\ge1),\\
+          B_z(r,t)&=O(t^3)\qquad(0<t\le1).
+ \end{split}                                                   \tag{12}
+\]
+Both bounds hold also after any fixed number of $r,z$ derivatives. We justify the required uniformity next.
+
+\parttitle{11}{Matching at the singular radius}
+For both integrations of Section~10 use coordinates along the zero manifold and ordinary coordinates $u$ transverse to it. After subtracting the minimum the function is $\tfrac12 u^T H(u)u$ by integrating its second derivative twice. The smooth coordinate change $u\mapsto H(u)^{1/2}u$ is nonsingular by positive definiteness at zero. Smooth dependence on the other coordinates and parameters holds on a finite collection of patches. Integrate Taylor expansions of the new amplitudes against the resulting Gaussian. The linear term integrates to zero and the next error gains one inverse power. Away from the patches the phase is bounded strictly above its minimum. This proves the uniform estimates, including their differentiated forms. An $O(\beta^{-1})$ fast amplitude error in these estimates costs $O(\beta^{-1}\log\beta)$ after the radial integral below.
+
+In polar coordinates, $r^{11}\dd r=(V/(2\beta))^3 t^3\dd r/r$. Thus after removing $\beta^{-A}$ and constant factors the central integral is
+\[
+                         \int_0^{r_*} B_z(r,2\beta r^4/V)
+                                     \frac{\dd r}{r} ,
+\]
+with a fixed outer chart radius $r_*$. For purposes of matching we may restrict to any smaller radius $r_0$ where the cutoff is one. The annulus outside it uses regular Gaussian integration. A sharp radial endpoint causes no error in this splitting because the fast variables are integrated first.
+
+Both $B_z(r,t)$ and $b_z(r)$ are even in $r$, by changing $\omega$ to $-\omega$. Hence
+\[
+   |B_z(r,t)-B_z(0,t)-b_z(r)+b_z(0)|
+                        \le C r^2\min(1,t^{-1}) .              \tag{13}
+\]
+Integrating the error against $\dd r/r$ gives $O(\beta^{-1/2})$ by splitting at $t=1$. The same statements hold after fixed $z$ derivatives. Thus the two contributions to match are the $r=0$ angular integral and the regular density difference $b_z(r)-b_z(0)$.
+
+\parttitle{12}{The central angular integral}
+We compute the remaining integral $B_z(0,t)$ by the singular values of the real $4\times3$ matrix $\omega$. Let $\lambda_1\ge\lambda_2\ge\lambda_3\ge0$ be the eigenvalues of $\omega^T\omega$. Their sum is one and
+\[
+                 w_0=\lambda_1\lambda_2+\lambda_1\lambda_3+
+                                  \lambda_2\lambda_3 .
+\]
+In surface measure on $S^{11}$ their density is proportional to $\prod_{i<j}(\lambda_i-\lambda_j)$ in simplex coordinates. Indeed for positive distinct singular values $s_i$ evaluate the differential of left and right orthogonal rotations at a diagonal rectangular matrix. The two off-diagonal entries of each pair have Jacobian $|s_i^2-s_j^2|$ in the two rotation parameters. The three rotations into the fourth row give $\prod_i s_i$. Passing from $s_i$ to $s_i^2$ cancels the latter factor. Radial separation, or conditioning a rotation-invariant Gaussian matrix on its radius, gives the assertion. The excluded repeated or zero singular values have measure zero. Conditional on these eigenvalues use independent Haar rotations on the two sides.
+
+Use variables $0<v<1$ and $0<u<U(v)$ with
+\[
+ \begin{split}
+  (\lambda_1,\lambda_2,\lambda_3)
+     &=\big(1-u,\,u(1+v)/2,\,u(1-v)/2\big),\\
+  a&=(3+v)/2,\quad b'=(3-v)/2,\quad
+  U(v)=1/a,\quad c=(3+v^2)/4 .
+ \end{split}
+\]
+The density including the Jacobian, up to the common constant, is
+$\tfrac12 u^2 v(1-au)(1-b'u)\dd u\dd v$ and $w_0=u(1-cu)$. We will use
+\[
+                    F(u,v)=\frac{(1-au)(1-b'u)}{(1-cu)^3}.
+\]
+The denominator stays away from zero on the closed region.
+
+\parttitle{13}{The share of one oriented area}
+For a Haar left rotation in Section~12, set
+\[
+             \zeta=\frac{|\omega_1\times\omega_2|^2}{w_0}.
+\]
+Conditionally on $u,v$ this random fraction can be written as
+\[
+  \zeta=q\sum_{i=1}^3 d_i n_i^2,\qquad
+     q\sim\unif[0,1],\quad n\sim\unif(S^2),\quad q,n
+                   \text{ independent},
+\]
+where
+\[
+   (d_1,d_2,d_3)=\frac{1}{1-cu}
+       \left(\frac{(1-u)(1+v)}2,
+             \frac{(1-u)(1-v)}2,\frac{u(1-v^2)}4\right).
+\]
+In fact the first two rows select a uniform orthonormal pair in $\RR^4$. Project its unit area element to the first three coordinates. Its squared norm is one minus the squared length of the projection of the fourth axis onto a uniform two-plane. The latter is uniform on $[0,1]$ by the two independent two-coordinate Gaussian sums of squares in the spherical construction. By rotation invariance in three dimensions the direction of the projected area element is uniform and independent of this norm. Applying the singular values multiplies the three squared area coordinates by the three pairwise products $\lambda_i\lambda_j$. This gives the claimed formula.
+
+In particular $\E\zeta=1/6$ at every $u,v$ and the representation extends smoothly in $u$ to zero. The expectation in this and the next two sections is over $q,n$. Write
+\[
+   H_\xi=1+\xi\zeta,\quad
+   M_\xi(u,v)=\E H_\xi^{-3},\quad
+   N_\xi(u,v)=\E(H_\xi^{-3}\log H_\xi).
+\]
+Use $\xi$ in compact subintervals of $(-1,\infty)$. The choice (11) has this property on the required parameter intervals.
+
+\parttitle{14}{Extracting the logarithm and its constant}
+Put $M_{\xi,0}=M_\xi(0,v)$, $N_{\xi,0}=N_\xi(0,v)$. Define
+\[
+ \begin{split}
+  D_{\rm c}(\xi)=\int_0^1 2v\Bigg(&M_{\xi,0}\log U(v)+N_{\xi,0}\\
+     &+\int_0^{U(v)}\big(F(u,v) M_\xi(u,v)-M_{\xi,0}\big)
+                                        \frac{\dd u}{u}\Bigg)\dd v .
+ \end{split}                                                     \tag{14}
+\]
+The inner integrand extends continuously to zero. Define $m(\xi)=\int_0^1 2v M_{\xi,0}\dd v$. Then with $b_0=b_{z=0}(0)$ from (12),
+\[
+ \begin{split}
+ \frac1{b_0}\int_0^T B_z(0,t)\frac{\dd t}{t}
+     =p_z\left[(\log T+\Euler-\tfrac32)m(\xi)
+                     +D_{\rm c}(\xi)\right]+O(T^{-1}).
+ \end{split}                                         \tag{15}
+\]
+Before common factors of angular measure and fast density, the leading term in $b_0$ is the product
+\[
+ \int_0^1(v/2)\dd v\int_0^\infty y^2\exp(-y)\dd y=1/2 .
+\]
+Set $y=t u$ in Section~12 and use that $1-cu$ is bounded below. The same substitution gives $b_z(0)/b_0=p_z m(\xi)$.
+
+Indeed integrate in $t$ first in (15). With
+$P_3(x)=\tfrac12\int_0^x y^2\exp(-y)\dd y$, the normalized integral divided by $p_z$ becomes
+\[
+     \int_0^1 2v\int_0^{U(v)}
+       F(u,v)\E\big[H_\xi^{-3} P_3(Tu(1-cu)H_\xi)\big]
+                                 \frac{\dd u}{u}\dd v .
+\]
+The logarithm comes from $u$ near zero. Its lower cutoff depends on $H_\xi$, which gives the $N_{\xi,0}$ term.
+
+\parttitle{15}{Evaluation of the central constant}
+In the argument of $P_3$ replace $(1-cu)H_\xi$ by $H_\xi(0,v)$ at cost $O(1/T)$ after integration. Indeed the difference of these factors is $O(u)$ and the derivative of $P_3$ at comparable argument is bounded by $C(Tu)^2\exp(-c'Tu)$. In the remaining multiplier subtract the value at zero. For its $O(u)$ difference we can replace $P_3$ by one with error $O(1/T)$. For the constant term use
+\[
+        \int_0^X P_3(y)\frac{\dd y}{y}
+             =\log X+\Euler-\tfrac32+O(\ee^{-X/2})
+                       \qquad(X\to\infty).
+\]
+This follows by exchanging integrals and using $\Gamma'(3)/\Gamma(3)=3/2-\Euler$. These estimates persist after fixed parameter derivatives by the smooth bounds on $H_\xi$ and exponential decay of derivatives of $P_3$. This proves (15).
+
+At $\xi=0$, formula (14) is elementary. Let $d=ab'$, $A'=c-d/c$, $B'=c-3+d/c$, $h_0=1-cU$. The expression inside the outer weighted integral becomes
+\[
+    \log(U/h_0)+\frac{A'}c(h_0^{-1}-1)
+                         +\frac{B'}{2c}(h_0^{-2}-1).
+\]
+This follows by partial fractions in $u$. Here $U/h_0=4/((3-v)(1+v))$. After multiplication by $2v$ the rational part reduces to
+\[
+                  -3v-4+\frac1{v+1}-\frac9{v-3}.
+\]
+Its integral is $-8\log2-11/2+9\log3$. The logarithmic part integrates to $-9\log3+3+10\log2$. Thus
+\[
+                    D_{\rm c}(0)=2\log2-\tfrac52.             \tag{16}
+\]
+Also $D_{\rm c}'(0)=-D_{\rm c}(0)/2+1/6$ by the mean in Section~13.
+
+\parttitle{16}{The common density in the overlap}
+We make the identification of amplitudes in (12) with the regular calculation explicit. In a central chart the rank-one fields at radius $r$ give links in direction $i$ with angle $r n_i/L^2$ about the common color axis. The holonomy angles are $r n_i/L$. Hence on the flat locus near any central point,
+\[
+                              |\pp|=2r/L.                     \tag{17}
+\]
+This identity uses the orthonormal normalization of the constant modes, and it is exact on that locus.
+
+On any closed annulus within the central chart and away from its outer cutoff, insert a smooth radial test. The leading coefficient after multiplication by $\beta^A$ can be evaluated in two ways. Section~10 gives a constant times $b_z(r)\dd r/r$ by integration of the fast and then angular variables. Sections~6--7 give another constant times $\mu_L(\pp)m_z(\pp)\dd\pp$ in the regular angular chart after gauge integration. The constants are independent of $r,z$, including the Jacobians in the quotient and the number of equivalent center charts. Both computations evaluate the same integral with the same test. Derivatives of the test away from the flat locus do not enter the leading Gaussian integral. Equality for all such tests identifies the radial densities on every open overlap.
+
+In particular normalize by the unmodified coefficient of $\dd r/r$ as $r\downarrow0$. Since $\mu_L\sim|\pp|^{-4}$, (17) yields
+\[
+     p_z m(\xi)=\frac1{|S^3|}\int_{S^3} m_z(0,\omega)\dd\omega
+                    =p_z\frac{\log(1+\xi)}{\xi}
+                    =:L_z,                                   \tag{18}
+\]
+where $m_z(0,\omega)$ denotes the directional limit. The second equality uses (4), (8), and the uniform angular variable of Section~4. The division by $\xi$ is by continuity at zero. This derives the logarithmic coefficient in (15) without evaluating another multidimensional integral.
+
+\parttitle{17}{Cancellation of the matching radius}
+Let $Z_z$ be the integral with action $S_z$. Choose $C_L>0$ so that the regular Gaussian coefficient of $Z_0$ after multiplication by $\beta^A/C_L$ is $4\mu_L(\pp)\dd\pp/|S^3|$. By the overlap argument, in the same normalization the central radial measure is $4B_z(r,t)\dd r/(b_0r)$. This includes all center charts together.
+
+Restrict the central contribution to $r<r_0$ and use (13). The term with $r$ set to zero equals (15) with $T=2\beta r_0^4/V$, because $4\dd r/r=\dd t/t$. The remaining integral of $4(b_z(r)-b_z(0))\dd r/(b_0r)$ converges at zero. By Section~16, combining it with the regular exterior yields
+\[
+                   \mathcal I(m_z)-4L_z\log(2r_0/L).
+\]
+For example, first integrate the regular part down to $r'>0$. In the inner annulus subtract $4L_z\log(r_0/r')$ and let $r'$ decrease to zero. This is exactly the cutoff of (5) by (17). The regular exterior can be treated with smooth cutoffs and the regular annulus inside the same coordinates, so the remainder bounds from (12)--(13) apply.
+
+The two logarithms of $r_0$ cancel and
+\[
+  \log(2\beta r_0^4/V)-4\log(2r_0/L)=\log\beta-3\log2 .
+\]
+We obtain
+\[
+ \frac{\beta^A Z_z}{C_L}=
+ L_z(\log\beta-3\log2+\Euler-\tfrac32)
+             +\mathcal I(m_z)+p_z D_{\rm c}(\xi)
+                               +O_z(\beta^{-1/2}).            \tag{19}
+\]
+In particular (16) gives the denominator shift in (6). All estimates for (19) hold in each fixed finite differentiability norm in $z$ on the stated compact intervals.
+
+\parttitle{18}{The rectangular transform and the limiting law}
+For $Y_{a_1,a_2}=\beta O$, divide (19) by its value at zero. This gives the general formula
+\[
+   \E\exp(-zY_{a_1,a_2})=L_z+\frac{
+   \mathcal I(m_z-L_z)+p_z D_{\rm c}(\xi)-L_zD_{\rm c}(0)}
+                      {\ell_\beta}
+                      +O_z(\beta^{-1/2}/\ell_\beta).           \tag{20}
+\]
+Here $L_z=(1+zQ)^{-3/2}M(\xi)$, $\xi=z\kappa/(1+zQ)$, with $Q$ and $\kappa$ as in Section~9. Formula (20) includes an elementary distributional interpretation. Let $U$ be uniform on $[0,1]$ and $Z_1,Z_2,Z_3$ independent standard normals independent of $U$. The limiting loss is distributed as
+\[
+         \frac{Q}{2}Z_1^2+
+              \frac{Q+\kappa U}{2}(Z_2^2+Z_3^2) .
+\]
+Calculate the conditional Laplace transform and then integrate over $U$ to recover $L_z$. Convergence follows by the continuity theorem for Laplace transforms of nonnegative variables. Moment convergence follows by the differentiated version of (20). For $a_1=a_2=L$ we have $Q=0$, $\kappa=1$. This proves Theorem~\ref{law} and (7).
+
+At zero, $-L'_0=3Q/2+\kappa/2$. Moreover
+\[
+   \left.\frac{\rd}{\rd z}\big(p_z D_{\rm c}(\xi)-L_zD_{\rm c}(0)\big)
+                       \right|_{z=0}=\kappa/6
+\]
+by (16) and its derivative. The negative derivative of the regular term is given by (8). This proves both rectangular coefficients of (6). The finite part commutes with differentiation by the uniform directional expansion in (4).
+
+\parttitle{19}{The plaquette and a winding test}
+For $a_1=a_2=1$, cubic symmetry in four dimensions gives
+\[
+       Q_{1,1}(0)=\frac{V-1}{2V},\qquad
+       \frac1{6}\sum_{i<j}Q_{1,1}^{ij}(\pp)=\tfrac12
+                                                       \quad(\pp\ne0).
+\]
+In the second identity each direction occurs in three of the six pairs. Thus the regular correction in (6) is zero, leaving $-1/(6V)$. There is an independent way to see this coefficient. By translation and rotation symmetry the mean plaquette loss equals $\E S/(6V)$. Apply the same partition asymptotic uniformly to the action $(1+u)S$ and differentiate at $u=0$. This is justified by the parameter estimates in Sections~10--11, with $W$ and the fast Hessian multiplied by $1+u$. The logarithmic derivative gives
+\[
+           \beta\,\E S=A-1/\ell_\beta+O(\beta^{-1/2}/\ell_\beta).
+\]
+This agrees with the first two plaquette coefficients.
+
+For a winding insertion $b=1-|P_i|$ the regular leading factor is $1-\cos(\pp_i/2)$ in the folded cell. It vanishes quadratically at each center. To see the effect on the central integral one may multiply by a smooth cutoff there. The fast Gaussian amplitude at $r=0$ is then zero, so (13) leaves just the regular integral. Elsewhere $b$ is continuous, which suffices for the leading normal Gaussian limit on the compact regular exterior. This gives $D_P$ in (6). The same proof works for the square of the mean of these four absolute-trace losses, by inserting the corresponding function of the angles. This finishes Theorem~\ref{cor}. \hfill$\square$
+
+\parttitle{20}{A uniform law for the logarithm of the radius}
+A second uniform variable occurs in the approach to the central points. It can be distinguished from the angular variable $U$ in Theorem~\ref{law}.
+
+For the four windings based at the origin define
+\[
+      d(H)=\left(\sum_{i=1}^4(1-|P_i|)\right)^{1/2},\qquad
+      R_\beta=-4\log d(H)/\log\beta .
+\]
+Its value at an exact zero can be chosen arbitrarily, since the finite-coupling Haar density gives that event probability zero. We claim $R_\beta$ tends in law to a uniform variable on $[0,1]$, independently of the limiting loss of any one fixed rectangle.
+
+First replace $d(H)$ by $r$ on the central charts and set it to a fixed positive value outside. For $0<a<b<1$, restrict the radial integral to
+$\beta^{-b/4}<r<\beta^{-a/4}$. Uniformly there $t\to\infty$ and $r\to0$. The bounds in (12) give
+\[
+  \E\big[\exp(-zY_{a_1,a_2})
+       \Id_{\{\beta^{-b/4}<r<\beta^{-a/4}\}}\big]\to (b-a)L_z .
+\]
+The exterior has probability $O(1/\log\beta)$. At $z=0$ the intervals exhaust unit mass as $a\downarrow0$, $b\uparrow1$.
+
+In these same annuli the fast variable has Gaussian tails at scale $\beta^{-1/2}$ by the fast-coordinate change in Section~11. For the original law its minimizer is zero. Uniformly for $y=o(r)$, expansion of the four windings in the chart gives
+\[
+               d(H)^2=r^2/(2L^2)+o(r^2).
+\]
+Indeed each constant contribution to its increment is $X_i/L$ to first order. The fast linear terms are $O_L(|y|)$. This suffices for replacing the radius in probability on the indicated annuli. The mixed interval and Laplace limits prove the claim.
+
+\parttitle{21}{Numerical evaluation of the angular terms}
+The estimates through Section~20 require no quadrature. To evaluate (14), first average in $q$ in Section~13. With $x=\xi\sum d_i n_i^2$, the two averages of $(1+xq)^{-3}$ and $(1+xq)^{-3}\log(1+xq)$ are, respectively,
+\[
+   \frac12\left(\frac{1}{1+x}+\frac1{(1+x)^2}\right),
+      \qquad \frac{x(2+x)-2\log(1+x)}{4x(1+x)^2}.
+\]
+Use their continuous values at zero. For the first average one can also integrate the azimuthal angle exactly. At $|n_3|=y$ the two extrema of $1+x$ are $a_i=1+\xi((1-y^2)d_i+y^2d_3)$ for $i=1,2$. The azimuthal mean is
+\[
+          \frac{1+1/(2a_1)+1/(2a_2)}{2\sqrt{a_1a_2}} .
+\]
+Use the mean of the reciprocal of $a_1\cos^2\theta+a_2\sin^2\theta$ and its derivative under a common additive shift. The remaining $y$ is uniform on $[0,1]$.
+
+For the regular density (2), eliminate one momentum direction. With $x$ the sum of the other three squared lattice frequencies and $r=2L\operatorname{arsinh}(\sqrt x/2)$,
+\[
+     \prod_{n_4=0}^{L-1}\lambda_n(\pp)
+        =4\big(\sinh^2(r/2)+\sin^2(\pp_4/2)\big).
+\]
+This follows by the roots of unity identity. For the untwisted zero transverse mode the product excluding zero is $L^2$. Logarithmic differentiation in $x$ gives the needed sum of inverses for a loop whose directions are among the three retained ones. This reduces the computation at one point from $L^4$ to $L^3$ terms.
+
+\parttitle{22}{Computing the spherical finite part}
+For square loops and the winding average use the symmetries of the cell. On a positive facet put $n=(1,u,v,w)$ with $0\le u,v,w\le1$ and $\pp=t n$, $0<t<\pi$. The angular probability element on the facet, after including all signs and faces, is
+\[
+                        \dd\pi(n)=\frac{32}{\pi^2|n|^4}
+                                            \dd u\dd v\dd w .
+\]
+Here the symbol on the left denotes a probability measure. The factor counts 16 sign patterns and four choices of the largest coordinate. Put $a(t,n)=|tn|^4\mu_L(tn)$ and $f_0(n)=\lim_{t\downarrow0} f(tn)$. Formula (5) becomes
+\[
+ 4\int \left(f_0(n)\log(\pi |n|)+
+       \int_0^\pi\big(a(t,n) f(tn)-f_0(n)\big)\frac{\dd t}t
+                                            \right)\dd\pi(n).  \tag{21}
+\]
+The logarithm accounts for the difference between a sphere and a cube. Omitting it need not preserve a finite part with zero angular mean.
+
+One can average the integrands for a loop in directions $(1,2),(1,3),(2,3)$ with weights $1/4,1/4,1/2$. Indeed half the pairs use the largest coordinate, and the other three coordinates are exchangeable in the integral. This rule avoids using direction four in the numerator. For the linear mean correction we subtract the directional fraction of (4) at every point. Its centered version integrates to zero even after weighting by any permutation-invariant density and imposing a spherical cutoff. For the nonlinear transform we retain the full correction in (21).
+
+The program \cod{toron\_coefficients.py} implements these formulas with tensor Gauss--Legendre quadrature. It cross-checks the reduced determinant and response against the full momentum lists at twelve points. It also checks the exact scalar value (16) and the angular log coefficient of (18).
+
+\parttitle{23}{A second derivation of the angular law}
+There is an independent check of (18) using the moments at $u=0$ in Section~13. Write $x=(1+v)/2$, $y=(1-v)/2$, with $v$ of density $2v$ on $[0,1]$. For $n$ uniform on $S^2$, the $k$-th moment of $x n_1^2+y n_2^2$ at fixed $v$ is
+\[
+     \frac{(k!)^2}{(2k+1)!}
+        \sum_{j=0}^k\binom{2j}{j}\binom{2k-2j}{k-j}x^j y^{k-j}.
+\]
+This follows from the ordinary spherical moments, obtained by separating the radius of a three-dimensional Gaussian.
+
+The generating function of the inner sums averaged over $v$, near $t=0$, is
+\[
+ \int_0^1\frac{2v\dd v}{\sqrt{(1-2t)^2-4t^2v^2}}
+        =\frac{1-2t-\sqrt{1-4t}}{2t^2}.
+\]
+The coefficient of $t^k$ is the Catalan number $\binom{2k+2}{k+1}/(k+2)$. The resulting moment is $2/((k+1)(k+2))$. Multiplying by the $k$-th moment of the independent uniform $q$ gives
+\[
+      \E_{v,q,n}\zeta^k=\frac{2}{(k+1)^2(k+2)} .
+\]
+Thus expanding $(1+\xi\zeta)^{-3}$ indeed gives the coefficients $(-1)^k/(k+1)$ of $M(\xi)$. Both analytic functions agree on the whole interval $\xi>-1$ by continuation. This route identifies the leading distribution without the regular determinant computation. To get the finite part one still needs to match the two regions.
+
+\parttitle{24}{Growth of the finite-size coefficients}
+We next vary the size \emph{after} extracting the coefficients at fixed size. Write $Q_L=Q_{L,L}$ in this section and the next three sections. Define $g=G_3(0)$ for the ordinary inverse combinatorial Laplacian on $\ZZ^3$, as in \cite[Section 18]{perimeter}.
+
+\begin{theorem}\label{growth}
+The density $\mu_L$ tends pointwise off zero to a positive density $\mu_\infty$ on $\mathcal B$ and $B_L$ has a finite limit. Moreover
+\[
+       \lim_{L\to\infty}\frac{D_{L,L}}{L}
+        =\frac{4g}{|S^3|}\int_{\mathcal B}\mu_\infty(\pp)
+                       \sum_{i=1,2}4\sin^2(\pp_i/2)\dd\pp>0 .
+\]
+For every fixed $z>0$, $D(z)+2M(z)\log L$ has a finite limit.
+\end{theorem}
+
+To control the determinant, put
+\[
+      \Lambda_{n,L}=L^2\lambda_n,\qquad
+      K_L(s,\pp)=\sum_n\exp(-s\Lambda_{n,L}(\pp)).
+\]
+Equation (2) gives
+\[
+       \mu_L=\frac{\exp(2H_L)}{\Lambda_{0,L}^2},\qquad
+       H_L=\int_0^\infty
+          \big(K_L(s,\pp)-K_L(s,0)-\ee^{-s\Lambda_{0,L}(\pp)}+1\big)
+                                    \frac{\dd s}{s}.          \tag{22}
+\]
+This is the integral of the difference of the sums over $n\ne0$, by the logarithm identity. We show that $H_L$ is bounded by $C|\pp|^2$ uniformly and has a pointwise limit. The subtraction of the $n=0$ mode must be made also in the large-$s$ estimate.
+
+\parttitle{25}{Uniform control of the regularized determinant}
+For $s\ge1$ use centered momentum representatives. For $n\ne0$,
+$\Lambda_{n,L}(\pp)\ge c|n|^2$ on the angular cell by the sine chord bound. Indeed in a nonzero coordinate the distance of $2\pi n_i+\pp_i$ from $2\pi L\ZZ$ is at least $\pi |n_i|$. The first derivatives of $\Lambda_{n,L}$ are bounded by $C(1+|n|)$ and second derivatives by $C$. The nonzero sum is even in $\pp$, so Taylor expansion bounds the parenthesis in (22) by $C|\pp|^2(s+s^2)\exp(-cs)$.
+
+For $s\le1$ let $p_T$ be the continuous-time walk kernel on $\ZZ^4$ with generator minus the positive combinatorial Laplacian. Fourier inversion with $T=L^2s$ gives
+\[
+ K_L(s,\pp)=L^4\sum_{a\in\ZZ^4}p_T(La)\ee^{\ii a\cdot\pp}.
+\]
+By symmetry the difference from $K_L(s,0)$ is at most $C|\pp|^2 L^4\sum |a|^2p_T(La)$. Fourier inversion gives $\sup_x p_{T/2}(x)\le C(1+T)^{-2}$. The eighth moment at time $T/2$ is at most $C(T+T^4)$ by expanding the coordinate moment generating function $\exp(T(\cosh u-1))$. Split the convolution at half time and use this bound for a displacement of at least $|La|/2$. Then
+\[
+      L^4\sum_{a\ne0}|a|^2p_T(La)
+                \le C L^{-4}(1+T)^{-2}(T+T^4)
+                                  \sum_{a\ne0}|a|^{-6}\le C' s .
+\]
+The subtracted zero term costs at most $C s|\pp|^2$ as well. This proves the required integrable bound in (22).
+
+\parttitle{26}{A sum over the other three coordinates}
+At fixed $s>0$ use dominated convergence on the centered momentum list in (22). The limit uses $n\in\ZZ^4$ and $\Lambda_{n,\infty}=|2\pi n+\pp|^2$. Thus $\mu_\infty=\exp(2H_\infty)/|\pp|^4$ with the corresponding integral. Since $|\pp|^4\mu_L=1+O(|\pp|^2)$ uniformly, the finite part $\mathcal I(1)$ tends to its limiting version $\mathcal I_\infty(1)$. This proves the assertion on $B_L$.
+
+For the loop let $b_i=4\sin^2(\pp_i/2)$. The identity $d_i R_L(p_i)=b_i$ follows by the geometric sum. Separate the zero momentum term $q_L$ of (3). For $\pp=r\omega$,
+\[
+   q_L=\omega_1^2+\omega_2^2+O(r^2)
+\]
+uniformly in $L$, by expansion of the finite sine quotients normalized by $L$. For the remaining terms write
+\[
+     Q_L=q_L+L(b_1 A_{2,L}+b_2 A_{1,L}),\qquad
+     A_{i,L}=\sum_{n_i}\frac{R_L(p_i)}{L^2}
+             \left(\frac{1}{L^3}\sum_{\widehat n_i:\ n\ne0}
+                                    \frac1{\lambda_n(\pp)}\right).
+\]
+The weights in the outer sum are nonnegative with sum one by discrete Fourier orthogonality, and are at most $C/(1+|n_i|)^2$ on the centered grid. In the inner sum the other three components $\widehat n_i$ vary. It is bounded below by $(1-L^{-3})/16$ and above by a constant using the lower bound on $\Lambda_{n,L}$. For fixed $n_i$ it tends to $g$ uniformly in $\pp$. Indeed indices $|\widehat n_i|\le\delta L$ cost at most $C(\delta+L^{-1})$ and away from zero the Riemann sum converges uniformly. The summable weights imply $A_{i,L}\to g$ uniformly.
+
+\parttitle{27}{Two different rates}
+In (6) with both sides $L$, the finite part of $q_L-1/2$ is uniformly bounded by its expansion in Section~26. The functions $b_i$ cancel the nonintegrable singularity. Dominated convergence therefore gives the claimed positive limit of $D_{L,L}/L$.
+
+For the transform fix $z>0$, put $m_L=(1+zQ_L)^{-1}$ and $u=\omega_1^2+\omega_2^2$. We show
+\[
+  \lim_{L\to\infty}\big(\mathcal I(m_L)+2 M(z)\log L\big)
+     = 2\int_0^1\frac{\log((1+zu)/(z g u))}{1+zu}\dd u .       \tag{23}
+\]
+Outside a fixed ball about zero the integral of $\mu_L m_L$ tends to zero by dominated convergence, since $b_1+b_2>0$ almost everywhere. In the unit ball write $r=|\pp|$ and change radius to $\rho=r\sqrt L$. Then
+\[
+       Q_L(\rho\omega/\sqrt L)\longrightarrow u(1+g\rho^2)
+\]
+at each fixed $\rho>0$. The subtraction in (5) is now made at radius $\delta\sqrt L$, giving the additional $2 M(z)\log L$ on the left. More explicitly, subtract $(1+zu)^{-1}\Id_{\rho<1}$ inside the integral in $\dd\rho/\rho$ after including the factor $r^4\mu_L$. The difference for $\rho<1$ is $O_z(\rho^2)$ uniformly. For $1<\rho<\sqrt L$ the integrand before radial measure is bounded by $C/(1+c z u\rho^2)$ by Section~26 and $b_1+b_2\ge c r^2 u$. Its angular average is integrable against $\dd\rho/\rho$ at infinity.
+
+Take the limit and integrate in $\rho$ for $u>0$ to obtain (23). The uniform law of $u$ gives the displayed ordinary integral. Equation (7) now proves the last assertion of Theorem~\ref{growth}. \hfill$\square$
+
+\parttitle{28}{Numerical coefficients and independent checks}
+Here are approximate coefficients for a full-period square. The value $D(1)$ corrects the mean of $\exp(-Y)$. All logarithms in the formulas are natural.
+\[
+\begin{array}{r|rrrr}
+ L&B_L&D_P&D_{L,L}&D(1)\\ \hline
+ 2 &0.04024&0.73507&2.01389&-0.60635\\
+ 3 &2.13503&1.20665&6.75263&-1.56014\\
+ 4 &4.79257&1.91750&16.01405&-2.91533\\
+ 6 &7.78071&2.81596&39.23909&-5.03736\\
+ 8 &8.76945&3.13145&61.48573&-6.19417\\
+ 12&9.38206&3.33117&103.83059&-7.44786\\
+ 16&9.58189&3.39702&145.31922&-8.18298
+\end{array}
+\]
+The table uses order 14 per angular variable in the regular integral. The largest change in the program's set of coefficients between orders 10 and 14 is below $1.8\cdot10^{-5}$. This is a floating-point comparison, not a rigorous error bound. The $L=4$ case also has an order 20 check.
+
+\topic{Other routes to the formulas}
+The file \cod{toron\_hessian.py} constructs the incidence and curl matrices on sites in a root space with a flat background. It compares the Hessian spectrum and responses of 87 rectangular currents with the Fourier calculation. At six noncentral backgrounds it also compares the density in (2) using the scalar matrix spectrum.
+
+The script \cod{toron\_moments.py} checks the angular moments through order 40 and 11,275 rational partial fractions. The ten declarations in \cod{ToronMoments.lean} include the general factorial cancellation, the reduced Gram variables, the rational identities in Section~15 and the logarithmic radius cancellation. They do not formalize the entire argument.
+
+\parttitle{29}{A collective update for the numerical test}
+A local heatbath simulation of the weakly coupled torus can retain a strong dependence on the starting holonomies. This motivated the following additional transition. It leaves the Wilson density invariant. No claim about its mixing time is needed.
+
+Choose a direction $m$. At fixed source coordinate $x_m$ rotate the entire plane of links in direction $m$. The axes $v_x\in\mathfrak{su}(2)$ depend only on the unchanged transverse links. For an initial axis use the imaginary quaternion part of a winding in a transverse direction, based at $x$. Cycle through those directions between sweeps. Apply a fixed number of simultaneous averages
+\[
+ v_x\longleftarrow\tfrac14 v_x+
+            \tfrac18\sum_{y\sim x,\ y_m=x_m}\Ad(U_{xy})v_y .
+\]
+Put $E=\sum_{xy}|v_x-\Ad(U_{xy})v_y|^2$ over positive transverse edges in the plane. Propose
+\[
+      U_m(x)\longmapsto\exp(t v_x) U_m(x),\qquad
+      t\sim\mathcal N\!\left(0,\frac{2.25^2}{\beta E}\right).
+\]
+When $E\le10^{-24}$ use zero displacement. Each plane has its own independent draw. Accept with probability $\min(1,\exp(-\beta\Delta S))$ based on its own change in action.
+
+Each multiplier is a fixed left translation given the transverse links and $t$. The opposite sign is its inverse with identical proposal density. The change preserves product Haar, so the Metropolis acceptance gives detailed balance for this move. Every plaquette involving direction $m$ uses two such links with the same source coordinate $x_m$. Thus the conditional factors and acceptance decisions separate across the parallel planes. Composing the updates and ordinary heatbath and reflection sweeps preserves the target law even when the composition is not reversible.
+
+\parttitle{30}{Sensitivity to the start}
+The program \cod{plane\_move.py} checks at $L=4,6,8$ that the recalculated axes and scale are unchanged by the proposal. The maximum difference between the sum of the proposed log ratios and a full action recomputation was below $2.4\cdot10^{-11}$. Reversal of all proposals had maximum quaternion error below $4\cdot10^{-16}$. Independent matrix products check the winding statistic.
+
+For a comparison on $16^4$ at $\beta=1024$, each run used 24 chains split equally between three initializations. The local cycle is one heatbath and three reflection sweeps. The second run adds one collective sweep with eight averaging steps. Both used the same local random number keys, 1,280 warmup cycles and 384 observations four cycles apart. Let $A$ denote $\beta$ times the mean trace loss on the $8\times8$ square and $B$ the mean absolute-trace loss on the winding lines. The table shows estimates with standard errors from the dispersion of chain means.
+\[
+ \begin{array}{ll|rrr}
+    &\text{updates}&\text{identity}&\text{flat}&\text{Haar}\\\hline
+ A&\text{local}&10.6613(25)&10.6881(17)&10.6794(29)\\
+ A&\text{added}&10.6665(33)&10.6811(12)&10.6734(33)\\
+ A&\text{longer}&10.6702(14)&10.6718(14)&10.6725(12)\\
+ B&\text{local}&0.0266(34)&0.5082(212)&0.3071(523)\\
+ B&\text{added}&0.1166(399)&0.3277(567)&0.2455(470)\\
+ B&\text{longer}&0.2066(233)&0.1937(244)&0.1988(150)
+ \end{array}
+\]
+The flat start has commuting links with noncentral holonomies. The longer run used a fresh key, 36 chains, 12 averaging steps, 4,096 warmup cycles and 1,024 observations four cycles apart. Its acceptance rate was 0.566. Several conditions changed, so the reduction in start dependence in this last comparison cannot be attributed to a single change. These results are diagnostics, with no guarantee of global equilibrium.
+
+\parttitle{31}{Comparison with the logarithmic correction}
+The separate program \cod{toron\_sampling.py} uses the commutator of two winding lines to measure $Y$. A second kernel follows all four sides of the loop. The maximum discrepancy in a check of the winding mean and the first two moments of $Y$ was below $5\cdot10^{-13}$.
+
+At side four, the initial scan used 144 chains at each of five couplings $\beta=2^j$ for $j=8,12,16,20,24$. A cycle consists of a heatbath sweep, two reflection sweeps and the collective sweep of Section~29. There were five averaging steps, 1,536 warmup cycles and 512 measurements four cycles apart. The coefficient formula is calculated from the integrals with no parameters fitted to this scan.
+
+\includegraphics[width=\linewidth]{toron-scan.pdf}
+\legend{The solid curves are the two-term formulas for $\E Y$ and $\E\exp(-Y)$. The points are the first scan, offset horizontally within each group for visibility. Bars give one estimated standard error over chains of the same start class. The dashed values are the limiting means.}
+
+At $j=24$ the three estimates of $\E Y$ were $1.133(56)$, $1.237(56)$ and $1.257(52)$, in the order of the preceding table. The correction formula gives $1.2473$, compared with the asymptotic value $1/2$. Two couplings were run again with new streams and more sampling as described on the next page.
+
+\parttitle{32}{A larger repeat on the small torus}
+Each later run used 288 chains, 96 per start class, with 4,096 warmup cycles, six averaging steps and 1,024 observations four cycles apart. We report $B$ from Section~30, the full-period $Y$, and $F=\exp(-Y)$. Entries in the formula column include the inverse shifted logarithm, without a bound on the omitted finite-coupling remainder.
+\[
+\begin{array}{rl|rrrr}
+ j&&\text{formula}&\text{identity}&\text{flat}&\text{Haar}\\\hline
+16&B&0.12073&0.1198(26)&0.1225(29)&0.1201(28)\\
+  &Y&1.50826&1.501(20)&1.521(23)&1.503(22)\\
+  &F&0.50960&0.5112(31)&0.5076(34)&0.5108(35)\\
+24&B&0.08949&0.0893(29)&0.0867(33)&0.0885(31)\\
+  &Y&1.24734&1.247(24)&1.224(27)&1.239(25)\\
+  &F&0.55710&0.5568(39)&0.5611(44)&0.5587(40)
+\end{array}
+\]
+The later measurements also include $\exp(-zY)$ at $z=1/4$ and $z=4$. Across these five observables, both couplings and three start classes, the largest absolute difference from the formula in units of the reported chain standard error was less than one. The observables share the same configurations, and the couplings of the repeat were selected after the first scan. No independence of these comparisons, formal goodness of fit or controlled asymptotic remainder is inferred.
+
+The discrepancy between $1/2$ and the observed means even at $\beta=2^{24}$ illustrates the need for a quantitative correction. The slow convergence is a property of this observable and regulator. A larger value of $\beta$ at fixed $L$ does not test the infrared behavior of a large physical volume.
+
+\parttitle{33}{Interpretation and references}
+The full-period commutator is sensitive to both the singular flat measure and the number of fast modes. Its limiting law and the shift in (6) were obtained without assuming that the reduced matrix integral with no cutoff is finite. In four dimensions for $\SU(2)$ that integral diverges. In this derivation its logarithmic growth is matched with the compact geometry away from the center.
+
+Theorem~\ref{growth} quantifies one obstruction to a joint limit. A term of size $D_{L,L}/\ell_\beta$ can be large on a trajectory of increasing $L$. Remainder estimates in (19) were proved at fixed $L$. In particular the limiting law in Theorem~\ref{law} is not asserted at fixed physical volume or in an infinite-volume vacuum. No mass-gap conclusion follows.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{1pt}
+\bibitem{coste} A. Coste, A. Gonz\'alez-Arroyo, J. Jurkiewicz and C. P. Korthals Altes, \href{https://doi.org/10.1016/0550-3213(85)90064-1}{Zero-momentum contribution to Wilson loops in periodic boxes}, Nucl. Phys. B 262 (1985), 67--94.
+\bibitem{austing} P. Austing and J. F. Wheater, \href{https://arxiv.org/abs/hep-th/0101071}{The convergence of Yang--Mills integrals}, hep-th/0101071.
+\bibitem{asano} Y. Asano and J. Nishimura, \href{https://arxiv.org/abs/2303.01008}{The dynamics of zero modes in lattice gauge theory}, JHEP 11 (2023) 204, especially Sections 2--4.
+\bibitem{periodic} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/eba3f23894dcf46d8f2472dc9c853384a420443c/papers/periodic.pdf}{The low spectrum of a periodic Wilson lattice at fixed spatial size}, companion review manuscript. The based quotient in its Sections 4 and 10 is used here with four directions instead of three.
+\bibitem{perimeter} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript. See also the sampling diagnostics in Sections 30--31.
+\end{thebibliography}
+\endgroup
+\end{document}

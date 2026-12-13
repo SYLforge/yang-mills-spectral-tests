@@ -44,6 +44,7 @@ TITLES = {
     "periodic": ("Periodic gauge fields", "The low spectrum of a periodic Wilson lattice at fixed spatial size"),
     "electric": ("Electric flux", "The electric-flux exponent and sector ratios in a periodic Wilson box"),
     "perimeter": ("Wilson loops", "A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops"),
+    "torons": ("Finite volume", "Logarithmic corrections and the law of a full-period loop in SU(2) lattice theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1534,6 +1535,71 @@ def spread_line(path):
     c.save()
 
 
+def toron_scan(path):
+    """Values from the five-coupling series in numerics/toron_sampling.py."""
+    import math
+    c=Canvas(str(path),pagesize=(500,214),invariant=1)
+    c.setTitle("The two-term expression and three classes of initial states")
+    c.setAuthor("")
+    rows=[
+        [(2.041349,.023112),(.416207,.002884),(2.038804,.032238),(.416228,.004081),
+         (2.037195,.035339),(.416832,.004501)],
+        [(1.684585,.035712),(.477112,.004938),(1.743770,.034344),(.468150,.005023),
+         (1.795578,.037861),(.460944,.005585)],
+        [(1.559580,.048205),(.501901,.007640),(1.514557,.043842),(.509243,.006825),
+         (1.560326,.044056),(.501832,.006837)],
+        [(1.351478,.047517),(.538025,.007729),(1.341477,.048577),(.539151,.007908),
+         (1.354361,.052471),(.538670,.008513)],
+        [(1.132728,.055830),(.575824,.009331),(1.236685,.056044),(.559619,.009266),
+         (1.257302,.051734),(.556455,.008418)]]
+    colors=[SEA,WARM,"#6C55A5"]
+    def point(x,y,g):
+        c.setFillColor(HexColor(colors[g]))
+        if g==0:
+            c.circle(x,y,2.2,stroke=0,fill=1)
+        elif g==1:
+            c.rect(x-1.9,y-1.9,3.8,3.8,stroke=0,fill=1)
+        else:
+            p=c.beginPath()
+            p.moveTo(x,y+2.8); p.lineTo(x-2.7,y-2); p.lineTo(x+2.7,y-2); p.close()
+            c.drawPath(p,stroke=0,fill=1)
+    for panel in range(2):
+        left=30+254*panel
+        x=lambda j:left+11.7*(j-8)
+        y=(lambda v:44+79*(v-.4)) if panel==0 else (lambda v:44+401*(v-.38))
+        label(c,left-18,201,("MEAN LOSS  Y","MEAN OF  exp(-Y)")[panel],9,INK,"Helvetica-Bold")
+        for val in ([.5,1.,1.5,2.] if panel==0 else [.4,.5,.6,.7]):
+            label(c,left-6,y(val)-2.6,f"{val:.1f}",8,MUTED,anchor="right")
+            c.setStrokeColor(HexColor(RULE)); c.setLineWidth(.4)
+            c.line(left-3,y(val),x(24)+7,y(val))
+        lim=(.5,math.log(2))[panel]
+        c.setDash(3,2)
+        c.setLineWidth(.95); c.setStrokeColor(HexColor(INK))
+        c.line(left-3,y(lim),x(24)+7,y(lim))
+        c.setDash()
+        p=c.beginPath()
+        for j in range(161):
+            s=8+j/10
+            b=lim+(16.014045437,-2.91533339)[panel]/(4.792565285+s*math.log(2))
+            (p.lineTo if j else p.moveTo)(x(s),y(b))
+        c.setLineWidth(1.1); c.drawPath(p,fill=0,stroke=1)
+        for k,row in enumerate(rows):
+            val=8+4*k
+            label(c,x(val),31,str(val),8,INK,anchor="center")
+            for g in range(3):
+                mid,err=row[2*g+panel]
+                xx=x(val)+(g-1)*5
+                c.setStrokeColor(HexColor(colors[g])); c.setLineWidth(.85)
+                c.line(xx,y(mid-err),xx,y(mid+err))
+                point(xx,y(mid),g)
+        label(c,x(24)+17,31,"j",9,INK,"Times-Italic")
+    for g,txt in enumerate(["identity","commuting","Haar"]):
+        point(122+100*g,10,g)
+        label(c,130+100*g,7,txt,9,INK)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1615,6 +1681,8 @@ def build(key, scratch, target, cached):
         electric_actions(work/"actions.pdf")
     if key == "perimeter":
         spread_line(work/"spread.pdf")
+    if key == "torons":
+        toron_scan(work/"toron-scan.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

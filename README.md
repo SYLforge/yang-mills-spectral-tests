@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Logarithmic corrections and the law of a full-period loop in SU(2) lattice theory**](papers/torons.pdf) · [TeX](papers/torons.tex) · [Lean](formal/ToronMoments.lean) · [Finite parts](tests/toron_coefficients.py)
+
+On a fixed periodic $L^4$ box, let $Y$ be $\beta$ times the trace loss of the commutator of two winding lines. The proposed limiting law as $\beta$ grows is the product of independent uniform $[0,1]$ and unit exponential variables. We derive the inverse logarithmic correction for its Laplace transform, the shift of that logarithm and the corresponding mean correction for rectangular loops. The first correction to the mean of $Y$ grows linearly with $L$.
+
+The marginal character of SU(2) zero modes has been studied in earlier work. Here the finite parts are evaluated from the four-dimensional Wilson integral. The companion code includes a collective plane rotation to test sensitivity to initialization. No uniformity of the expansion in $L$ or mass-gap result is claimed.
+
 [**A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops**](papers/perimeter.pdf) · [TeX](papers/perimeter.tex) · [Lean](formal/RectangleForce.lean) · [Green kernel](tests/wilson_green.py)
 
 For compact matrix groups on periodic four-dimensional lattices we propose $1-W(l,t)\le C(l+t)/\beta$ for a rectangular Wilson loop. The shorter side must be no greater than the shortest period. The proof uses a local Gaussian comparison, then four enlargements using averages of displaced open lines. In a periodic infinite-volume limit the upper bound on the area coefficient is $C/\beta^2$. It does not exclude confinement.
@@ -121,6 +127,32 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the zero-mode calculation and the large-loop diagnostics
+
+Use Python 3.12 with `numpy==2.5.5`. The first command uses only the standard library.
+
+```sh
+python -I -B tests/toron_moments.py
+python -I -B tests/toron_hessian.py
+python -I -B tests/toron_coefficients.py
+python -I -B tests/toron_coefficients.py --large
+```
+
+The first command checks rational moments and partial fractions. The second compares the response directly with twisted site and face matrices. The third integrates over the singular flat measure, with a spherical finite part. The large option extends the sizes through 16. These integrals use floating-point quadrature. [ToronMoments.lean](formal/ToronMoments.lean) checks algebraic parts of the derivation.
+
+With the optional CUDA environment from the next section, run
+
+```sh
+python -I -B numerics/plane_move.py --check
+python -I -B numerics/plane_move.py --compare
+python -I -B numerics/plane_move.py --long
+python -I -B numerics/toron_sampling.py --check
+python -I -B numerics/toron_sampling.py --series
+python -I -B numerics/toron_sampling.py --fresh
+```
+
+The plane experiments compare local updates with additional rotations driven by unchanged transverse links. The full-period commutator runs use side 4. The output keeps identity, commuting and Haar starts separate. Use `--quick` with either program for a shorter control. Long simulations may take tens of minutes. Hardware and numerical libraries can affect the results.
 
 ## Check the perimeter estimate and its sampling diagnostics
 
@@ -486,6 +518,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/ToronMoments.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
