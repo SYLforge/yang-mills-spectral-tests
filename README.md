@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Static and winding energies from one temporal layer**](papers/one-layer.pdf) · [TeX](papers/one-layer.tex)
+
+Conditioning on all spatial links reduces a confinement estimate to a single spin layer. In four dimensions a two-spin maximal correlation bound $c<1/6$ gives an area exponent $\operatorname{arcosh}(1/(2c)-2)$ for every loop representation with nontrivial central character. The same rate bounds the energy per length of an electric winding and the decay of the total charged trace fraction. This improves the earlier fixed-spacing area estimates to $\operatorname{arcosh}(2)$ for SU(3) through $\beta=6/5$ and $\operatorname{arcosh}(986/507)$ for SU(2) through $\beta=64/125$. Section 11 supplies a separate analytic estimate for all SU(N). The charged-sector bounds alone do not exclude low neutral states.
+
 [**A two-link bound and an area law for SU(3) Wilson theory**](papers/su3-angle.pdf) · [TeX](papers/su3-angle.tex)
 
 In four dimensions at fixed lattice spacing, with plaquette weight $\exp(\beta\operatorname{Re}\operatorname{Tr} U_p/3)$ and $0<\beta\le6/5$, the proposed transfer gap is at least $2\log(33/25)$ on spatial tori of minimum side ten. The corresponding fundamental string tension in the periodic limit is at least $61/52900$. The link heatbath gap bound of $3/50$ also allows nonconstant couplings in $[0,6/5]$. The argument reduces maximal correlation to single-link operators by a continuous choice of two shifts. It combines a finite interval certificate with the gauge cuts and the center-sector argument below.
@@ -57,6 +61,14 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the one-layer formulas
+
+```sh
+python -I -B tests/one_layer.py
+```
+
+The [standard-library check](tests/one_layer.py) uses a quaternion group ring in two dimensions. It compares the projected kernel with the character formula, checks 960 two-site matrices and compares the ordered product with a direct enumeration of 262,144 configurations. It also calculates the three four-dimensional rates from the stated angular inputs. [OneLayer.lean](formal/OneLayer.lean) checks finite inequalities. For the angular certificates run the SU(3) programs below and the SU(2) gauge-cut checks.
 
 ## Check the SU(3) field bounds and rates
 
@@ -257,6 +269,7 @@ lake env lean ../yang-mills-spectral-tests/formal/ColdTrace.lean
 lake env lean ../yang-mills-spectral-tests/formal/SixShapes.lean
 lake env lean ../yang-mills-spectral-tests/formal/CenterArea.lean
 lake env lean ../yang-mills-spectral-tests/formal/ThreeColor.lean
+lake env lean ../yang-mills-spectral-tests/formal/OneLayer.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

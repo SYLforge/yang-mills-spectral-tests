@@ -1,0 +1,366 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\la}{\lambda}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\osc}{\operatorname{osc}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\ac}{\operatorname{arcosh}}
+\newcommand{\Eff}{\mathcal E}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\PP}{\mathsf P}
+\newcommand{\ep}{\varepsilon}
+\newcommand{\QQ}{\mathcal Q}
+\newcommand{\Tr}{\operatorname{Tr}}
+\linespread{1.25}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{Static and winding energies\\from one temporal layer}
+\synopsis{Fixing the spatial links leaves a spin system on each gap between successive time slices. In four dimensions each spin has six neighbors. Its two-point function transports a pair of external colors. Opening a spatial circle in the same system controls the total electric-flux fraction in the gauge theory. Both estimates use only a conditional two-spin bound.}
+
+\topic{Four-dimensional example}
+Use the pure Wilson measure with product Haar and weight $\exp(\beta\operatorname{Re}\tr U_p/N)$ once per plaquette. Spatial periods are at least four. Write $W_R(a,b)$ for the expectation of a rectangular loop with trace divided by $d_R=\dim R$ in a periodic infinite-volume limit. A nontrivial central character is required of the irreducible representation $R$. All lengths are lattice lengths.
+
+\begin{theorem}\label{main}
+With the indicated two-link estimates of \cite{cuts,three}, every positive $\beta$ up to the given ceiling satisfies
+\[
+         0\le W_R(a,b)\le \exp(-\sigma ab),\qquad a,b\ge1 .
+\]
+The probability $p_{s,L}$ of nonzero electric flux along a spatial circle of length $L$ at inverse temperature $s$ satisfies
+\[
+        \liminf_{L\to\infty}\frac{-\log p_{s,L}}{s L}\ge\sigma
+\]
+for arbitrary positive integer $s=s(L)$ and transverse area of subexponential growth in $L$. The bounds are
+\[
+\begin{array}{lccc}
+\toprule
+       &\beta\ \text{ceiling}&\sigma&\text{approximation}\\\midrule
+ \SU(2)&1/2&\ac(63/31)&1.33539\\
+ \SU(2)&64/125&\ac(986/507)&1.28447\\
+ \SU(3)&6/5&\ac(2)&1.31696\\\bottomrule
+\end{array}
+\]
+\end{theorem}
+
+\readnote{AI-assisted draft for review. The table uses earlier computer-assisted local estimates. Sections~10--11 give a separate analytic range for all colors. These results concern strong coupling at fixed lattice spacing. The low neutral spectrum and the continuum mass gap are separate questions.}
+
+\parttitle{1}{Where the spin system occurs}
+Let the Euclidean dimension be $d\ge2$ and the gauge group $G$ a compact matrix group. Give each geometric square the weight $\exp(\beta f(U_p))$, where $f(g)=\operatorname{Re}\tr D(g)/\dim D$ for a unitary representation $D$. Use one positive link variable per edge, inverses on reversal and probability Haar throughout.
+
+Fix all links parallel to the spatial axes. Write $U,V$ for two successive sets of those links and $g_x$ for the time link from site $x$ between them. The density in this layer alone is proportional to
+\begin{equation}
+              \prod_{e=(x,y)}
+       \exp\big(\beta f(g_x V_e g_y^{-1} U_e^{-1})\big)
+             \quad\text{on }\prod_x G .                       \label{spin}
+\end{equation}
+The product uses the spatial edges of one slice. No temporal plaquette uses spins from two such layers. Consequently the layers are conditionally independent. In \eqref{spin} common multiplication of all spins by a central element is a symmetry, with $U,V$ held fixed.
+
+\medskip
+\includegraphics[width=\linewidth]{layer-view.pdf}
+\legend{The two long sides of a loop give one matrix per layer. For the electric-flux comparison, fix one plane of spins within that layer and view it as the two ends of an open strip. The green bonds in B are the only terms varied.}
+
+\topic{Relation to other methods}
+Chatterjee \cite{chat} uses center symmetry on slabs and derives confinement results from correlation decay under boundary conditions. Here the slab has width one and we estimate its color transport directly. We also estimate the central part of its transfer kernel before taking powers. The flux-to-loop inequalities in \cite{kan,area} provide a second route to the loop statement. We make no assumption on the purity of the full thermal trace.
+
+\parttitle{2}{A local input and the rate}
+Write $D_s=d-1$ for the dimension of a spatial slice. Below the spatial graph is a periodic rectangular grid of lengths at least four, or such a grid opened at a plane with the spins of that plane fixed. We will also use ordinary finite boxes with arbitrary exterior spins.
+
+\topic{Input}
+For two adjacent unfixed spins, fix all other spins and allow independent bond strengths in $[0,\beta]$ in \eqref{spin}. Suppose the conditional maximal correlation of the pair is at most
+\begin{equation}
+                        c<1/(2D_s).                          \label{in}
+\end{equation}
+This is the supremum of the absolute correlation between real functions of the respective spins. We require the same bound for every choice of the link matrices. Missing bonds may be assigned strength zero. Terms with a frozen endpoint count toward the number of fields on a spin.
+
+In the four-dimensional examples of the theorem, each spin has at most five other bonds besides the common one. Multiplication and inversion preserve Haar and act by real orthogonal maps in the fundamental matrix embedding. The pair input follows from the two-link lemma of \cite{three}, or the sphere estimate of \cite{cuts}, with
+\[
+            c=31/250,\quad 507/4000,\quad 1/8
+\]
+respectively in the order of the table. No tree calculation or transfer estimate in those papers is needed here.
+
+\topic{Rate}
+For $0<c<1/(2D_s)$ put
+\[
+ \sigma=\ac\big(1/(2c)-(D_s-1)\big),\qquad
+ K(m)=1-c(2D_s-2+2\cosh m).
+\]
+We work first with $0<m<\sigma$, so $K(m)>0$. Every conclusion with the limiting exponential rate follows by first taking the relevant large-length limit and then increasing $m$. For $c=0$ every finite $m$ is allowed.
+
+There are two different consequences. For the ordinary layer, decay between two sites controls each step of a static pair. With a fixed plane of spins, decay from one end to the other controls the response to a twist. This second assertion is uniform even over very unlikely values of the frozen plane.
+
+\parttitle{3}{Correlation decay with arbitrary end spins}
+For each free spin let $Q_i=I-P_i$, where $P_i$ integrates out that spin with its conditional law. Write $\mathcal L=\sum_i Q_i$ and $\Eff(F)=\sum_i\norm{Q_iF}_2^2$. Put $v_i=Q_i F$. One has
+\begin{equation}
+  \operatorname{Re}\ip{v_i}{v_j}\ge -c_{ij}\norm{v_i}\norm{v_j},\qquad
+        c_{ij}=c\ \text{on neighbors, zero otherwise} .         \label{angle}
+\end{equation}
+Indeed fix the other spins. Split off constants, the sum of the two centered single-variable spaces and their joint orthogonal complement. In the sum, the singular vectors of conditional expectation give planes with absolute cosine at most $c$. In each plane the two complementary lines have the same absolute cosine. On the last summand both projections $Q$ act by identity. The conditional kernels are bounded, and $c<1$ makes the sum closed. Integrate by Cauchy--Schwarz. Complex functions follow by complexification.
+
+For $a_i=\ee^{m h(i)}$, let $h$ be a 1-Lipschitz function of a single coordinate, using circular distance on a periodic axis. Then
+\begin{equation}
+        \sum_i a_i^2\operatorname{Re}\ip{Q_i F}{\mathcal L F}
+                   \ge K(m)\sum_i a_i^2\norm{Q_iF}^2 .
+\end{equation}
+In the pair terms of the left side use \eqref{angle} and pay $c_{ij}(a_i/a_j+a_j/a_i)/2$ on each of the two weighted squares. At most two neighbors change the chosen coordinate. The other $2D_s-2$ contribute at most $c$ each.
+
+At constant weights this gives a gap for $\mathcal L$, whose kernel consists of constants by equivalence to product Haar. For centered $G$ solve $\mathcal L F=G$. Take $h$ equal to the distance in the chosen coordinate from the support of $G$. The weighted gradient norm of $F$ is at most $\sqrt{\Eff(G)}/K(m)$ by Cauchy--Schwarz. Hence
+\begin{equation}
+             |\Cov(H,G)|\le \frac{\ee^{-m r}}{K(m)}
+                              \sqrt{\Eff(H)\Eff(G)}           \label{corr}
+\end{equation}
+at coordinate separation $r$. We use conjugation on the first argument for complex covariance. Either spin observable may be a sum on a face.
+
+\parttitle{4}{An ordered product of color transports}
+Let $C$ be a central subgroup and $R$ a unitary irreducible representation on $\CC^{d_R}$ with nontrivial character on $C$. At one layer write $X=R(g_x)$ and $Y=R(g_y)$ for sites separated by $b$ steps along an axis, with $b$ at most half its period. Every entry has mean zero by the common center symmetry. Consider the linear map on matrices
+\[
+                    \mathcal M(B)=\EE[X B Y^*].
+\]
+The Hilbert--Schmidt norm of this map for the Hilbert--Schmidt geometry on matrices satisfies
+\begin{align*}
+     \norm{\mathcal M}_{\HS}^2
+      &=\sum_{i,j,k,l}|\EE[X_{ik}\overline{Y_{jl}}]|^2\\
+      &\le\frac{\ee^{-2mb}}{K(m)^2}
+                \left(\sum_{i,k}\EE|X_{ik}|^2\right)
+                \left(\sum_{j,l}\EE|Y_{jl}|^2\right)
+       =\frac{d_R^2\ee^{-2mb}}{K(m)^2}.
+\end{align*}
+For a single-spin observable its energy is at most its second moment. We used \eqref{corr} entry by entry. Averaging is also a contraction, so
+\[
+                  \norm{\mathcal M}_{\op}\le
+                   r_b:=\min(1,d_R\ee^{-mb}/K(m)).
+\]
+
+\topic{Conditional loop}
+Let $A,B$ be the bottom and top spatial transports in the same orientation. A rectangle of height $a$ shorter than the time period has conditional normalized trace expectation
+\[
+       d_R^{-1}\tr\big[A^*\,\mathcal M_1\big(
+                         \mathcal M_2(\cdots\mathcal M_a(B))\big)\big].
+\]
+Conditional independence gives this ordering. The factors on the second time line occur in reverse order with adjoints. As $A,B$ have Hilbert--Schmidt norm $\sqrt{d_R}$, the absolute value is at most $r_b^a$. This estimate survives averaging over the spatial links. It does not use a sign for a product of plaquette expansion coefficients.
+
+\parttitle{5}{Eliminating the prefactor}
+For fixed $a$ on a torus, use the direction of $b$ as time, with period $L$. The ordinary physical transfer $S$ is positive. It is the link convolution by the temporal plaquette functions with a vertex gauge projection and a sandwich by the square root of the within-slice weight. The nonnegative character expansion by tensor powers of $D$ and its dual proves positivity. The kernel is continuous and the transfer trace class. The same construction works with two external color indices at the endpoints of the length $a$ segment, giving $S_Q$ \cite{luscher,area}.
+
+Multiplication by that segment's parallel transport divided by $\sqrt{d_R}$ gives an isometry $J$ from invariant states to the two-charge space. The enlarged gauge projection transports the external indices along the other sides of the loop. Gluing gives
+\[
+             W_{R,L}(a,b)=
+               \frac{\tr(S^{L-b}J^*S_Q^b J)}{\tr S^L}.
+\]
+Use identity operators at exponent zero. The spectral expansion is a nonnegative sum of products of powers. In particular $W_{R,L}(a,0)=1$, and log convexity in $b$ follows by H\"older, also when a zero occurs.
+
+\topic{A finite-size inequality}
+Set $M=\lfloor L/2\rfloor$. Apply the preceding comparison between zero and $M$, and apply Section~4 in the original time direction at width $M$. This gives for $0<b\le M$
+\begin{align}
+          0\le W_{R,L}(a,b)
+          &\le W_{R,L}(a,M)^{b/M}\le r_M^{ab/M}\notag\\
+          &\le\exp[-ab(m-\log(d_R/K(m))/M)].                \label{finite}
+\end{align}
+The other periods need not scale in any given proportion. Let $L$ tend to infinity with $a,b$ fixed and take $m\uparrow\sigma$. This proves the loop bound in any periodic limit. Existence of the periodic limits in the table also follows from the transfer and two-seam argument of \cite{three}, Sections~16--18. For the two-color cases use the covariance and transfer estimates of \cite{cuts} with the corresponding constants in the seam bound.
+
+For the action representation, Section~10 will give a complementary lower bound. Thus the static energy defined by $-\lim_{a\to\infty}\log W_R(a,b)/a$ is finite in those examples and at least $\sigma b$.
+
+\parttitle{6}{The transfer with two static charges}
+There is also a statement about the entire two-charge space. On a fixed spatial section write $T$ for the usual transfer in the original time direction and $T_Q(b)$ for the transfer with two external charges separated by $b$. Let $\la_1=\norm T$. In the full link spaces before restricting to the physical subspaces, these transfers have the same scalar normalization. Their gauge-averaged kernels satisfy
+\[
+        \norm{T_Q(b)(U,V)}_{\op}\le r_b\,T(U,V).
+\]
+Indeed the temporal part of $T$ is precisely the integral of \eqref{spin}. The two added representation matrices in the gauge average give the map of Section~4, up to the choice of dual and orientation. Comparing the norm of a vector-valued function pointwise to a scalar function gives $\norm{T_Q(b)}\le r_b\la_1$.
+
+\topic{Using the outer period}
+The finite-size improvement also holds here:
+\[
+      \frac{\norm{T_Q(b)}}{\la_1}\le
+                   r_M^{b/M},\qquad M=\lfloor L/2\rfloor,\quad 0<b\le M.
+\]
+To prove it, take the time period $s$ to be an integer at least four. In $\tr T_Q(b)^s$ the color indices close into two conjugate unnormalized winding traces. With transfer $S$ along the separating axis and multiplication by a single winding trace denoted by $P$, the ratio is
+\[
+             \frac{\tr(S^{L-b}P^* S^b P)}{\tr S^L}.
+\]
+It is log convex in $b$ by the same spectral argument as before. At zero the ratio is at most $d_R^2$. At $M$ its $s$-th root tends to a value at most $r_M$ as $s\to\infty$, by the pointwise estimate and the trace formula in the original direction. Take $s$-th roots in the interpolated inequality and let $s$ tend to infinity.
+
+This argument bounds a charged energy even when a particular path insertion has poor overlap with the lowest two-charge state. It gives no estimate on the first excitation in the neutral vacuum sector.
+
+\parttitle{7}{Fixing a plane to compare a center twist}
+Now consider a spatial circle of length $L$ and let $A$ be the product of the remaining $d-2$ spatial lengths. We allow any compact central subgroup $C$. A cut transformation of $V$ multiplies the spatial links leaving coordinate $L-1$ in this direction by $z\in C$. The spatial plaquette action is unchanged. Write $T_z(U,V)$ for the resulting positive-valued kernel. Its ratio to $T(U,V)$ is a ratio of layer integrals.
+
+Fix the spins on the plane of coordinate zero in \eqref{spin}. There are two seams to the remaining spins in the open interval $1,\ldots,L-1$. Only the seam from $L-1$ back to zero is twisted. Multiply the strengths on the two seams by $u,v$ respectively, in $[0,1]$, and write $F_z(u,v)$ for the log integral over the free spins.
+
+\topic{Cancellation}
+The difference $F_z-F_1$ vanishes on both coordinate axes. When the twisted seam is off this is immediate. When only that seam is on, rotate all free spins by a common central element to undo the twist. We never change the fixed plane in this comparison.
+
+\topic{Mixed derivative}
+Let $B=\beta\osc(f)/2$. Either seam derivative of the action is a sum of $A$ terms with one free spin per term and half oscillation at most $B$. Its energy is at most $AB^2$. Their covariance is the mixed derivative of the log integral. By \eqref{corr} at separation $L-2$ and integration over the parameter square,
+\[
+    |F_z(1,1)-F_1(1,1)|\le
+       \delta_L:=\frac{2AB^2}{K(m)}\,\ee^{-m(L-2)} .
+\]
+The same bound holds for $|\log(T_z/T)|$ after integrating the fixed plane, since the ratio bounds were uniform and all weights are positive.
+
+\readnote{The length in this estimate comes from an open interval. Comparing two separated seams directly on the uncut circle would give only half that separation. No maximal-correlation hypothesis for two spins after conditioning a rare \emph{event} is used. The frozen spin values occur as ordinary external fields.}
+
+\parttitle{8}{All nontrivial winding sectors at once}
+Denote the unitary action of the cut on wave functions by $U(z)$ and the average over $C$ by $\PP_0$. This is an orthogonal projection commuting with $T$. The central transformations commute with gauge rotations, the simultaneous action on both slices preserves each bond, and the spatial weight is unchanged. Put
+\[
+          T_\perp=T(I-\PP_0),\qquad
+          p_{s,L}=\frac{\tr T_\perp^s}{\tr T^s}.
+\]
+The spectral interpretation gives the stated probability for any integer $s\ge1$. One may use the trace definition also for $s$ smaller than the periods used for ordinary loops. A possible choice is the entire finite center of $\SU(N)$.
+
+The averaged kernel has the integral of $T_z$ in place of $T$. Consequently
+\[
+ |T_\perp(U,V)|\le (\ee^{\delta_L}-1)T(U,V).
+\]
+No number of characters multiplies the right side. By taking products around the temporal circle, then integrating, we obtain
+\begin{equation}
+  p_{s,L}\le\min\big(1,(\ee^{\delta_L}-1)^s\big),\qquad
+  \norm{T_\perp}/\la_1\le\min(1,\ee^{\delta_L}-1).
+  \label{flux}
+\end{equation}
+The norm statement also follows by pointwise domination on functions. For the first power the trace is the integral of the diagonal by positivity of the continuous operators. The kernel of $T_\perp$ itself need not be pointwise nonnegative.
+
+If $\log A=o(L)$, then $\delta_L$ tends to zero for fixed $m>0$. Once $\delta_L\le1$ we have $\ee^{\delta_L}-1\le2\delta_L$. This proves the winding bound by letting $m$ increase to $\sigma$. The corresponding relative energy of the lowest charged state, divided by $L$, has the same lower bound in the limit. Zero probabilities and zero eigenvalues have infinite negative logarithm.
+
+These statements concern a fixed set of couplings and are uniform in the time period. They continue to control the sum over charged states even if a very large number of neutral states contributes to the ordinary trace.
+
+\parttitle{9}{Arbitrary exterior values and inhomogeneous actions}
+The layer estimate without reflection also applies to infinite-volume Gibbs measures with strengths in $[0,\beta]$. For a rectangle of height $a$ and width $b$ it gives
+\begin{equation}
+                     |W_R(a,b)|\le r_b^a .                    \label{dlr}
+\end{equation}
+Here the coefficient on each plaquette is fixed in advance. There is no translation-invariance assumption.
+
+\topic{Proof}
+Condition on all links except the temporal links in the $a$ layers of the loop and inside a large spatial box. The conditional layers are independent. End spins in the spatial complement of each layer are now frozen. The center action need not preserve this finite law. Nevertheless the means at the two indicated sites tend to zero uniformly over the exterior and the spatial links.
+
+To see this, turn off the bonds to the frozen spins. The mean of each matrix entry is then zero by the common center action. Interpolate those bonds back on, separately for each face of the spatial box. The derivative of the expectation is a covariance with the corresponding face sum. The energy of that sum is bounded by $B^2$ times the number of bonds on that face. By \eqref{corr} in the direction normal to each face, the effect at any fixed site is bounded by a polynomial in the box size times an exponentially decreasing factor. This tends to zero on growing cubes.
+
+Apply \eqref{corr} to the centered matrix entries and add the product of the means. The resulting transport bound tends uniformly to $r_b$. Average the ordered product and take the spatial box to infinity at fixed $a,b$. This proves \eqref{dlr}.
+
+\topic{Width one}
+The same face argument for any bounded local spin function proves uniqueness of the conditional layer Gibbs law for arbitrary frozen spatial data. Consequently this law preserves the common center symmetry. This is the width-one instance of the slab property in \cite{chat}. It does not, by itself, prove uniqueness of the full gauge-theory Gibbs law.
+
+The passage from \eqref{dlr} to the bound with no prefactor in Section~5 used the positive transfers in a translation-invariant periodic system. That passage is not needed for the large-rectangle upper rate when $b\to\infty$.
+
+\parttitle{10}{A lower bound on the fundamental loop}
+Take $G=\SU(N)$ and $D=R$ fundamental. Write
+\[
+       c_0(\beta)=\int_G\ee^{\beta f(g)}\dd g,\qquad
+       v(\beta)=c'_0(\beta)/c_0(\beta).
+\]
+We claim for any $\beta>0$ with $\beta v(\beta)\le1$,
+\begin{equation}
+                   W_R(a,b)\ge v(\beta)^{ab}.                \label{lower}
+\end{equation}
+This condition holds up to $\beta=1$ since $v\le1$. It also holds in the $\SU(3)$ row of Theorem~\ref{main}, as shown below.
+
+\topic{A single convolution}
+Let $P_\beta$ be the link convolution by $\ee^{\beta f}$ and $P_0$ the projection onto constants. The residual $Q_\beta=P_\beta-c_0(\beta)P_0$ is a sum of positive operators times powers $\beta^j$, $j\ge1$. Indeed on the complement of constants the coefficient at degree $j$ is convolution by $f^j/j!$, positive by the tensor expansion. Thus
+\[
+       P'_\beta-v(\beta)P_\beta=Q'_\beta-v(\beta)Q_\beta\succeq0.
+\]
+Change only one temporal plaquette coefficient. The other commuting link factors, gauge projection and the spatial sandwich preserve this comparison. Taking the trace with the other positive transfer steps shows that the derivative of the log integral at the original coefficient is at least $v(\beta)$. This derivative is $W_R(1,1)$ since the loop expectation is real. Log convexity from zero, separately in both lengths, proves \eqref{lower}.
+
+\topic{Constants}
+The real part of the normalized trace has zero Haar mean and second moment $1/r_N$, where $r_2=4$ and $r_N=2N^2$ for $N\ge3$. This follows from the unit three-sphere for $N=2$ and unitary orthogonality with inequivalent fundamental and conjugate representations otherwise. Since $c_0\ge1$,
+\[
+       v(\beta)\le\int f(\ee^{\beta f}-1)\dd g
+                    \le(\ee^\beta-1)/r_N .
+\]
+This verifies the remaining condition at $\beta\le6/5$ for $N=3$. Strict positivity follows from strict convexity of $c_0$.
+
+\parttitle{11}{An analytic range for all numbers of colors}
+In dimension $d$ with fundamental $\SU(N)$ action, an elementary bound sufficient for \eqref{in} is
+\begin{equation}
+                  c=\ee^{(2d-3)\beta}(\ee^\beta-1)/r_N .
+                  \label{simple}
+\end{equation}
+Use it when $c<1/(2d-2)$. This statement and the associated area bound use no numerical certificates.
+
+\topic{Proof}
+Absorb link rotations into the variables. The pair density relative to product Haar is proportional to
+\[
+           \ee^{h(X)+k(Y)}L_b(X,Y),\qquad L_b=\ee^{b f(XY^{-1})},
+           \quad b\in[0,\beta].
+\]
+The functions $h,k$ are sums of rotated normalized traces with zero mean and upper bound $(2d-3)\beta$. By Jensen the row integral $R(X)$ of $L_b(X,Y)\ee^{k(Y)}$ is at least one, as is the corresponding column integral $S(Y)$. On Haar spaces the conditional expectation has normalized kernel
+\[
+             \frac{\ee^{h(X)/2}}{\sqrt{R(X)}}\, L_b(X,Y)\,
+                       \frac{\ee^{k(Y)/2}}{\sqrt{S(Y)}} .
+\]
+Subtract the rank-one term obtained by replacing $L_b$ with $c_0(b)$. Its removal bounds the second singular value by $\ee^{(2d-3)\beta}$ times the norm of the Haar convolution on the complement of constants.
+
+The degree-one kernel $f(XY^{-1})$ has norm $1/r_N$ there by orthogonality. At degree $j\ge2$, the convolution by $f^j$ has norm at most $\int |f|^j\le1/r_N$. Summing proves \eqref{simple}.
+
+\topic{Small coupling}
+For any fixed dimension, as $\beta\downarrow0$, the bounds imply
+\[
+          -\frac{\log W_R(a,b)}{ab}
+                  =\log(r_N/\beta)+O_d(\beta)
+\]
+for fundamental periodic limits, uniformly in $N\ge2$ and positive integer $a,b$. Indeed $\ac(1/(2c)-(d-2))=-\log c+O_d(c)$, and $v(\beta)=(\beta/r_N)(1+O(\beta))$ by the Haar second moment and $|f|\le1$. This large-$N$ uniformity keeps the stated Wilson normalization of $\beta$.
+
+\parttitle{12}{Static and winding rates together}
+In a periodic infinite-volume limit the quotient $-\log W_R(a,b)/(ab)$ is nonincreasing in each length by the log convexity in Section~5. Its infimum is its joint large-length limit. For the fundamental examples \eqref{lower} and Theorem~\ref{main} bound this limit above and below. The static energy at fixed $b$ is obtained by increasing $a$ alone. These limits use the regulator of the original lattice action.
+
+\topic{An upper comparison for the flux rate}
+On the cube of side $L$ write $p=p_{L,L}$. For a nontrivial central character one has
+\[
+      W_{R,L}(a,b)\le(2d_R^2\,p^{b/L})^{a/L},\qquad
+                            0<a<L,\quad 0<b\le L/2.
+\]
+For completeness apply Schatten H\"older in the original time direction to the isometric loop insertion of Section~5. This bounds the loop by $(\tr T_Q(b)^L/\tr T^L)^{a/L}$. In the rotated trace in Section~6, multiplication by $P$ shifts the cut character by some fixed $\chi\ne1$. Let $p_\alpha$ be the thermal weights of the characters of this cut and $h=b/L$. H\"older on each block bounds the trace ratio by
+\[
+         d_R^2\sum_\alpha p_\alpha^{1-h}p_{\chi\alpha}^h
+             \le d_R^2(p^h+p^{1-h}) .
+\]
+Keep the trivial input separately and use scalar H\"older on the rest. This gives the displayed inequality, cf.\ \cite{area}, Sections~11--12.
+
+Thus, for a convergent family of cubes,
+\[
+  \sigma\le \liminf_L\frac{-\log p}{L^2}
+      \le\limsup_L\frac{-\log p}{L^2}
+      \le\inf_{a,b\ge1}\frac{-\log W_R(a,b)}{ab}.
+\]
+For subsequential convergence use the same subsequence in this chain. In the elementary range \eqref{simple}, both outer bounds have the same leading small-$\beta$ asymptotics for the fundamental representation. We make no assertion that the two tensions coincide exactly.
+
+\parttitle{13}{A finite noncommutative check}
+Use $G=\{\pm1,\pm\ii,\pm j,\pm k\}$, the unit quaternion group in its two-dimensional representation. At $\beta=\log(4/3)$ the weights multiplied by 12 are $16,9,12$ at $1,-1$ and the other six elements. Use a spatial ring of length $L$. This example has Euclidean dimension two.
+
+Here $c=7/25$ suffices. When a neighboring spin changes, the conditional likelihood ratio has log oscillation at most $2\log(16/9)$. The total variation distance is at most $\tanh(\log(16/9)/2)=7/25$, by comparing the positive excess of the likelihood ratio with its endpoint chord. Each of the two conditional expectation maps contracts oscillation by this factor. Compose the maps and apply to a nonconstant singular mode to bound its squared singular value by $c^2$. Take $\ee^m=3$, so $K(m)=1/15$.
+
+\topic{Winding test}
+By gauge transformations each horizontal ring is specified by its holonomy. The program \texttt{tests/one\_layer.py} computes the layer integrals on all 64 holonomy pairs and compares \eqref{flux} to exact traces. The number of checked two-site maps for $L=6,10,14$ is 960. Since $\log(4/3)<1/3$, one may use $\delta_L=10/(3\cdot3^{L-2})$ and bound $\ee^{\delta_L}-1\le\delta_L/(1-\delta_L)$.
+
+In the ring transfer, the four one-dimensional characters have relative eigenvalues $1$ and $(1/97)^L$ with the latter repeated three times. The quaternionic character has $(7/97)^L$ by direct character summation. Hence
+\[
+               p_{s,L}=\frac{7^{sL}}{97^{sL}+3+7^{sL}},
+\]
+checked against the projected kernel product at $s=1,2,5,11$.
+
+\topic{Order of the color maps}
+On three distinct frozen horizontal slices of length three, explicit summation over $8^6$ assignments to two adjacent temporal layers gives the unnormalized integer $4\,359\,140\,352$. The ordered product of the two real quaternion maps gives the same value. Reversing them gives zero. This tests the orientation convention without any infinite-volume claim on this small ring.
+
+\parttitle{14}{Verification boundaries and references}
+\topic{What to verify first}
+The proof of the area rate for ordinary loops consists of Sections~1--5. The calculation with the fixed plane gives an independent bound on all nontrivial electric sectors in Sections~7--8. The input \eqref{in} involves the two still-random spins after fixing the rest. A typical-field covariance for the unfrozen measure does not suffice.
+
+The Lean file \texttt{formal/OneLayer.lean} checks the weighted pair inequality, energy and matrix bounds, composition in the specified order, a finite trace-product comparison, an averaging estimate and the scalar derivative and threshold calculations. The geometric and analytic passages from lattice links to those statements require independent review.
+
+\topic{Limitations}
+Estimates at different cutoffs require control of $c$ on each corresponding system. In particular the condition on a single layer can fail long before a bulk correlation becomes long ranged. The bound on charged winding states also leaves neutral excitations unrestricted. The calculation here does not supply the missing weak-coupling input for a continuum mass-gap argument.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{chat} S. Chatterjee, \href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement}, Sections~2 and 3.
+\bibitem{kan} T. Kanazawa, \href{https://arxiv.org/abs/0808.3442}{Generalizing the Tomboulis--Yaffe inequality to SU(N) lattice gauge theories and general classical spin systems}.
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{cuts} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/gauge-cuts.pdf}{Gauge cuts and the SU(2) Wilson measure}, companion draft, Sections~4--7. The two sphere cases are checked by \texttt{link\_angle.py} and \texttt{angle\_replay.rs}.
+\bibitem{three} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/su3-angle.pdf}{A two-link bound and an area law for SU(3) Wilson theory}, companion draft, Lemma~2. The local estimates use the program \texttt{three\_color.py}.
+\bibitem{area} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/center-area.pdf}{From low thermal rank to an area law in pure Wilson theory}, companion draft, Sections~2, 11--12 and 18.
+\end{thebibliography}
+\endgroup
+\end{document}

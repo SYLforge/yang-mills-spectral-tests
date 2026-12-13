@@ -31,6 +31,7 @@ TITLES = {
     "six-tori": ("Transfer matrices", "Six tori and a bound on the number of vacuum phases"),
     "center-area": ("Center symmetry", "From low thermal rank to an area law in pure Wilson theory"),
     "su3-angle": ("Strong coupling", "A two-link bound and an area law for SU(3) Wilson theory"),
+    "one-layer": ("Center symmetry", "Static and winding energies from one temporal layer"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -630,6 +631,64 @@ def su3_domain(path):
     c.save()
 
 
+def layer_view(path):
+    c=Canvas(str(path),pagesize=(500,163),invariant=1)
+    c.setAuthor("")
+    c.setTitle("A Wilson rectangle and a spin layer cut along a spatial plane")
+    label(c,3,151,"A    CONDITION ON SPATIAL LINKS",9,MUTED,"Helvetica-Bold")
+    label(c,260,151,"B    OPEN THE SPATIAL CIRCLE",9,MUTED,"Helvetica-Bold")
+    c.setLineWidth(.6)
+    c.setStrokeColor(HexColor(RULE))
+    c.line(245,6,245,156)
+    c.setFillColor(HexColor("#E4F2EE"))
+    c.rect(21,76,196,24,fill=1,stroke=0)
+    for j in range(5):
+        y=28+24*j
+        c.setStrokeColor(HexColor(MUTED))
+        c.setLineWidth(.6)
+        c.line(22,y,216,y)
+        if j in (0,4):
+            c.setStrokeColor(HexColor(INK))
+            c.setLineWidth(2.2)
+            c.line(42,y,188,y)
+        if j<4:
+            for x in [42,188]:
+                c.setStrokeColor(HexColor(SEA))
+                c.setLineWidth(2.7)
+                c.line(x,y+1,x,y+23)
+    label(c,115,85,"one pair of spins",9,SEA,"Helvetica-Bold","center")
+    label(c,31,82,"X",11,INK,"Times-Italic")
+    label(c,195,82,"Y",11,INK,"Times-Italic")
+    label(c,115,11,"b spatial steps",9,MUTED,"Helvetica","center")
+    label(c,115,133,"frozen transport",9,INK,"Helvetica","center")
+    for x in [276,301,326,351,376,401,426,451,476]:
+        c.setStrokeColor(HexColor(RULE))
+        c.setLineWidth(.55)
+        c.line(x,43,x,116)
+        for y in (43,67,91,115):
+            if x<476:
+                seam=x in (276,451)
+                c.setLineWidth(1.9 if seam else .7)
+                c.setStrokeColor(HexColor(SEA if seam else RULE))
+                c.line(x,y,x+25,y)
+    for x in [276,301,326,351,376,401,426,451,476]:
+        fixed=x in (276,476)
+        c.setFillColor(HexColor(WARM if fixed else INK))
+        for y in (43,67,91,115):
+            c.circle(x,y,3.2 if fixed else 1.9,fill=1,stroke=0)
+    label(c,276,128,"fixed",9,WARM,"Helvetica-Bold","center")
+    label(c,476,128,"fixed",9,WARM,"Helvetica-Bold","center")
+    label(c,376,128,"free spins",9,MUTED,"Helvetica","center")
+    c.setStrokeColor(HexColor(SEA))
+    c.setLineWidth(.8)
+    c.line(301,30,451,30)
+    for x in [301,451]:
+        c.line(x,26,x,34)
+    label(c,376,13,"L - 2 steps between sources",9,SEA,"Helvetica","center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -679,6 +738,8 @@ def build(key, scratch, target, cached):
         area_scale(work/"area-scale.pdf")
     if key == "su3-angle":
         su3_domain(work/"field-boxes.pdf")
+    if key == "one-layer":
+        layer_view(work/"layer-view.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
