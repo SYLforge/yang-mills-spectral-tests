@@ -45,6 +45,7 @@ TITLES = {
     "electric": ("Electric flux", "The electric-flux exponent and sector ratios in a periodic Wilson box"),
     "perimeter": ("Wilson loops", "A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops"),
     "torons": ("Finite volume", "Logarithmic corrections and the law of a full-period loop in SU(2) lattice theory"),
+    "stacks": ("Concentration", "Simultaneous fluctuations of parallel rectangles in Wilson lattice theory"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1535,6 +1536,49 @@ def spread_line(path):
     c.save()
 
 
+def corner_paths(path):
+    c=Canvas(str(path),pagesize=(500,166),invariant=1)
+    c.setTitle("Two randomized paths at width eight")
+    c.setAuthor("")
+    c.setLineWidth(.4)
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for i in range(43):
+        c.setStrokeColor(HexColor(RULE))
+        c.line(20+i*11,33,20+i*11,121)
+    for j in range(9):
+        c.line(20,33+11*j,482,33+11*j)
+    c.setLineWidth(1.2)
+    c.setStrokeColor(HexColor(MUTED))
+    c.setDash(4,3)
+    c.line(20,33,328,33)
+    c.setDash()
+    for b,turns,ink in [(7,[1,2,5,9],SEA),(4,[1,3,7,13],WARM)]:
+        c.setStrokeColor(HexColor(ink))
+        c.setFillColor(HexColor(ink))
+        c.setLineWidth(1.8)
+        for x in [20,328]:
+            a,d=x,33
+            for v,t in zip([1,2,4,8],turns):
+                e,f=x+11*t,33+11*(v*b//8)
+                c.line(a,d,e,d)
+                c.line(e,d,e,f)
+                c.circle(e,f,2.45,fill=1,stroke=0)
+                a,d=e,f
+        c.line(a-308,d,a,d)
+    label(c,20,142,"outward",10,INK,"Helvetica-Bold")
+    label(c,480,142,"translated reverse",10,INK,"Helvetica-Bold","right")
+    label(c,260,128,"offset 7",9,SEA,"Helvetica-Bold","center")
+    c.setFillColor(HexColor("#FFFFFF"))
+    c.rect(267,59,46,12,stroke=0,fill=1)
+    label(c,290,62,"offset 4",9,WARM,"Helvetica-Bold","center")
+    label(c,20,12,"start",9,INK,anchor="center")
+    label(c,328,12,"end",9,INK,anchor="center")
+    label(c,177,12,"original length 28",9,MUTED,anchor="center")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -1683,6 +1727,8 @@ def build(key, scratch, target, cached):
         spread_line(work/"spread.pdf")
     if key == "torons":
         toron_scan(work/"toron-scan.pdf")
+    if key == "stacks":
+        corner_paths(work/"corners.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

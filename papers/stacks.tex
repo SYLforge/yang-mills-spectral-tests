@@ -1,0 +1,444 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.585}
+\setlength{\parskip}{.7em plus .08em minus .04em}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\osc}{\mathcal N}
+\newcommand{\cL}{\mathcal L}
+\newcommand{\G}{\mathcal G}
+\newcommand{\op}{{\rm op}}
+\begin{document}
+\pdfbookmark[1]{Joint tails for Wilson loops}{intro}
+{\linespread{1.15}\noteheading{Simultaneous fluctuations of parallel\\rectangles in Wilson lattice theory}}
+\synopsis{A large defect on many parallel planes is more costly than a large defect on a single plane. We give an exponential moment estimate at weak coupling, allowing the planes to be adjacent. The argument uses a positive polynomial change of the transfer kernel and paths with randomized corners.}
+
+Use $G\subset{\rm U}(N)$ compact, $|A|^2=\tr(A^*A)/N$, on a four-dimensional torus with even periods at least four. Normalize product Haar probability times $\exp(\beta\sum_p\Rea\tr U_p/N)$, with one plaquette per site and unordered direction pair. Write $D$ for the shortest period and $\beta\ge1$.
+
+Take a rectangle of sides $s\ge t\ge1$ in a coordinate plane. Translate it to $m\ge1$ distinct heights in a perpendicular coordinate. Write $H_i$ for the resulting holonomies.
+
+\begin{theorem}\label{stack}
+If $4s\le D$ and $s\log(2\beta)\le D$, then
+\[
+ \boxed{\quad
+ \E\exp\!\left(\frac{c\beta}{s\exp(C\sqrt{\log(2t)})}
+                    \sum_{i=1}^m |H_i-I|^2\right)\le\ee^m .
+ \quad}
+\]
+Here $c,C>0$ depend only on the group and its matrix embedding. In particular the denominator can be replaced by $s\,t^\delta$ for any fixed $\delta>0$ with a change of constant.
+\end{theorem}
+
+We also obtain a bound without a growing length factor for differences of averaged adjoint transports, a useful estimate for spatially varying gauge rotations.
+
+\readnote{AI-assisted mathematical draft for independent review. We make no claim of priority, independence of the planes, a continuum limit or a positive mass gap.}
+
+\parttitle{1}{What is being estimated}
+There is a distinction between a perimeter bound for the mean and a joint tail bound. A bound on $\E|H_i-I|^2$ uniform in $i$ controls the expected sum. If all $m$ defects were equal random variables, that observation alone would give little information about how unlikely a simultaneous excursion is.
+
+Set $h(t)=\exp(C\sqrt{\log(2t)})$. An immediate consequence of Theorem~\ref{stack} is
+\[
+ \Pr\left\{\frac1m\sum_i|H_i-I|^2
+         \ge \frac{s h(t)}{c\beta}(1+u)\right\}
+                           \le\ee^{-mu},\qquad u\ge0 .           \tag{1}
+\]
+It applies to every predetermined subset of heights and passes to periodic infinite-volume limits for each finite collection. The small loss $h$ can be important. We do not assert that the optimal joint bound is exactly linear in $s$.
+
+\topic{A version with all period factors}
+For any integer $j\ge0$, still with $4s\le D$, we prove
+\[
+ \E\exp\!\left(\frac{\beta\sum_i|H_i-I|^2}
+      {A^{j+1}s\,t^{1/(j+1)}(1+s\log(2\beta)/D)}\right)
+                                                      \le\ee^m. \tag{2}
+\]
+Here $A$ is independent of $j$. Choosing $j$ of order $\sqrt{\log(2t)}$ gives the theorem. The term with the shortest period is the price of an integration over gauge transformations at open endpoints.
+
+The argument for (2) is self-contained. It uses the same Gaussian transfer coordinates as the one-step estimate in \cite{per}. The general theory of reflection positivity in lattice gauge models gives context for this approach \cite{lus,os}. The single-loop estimate of \cite{per} will only be used for comparison.
+
+\parttitle{2}{A norm for the joint bound}
+For a random list $X=(X_i)_{i=1}^m$ in Euclidean spaces, use
+\[
+       \osc(X)=\inf\left\{r>0:\ 
+          \E\exp\big(\textstyle\sum_i |X_i|^2/r^2\big)
+                                                     \le\ee^m\right\}.
+\]
+We may take the entries to be scalar magnitudes. The functional is monotone under componentwise domination of magnitudes, homogeneous and subadditive. In fact $(X+Y)/(r+q)$ is a convex combination of $X/r$ and $Y/q$. Apply the convex function $z\mapsto\exp(\sum_i|z_i|^2)$ and take expectations. This also proves the bound by the average of norms for a finite mixture.
+
+If a bound with right side $\exp(bm)$ holds for $b\ge1$, enlarging the radius by $\sqrt b$ suffices by Jensen. The same definition works on any enlarged probability space with the required marginal. These simple observations will allow many changes of path with no assumptions about independence.
+
+\topic{How the proof works}
+Choose a propagation direction, temporarily called time. We first bound the difference of open-path averages between two slices. To measure a large difference, we raise a strictly positive function of a real matrix entry to an integer power and take a ratio across the two slices. Its effect on each intermediate step is controlled by the derivatives of a polynomial. These derivatives are small when the paths spread.
+
+The spatial paths will be changed twice, once on each end slice. The costs of those changes are smaller rectangles in a new orientation. They still lie in distinct planes indexed by the same height. Keeping that direction free is the reason for the planar construction in Section~11.
+
+\parttitle{3}{The periodic measure in one direction}
+Fix a time period $M$ and let $\mu$ be product Haar probability on one spatial slice multiplied by its spatial Wilson weights and normalized. On $L^2(\mu)$ use the kernel
+\[
+            K(U,V)=\exp\!\left(-\frac{\beta}{2}
+                        \sum_e |U_e-V_e|^2\right).
+\]
+Here $e$ runs through the positive spatial links. Spatial gauge transformations $U_e\mapsto g_x U_e g_y^{-1}$ for $e=(x,y)$ preserve the measure. The kernel is invariant under simultaneous transformation of both arguments and commutes with the Haar projector $\Pi$ onto the invariant functions. Write $T=K\Pi$. Both operators are positive and trace class by the Gaussian factorization in Section~4. Their continuous kernels are pointwise nonnegative.
+
+In a trace of $T^M$, expanding every projector restores the time links. Indeed, $|U_e-g_x V_e g_y^{-1}|^2/2$ is one minus the normalized real trace of the corresponding plaquette. Normalizations independent of links cancel. On an arc of $t$ steps with $1\le t<M$, change variables to gauge all its time links to identity. The joint density of the resulting endpoints against $\mu\otimes\mu$ is
+\[
+                \frac{K^t(U,V)\,T^{M-t}(V,U)}{\tr T^M}.        \tag{3}
+\]
+Powers here are compositions. The integral is one since $K\Pi=T$.
+
+If $A_i$ is a path transport or an average of transports with fixed endpoints, $|A_i(U)-A_i(V)|$ in (3) measures the difference after parallel transport at both endpoints. This magnitude is gauge invariant in the original variables. With a straight spatial line it is exactly the norm of a rectangle defect. The same change of variables applies to any number of open paths at once.
+
+\parttitle{4}{A polynomial tilt}
+Use real orthonormal coordinates for the ambient link matrices in the displayed metric, $q$ coordinates altogether. In $L^2(\RR^q)$ take
+\[
+ g_U(z)=(2\beta/\pi)^{q/4}\exp(-\beta|z-U|^2),\qquad
+ D_k=z_k+(2\beta)^{-1}\partial_{z_k}.
+\]
+We have $\ip{g_U}{g_V}=K(U,V)$, $D_k g_U=U_k g_U$, and
+\[
+             D_k^*=z_k-(2\beta)^{-1}\partial_{z_k},\qquad
+             [D_k,D_l^*]=\beta^{-1}\delta_{kl}.
+\]
+Let $B$ be a real polynomial strictly positive on the compact configuration space. We use the second family of vectors
+\[
+                       l_U=B(D)^*g_U/B(U).
+\]
+For these real functions,
+\[
+ \begin{split}
+ \ip{g_U}{l_V}&=\frac{B(U)}{B(V)}K(U,V),\\
+ \ip{l_U}{l_V}&=K(U,V)\sum_{\alpha\ge0}
+         \frac{\beta^{-|\alpha|}}{\alpha!}\,
+         \frac{\partial^\alpha B(U)}{B(U)}
+         \frac{\partial^\alpha B(V)}{B(V)} .
+ \end{split}                                         \tag{4}
+\]
+For the second identity move all adjoints to the left in $B(D)B(D)^*$. For powers $a,b$ in a single coordinate the coefficient of the term with $r$ pairings is $\binom ar\binom br r!\beta^{-r}$ by the commutator. Multiply the identities in the independent coordinates and apply $D_k g_U=U_k g_U$ on each side. All products act on polynomials times Gaussians, so the integrations by parts have no boundary terms.
+
+\parttitle{5}{A trace inequality}
+Define
+\[
+     F_\beta(B;U)^2=\sum_{k\ge0}
+              \frac{\beta^{-k}}{k!}
+                  \frac{\norm{\nabla^k B(U)}^2}{B(U)^2}.
+\]
+The squared norm sums over ordered coordinates. The $k=0$ term is one. Suppose $F_\beta(B;U)^2\le\exp(\lambda)$ everywhere on group inputs. Let $\Pi_0$ project by averaging the spatial gauges fixed to identity at the sites of a set $E$, and suppose $B$ is invariant under this subgroup. Put $K_0=K\Pi_0$. Then
+\[
+ \left\|B K_0 B^{-1}\right\|_{S_M}
+                         \le\ee^{\lambda/2}(\tr K_0^M)^{1/M}.  \tag{5}
+\]
+Here $B$ also denotes multiplication and $S_M$ is the Schatten norm.
+
+To prove (5), define $\G f=\int g_U f(U)\dd\mu(U)$, and $\cL f$ similarly using $l_U$. These are Hilbert--Schmidt. By (4) and commutation with $\Pi_0$,
+\[
+         (\G\Pi_0)^*\cL\Pi_0=B K_0 B^{-1},\qquad
+         (\G\Pi_0)^*\G\Pi_0=K_0 .
+\]
+Cauchy in (4) gives $|\ip{l_U}{l_V}|\le\ee^\lambda K(U,V)$. Averaging at both ends preserves the pointwise bound with $K_0$ in place of $K$. The trace of the $M$th power of $(\cL\Pi_0)^*\cL\Pi_0$ is therefore at most $\ee^{M\lambda}\tr K_0^M$, by integrating around the cycle. This argument uses the absolute value of each kernel entry, without a comparison in operator order. Apply Schatten H\"older with exponents $2M,2M$ to obtain (5).
+
+\parttitle{6}{The cost of fixing endpoint gauges}
+The expectation in the following calculation is for (3). Orient the ratio so that its numerator is on the first slice. Since $\Pi_0 T=T$ we may insert $\Pi_0$ throughout the tilted arc. By (5) and H\"older for the $M$ factors,
+\[
+ \begin{split}
+  \E\frac{B(U)}{B(V)}
+     &=\frac{\tr((B K_0 B^{-1})^t T^{M-t})}{\tr T^M}\\
+     &\le\exp(t\lambda/2)
+                 \left(\frac{\tr K_0^M}{\tr T^M}\right)^{t/M}.
+ \end{split}                                         \tag{6}
+\]
+There is a uniform estimate
+\[
+               \tr T^M\ \ge\
+                \exp(-C|E|\log(2\beta))\,\tr K_0^M.             \tag{7}
+\]
+Indeed $T^M=K^M\Pi$ and $K_0^M=K^M\Pi_0$. Write both traces with the projector on the final step. For the former one also integrates independent Haar transformations at the sites of $E$. Restrict each extra transformation to the chord ball of radius $\beta^{-1}$ about identity. Its probability is at least $c\beta^{-\dim G}$ by smooth coordinates near identity. This includes dimension zero. On this event at most $6|E|$ links are affected on the final step. The change in each exponent is bounded by a constant, by the triangle inequality and boundedness of unitary matrices. All scalar integrands are nonnegative. This proves (7).
+
+Only the number of endpoints appears in this argument. Fixing all the temporal gauges on the closing step would give an estimate that deteriorates with the volume of the spatial slice.
+
+\parttitle{7}{Which derivatives matter}
+Take a finite average $A$ of transports with the same endpoints. Use the link matrix itself on a positive traversal and its adjoint on a negative one. Both are real linear. For a path $\gamma$, write $N_e(\gamma)$ for the number of uses of $e$ in either direction. Suppose
+\[
+      \max_\gamma\sum_e N_e(\gamma)^2\le C_0 r,\qquad
+                         \sum_e(\E_\gamma N_e)^2\le C_0 W,     \tag{8}
+\]
+where $r,W\ge1$. Here and in the derivative estimates the constants can depend on $C_0$. Let $p$ be a real orthonormal coordinate of $A$, so $|p|\le1$ on inputs from $G$, and set $b=2\pm p$.
+
+For $k\ge1$ we have the deterministic bound
+\[
+                    \norm{\nabla^k b}\le C^k W^{1/2}r^{(k-1)/2}.
+                                                                    \tag{9}
+\]
+For a given ordered tuple of link labels $e_1,\ldots,e_k$ the derivative is bounded by $C^k\E_\gamma\prod_i N_{e_i}$. Indeed, assign occurrences to the derivatives. Each derivative costs a constant in operator norm and undifferentiated factors have norm one. This upper count allows assignments that would give zero. Square and sum the labels using an independent second path $\gamma'$. The resulting bound on the square, including the possible matrix coordinates, is
+\[
+        C^{2k}\E_{\gamma,\gamma'}
+              \left(\textstyle\sum_e N_e(\gamma)N_e(\gamma')\right)^k.
+\]
+Bound $k-1$ powers by $C_0 r$ using Cauchy and average the last one using (8). This argument is also given in \cite[Section 21]{per}.
+
+\parttitle{8}{An estimate for large powers}
+For every integer $n\ge0$ satisfying $nr\le\beta$,
+\[
+                      F_\beta(b^n;U)^2\le\exp(C n^2W/\beta).   \tag{10}
+\]
+Separate the order-zero component. In the remaining derivative list use the triangle inequality, grouping terms by the number $l\ge1$ of differentiated factors among the $n$ copies. For order $k\ge l$ there are at most $\binom nl l^k$ assignments. For each one, (9) and $b\ge1$ bound the divided tensor norm by $C^k r^{k/2}(W/r)^{l/2}$. The tensor factors depend on disjoint positions in the derivative tuple, even when the actual links repeat.
+
+For this $l$ the weighted norm over all $k$ is at most
+\[
+ \binom nl(W/r)^{l/2}
+       \left(\sum_{k\ge l}\frac{(C l^2 r/\beta)^k}{k!}\right)^{1/2}
+   \le\binom nl\frac{(C l\sqrt{W/\beta})^l}{\sqrt{l!}}
+                                                \ee^{C l^2 r/\beta}.
+\]
+Use $l r/\beta\le1$ and $\binom nl\le(\ee n/l)^l$. Writing $x=n\sqrt{W/\beta}$ gives a bound on the entire positive-order norm of
+\[
+                  \sum_{l\ge1}\frac{(C x)^l}{\sqrt{l!}}
+                                   \le C' x\exp(C' x^2).
+\]
+For example apply Cauchy with $2^{-l/2}$ after extracting $x$. Square and add one to prove (10), using $1+y\ee^y\le\ee^{2y}$ for $y\ge0$ after increasing constants.
+
+A multiplicative constant in (10) outside the exponential would be costly. It would accumulate at every time step, even at small $x$.
+
+\parttitle{9}{Several paths and their large deviations}
+Consider $m$ such averages $A_i$ on disjoint sets of spatial links, obeying (8) with common $r,W$. Choose one real coordinate and one sign separately for each $i$, and write $B=\prod_i b_i^{n_i}$. The derivative sum in multi-index form factors exactly, by disjointness. There are at most $2m$ endpoints. Equations (6), (7) and (10) give
+\[
+ \E\prod_{i=1}^m\left(\frac{b_i(U)}{b_i(V)}\right)^{n_i}
+   \le\exp\left(C\frac{t W}{\beta}\sum_i n_i^2
+                   +C m\frac{t\log(2\beta)}M\right),           \tag{11}
+\]
+provided $n_i r\le\beta$ for all $i$.
+
+\begin{lemma}\label{chernoff}
+If $tW\ge r$, the quantities $X_i=|A_i(U)-A_i(V)|$ satisfy
+\[
+           \osc(X)^2\le C\frac{t W}{\beta}
+                             \left(1+\frac{t\log(2\beta)}M\right).
+                                                               \tag{12}
+\]
+\end{lemma}
+Set $a=\sqrt{\beta/(tW)}$. If $a\le1$ use $X_i\le2$. Otherwise divide into bins $k_i=\lfloor a X_i\rfloor$ and choose the largest absolute coordinate difference and its favorable sign. On that event
+\[
+                 \log\frac{b_i(U)}{b_i(V)}\ge c\,k_i/a
+\]
+because the coordinate dimension is fixed and $1\le b_i\le3$. There are at most $C^m$ choices of coordinates and signs. The powers can depend on the bins and are deterministic within each event.
+
+\parttitle{10}{Summing the bins and starting the induction}
+Take $n_i=\lfloor\eta a k_i\rfloor$ with a fixed small $\eta>0$. Then $n_i r\le2\eta a^2r\le\beta$ and
+\[
+ n_i c k_i/a\ \ge\ c\eta k_i^2-2c,\qquad
+                  C n_i^2/a^2\le C\eta^2 k_i^2 .
+\]
+Choose $\eta$ so the difference has a positive quadratic coefficient. Markov applied to (11), followed by the union over coordinates and signs, gives
+\[
+ \Pr\{\lfloor a X_i\rfloor=k_i,\ 1\le i\le m\}
+     \le\exp\left(Cm(1+t\log(2\beta)/M)-c'\sum_i k_i^2\right).
+\]
+Now $a^2 X_i^2\le2(k_i^2+1)$. Summing the product of discrete Gaussian tails gives the exponential moment at a sufficiently small multiple of $a^2$ with right side $\exp(Cm(1+t\log(2\beta)/M))$. Rescaling as in Section~2 proves Lemma~\ref{chernoff}.
+
+\topic{The initial estimate}
+Write $L_s=1+s\log(2\beta)/D$. For the stacked rectangles, apply (12) along the side of length $t$ with $r=W=s$ and with straight open transports. The supports on a slice are disjoint, so
+\[
+             \osc\big((|H_i-I|)_i\big)\le C\sqrt{s t L_s/\beta}.
+                                                               \tag{13}
+\]
+This is (2) at $j=0$. The future steps replace the factor $t$ inside the square root by successive smaller powers. Even for those steps we need control of the rare events with $X_i$ of order one. This is why the range of powers in (10) is relevant.
+
+\parttitle{11}{A planar family of paths}
+Call the length coordinate $x$, the propagation coordinate $y$ and the stack coordinate $u$. There is one more spatial coordinate $z$. Work on each initial slice in its $x,z$ plane. Choose $w\le t$ a power of two. Sample a uniform integer $b$ in $[0,w)$ and, independently, uniform integers $X_v$ in $[v,2v)$, one for each $v=1,2,4,\ldots,w$. Put $Y_v=\lfloor v b/w\rfloor$.
+
+From $(0,0)$ visit $(X_v,Y_v)$ in order of increasing $v$, taking the horizontal leg first at each stage. Continue horizontally for length $s$ and then follow the reverse of the first walk translated by $(s,0)$. The endpoints are the same as for the straight path. Average its matrix transport to get $A$. Use this same prescription on the final slice.
+
+\includegraphics[width=\linewidth]{corners.pdf}
+\legend{Two possible detours at width eight, drawn on top of the original line. Each has its own sequence of horizontal coordinates. Their right ends undo the translated walks.}
+
+The condition $4s\le D$ ensures that this drawing is unambiguous on the cover. All link supports on a slice remain at their original height $u$. Distinct copies are still disjoint.
+
+\parttitle{12}{The squared incidence of the detours}
+For these paths we can take $r=s$ in (8) and
+\[
+                       W=1+\log(2w)+s/w.                       \tag{14}
+\]
+Indeed, the first walk is monotone with length less than $3w$ and each middle line has length $s$. Every link occurs at most three times. This proves the first bound in (8).
+
+On the horizontal leg at scale $v\ge2$ the row $Y_{v/2}$ is uniform on $[0,v/2)\cap\ZZ$. On the vertical leg the column $X_v$ is uniform on $[v,2v)\cap\ZZ$. The maximum probability of visiting a specified edge at this stage is at most $2/v$. Since the total expected length is at most $3v$, the sum of squared expected counts at this stage is bounded by a constant. The initial leg also obeys this bound. The $x$-ranges $[v/2,2v)$ have bounded multiplicity over the scales. Thus the sum of squared expected counts on the first walk is at most $C(1+\log w)$, and the translated return has the same bound.
+
+The middle line is in a uniform row $b$, so its contribution is at most $s/w$. Use $(a+b+c)^2\le3(a^2+b^2+c^2)$ when adding the three parts. This proves (14).
+
+\topic{Why vary a turn along the length as well}
+Keeping $X_v=v$ would make the final vertical legs share a column. At heights between $w/4$ and $w/3$, a fixed positive fraction of the walks would traverse the same vertical edges. This alone would cost order $w$. Controlling only the horizontal rows misses this obstruction.
+
+\parttitle{13}{Returning to the straight endpoints}
+Within either end slice fix one choice of the random path, shared across the heights. Convert the first walk into a horizontal and a vertical leg. If this has already been done up to $v/2$, move the vertical part past the next horizontal leg. This costs one rectangle of sides at most $2v$ and $v/2$, with the longer side at most $s$ if the actual step is at most $s$.
+
+We will always choose $w\le s/2$ except for $s=1$, where we use the straight path. Thus every step is at most $s$. A swap changes a product of unitaries by precisely a left and right unitary multiple of a rectangle defect, up to inversion. A zero side entails no cost. Carry out the same operations at the other end of the path. What is left differs from the original line by one rectangle with sides $s,b$. The axial shift $X_w$ cancels on the common line.
+
+Suppose every stack of sides $a\ge d\ge1$, $a\le s$, obeys
+\[
+ \osc\big((|H_i-I|)_i\big)\le B_j
+                          \sqrt{a\,d^{1/(j+1)} L_a/\beta}.     \tag{15}
+\]
+This assertion is simultaneous in all choices of axes. Write $J$ for the original line. The cost of an endpoint replacement, in the norm of the list of magnitudes $|A_i-J_i|$, is at most
+\[
+ C B_j\sqrt{L_s/\beta}
+    \left(\sum_{v\le w,\ {\rm dyadic}} v^{(1+1/(j+1))/2}
+                   +\sqrt{s\, w^{1/(j+1)}}\right)
+     \le C' B_j\sqrt{s\, w^{1/(j+1)}L_s/\beta}.                \tag{16}
+\]
+The geometric sum is uniform in $j$. Average over all parameter choices using Section~2. Both replacements use the ordinary marginal of a Wilson slice.
+
+\parttitle{14}{The gain at each stage}
+Take $s\ge2$, and choose $w$ the largest dyadic integer at most
+\[
+                       \min\{s/2,\ t^{(j+1)/(j+2)}\}.
+\]
+It is at least one quarter of $t^{(j+1)/(j+2)}$. Thus
+\[
+       w^{1/(j+1)}\le t^{1/(j+2)},\qquad
+       s\le tW\le C(j+2)s\,t^{1/(j+2)} .                      \tag{17}
+\]
+For the last upper bound use $\log t\le(j+2)t^{1/(j+2)}$ and $t\le s$. Lemma~\ref{chernoff} controls the change of $A$ along the time interval by
+\[
+                     C\sqrt{(j+2)s\,t^{1/(j+2)}L_s/\beta}.
+\]
+Use the triangle inequality in (3), with the two endpoint comparisons (16). This proves (15) with $j+1$ in place of $j$ and
+\[
+                         B_{j+1}=C_1 B_j+C_2\sqrt{j+2}.
+\]
+Enlarge the constants so that this also covers $s=1$ by (13). The induction starts with (13), and gives $B_j^2\le A^{j+1}$ for some fixed $A$. For example one can first bound $\sqrt{j+2}$ by $2^{j+1}$ and sum a geometric series with a larger base.
+
+This proves (2) and Theorem~\ref{stack}. In using the new propagation direction for any of the rectangles in (16), we needed a genuine estimate in that orientation. The use of the minimum period in $L_s$ and a uniform induction over orientations ensures this. No permutation symmetry between unequal periods is being assumed.
+
+\parttitle{15}{A field of directions based at one site}
+For the next consequence, designate the height coordinate as an external time. In a spatial cube of the other three coordinates, transport from $x$ to the origin along a random path $\gamma_x$ independent of the links. Write
+\[
+                    N_x=\E_\gamma \Ad(U_{\gamma_x})
+                                   \quad\text{on }\Lie .
+\]
+Here $\Lie$ is the Lie algebra with the real matrix metric. We have $N_0=I$, $\norm{N_x}_\op\le1$, and under gauge change $N_x$ becomes $\Ad(g_x)N_x\Ad(g_0)^{-1}$. No inverse of an average is needed.
+
+\begin{theorem}\label{axes}
+Let $R\ge1$ be an integer and $32R\le D$. There are deterministic path distributions, supported within $[-2R,2R]^3$ for $|x|_\infty\le R$, such that for every fixed nearest-neighbor pair $x,y$ in this cube of radius $R$,
+\[
+   \E\exp\left(
+    \frac{c\beta}{1+R\log(2\beta)/D}
+      \sum_{i=1}^m \norm{N_x^{(i)}-\Ad(U_{xy}^{(i)})N_y^{(i)}}_\op^2
+                               \right)\le\ee^m .              \tag{18}
+\]
+The superscript denotes arbitrary distinct heights. All averages use the same translated prescription.
+\end{theorem}
+
+For $R\log(2\beta)\le D$ this gives a length-independent scale. Individual paths of length of order $R$ have no such estimate in our argument. It is the mean transport that is differentiated across a spatial edge. The distinction permits use of a convex norm before taking a square.
+
+\parttitle{16}{Coupling paths from neighboring sites}
+Let $S$ be the first power of two at least $R$. From grid spacing one pass successively to spacings $2,4,\ldots,S$. At each stage round a coordinate to a nearest enclosing pair of grid points, preserving the coordinate in expectation. A point already on the new grid stays fixed. Walk in coordinate order between successive sites and finally return from the last site directly to the origin, also in coordinate order. This includes $S=1$, where only the return is needed.
+
+Use common random thresholds for the two starting sites, with fresh thresholds at each step and for each coordinate. The rounding map is monotone, including at negative coordinates. Equal coordinates stay equal. The one coordinate that differed has an expected absolute difference of one at every stage, since its order is preserved. At spacing $v$ the probability of still differing is therefore at most $1/v$.
+
+After the walks meet, their remaining portions are identical. If the first meeting is at spacing $v=2^k$, or is forced by the final return at $v=S$, the closed path consisting of the two prefixes and the edge $xy$ has $O(k+1)$ coordinate segments of lengths at most $2v$. The probability charged to each such stage is at most $C/v$.
+
+For any choice of the rounding parameters the operator norm of the difference of the two transported adjoint actions is at most $C|H-I|$ for the closed prefix loop $H$. Indeed conjugation by a unitary differs from identity on a unit vector by at most twice the operator chord of the unitary. This calculation is independent of the frame at the meeting point.
+
+\parttitle{17}{Summing over the first meeting}
+Sort the coordinate segments of the prefix loop by axis, by at most $C(k+1)^2$ swaps. No two parallel segments need to be combined before all swaps are done. The residual collinear products cancel since the loop closes on the cover. Each swap gives a list of rectangle defects of side lengths at most $2v$, one at each selected height.
+
+All these rectangles satisfy the period condition $4s\le D$. Apply (2) with $j=1$. The norm cost of each swap is at most
+\[
+               C v^{3/4}\sqrt{(1+R\log(2\beta)/D)/\beta}.
+\]
+The choice of rounding parameters was shared across the heights in making this comparison. Taking expectations over those parameters first, and then using the norm triangle inequality, bounds the norm of the list in (18) by
+\[
+ C\sqrt{\frac{1+R\log(2\beta)/D}{\beta}}
+                       \sum_{k\ge0} (k+1)^2 2^{-k/4}.
+\]
+The sum converges, proving Theorem~\ref{axes}. Using just the area cost in (13) would leave no geometric decay in this calculation.
+
+\topic{Sums over transverse locations}
+Let $Z_{e,i}$ be the squared discrepancy in (18), with $e$ an edge in the cube, and let $a_e\ge0$ have sum $A_0>0$. Jensen with weights $a_e/A_0$ gives
+\[
+ \E\exp\!\left(\frac{c\beta\sum_i\sum_e a_e Z_{e,i}}
+                      {(1+R\log(2\beta)/D) A_0}\right)\le\ee^m.
+                                                               \tag{19}
+\]
+This bound handles a weighted sum without requiring a maximum estimate over all edges or paying a factor equal to the number of edges.
+
+\parttitle{18}{Plaquettes spanning the height coordinate}
+In applications one also needs the list of a fixed temporal plaquette at distinct time steps. Such a list is not a perpendicular stack. Here a direct estimate is available.
+
+\begin{lemma}\label{cross}
+For a fixed spatial edge, let $P_i$ be its plaquette with the height direction at distinct heights. Then, without a condition on $R$,
+\[
+                    \E\exp(c\beta\sum_i |P_i-I|^2)\le\ee^m .
+                                                                  \tag{20}
+\]
+\end{lemma}
+Use the spatial direction of the edge as time for reflection. On the seam through the edge, all selected plaquettes correspond to different spatial links in the new convention. Reduce their couplings one at a time from $\beta$ to $\beta/2$. We give the details to handle simultaneous changes in weights.
+
+For a single target, remove its weight while the other seam couplings stay in $[\beta/2,\beta]$. Gauge the crossing links to identity. The remaining joint kernel on that seam is positive semidefinite, being the product of the remaining link Gaussians and the projected transfer on the complementary arc. It is also pointwise nonnegative. The measure $\nu$ of the target holonomy $U_e V_e^{-1}$ under this omitted-weight law satisfies
+\[
+                         \int\rho(h)\dd\nu(h)\ \succeq\ 0
+\]
+in every unitary representation $\rho$. Indeed the quadratic form is a sum of scalar kernel tests with the entries of $\rho(U_e)^*v$. Thus $\nu$ is positive definite. Invariance under conjugation follows by simultaneous gauge transformation. Changing the orientation of a target has no effect on its chord.
+
+\parttitle{19}{Restoring one factor at a time}
+Write $B_a=\{h:|h-I|\le a\}$ and $d=\dim G$. For $0<a\le b$ with $a$ small, positivity gives
+\[
+                     \nu(B_b)\le C(b/a)^d\nu(B_a).             \tag{21}
+\]
+Indeed $\Id_{B_{a/2}}*\Id_{B_{a/2}}$ is central positive definite, supported in $B_a$, bounded by $C a^d$ and bounded below by $c a^d$ on $B_{a/4}$. Convolution with $\nu$ is positive definite and has its maximum at identity. Hence every translate of $B_{a/4}$ has mass at most $C\nu(B_a)$. Cover $B_b$ by $C(b/a)^d$ such translates using the small-ball volume bounds. This is the same comparison as in \cite[Sections 3--4]{per}.
+
+For $a=\beta^{-1/2}$ the integral of $\exp(-\beta|h-I|^2/2)$ against $\nu$ is at least $\ee^{-1/2}\nu(B_a)$. The integral with $\beta/2$ in place of $\beta$ is at most $C\nu(B_a)$ by (21) on the successive shells $ja\le|h-I|<(j+1)a$. Bounded $\beta$ can be included by changing $C$. This gives a constant bound on the ratio of partition functions when halving one coupling in the chord convention.
+
+Multiplying the ratios gives
+\[
+                      \E\exp\left(\frac\beta4
+                              \sum_i |P_i-I|^2\right)\le C^m.
+\]
+Jensen gives (20). Both (19) and (20) remain true when the weighted sum in the exponent is replaced by its conditional expectation with respect to a common sigma algebra, again by Jensen. These estimates permit a sequence of spatial rotation errors and a sequence of temporal curvature errors to be controlled on the same exponential scale.
+
+\parttitle{20}{An exact check on the geometry}
+The distinction between fixed and randomized turns can be measured exactly. For an even dyadic scale $v$, the final height at that stage is a uniform integer $u$ in $[0,v)$. The vertical part starts at $\lfloor u/2\rfloor$. For a fixed column, the number of choices using the edge at level $y\in[0,v)$ is $\min(y+1,v-1-y)$. The sum of squares of these counts is $v^3/12+v/6$.
+
+Dividing by $v^2$ gives the squared mean incidence for a fixed turn. An independent uniform column reduces it by a factor $v$. For the horizontal leg the corresponding value is $1+1/v^2$. Indeed, after summing over the independent uniform starting rows, one gets
+\[
+  \frac{2}{v}\left(\sum_{i=1}^{v/2}\frac{i^2}{(v/2)^2}
+                          +\sum_{i=0}^{v-1}\frac{i^2}{v^2}\right).
+\]
+The two terms arise from columns below and above $v$ respectively. The following table reports one stage, without overlaps across stages.
+\begin{center}\small
+\begin{tabular}{@{}rrrr@{}}
+\toprule
+ & Horizontal & \multicolumn{2}{c}{Vertical squared mean incidence}\\
+\cmidrule(l){3-4}
+$v$ & Random turns & Fixed column & Random column\\
+\midrule
+ 2    &1.25000&0.25000&0.12500\\
+ 8    &1.01563&0.68750&0.08594\\
+ 64   &1.00024&5.33594&0.08337\\
+ 1024 &1.00000&85.33350&0.08333\\
+ 8192 &1.00000&682.66669&0.08333\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The program \cod{tests/stack\_tilt.py} checks the counts exactly through $v=8192$. It also checks the rounding distribution of 258 successive pairs of sites across ten scales, including negative coordinates.
+
+\parttitle{21}{Checking the tilt and its limitations}
+The same program evaluates (4) in 288 rational cases for $B=(2+z_1z_2)^n$ with $1\le n\le6$. On the left it applies the creation operators to each Gaussian directly, then integrates the polynomial using independent normal variables of means $(U_k+V_k)/2$ and variance $1/(4\beta)$. On the right it evaluates the mixed derivatives.
+
+A separate calculation takes the quaternion group of order eight for a single open link, with counting measure and projection to constants. At $\beta=2\log 2$ the entries of $K$ are $1,1/4,1/16$ according to the relative position of the two signed axes. For $B=(2+z_1)^n$ it checks (5) and 120 instances of (6) using rational powers after clearing roots. It uses the slightly smaller $18/25$ in place of $\beta^{-1}$ on the derivative side. The endpoint projector is significant in this test. This is a transfer example with one link, not a simulation of a four-dimensional torus.
+
+The file \cod{formal/StackTilt.lean} checks finite kernel iteration with weights, the trace majorization step, the bin inequalities and the turn constants. These checks do not formalize the full proof. In particular the estimate controls geometric sums of errors in a periodic law. Establishing physical confinement or a continuum spectral gap requires other arguments \cite{prob,clay}.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript. See Sections 3--6 and 19--26.
+\bibitem{lus} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{os} K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}, Ann. Phys. 110 (1978).
+\bibitem{prob} S. Chatterjee, \href{https://arxiv.org/abs/1803.01950}{Yang--Mills for probabilists}, arXiv:1803.01950.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

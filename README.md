@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Simultaneous fluctuations of parallel rectangles in Wilson lattice theory**](papers/stacks.pdf) · [TeX](papers/stacks.tex) · [Lean](formal/StackTilt.lean) · [Tilt and turns](tests/stack_tilt.py)
+
+For $m$ parallel translates of a rectangle with sides $s\ge t$, we propose a joint exponential moment for the sum of squared matrix defects at scale $s\exp(C\sqrt{\log(2t)})/\beta$ per copy. This bound allows neighboring planes. It requires $s\max(4,\log(2\beta))$ no larger than the shortest period. The proof uses ratios of positive polynomials in a periodic transfer and an average of lines with randomized turns. It also controls a spatial derivative of averaged adjoint transports uniformly in the path radius in the stated regime.
+
 [**Logarithmic corrections and the law of a full-period loop in SU(2) lattice theory**](papers/torons.pdf) · [TeX](papers/torons.tex) · [Lean](formal/ToronMoments.lean) · [Finite parts](tests/toron_coefficients.py)
 
 On a fixed periodic $L^4$ box, let $Y$ be $\beta$ times the trace loss of the commutator of two winding lines. The proposed limiting law as $\beta$ grows is the product of independent uniform $[0,1]$ and unit exponential variables. We derive the inverse logarithmic correction for its Laplace transform, the shift of that logarithm and the corresponding mean correction for rectangular loops. The first correction to the mean of $Y$ grows linearly with $L$.
@@ -127,6 +131,14 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the polynomial tilt and the path construction
+
+```sh
+python -I -B tests/stack_tilt.py
+```
+
+The standard-library test checks Gaussian integrals by rational recurrence, trace inequalities for a projected quaternion-group link, squared edge counts and a coupled rounding distribution. [StackTilt.lean](formal/StackTilt.lean) proves finite kernel and scalar lemmas.
 
 ## Check the zero-mode calculation and the large-loop diagnostics
 
@@ -518,6 +530,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/StackTilt.lean
 lake env lean ../yang-mills-spectral-tests/formal/ToronMoments.lean
 ```
 
