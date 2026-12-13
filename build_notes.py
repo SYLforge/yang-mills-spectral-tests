@@ -50,6 +50,7 @@ TITLES = {
     "coulomb": ("Lattice force", "A Coulomb force limit from the four-dimensional Wilson measure"),
     "columns": ("Joint diffusion", "A conditional diffusion limit for Wilson lines and a threshold for continuous paths"),
     "grid-law": ("Wilson grids", "Joint holonomies on a Wilson grid and the leading perimeter coefficient"),
+    "grid-information": ("Information", "A plaquette approximation and a sharp test for sparse Wilson observations"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1818,6 +1819,57 @@ def two_cells(path):
     c.save()
 
 
+def information_curve(path):
+    import math
+    c=Canvas(str(path),pagesize=(500,241),invariant=1)
+    c.setTitle("The detection profile for sparse SU(2) transports")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    label(c,20,222,"Total variation",11,INK,"Helvetica-Bold")
+    c.setStrokeColor(HexColor(SEA))
+    c.setLineWidth(2.2)
+    c.line(229,225,249,225)
+    label(c,256,222,"Limit",9,SEA)
+    c.setFillColor(HexColor(WARM))
+    c.circle(330,225,3.4,stroke=0,fill=1)
+    label(c,339,222,"Haar diagnostic",9,WARM)
+    x=lambda a: 46+42*(a+4)
+    y=lambda a: 39+157*a
+    for t in [0,.25,.5,.75,1]:
+        c.setLineWidth(.5)
+        c.setStrokeColor(HexColor(RULE))
+        c.line(x(-4),y(t),x(6),y(t))
+        label(c,37,y(t)-3,f"{t:.2f}",8,MUTED,anchor="right")
+    for a in range(-4,7):
+        label(c,x(a),23,str(a),8,MUTED,anchor="center")
+    c.setStrokeColor(HexColor(MUTED))
+    c.setDash(3,3)
+    c.setLineWidth(.75)
+    c.line(x(0),y(0),x(0),y(1))
+    c.setDash()
+    line=c.beginPath()
+    for j in range(401):
+        point=-4+.025*j
+        value=math.erf(math.exp(-.5*point)/math.sqrt(2))
+        if j==0:
+            line.moveTo(x(point),y(value))
+        else:
+            line.lineTo(x(point),y(value))
+    c.setStrokeColor(HexColor(SEA))
+    c.setLineWidth(2.)
+    c.drawPath(line)
+    c.setStrokeColor(HexColor("#FFFFFF"))
+    c.setLineWidth(.8)
+    c.setFillColor(HexColor(WARM))
+    for t,u in [(-1,.90072),(0,.68378),(1,.45731),(2,.28874)]:
+        c.circle(x(t),y(u),3.5,stroke=1,fill=1)
+    label(c,x(.56),y(.65),"0.68269 at zero",9,INK,"Helvetica-Bold")
+    label(c,252,6,"centered spacing",9,INK,anchor="center")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -1978,6 +2030,8 @@ def build(key, scratch, target, cached):
     if key == "grid-law":
         grid_tubes(work/"grid-tubes.pdf")
         two_cells(work/"shared-edge.pdf")
+    if key == "grid-information":
+        information_curve(work/"signal.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

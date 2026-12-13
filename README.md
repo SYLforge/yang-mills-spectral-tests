@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A plaquette approximation and a sharp test for sparse Wilson observations**](papers/grid-information.pdf) · [TeX](papers/grid-information.tex) · [Lean](formal/GridInformation.lean) · [Gauge average](tests/gauge_density.py) · [First surfaces](tests/cube_support.py)
+
+Observe the straight transports on an open four-dimensional grid of spacing $r$ inside the periodic lattice. We propose a relative entropy comparison to a small plaquette perturbation of independent Haar measure, uniform in the grid size. For SU(2) the comparison law is Wilson at parameter $4\exp(-6g(0)r/\beta)$. This description is specific to the retained straight products.
+
+With $n$ observed squares and $\log n=o(\beta^{1/8})$, the proposed total variation profile for SU(2) is $2\Phi(\exp(-x/2))-1$, where $x=12g(0)r/\beta-\log n$. The [quantitative perimeter](papers/grid-law.pdf) estimate is essential. The GPU experiment tests a reference statistic on independent Haar grids. It does not simulate the original fine grid.
+
 [**Joint holonomies on a Wilson grid and the leading perimeter coefficient**](papers/grid-law.pdf) · [TeX](papers/grid-law.tex) · [Lean](formal/GridHeat.lean) · [Shared edges](tests/grid_heat.py)
 
 We propose a joint approximation for a fixed number of coordinate segments in four dimensions. The edge matrices are heat increments with correlated inputs on nearby parallel edges, together with independent vertex gauges. The theorem includes intersecting polygons and requires each grid span to fit within one eighth of the shortest period. For lengths at least a fixed positive multiple of $\beta$ the paper gives a uniform density comparison.
@@ -163,6 +169,22 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the sparse-grid calculation
+
+```sh
+python -I -B tests/gauge_density.py
+python -I -B tests/cube_support.py
+```
+
+These two standard-library tests check the vertex integration over the permutation group on three letters, the first closed surfaces and the matrix-index factors. [GridInformation.lean](formal/GridInformation.lean) checks the finite entropy and oscillation arguments in part. For the optional reference experiment with the CuPy environment below, use
+
+```sh
+python -I -B numerics/haar_profile.py --check
+python -I -B numerics/haar_profile.py --scan
+```
+
+The scan uses an approximation to the normalizer in the reference law. The finite-grid estimates include sampling error and can also differ from the limiting profile due to size and normalization.
 
 ## Check the grid calculations
 
@@ -614,6 +636,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/GridInformation.lean
 lake env lean ../yang-mills-spectral-tests/formal/GridHeat.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColumnProcess.lean
 lake env lean ../yang-mills-spectral-tests/formal/CoulombForce.lean

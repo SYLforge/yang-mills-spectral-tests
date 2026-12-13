@@ -1,0 +1,608 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.535}
+\setlength{\parskip}{.62em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\D}{\mathrm d}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Haar}{\mathsf H}
+\newcommand{\Law}{\mathsf P}
+\newcommand{\Qref}{\mathsf Q}
+\newcommand{\KL}{\mathsf D}
+\newcommand{\ddt}{d_{\rm TV}}
+\newcommand{\cmin}{c_*}
+\newcommand{\aaG}{a_*}
+\newcommand{\Om}{\mathcal M}
+\newcommand{\oev}{\operatorname{osc}}
+\newcommand{\KLs}{\mathsf D_{\rm sym}}
+\begin{document}
+\pdfbookmark[1]{Information on a growing grid}{intro}
+{\linespread{1.15}\noteheading{A plaquette approximation and a sharp\\test for sparse Wilson observations}}
+\synopsis{How much information remains if only straight products along the edges of a coarse grid are observed? We propose a relative entropy estimate uniform in the number of vertices. On a growing grid it gives a transition in total variation from distinguishability to agreement with independent Haar links.}
+
+Take the four-dimensional periodic Wilson measure at inverse coupling $\beta$ for a fixed positive-dimensional compact connected group $G\subset{\rm U}(N)$. Keep the transports along the edges of the open grid $\{0,r,\ldots,mr\}^4$ within the torus. All periods are even and at least $8mr$. There are $n=6m^2(m+1)^2$ elementary coarse squares.
+
+\begin{theorem}\label{test}
+Let $m,\beta\to\infty$ with $\log n=o(\beta^{1/8})$. Let $\Law$ be the joint law of the observed matrices, $\Haar$ independent Haar on the same edges. With group constants $\aaG,B>0$ from Section~1 and $\Phi$ the standard normal distribution function, put $x=4\aaG r/\beta-\log n$. Then
+\[
+       \boxed{\quad\ddt(\Law,\Haar)
+                   = 2\Phi\!\left(\frac{\sqrt B}{2}\ee^{-x/2}\right)-1+o(1).\quad}
+\]
+The convention for total variation is $\sup_A|\Law(A)-\Haar(A)|$.
+\end{theorem}
+
+For the defining embedding of $\SU(2)$, $B=4$ and $\aaG=0.7581930295\ldots$. At $x=0$ the predicted limiting distance is $0.68268949\ldots$. The transition concerns the spatial sampling interval in lattice units.
+
+\readnote{AI-assisted mathematical draft for independent review. The argument relies in particular on a quantitative rectangle estimate in a companion manuscript. This test does not supply a lower bound on a continuum mass gap.}
+
+\parttitle{1}{The reference law and group constants}
+Use probability Haar on each fine positive link and weight each plaquette once by $\exp(\beta\Rea\tr U_p/N)$ before normalizing. The edge variables $V_e$ in $\Law$ are the products of $r$ original links, with the reverse edge represented by the adjoint. The observed open grid has
+\[
+         v=(m+1)^4,\qquad q=4m(m+1)^3,\qquad n=6m^2(m+1)^2
+\]
+vertices, positive edges and squares. Write $V_p$ for the product around a square with one choice of orientation.
+
+For a Lie algebra basis $(T_a)$ orthonormal in the real inner product $\Rea\tr(X^*Y)/N$, the Casimir of a unitary irreducible representation is defined by $-\sum_a\D\rho(T_a)^2=c_\rho I$. Let $d_\rho,\chi_\rho$ denote dimension and unnormalized character. Put
+\[
+   \cmin=\min_{\rho\ne1}c_\rho,\quad
+   \Om=\{\rho:c_\rho=\cmin\},\quad
+   \Psi(U)=\sum_{\rho\in\Om}d_\rho\chi_\rho(U),\quad
+   B=\sum_{\rho\in\Om}d_\rho^2 .
+\]
+The set of labels is taken up to equivalence. It is finite and closed under duality, with $\cmin>0$ by compactness, connectedness and the Laplace spectrum. Hence $\Psi$ is real, invariant under inversion, centered under Haar, bounded in magnitude by $B$, and has second moment $B$ by character orthogonality.
+
+Define
+\[
+ \aaG=\cmin\,g(0),\qquad
+       g(0)=\int_{[-\pi,\pi]^3}
+             \frac{1}{4\sum_j\sin^2(p_j/2)}\,\frac{\dd^3 p}{(2\pi)^3}.
+\]
+Our comparison measure is an explicit small plaquette perturbation of Haar,
+\[
+    \frac{\dd\Qref_w}{\dd\Haar}=\frac{\exp(w S)}{Z(w)},\qquad
+       S=\sum_{p}\Psi(V_p),\qquad w=\exp(-2\aaG r/\beta).
+\]
+
+\parttitle{2}{The information estimate}
+For probability laws $P,Q$ write $\KL(P\|Q)$ for the mean under $P$ of the natural log density ratio and $\KLs(P,Q)=\KL(P\|Q)+\KL(Q\|P)$. Let $t=r/\beta$.
+
+\begin{theorem}\label{ent}
+For $\beta\to\infty$, $t\to\infty$ and $t=o(\beta^{1/8})$, there are constants $C,c>0$ depending only on the group and embedding such that
+\[
+ \begin{split}
+  \KLs(\Law,\Qref_w)&\le C n w^2\eps,\qquad
+                       \eps=t\beta^{-1/8}+\ee^{-ct},\\
+  \KL(\Law\|\Haar)&=\tfrac12 n B w^2\big(1+O(\eps)\big).
+ \end{split}                                         \tag{1}
+\]
+These estimates allow arbitrary $m\ge1$ with the stated room in the torus. In particular the information estimate itself has no upper bound on the growth rate of the grid.
+\end{theorem}
+
+For $\SU(2)$ the controlling representation is the fundamental one, $\cmin=3$, $\Psi=2\tr U$. In this convention $\Qref_w$ is exactly the ordinary Wilson law on the open coarse grid at inverse coupling
+\[
+                             \beta_{\rm eff}=4\ee^{-6g(0)r/\beta}.
+\]
+For the defining circle embedding $\cmin=1$ and $\Psi(\ee^{\ii\theta})=2\cos\theta$. For general groups the controlling character need not coincide with the original action.
+
+The measure in (1) is an approximation to the marginal of the specified straight products. A small information error per square does not mean that the full measures are close in total variation if $n w^2$ is large. The factor $n w^2$ in (1) makes this distinction quantitative.
+
+\parttitle{3}{A statistic in the transition region}
+Suppose $x=4\aaG t-\log n$ tends to a finite number $x_0$ under the hypotheses of Theorem~\ref{test}. Set $\lambda=\sqrt B\exp(-x_0/2)$ and $Z_n=S/\sqrt{n B}$. Then
+\[
+ \begin{array}{rll}
+     Z_n &\Longrightarrow \mathcal N(0,1)&\text{under }\Haar,\\
+     Z_n &\Longrightarrow \mathcal N(\lambda,1)&\text{under }\Law.
+ \end{array}                                                    \tag{2}
+\]
+The notation $\mathcal N(\mu,\sigma^2)$ here means the real normal law. Under either sequence of laws,
+\[
+          \log\frac{\dd\Law}{\dd\Haar}
+                        =\lambda Z_n-\frac{\lambda^2}{2}+o_{\Pr}(1).
+                                                               \tag{3}
+\]
+The test $Z_n>\lambda/2$ attains the limiting total variation difference. In the two outer regimes the distance tends to zero for $x\to+\infty$ and to one for $x\to-\infty$.
+
+\topic{Scale of the distinction}
+Each individual open edge has exactly Haar law by gauge invariance at its endpoints. The shortest possible signal in an open hypercubic grid requires four distinct edges. For a square its dominant coefficient is $w$. With $n$ measurements, one expects $n w$ in the mean of a sum and $\sqrt n$ in its noise. The problem is to upper bound the full information in the many other functions of those edges. That is the content of the first line of (1).
+
+The logarithmic transition is in the geometric spacing of a measurement of a fixed group. For perspective, variations of total variation with time in large families of group diffusions have also been studied \cite{meliot}. We do not identify the fine Wilson measure with a product of independent group diffusions.
+
+\parttitle{4}{A guide to the proof}
+The proof uses three different probability laws.
+\begin{enumerate}
+\item Condition the original lattice on the exterior of disjoint tubes. The remaining straight products are conditionally independent. An estimate at every exterior makes the conditional edge densities uniformly close to one when $t$ grows. A more accurate bound holds on high-probability local events.
+\item Average the conditional product over independent gauges at the coarse vertices. A connected expansion gives the change in the log density when one edge is varied. Its first terms come from incident squares. Use a matching bound on the mean Wilson expectation to identify the coefficients of these squares in mean square over exteriors.
+\item Use a bounded-differences estimate under $\Qref_w$ to convert these local errors into the two relative entropies. This step avoids summing absolute errors over the whole grid inside an exponential.
+\end{enumerate}
+The needed fine-lattice estimates are the one-plaquette moment bound in \cite{stack}, the conditional equilibrium-profile argument of \cite{static}, and the quantitative perimeter comparison in \cite{grid}. The last of these depends in turn on the charged trial states of the companion work. All of these inputs require independent mathematical review.
+
+\topic{The scale assumptions in the main proof}
+Throughout Sections~5--18 both $\beta$ and $t$ tend to infinity with $t=o(\beta^{1/8})$. Constants are uniform in $m$. In particular we can assume that the edges contain many lattice steps on the scale $\beta^{1/8}$. Sections~19--22 address the test, including parameter sequences outside the range of (1).
+
+\parttitle{5}{A square in the original measure}
+Let $\alpha=\ee^{-\aaG t/2}$, so $w=\alpha^4$. For every $\rho\in\Om$,
+\[
+        \E_\Law\Rea\chi_\rho(V_p)
+                        =d_\rho w\big(1+O(t\beta^{-1/8})\big).  \tag{4}
+\]
+Indeed the quantitative rectangle estimate \cite[Eq.~(1)]{grid} gives, for a square of side $r\ge\beta$, the upper bound
+\[
+ -\log\Big(\E_\Law\Rea\chi_\rho(V_p)/d_\rho\Big)
+              \le 2\aaG t+
+                C t\left(\beta^{-1/8}
+                            +\sqrt{t/\sqrt\beta}+t/\sqrt\beta\right).
+\]
+The lower bound is $2\aaG t-Ct/\sqrt\beta$. Since $t\le\beta^{1/8}$ eventually, the last two errors in parentheses are at most $C\beta^{-1/8}$. Now $t\beta^{-1/8}\to0$ permits exponentiation with the indicated relative error.
+
+All squares lie in a periodic lattice in which $8r$ fits in the shortest period. No boundary correction from the open observation grid enters (4). The expectation is for the fine periodic measure, with the other coarse links integrated out. We sum over the fixed set of minimizing labels to get
+\[
+                        \E_\Law S=n B w(1+O(t\beta^{-1/8})).
+                                                               \tag{5}
+\]
+The precise exponent is important. A logarithmic estimate of the form $2\aaG t+o(t)$ by itself could shift the transition by an unbounded amount. Neither (4) nor (5) uses a statement about a growing number of observables in the perimeter estimate.
+
+\parttitle{6}{Product densities after conditioning}
+Fix $R=\lfloor\beta^{1/8}\rfloor$. For every edge of the open grid leave a collar of $4R$ steps frozen at each end. Along the remaining $l=r-8R$ steps, leave free the links in that direction in the transverse cube of radius $R$ centered at the edge. Let $\omega$ denote all other links. The transverse dimension is three, including when the selected edge is in a direction originally called spatial.
+
+The tubes are disjoint and separated by at least one plaquette. In different directions this follows from the collars, since the integrated steps lie far from any grid level in their axis, whereas the perpendicular tubes stay close to such a level. Parallel layers within a tube are conditionally independent since no plaquette sees two different steps in the same straight direction. Thus the coarse matrix law given $\omega$ has product density
+\[
+                              \prod_{e}(1+f_e(V_e))
+\]
+against product Haar. Each factor is positive and smooth with $\int f_e=0$. We suppress dependence on $\omega$.
+
+For a representation $\rho$ write $A_e(\rho)$ for the conditional mean of $\rho(V_e)$. At every exterior,
+\[
+             \norm{A_e(\rho)}_\op
+                         \le (1+c_\rho/(6\beta))^{-l/2}.        \tag{6}
+\]
+Within a layer, condition further on everything except the marked link. The one-link Fisher bound \cite[Section 5]{grid} applies with the six incident faces. Average this bound over those additional variables. Multiply it over the layers, since every step has its own conditional integral and the frozen endpoints are unitary.
+
+By compact group Fourier inversion,
+\[
+            \norm{f_e}_\infty\le\sum_{\rho\ne1}
+                           d_\rho^2\norm{A_e(\rho)}_\op .
+\]
+Consequently, as detailed in Section~8, all these sizes are at most $\eta=C\exp(-c_0 t)$ for some $c_0>0$.
+
+\parttitle{7}{An accurate bound on one good edge}
+Call an edge good if all the elementary spatial plaquettes needed for a coordinate tree in each preceding transverse cube have chord defect at most $\beta^{-3/8}$. The chord is $|U-I|^2=\tr((U-I)^*(U-I))/N$ in square. These plaquettes involve only the exterior. Their number for one edge is at most $C r(R+1)^3$. By the single-plaquette exponential bound \cite[Eq.~(20)]{stack},
+\[
+              \Pr\{e\text{ is bad}\}\le C\exp(-c\beta^{1/4}).   \tag{7}
+\]
+The polynomial factor is absorbed. No union over the whole grid is taken.
+
+On a good edge choose directions $n_x$ by adjoint transport of a fixed unit Lie vector from the center along coordinate paths. For adjacent sites in the box,
+\[
+                   |n_x-\Ad(U_{xy})n_y|\le C R\beta^{-3/8}.
+\]
+Indeed the extra unit edge crosses at most $C R$ other unit edges when comparing the two coordinate paths. The box contains all intervening plaquettes.
+
+Use the scalar equilibrium profile $p$ equal to one at the center, harmonic away from it and zero off the cube. As in \cite[Sections 6--9]{static},
+\[
+       \sum p_x^2\le C R,\qquad
+       \sum_{(x,y)}(p_x-p_y)^2=1/g(0)+O(1/R).
+\]
+Vary the integration variables in a layer by left rotations generated by $p_x n_x$. The Gram matrix of the scores on the orthonormal directions at the anchor is bounded above by
+\[
+       \beta\left(1/g(0)+
+              C\big(1/R+R^3\beta^{-3/4}+R^2\beta^{-3/8}\big)\right)I.
+                                                               \tag{8}
+\]
+This uses a pointwise upper estimate on the Hessian, so the good event does not require a condition on the temporal plaquettes being integrated.
+
+\parttitle{8}{Consequences for all representation labels}
+For (8), the sum of squared covariant differences equals the scalar energy plus the sum of $p_xp_y$ times squared direction differences. The latter contributes $O(R^3\beta^{-3/4})$. The commutator term in a face Hessian is bounded by $C p_xp_y$ times the direction discrepancy, even using the trivial bound two for the temporal chord. This gives $O(R^2\beta^{-3/8})$. These estimates hold in every unit direction.
+
+The error in parentheses in (8) is $O(\beta^{-1/8})$. The score inequality for the representation at the center, as in \cite[Section 5]{grid}, gives on good edges
+\[
+   \norm{A_e(\rho)}_\op\le
+        \left(1+\frac{(g(0)-C\beta^{-1/8})c_\rho}{\beta}\right)^{-l/2}.
+                                                               \tag{9}
+\]
+No constant here depends on the representation.
+
+To sum (6) or (9), reserve $\lceil\beta\rceil$ steps to obtain a uniformly summable series by \cite[Section 6]{grid}. This follows by splitting the reserved exponent into a fixed large number of pieces and applying Bernoulli's inequality and the Laplacian count. In the remaining power use the smallest Casimir in the indicated set. For (6) this proves the uniform bound $\eta$. For (9) use the positive distance between the first and the next distinct Casimir values. On a good edge, for constants $C,c_1>0$,
+\[
+ \begin{split}
+     \norm{f_e}_\infty&\le C\alpha,\\
+     \max_{\rho\in\Om}\norm{A_e(\rho)}_\op
+                              &\le\alpha(1+C t\beta^{-1/8}),\\
+     \sum_{\rho\ne1,\ \rho\notin\Om}d_\rho^2\norm{A_e(\rho)}_\op
+                              &\le C\alpha\ee^{-c_1t}.
+ \end{split}                                         \tag{10}
+\]
+For the middle line use the full power in (9), without reserving steps. The collars cost only $O(R/\beta)$ in its logarithm.
+
+\parttitle{9}{Averaging the vertex gauges}
+For any subgraph $\Gamma$ of the observed grid write
+\[
+  p_\Gamma(V)=\int\prod_{e=(i,j)\in\Gamma}
+             (1+f_e(u_i V_e u_j^{-1}))\prod_{i\in\Gamma}\dd u_i .
+\]
+At fixed exterior this is a strictly positive probability density on its edge set. Write $p^\omega$ for the density for the full grid. The unconditional law of the original coarse transports is invariant under independent vertex transformations, since any such transformations extend to site gauges in the fine lattice. It follows that
+\[
+                              \dd\Law/\dd\Haar=\E_\omega p^\omega. \tag{11}
+\]
+We use the gauge average after conditioning. The exterior itself need not be invariant under those transformations.
+
+For any connected nonempty set $C$ of edges let $z_C$ be the integral over its vertices with factors $f_e$ alone. If the set has a vertex of degree one, the corresponding variable can be integrated first and gives zero. Otherwise $|C|\ge4$ and a set of size four is the boundary of an elementary square. This follows from the absence of loops, parallel edges and odd cycles in the open grid. We have
+\[
+                |z_C|\le\prod_{e\in C}\norm{f_e}_\infty .
+\]
+Expanding $p_\Gamma$ gives the sum of products of these weights over collections of vertex-disjoint connected sets. Include the empty collection with weight one. Components with intersecting vertex sets would already be joined, so there is no extra combinatorial factor.
+
+There are at most $C_0^k$ connected sets of $k$ edges containing any given vertex. Indeed double the edges to obtain a walk of $2k$ steps returning to the vertex whose range recovers the set. Each step has at most eight choices. A bound of the same form holds for a prescribed edge.
+
+\parttitle{10}{Deleting one vertex}
+Let $\Gamma-v$ denote deletion of a vertex and its incident edges. Selecting the component, if any, which meets $v$, gives
+\[
+     p_\Gamma=p_{\Gamma-v}+
+                \sum_{C\ni v} z_C\, p_{\Gamma-V(C)},             \tag{12}
+\]
+where $V(C)$ is the vertex set. The functions for smaller graphs are evaluated at the same remaining matrices.
+
+For sufficiently small $\eta$ from Section~6,
+\[
+              \left|\frac{p_\Gamma}{p_{\Gamma-v}}-1\right|
+                                             \le C\eta^4\le1/2 \tag{13}
+\]
+uniformly over matrices and all subgraphs. Prove this by induction on the number of vertices, starting with the empty product. The ratio $p_{\Gamma-V(C)}/p_{\Gamma-v}$ can be obtained by deleting the other vertices in succession from $\Gamma-v$. By induction each deletion costs at most a factor two. There are at most $|C|$ such deletions since $C$ is connected. Divide (12) by $p_{\Gamma-v}$ and bound the sum in absolute value by
+\[
+                            \sum_{k\ge4}(2 C_0\eta)^k.
+\]
+This proves (13) with a volume-independent constant.
+
+Fix $K\ge5$ large enough that $c_0(K+1)>5\aaG/2$. Whenever all the edges within graph distance $K+2$ of $v$ are good, the stronger bound $C\alpha^4$ holds in (13). For $k\le K$, all factors of $z_C$ satisfy the first line of (10). For $k>K$ the displayed tail is $O(\alpha^5)$ by the choice of $K$. The crude deletion cost of two per vertex suffices for both parts, so no assumption on distant edges is needed. Distances for local goodness are taken in the original coarse grid, even when computing ratios for subgraphs.
+
+\parttitle{11}{The log density when one edge varies}
+For an edge $e$ let $\Gamma-e$ remove just the edge, retaining its endpoints. Expanding by the component containing $e$ gives
+\[
+       \frac{p_\Gamma}{p_{\Gamma-e}}=
+          1+\sum_{C\ni e} z_C
+                       \frac{p_{\Gamma-V(C)}}{p_{\Gamma-e}} .    \tag{14}
+\]
+Here all vertices in $V(C)$ must be removed. By (13) the cost is at most $2^{|C|+1}$. Thus the deviation in (14) from one is at most $C\eta^4$ at every exterior.
+
+Call the patch at $e$ good if all edges within distance $2K+8$ of either endpoint are good. Its exceptional probability is at most $C_K\exp(-c\beta^{1/4})$ by (7) and the degree bound. On this event all terms of size at least five in (14) sum to $O(\alpha^5)$, by the same split as in Section~10. For the four-edge terms, the deleted-vertex ratios differ from one by $O(\alpha^4)$ since the improved bounds in (13) hold about each vertex of the square. Write $z_p=z_{\partial p}$. Taking a logarithm gives, uniformly in the edge variables,
+\[
+           \log p_\Gamma-\log p_{\Gamma-e}
+                    =\sum_{p:\,e\in\partial p} z_p+O(\alpha^5)   \tag{15}
+\]
+for the full grid on this good patch. At arbitrary exteriors the log difference is $O(\eta^4)$.
+
+\topic{A distinction in the deletion}
+The error on the right of (15) might depend on every edge. Its uniform size suffices. When varying just $V_e$ the entire term $\log p_{\Gamma-e}$ drops out. This is the reason to estimate a ratio before making an approximation of the log density.
+
+\parttitle{12}{The exact square coefficient}
+For the four edges of one square the vertex-averaged density is $1+z_p$. This function depends only on the conjugacy class of $V_p$, by gauging three edges to identity. Its character expansion, with the constant omitted, is
+\[
+             z_p=\sum_{\rho\ne1} a_{p,\rho}\chi_\rho(V_p),\qquad
+       a_{p,\rho}=\E\big[\overline{\chi_\rho(V_p)}\mid\omega\big].
+                                                               \tag{16}
+\]
+Indeed the edge measures in the gauge average are precisely the conditional marginals, and the character is unchanged by vertex rotations. Haar on the four edges gives Haar on their product. By conditional independence the coefficient equals the conjugate of the trace of a product of the four $A_e(\rho)$, with adjoints on the reversed edges. Thus
+\[
+                  |a_{p,\rho}|\le d_\rho
+                       \prod_{e\in\partial p}\norm{A_e(\rho)}_\op .
+\]
+On the event that all four edges are good, (10) shows
+\[
+ \begin{split}
+       |a_{p,\rho}|&\le d_\rho w(1+C t\beta^{-1/8}),
+                                        \qquad \rho\in\Om,\\
+       \left\|\sum_{\rho\ne1,\ \rho\notin\Om}
+                      a_{p,\rho}\chi_\rho\right\|_\infty
+                             &\le C w\ee^{-c_1 t}.
+ \end{split}                                         \tag{17}
+\]
+In the second line sum using one edge for the tail estimate and bound the other three norms by $C\alpha$. Absolute summability on all exteriors follows the same way from (6).
+
+Knowing the scale of a coefficient does not determine its phase. For this purpose we need the nearly matching unconditional expectation in (4).
+
+\parttitle{13}{A local error in mean square}
+For each $\rho\in\Om$ we have
+\[
+                  \E_\omega |a_{p,\rho}-d_\rho w|^2
+                                      \le C w^2 t\beta^{-1/8}. \tag{18}
+\]
+The first line of (17) bounds the second moment by $d_\rho^2 w^2(1+C t\beta^{-1/8})$ plus $C\exp(-c\beta^{1/4})$, using the trivial bound on the exceptional event. The expectation of the real part is given by (4). Expand the square in (18). Since $t=o(\beta^{1/8})$ the exceptional term is absorbed by the displayed error. This argument applies to complex characters as well.
+
+For any function $F$ on the coarse link space write
+\[
+     \oev_e F=\sup_{V,V'}|F(V)-F(V')|
+                  \quad\text{with }V_f=V_f'\text{ for }f\ne e.
+\]
+The function to be tested is $F_\omega=\log p^\omega-w S$. At a good patch (15)--(17) give
+\[
+       \oev_e F_\omega\le C\left(
+             \alpha^5+w\ee^{-c_1 t}
+             +\sum_{p:\,e\in\partial p}\ \sum_{\rho\in\Om}
+                         d_\rho |a_{p,\rho}-d_\rho w|\right).
+\]
+Only a bounded number of squares can contain $e$. At any exterior the oscillation is bounded by $C(\eta^4+w)$. Square, use (18), and absorb the probability of a bad patch as before. It follows that
+\[
+       \boxed{\quad \E_\omega\sum_e(\oev_e F_\omega)^2
+                                    \le C n w^2\eps .\quad}    \tag{19}
+\]
+Here $q\le 4n/3$ for the open grid and $c$ in $\eps$ can be decreased to handle $\alpha^{10}=w^2\exp(-\aaG t)$. This estimate does not require any stochastic independence among the different exterior patches.
+
+\parttitle{14}{Concentration for the comparison measure}
+For $w\ge0$ sufficiently small, every bounded real function $F$ with well-defined conditional expectations on the finite product satisfies
+\[
+ \log\E_{\Qref_w}\exp\big(a(F-\E_{\Qref_w} F)\big)
+                      \le C a^2\sum_e(\oev_e F)^2,\qquad a\in\RR. \tag{20}
+\]
+We need only continuous functions. We supply a proof by coupling and martingale differences. For this method in Gibbs fields see \cite{couple}.
+
+Call edges neighbors when they appear in one square. The neighbor degree is bounded independently of $m$. In the full conditional law under $\Qref_w$ at edge $i$, changing a single other edge $j$ does nothing unless it is a neighbor. If it is, the log density changes by at most $C w$ including the local normalization, since $|\Psi|\le B$. Thus the total variation between these conditional laws is at most
+\[
+                    D_{ij}=C_2 w\,\Id_{\{i,j\ {\rm neighbors}\}} .
+\]
+Take $D_{ii}=0$ and $C_2$ sufficiently large. For small $w$ all row and column sums are at most $1/2$.
+
+Order the coarse edges arbitrarily. In the martingale of conditional expectations of $F$, compare two revealings of edge $j$ after identical earlier values. Write $I$ for the set of unrevealed indices. Couple the two remaining conditional measures initially by any coupling. Update one uniformly random edge of $I$ at each step by a maximal coupling of its two full conditionals. These can be sampled using the common part of the two conditional densities and the two residual measures. Each marginal stays stationary under these updates.
+
+\parttitle{15}{The martingale ranges}
+With $p_i$ the current probability of disagreement at $i\in I$ and $s=|I|>0$, the next probabilities obey the componentwise bound
+\[
+                 p'\le ((1-1/s)I_{\rm mat}+D_{II}/s)p+D_{Ij}/s.
+\]
+Indeed, telescope the one-site conditional comparison over the coordinates where the two current configurations differ. The update matrix has maximal row sum at most $1-1/(2s)$. Iterate and use the limit of the upper bound, $(I_{\rm mat}-D_{II})^{-1}D_{Ij}$. A limiting coupling is unnecessary since the marginals have not changed.
+
+For $\delta_i=\oev_i F$ the conditional range at step $j$ is therefore at most
+\[
+         \delta_j+\sum_{i\in I}\delta_i
+               [(I_{\rm mat}-D_{II})^{-1}D_{Ij}]_i
+                  \le (K^{\mathsf T}\delta)_j,\qquad
+                   K=\sum_{l\ge0}D^l .
+\]
+The inequality uses nonnegativity of the series. It includes $I$ empty by omitting the sum. Both row and column sums of $K$ are at most two, so by weighted Cauchy
+\[
+                         \sum_j (K^{\mathsf T}\delta)_j^2
+                                       \le4\sum_i\delta_i^2 .
+\]
+For a centered random variable of range length $b$, the log moment generating function is at most $a^2 b^2/8$. For instance, its second derivative is the variance under a tilted probability on the same interval and is at most $b^2/4$. Apply this bound conditionally to the martingale increments and iterate, proving (20).
+
+This step needs small interaction only in the explicit comparison law. It makes no assumption of contraction for the single-link updates of the original fine lattice at large $\beta$.
+
+\parttitle{16}{Two directions of relative entropy}
+At fixed exterior let $P_\omega$ denote the probability with density $p^\omega$ against $\Haar$. Write $Q=\Qref_w$ and
+\[
+         f=\log(\dd P_\omega/\dd Q)=F_\omega+\log Z(w),
+                      \qquad A=C\sum_e(\oev_e F_\omega)^2
+\]
+with the constant from (20). Since $\E_Q\ee^f=1$, (20) at $a=1$ gives
+\[
+                   \KL(Q\|P_\omega)=-\E_Q f
+                         =\log\E_Q\ee^{f-\E_Q f}\le A .
+\]
+In the other direction Jensen for the logarithm and (20) at $a=2$ give
+\[
+ \begin{split}
+  \KL(P_\omega\|Q)&=\E_{P_\omega} f
+                    \le\log\E_{P_\omega}\ee^f
+                    =\log\E_Q\ee^{2f}\\
+        &\le 2\E_Q f+4A\le4A .
+ \end{split}
+\]
+The last step uses $\E_Q f\le0$. Combining with (19),
+\[
+                   \E_\omega\KLs(P_\omega,\Qref_w)
+                                              \le C n w^2\eps. \tag{21}
+\]
+Convexity of relative entropy in either probability when the other is fixed, together with (11), proves the first part of (1).
+
+The distinction between $P_\omega$ and the raw conditional measure is important. They agree on observables invariant under the coarse vertex transformations. In particular, by Pinsker's inequality, if $n w^2$ stays bounded, the mean conditional total variation on those invariant observables tends to zero relative to the comparison law. The conditioning can retain very specific information about the individual vertex frames.
+
+\parttitle{17}{The normalizing constant to leading order}
+For small real $w$,
+\[
+         \E_{\Qref_w} S=n B w+O(n w^2),\qquad
+                   \log Z(w)=\tfrac12 n B w^2+O(n |w|^3).      \tag{22}
+\]
+To prove the first estimate condition on all except the four edges of a single coarse square $p$. The interacting terms involving these edges number at most a constant. Their sum is uniformly bounded, so its normalized exponential can be expanded to first order with uniform quadratic error.
+
+At zero parameter, the integral of $\Psi(V_p)$ is zero and its second moment is $B$. Any other square touching $p$ has at most one edge in common with it. Integrating over another edge of $p$ kills the cross term. The conditional expectation of $\Psi(V_p)$ is therefore $B w+O(w^2)$ for every exterior in this calculation. Sum over $p$, then integrate the resulting derivative of $\log Z$ from zero.
+
+Now
+\[
+ \begin{split}
+   \KL(\Law\|\Haar)
+     &=\KL(\Law\|\Qref_w)+w\,\E_\Law S-\log Z(w)\\
+     &=\tfrac12 n B w^2+O(n w^2\eps)
+ \end{split}
+\]
+by (5), (21), (22), decreasing the constant $c$ in $\eps$ if needed so that $w=O(\eps)$. This proves Theorem~\ref{ent}.
+
+The dominant information comes from a sum over squares. The estimate on the whole likelihood was needed to exclude another contribution of comparable size. A calculation of the mean character by itself would yield only a lower bound through the variational formula for entropy.
+
+\parttitle{18}{A one-parameter consequence}
+Consider a sequence where $n w^2$ is bounded. From (1) we have $\ddt(\Law,\Qref_w)\to0$. The likelihood under $\Qref_w$ is a deterministic function of $S$, so testing $\Law$ against $\Haar$ with this single statistic loses at most $o(1)$ in total variation difference. More generally, any fixed finite list of such experiments on the same abstract coarse grid can be replaced by its $\Qref_w$ versions, uniformly in the list.
+
+For clarity, sufficiency in the latter statement uses the same conditional law of the full observed matrix array given $S$ for each $\Qref_w$. That law can be taken from $\Haar$, since all the densities are strictly positive functions of $S$. In this finite setting with compact matrix groups the spaces are standard Borel, so regular conditional probabilities exist. Starting with $S$ from the actual experiment, that reconstruction kernel produces a full law at most twice the original total variation approximation away from $\Law$, by the triangle inequality and contraction under a kernel.
+
+\topic{What the effective parameter describes}
+The parameter $w$ gives an approximation of the law of the retained straight products, including gauge averaging. It is very small in (1). There is no assertion that other ways of blocking or smoothing yield the same parameter. In particular the formula does not provide a renormalization flow preserving local physical field strengths.
+
+The next four sections compute the transition and identify the scope of the single statistic when the number of observed vertices tends to infinity.
+
+\parttitle{19}{A normal variable under independent Haar links}
+Under $\Haar$ the variables $Y_p=\Psi(V_p)$ are centered with variance $B$. Distinct variables are orthogonal since one can integrate a boundary edge of just one of the two squares. For sets of squares sharing no edge across the sets, the two families of variables are independent. The graph of dependence obtained by joining squares with an edge in common has bounded degree independent of $m$.
+
+Here is a moment proof that $Z_n=S/\sqrt{n B}$ converges to a standard normal under $\Haar$. In an ordered tuple of $k$ squares connect positions carrying equal or edge-adjacent squares. At fixed $k$ there are $O_k(n^l)$ such tuples with $l$ components. To see this choose a root square per component, then extend along spanning trees of the positions with bounded choices at each step.
+
+A component with one position kills the expectation of the product. Thus $l\le k/2$ for surviving terms. All terms with $l<k/2$ vanish after normalization in aggregate by boundedness. If $k=2j$ and $l=j$, each component must be a repeated pair of the same square by orthogonality. Each of the $(2j-1)!!$ pairings gives $n^j+O_j(n^{j-1})$ choices, since omitting neighboring choices at each step excludes only boundedly many. Each product has mean $B^j$. This proves convergence of the moments to those of the moment-determinate standard normal.
+
+For later use, $\E_\Haar\exp(a Z_n)$ is bounded uniformly in $n$ for each fixed real $a$ by (20) at $w=0$, since changing one edge changes $S$ by a bounded amount. The argument does not treat all the squares as independent. In fact the first closed collection in the normalization calculation consists of six squares, as shown in Section~23.
+
+\parttitle{20}{The critical experiment}
+Let $\lambda_n=\sqrt{n B}\,w$. When $x\to x_0\in\RR$, we have $t\to\infty$, $t=o(\beta^{1/8})$ and $\lambda_n\to\lambda=\sqrt B\exp(-x_0/2)$. Write $L_n=\dd\Qref_w/\dd\Haar$. By (22)
+\[
+                \log L_n=\lambda_n Z_n-\lambda_n^2/2+o(1).
+\]
+Under $\Haar$, $(Z_n,L_n)$ converges in law to $(Z,\exp(\lambda Z-\lambda^2/2))$ with $Z$ standard normal. Exponential moment control gives uniform integrability of $L_n$. Weighting by this likelihood proves the second limit in (2) under $\Qref_w$, hence also under $\Law$ by (1) and Pinsker.
+
+If $P_n=\dd\Law/\dd\Haar$, then $\E_\Haar|P_n-L_n|\to0$. The limiting likelihood is strictly positive. It follows that $\log P_n-\log L_n\to0$ in $\Haar$-probability by first restricting to $L_n$ bounded away from zero. The same holds in $\Qref_w$-probability by uniform integrability and then under $\Law$ by the total variation bound. This proves (3).
+
+Total variation from $\Haar$ is the $\Haar$-mean of $(1-P_n)_+$. The corresponding limiting integral is
+\[
+  \E(1-\ee^{\lambda Z-\lambda^2/2})_+
+               =\Phi(\lambda/2)-\Phi(-\lambda/2)=2\Phi(\lambda/2)-1.
+\]
+Indeed the positive part is supported on $Z<\lambda/2$. The complementary test stated in Section~3 gives the same absolute difference. The identical calculation works for two finite limiting parameters $\lambda,\lambda'$ on the same abstract grid. Their limiting total variation distance is $2\Phi(|\lambda-\lambda'|/2)-1$.
+
+\parttitle{21}{The two tails of the profile}
+If $x\to+\infty$ and $t=o(\beta^{1/8})$, we have $n w^2\to0$ and (1) gives $\ddt(\Law,\Haar)\to0$. On any subsequence where $t\ge c'\beta^{1/8}$ for some $c'>0$, use (6) or condition just on the exterior of the lines without their two end links at each end. The conditional product has variation distance from Haar at most $C q\exp(-c_0 t)$ by the single-line bound and tensorization. This tends to zero because $\log n=o(\beta^{1/8})$. Subsequence extraction covers all cases of this tail.
+
+Now let $x\to-\infty$ and $t\to\infty$. Then $n w^2\to\infty$ and $t=o(\beta^{1/8})$. Under $\Qref_w$ the event
+\[
+                              S\ge n B w/2
+\]
+has exceptional probability at most $\exp(-c n w^2)$ by (20), (22) and the bounded one-edge oscillations of $S$. Under $\Haar$ the displayed event itself has probability at most $\exp(-c n w^2)$ by the same concentration estimate.
+
+For an event $A$ with $0<Q(A)<1$, the binary entropy inequality gives
+\[
+       P(A)\le\frac{\KL(P\|Q)+\log2}{\log(1/Q(A))}.
+\]
+Apply the log-sum inequality to the event and its complement and bound the two-point entropy by $\log2$. Taking $A$ the exceptional event under $\Qref_w$ and using $\KL(\Law\|\Qref_w)=o(nw^2)$ shows that $\Law(A)\to0$. The distance from $\Haar$ thus tends to one.
+
+We used a relative entropy estimate that can diverge, but is small relative to the logarithm of the exceptional probability for the reference law.
+
+\parttitle{22}{Bounded scaled spacing}
+For the remaining case $x\to-\infty$ with bounded $t$, pass to a subsequence $t\to t_0\ge0$. If $t_0=0$, the perimeter estimate \cite{per} implies that one square holonomy tends to identity in probability in the original law. Under $\Haar$ it is Haar. The group has positive dimension, so by taking a small fixed identity ball and then shrinking it we obtain a limiting total variation distance of one.
+
+For $0<t_0<\infty$, take any fixed number $k$ of vertex-disjoint elementary squares from a bounded subgrid of the expanding abstract grid. The finite grid theorem of \cite{grid} shows that their invariant character variables converge jointly to independent variables with mean $B\exp(-2\aaG t_0)>0$. Indeed the gaps in this subgrid diverge in lattice steps. The independent edge heat increments are distinct across the squares, and the vertex factors cancel in each trace. Under $\Haar$ the variables have mean zero and are also independent.
+
+Take a continuous test between zero and one of the sample mean, zero below one third of the positive mean and one above two thirds of it. The two limiting errors are at most $C/k$ by bounded variance. Let $k$ grow after taking the subsequential limit. The total variation distance again tends to one.
+
+Every subsequence can be further restricted to one of these regimes or the critical regime of Section~20. This proves Theorem~\ref{test}. \hfill$\square$
+
+\topic{Large grids beyond the test hypothesis}
+The result in (1) holds without the logarithmic restriction on $n$. For example when $t=o(\beta^{1/8})$ grows and $n w^2$ diverges, the event argument in Section~21 still proves distinguishability. We have not located the full transition on grids where $\log n$ is comparable to $\beta^{1/8}$ or larger.
+
+\parttitle{23}{Which dependence appears in the normalizer?}
+The leading estimate (22) is enough for the theorem. To interpret a numerical diagnostic we calculate the first correction to using the one-plaquette normalizer independently at every square. Write
+\[
+       z(w)=\int_G \ee^{w\Psi(g)}\dd g,\qquad
+             v_p=\frac{\ee^{w\Psi(V_p)}}{z(w)}-1 ,
+\]
+where $\dd g$ is Haar probability. Then $\norm{v_p}_\infty\le C|w|$ for small $|w|$, and $v_p$ is centered under integration of any one of its four independent Haar edges.
+
+Consider a nonempty set of squares contributing a nonzero integral of $\prod_p v_p$. No edge of this set can be covered just once. This requires at least six squares. At size six they must be the boundary of one elementary three-dimensional cube.
+
+To see this, choose a square $p$. Each of its four edges needs a different other square, since two distinct elementary squares can share at most one edge. The two neighbors chosen at opposite edges of $p$ cannot have an edge in common. Thus each of the four chosen neighbors still needs the help of at least one more square to cover its three remaining edges.
+
+If there are just six squares, each of those four neighbors must share an edge with each of its two adjacent neighbors and with the last square. Two neighbors at adjacent sides can share an edge only by extending from their common corner along the same signed axis perpendicular to $p$. Hence all four extend along one common signed axis. Their four outer edges force the sixth square.
+
+This argument also proves joint independence of the square holonomies for any collection of at most five distinct squares under $\Haar$. Repeatedly integrate out a singly covered edge. At six, an explicit nonzero product moment follows from the next calculation.
+
+\parttitle{24}{The first closed surface contribution}
+For a cube orient its six faces consistently on the boundary. This is allowed since $\Psi$ is invariant under inversion. Expand the six factors using $v_p=w\Psi(V_p)+O(w^2)$. The leading Haar integral is
+\[
+                    \E_\Haar\prod_{p\in\partial{\rm cube}}\Psi(V_p)=B .
+\]
+In fact each of the twelve edges occurs in opposite orientations in the adjacent faces. Matrix element orthogonality forces their irreducible labels to agree and contracts the two pairs of indices with factor $1/d_\rho$. All labels then agree by connectivity. There is one free index per vertex after contraction. With the coefficients in $\Psi$, the result for that label is $d_\rho^{6+8-12}=d_\rho^2$. Sum over $\Om$.
+
+There are $N_3=4m^3(m+1)$ cubes. Uniformly for small $|w|$,
+\[
+            \log Z(w)=n\log z(w)+N_3 B w^6+O(n |w|^7).         \tag{23}
+\]
+Here are details about taking the logarithm. For any set $P$ of squares let $Z_P=\E_\Haar\prod_{p\in P}(1+v_p)$. Its expansion factors over collections of connected components in the graph joining squares sharing an edge. Different components involve disjoint link variables. Connected sets of size $k$ through a square number at most $C_0^k$ by a depth-first walk of a spanning tree.
+
+For a prescribed $p\in P$, expand by the occupied component $C$ containing it. Its closed neighborhood $N[C]$ in the dependence graph must be removed before placing other components. Thus
+\[
+         Z_P=Z_{P\setminus\{p\}}+
+             \sum_{C\ni p}\left(\E_\Haar\prod_{q\in C}v_q\right)
+                                                      Z_{P\setminus N[C]} .
+\]
+The neighborhood size is at most a constant times $|C|$.
+
+\parttitle{25}{Bounding the remainder in the normalizer}
+The deletion induction of Section~10 applies to the last identity with the minimum component size now six. More explicitly, if previous ratios are within $1/2$ of one, then
+\[
+       \left|\frac{Z_P}{Z_{P\setminus\{p\}}}-1\right|
+                          \le\sum_{k\ge6} C_1^k |w|^k=O(|w|^6).
+\]
+The constant includes removal of at most $C k$ squares at a factor two per deletion. For small $|w|$ the induction closes. The six-square terms therefore have deletion ratios $1+O(|w|^6)$, and all larger terms together cost $O(|w|^7)$. When inserting the squares one at a time, the log ratio records each complete cube once, at the insertion of its last face. This proves (23).
+
+\topic{An enumeration check}
+The script \cod{tests/cube\_support.py} starts from one square in $\ZZ^4$ and extends across a singly covered edge whenever one exists. There are five other squares through a fixed edge. Searching through size six and pruning when the remaining faces cannot cover the exposed edges gives 281 visited sets and four first completions. They are exactly the two unused axes with their two signs. The code also checks the matrix-index count for dimensions 1 through 16. The search stops at the first completed sets on each branch.
+
+\topic{Two kinds of connected expansion}
+The first calculation in Sections~9--13 was an expansion of a conditional density in subsets of edges. Here we expand a reference partition function in subsets of squares. The first surviving sizes, four and six respectively, refer to different graphs. For the dominant signal in the likelihood it is the four-edge contribution that matters.
+
+\parttitle{26}{Checking the gauge average directly}
+The file \cod{tests/gauge\_density.py} uses the permutation group on three symbols on a ladder of two squares. This group gives a finite noncommuting test of (12)--(16), separate from the connected-group limit. On each of the seven edges take a centered integer function $b_e$ and probability density $1+b_e/h$ against Haar, with $h=5,8,16,32$. The weights depend on the edge and are not required to be conjugation invariant.
+
+Summing the six vertex gauges by a two-row transfer gives the density. A separate expansion enumerates the supports. Besides the empty set there are the two four-edge squares, the six-edge outside perimeter and the full seven-edge graph. The code checks 280 edge deletions and also computes the two square terms by direct character integrals for ten choices of input.
+
+For example, with all input matrices identity, the gauge average in that test is exactly
+\[
+           1+\frac{1}{h^4}\left(\frac{13}{216}+\frac{7}{54}\right)
+                        +\frac{433}{3888 h^6}+\frac{139}{1944 h^7}.
+\]
+Thus replacing the density by its two square terms at finite $h$ would omit a genuine connected contribution. The proof uses an error bound at each edge to control all such terms together.
+
+\topic{Algebraic verification}
+The file \cod{formal/GridInformation.lean} includes a proof of both finite relative entropy bounds from centered moment estimates at parameters one and two, the mean square alignment argument, and the weighted operator estimate for the influence matrix. Ten algebraic results are checked. The estimates on the Wilson integral, the induction on connected components and the limiting statistical statements have not been fully formalized.
+
+\parttitle{27}{An independent Haar experiment}
+The script \cod{numerics/haar\_profile.py} draws independent $\SU(2)$ matrices on the open grid edges and measures the normalized sum in Section~19. Here $B=4$ and $\Psi(U)=4\,\Rea(U)_{\rm quat}$ with the scalar quaternion component. For a specified $x$ set $w=\ee^{-x/2}/\sqrt n$. The measured bounded statistic is
+\[
+           \left(1-\exp\big(w S-n\log z(w)-4N_3 w^6\big)\right)_+ ,
+             \qquad z(w)=\sum_{j\ge0}\frac{(4w^2)^j}{j!(j+1)!}.
+\]
+This series follows by the even moments of one coordinate of a uniform point on the three-sphere. The implementation keeps terms through $j=31$. At the largest $w$ used here, below $0.34$, the ratio of successive terms beyond this order is less than $0.001$.
+
+For fixed $x$ as $n$ grows, substituting (23) for the exact normalizer changes the expectation by $O(n |w|^7)$, since the positive-part exponential expression is Lipschitz with constant one in the log normalizer. We have not bounded the implied constant for the smallest grids. The experiment only tests the reference statistic. It has no fine Wilson links.
+
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$m$ & Squares & Draws & $x=0$ & $x=1$\\
+\midrule
+1&24&524288&0.67734(50)&0.45416(49)\\
+2&216&524288&0.68260(50)&0.45643(49)\\
+4&2400&262144&0.68226(71)&0.45524(69)\\
+8&31104&131072&0.68282(100)&0.45468(98)\\
+16&443904&65536&0.68378(142)&0.45731(139)\\
+\midrule
+\multicolumn{3}{l}{Limiting formula}&0.68269&0.45584\\
+\bottomrule
+\end{tabular}
+\end{center}
+Parentheses give one estimated sampling standard error on the last digits, with no allowance for the finite normalizing approximation.
+
+\parttitle{28}{Reading the profile}
+\includegraphics[width=\linewidth]{signal.pdf}
+\legend{Limiting total variation for $\SU(2)$ and four values of the auxiliary statistic on the largest open grid. The horizontal variable is $x=4\aaG r/\beta-\log n$.}
+
+The reference draws at $m=16$ had standardized mean about $-0.00596$, variance $1.00731$ and fourth moment $3.03968$. Across all five sizes the program used 1,507,328 independent grid draws. A separate small-grid implementation of the square products using complex matrices agrees with the quaternion computation at each site within $4\cdot10^{-15}$ on the test hardware.
+
+The limiting formula measures the largest difference in probabilities of events. At equal prior probabilities the minimum misclassification probability is $(1-\ddt)/2$. Thus a distance of about $0.683$ corresponds to an error of about $0.159$, even though the individual observed edges have the same law under both hypotheses.
+
+\parttitle{29}{Scope and references}
+The signal analyzed here is a loss of information in unsmoothed products of original links. A grid with few retained variables can be statistically close to independent Haar while other functions of the fine links still have substantial correlations. The approximation does not provide an invertible change of scale for physical observables.
+
+In particular the entropy of an observation grid in a four-dimensional Euclidean law is different from a spectral counting function of the physical transfer operator. Our estimates give no positive lower bound on the continuum mass gap \cite{clay}. The quantitative perimeter argument is essential to the precision at the transition and should be reviewed along with this manuscript.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{grid} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/a65d9f3a9e649f1f425568e9eab3e4152490f577/papers/grid-law.pdf}{Joint holonomies on a Wilson grid and the leading perimeter coefficient}, companion review manuscript. See Sections 3, 5--17 and 29.
+\bibitem{static} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2d9e76270dc031b3ff394f90ae072a79b351c81/papers/static.pdf}{Static charge energies and an upper bound on the Wilson area coefficient}, companion review manuscript. See Sections 6--9.
+\bibitem{stack} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/e2c4935c0dfc7f0e321630b1dc4ed37d4f92d322/papers/stacks.pdf}{Simultaneous fluctuations of parallel rectangles in Wilson lattice theory}, companion review manuscript.
+\bibitem{per} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d6c710ac80a43cc15820d66b11ce3c38b34ee17b/papers/perimeter.pdf}{A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops}, companion review manuscript.
+\bibitem{meliot} P.-L. M\'eliot, \href{https://arxiv.org/abs/1210.0480}{The cut-off phenomenon for Brownian motions on symmetric spaces of compact type}, arXiv:1210.0480.
+\bibitem{couple} J.-R. Chazottes, P. Collet, C. K\"ulske and F. Redig, \href{https://arxiv.org/abs/math/0503483}{Concentration inequalities for random fields via coupling}, arXiv:math/0503483.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}
