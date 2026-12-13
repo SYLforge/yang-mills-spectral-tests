@@ -1,0 +1,558 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\U}{\mathrm{U}(1)}
+\newcommand{\XY}{\mathrm{XY}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\Z}{\mathcal Z}
+\newcommand{\cT}{\mathcal T}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\A}{\mathcal A}
+\newcommand{\Tr}{\operatorname{Tr}}
+\newcommand{\eone}{\mathbf e_1}
+\newcommand{\mo}{m_{\rm ax}}
+\newcommand{\cd}{\mathcal C}
+\newcommand{\vacq}{\mathbf 0}
+\newcommand{\rlo}{r_-}
+\newcommand{\rhi}{r_+}
+\linespread{1.29}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{Electric flux in compact U(1) and\\the correlation length of the XY model}
+\synopsis{How much confinement follows from the temporal plaquettes alone? For the anisotropic Wilson action in four dimensions the optimal uniform area coefficient is a three-dimensional inverse correlation length. The lightest nonzero electric winding has exactly the same optimal energy per length in the large-section limit. The spatial couplings are allowed to become arbitrarily large.}
+
+\topic{Normalization}
+The weights per plaquette are $\exp(K\cos F_p)$ for temporal plaquettes and $\exp(\kappa\cos F_p)$ for spatial ones. Fix $K>0$ and vary $\kappa\ge0$. Use the three-dimensional nearest-neighbor XY model with weight $\exp(K\cos(\theta_x-\theta_y))$ per bond. Write $G(x)$ for its free infinite-volume mean of $\cos(\theta_x-\theta_0)$, and
+\[
+ \mo=\inf_{b\ge1}\frac{-\log G(b\eone)}{b}.
+\]
+All lengths and energies are in lattice units.
+
+\begin{theorem}\label{intro}
+For all $a,b\ge1$ the free infinite-volume Wilson rectangle of time extent $a$ and width $b$ satisfies
+\[
+        \sup_{\kappa\ge0} W_\kappa(a,b)=G(b\eone)^a .
+\]
+On a periodic spatial cube of side $L$, let $E_\kappa(L)$ be the lowest energy above the vacuum with nonzero first electric flux. Then
+\[
+ \lim_{L\to\infty} L^{-1}\inf_{\kappa\ge0} E_\kappa(L)=\mo .
+\]
+The same rate occurs in spin stiffness and in thermal flux fractions. For $K\le 7/16$ we obtain $\mo\ge\log(2001/2000)$ by an integer walk calculation.
+\end{theorem}
+
+\readnote{AI-assisted manuscript for independent review. The identities through Section~14 do not use the walk computation. Section~11 proves the same energy rate for \emph{every} sequence of spatial couplings tending to infinity. They give no neutral gap or solution of the continuum Yang--Mills problem.}
+
+\parttitle{1}{Flux and stiffness observables}
+For the spin model on the cubic torus of side $L\ge 5$, orient every bond in the positive coordinate direction. In the character expansion
+\[
+ \exp(K\cos t)=\sum_{n\in\ZZ} I_{|n|}(K)\ee^{\ii n t},
+ \qquad I_j(K)=\sum_{h\ge0}\frac{(K/2)^{2h+j}}{h!(h+j)!},
+\]
+integration forces zero divergence of the integer bond currents. Normalize the resulting weights $\prod_e I_{|n_e|}(K)$ to probability. Write $P_q$ for the law of the three winding integers $q\in\ZZ^3$. A winding is the signed sum across any one cut orthogonal to the corresponding axis. Write
+\[
+       p=\Pr(q_1\ne0),\qquad H=\E q_1^2,\qquad Y_L=H/L.
+\]
+Thus $Y_L$ is the dimensionless helicity modulus. Indeed, a total twist $\alpha$ at the first cut multiplies the integrand in the current sum by $\ee^{\ii\alpha q_1}$. The second derivative of minus the log partition function at zero is $H$. The conversion to energy density per squared angle gradient gives the factor $L^2/L^3$.
+
+\topic{Thermal gauge quantities}
+Use $s\ge1$ time layers with periodic time. Section~4 defines the gauge electric-sector weights. Put $p_{\kappa,s}=\Pr_{\kappa,s}(q_1\ne0)$ and $H_{\kappa,s}=\E_{\kappa,s} q_1^2$ for that law, and use a star for the supremum over finite $\kappa\ge0$.
+\begin{theorem}\label{thermal}
+For any sequence of positive integers $s=s(L)$,
+\[
+ \lim_{L\to\infty}\frac{-\log p_s^*}{sL}
+   =\lim_{L\to\infty}\frac{-\log H_s^*}{sL}
+   =\lim_{L\to\infty}\frac{-\log Y_L}{L}=\mo .
+\]
+At finite $L$, the two starred quantities are the probability of $q_1\ne0$ and the second moment of $q_1$ in the distribution proportional to $P_q^s$.
+\end{theorem}
+
+\parttitle{2}{Two consequences of duplicating angles}
+All angle measures are probability Haar on a finite torus. Use arbitrary integer rows $\ell_e$, nonnegative $J_e$, and let
+\[
+ \Z(D)=\int\!\exp\left(\sum_e J_e\cos(\ell_e\theta+D_e)\right)\dd\theta .
+\]
+The bracket $\langle\cdot\rangle_D$ denotes expectation. At $D=0$, every character expectation is real nonnegative by Fourier expansion.
+
+\begin{lemma}\label{dom}
+For an integer row $u$,
+\[
+ |\langle\ee^{\ii u\theta}\rangle_D|
+ \le\langle\cos(u\theta)\rangle_0 .
+\]
+Thus $\Z(D)/\Z(0)$ is nonincreasing in every $J_e$. At zero offsets $\langle\cos(u\theta)\rangle_0$ is nondecreasing in every $J_e$.
+\end{lemma}
+\begin{proof}
+Use Ginibre's duplication method \cite{gin}. Pair the untilted variable $\theta=x+y$ with the tilted one $\psi=x-y$. This surjective torus homomorphism sends product Haar to product Haar. The doubled weight is
+\[
+    \prod_e \exp\big(2J_e\cos(\ell_e x+D_e/2)
+                                  \cos(\ell_e y-D_e/2)\big).
+\]
+For any real $c$, the difference $\cos(u\theta)-\cos(u\psi+c)$ becomes $-2\sin(ux+c/2)\sin(uy-c/2)$. Expand the exponentials in absolutely convergent powers. In each term the two integrals of sine times cosine powers are opposite by inversion. The difference therefore integrates to a sum of nonnegative squares. Optimize in $c$ and then differentiate the log partition ratio in $J_e$.
+
+With both offsets zero, twice the covariance of two cosines is the average of the product of their two replica differences. Each term now contains two sines on each side and again gives a nonnegative square. This proves the last assertion.
+\end{proof}
+We will use the covariance statement also for characters on a product of several copies, including auxiliary angles integrated on equal terms with the site variables.
+
+\parttitle{3}{An optimal bound on every free rectangle}
+Write angles on spatial links in two adjacent slices as $U_e,V_e$ and on intervening time links as $\theta_x$. Conditioning on all spatial links gives independent spin layers, each with weights
+\[
+    \prod_{e=(x,y)}
+      \exp\big(K\cos(\theta_x-\theta_y+V_e-U_e)\big).
+\]
+A temporal rectangle has a unit-modulus spatial factor and two opposite spin insertions per layer. Lemma~\ref{dom} bounds its conditional modulus in a free spatial box $B$ by $G_B(x,y)^a$. The unconditional expectation is nonnegative, increases with all positive couplings and is monotone under enlargement of the free box, by the same lemma applied to gauge links. The upper bound survives free exhaustion.
+
+\topic{Flat spatial slices}
+In a fixed finite box, first use independent spatial measures proportional to $\exp(\kappa\sum_{p\ {\rm spatial}}\cos F_p)$ on each time slice. As $\kappa\to\infty$ these measures converge weakly to Haar on the subgroup of flat links. Indeed their mass outside any open neighborhood of the maximizers tends to zero by compactness and comparison to a smaller neighborhood. Invariance by the subgroup forces any limit on it to be Haar. The remaining time weights and the loop insertion are continuous and bounded, and the limiting denominator is positive.
+
+Every flat spatial configuration in a free box is a site gradient, by contracting paths across squares. Gauge it away separately on each slice. The temporal expectations now multiply to $G_B(x,y)^a$ exactly. The supremum in $\kappa$ and the supremum over boxes commute. This proves the rectangle formula, including for arbitrarily small $K>0$.
+
+\topic{Area coefficient}
+The best $\sigma$ in $W_\kappa(a,b)\le\exp(-\sigma ab)$ simultaneously for all $\kappa,a,b$ is $\mo$. By the multiplicative spin inequality \cite[Lemma~19]{el},
+$G(x+y)\ge G(x)G(y)$. Thus the infimum defining $\mo$ is the ordinary large-distance limit. We do not use an interchange of a large-loop limit with a limit in the coupling.
+
+\parttitle{4}{Inserting a twist in a gauge trace}
+Let $U$ denote spatial links on the cubic torus and $\mu_\kappa$ their normalized spatial measure. With $M$ spatial edges put
+\[
+  D(U,V)=\int\prod_{e=(x,y)}
+       \exp\big(K\cos(\theta_x-\theta_y+V_e-U_e)\big)\dd\theta .
+\]
+On $L^2(\mu_\kappa)$ the transfer $T_\kappa$ with kernel $D$ is positive and trace class. In fact the expansion in Section~1 gives
+\[
+ D(U,V)=\sum_{\operatorname{div}n=0}
+              \prod_e I_{|n_e|}(K)\,\ee^{\ii n\cdot(V-U)} .
+\]
+This is a sum of positive rank-one kernels with total trace at most $\exp(KM)$. Each character is spatially gauge invariant. The operator vanishes on the orthogonal complement of the physical subspace. Using normalized spatial measures only changes the usual transfer by a common scale.
+
+Add three angles $\gamma$ to the links crossing the corresponding spatial seams. This preserves $\mu_\kappa$ and acts unitarily. The operator commutes with this action, since applying the same shift to $U,V$ cancels. Define the label $q$ by a choice of Fourier sign so that a seam insertion in one layer gives
+\[
+   \Z_{\kappa,s}(\gamma)
+      =\sum_{q\in\ZZ^3} Z_{\kappa,s}(q)\ee^{\ii q\cdot\gamma},
+ \qquad Z_{\kappa,s}(q)=\Tr(T_\kappa^s|_q).
+\]
+Here we insert $+\gamma$ in the $V$ variables of one $D$. Inverting the convention would change $q$ to $-q$ with the same weights. The sector with label $q$ has top eigenvalue $\lambda_q$.
+
+The overall top eigenfunction can be chosen strictly positive and is simple by strict positivity of the continuous kernel. Taking the modulus increases the Rayleigh quotient strictly for nonconstant phase. The symmetries therefore give it label zero. In particular $\lambda_{\vacq}\ge\exp(-KM)$ by testing the constant function. We use the ratio $\lambda_q/\lambda_{\vacq}$ to define excitation energies.
+
+\parttitle{5}{Why a power of the joint law appears}
+At fixed $s,L$, three quantities increase with $\kappa$:
+\[
+       \frac{Z_{\kappa,s}(q)}{Z_{\kappa,s}(\vacq)},\qquad
+                     p_{\kappa,s},\qquad H_{\kappa,s}.
+\]
+For the first, integrate the three angles $\gamma$ as additional Haar variables. The quotient is the resulting expectation of $\cos(q\cdot\gamma)$, to which Lemma~\ref{dom} applies. For the others, use the normalized partition ratio at $\gamma=(\alpha,0,0)$. It decreases pointwise by the offset inequality. One minus its circle average gives the probability, and $2$ times one minus the ratio divided by $\alpha^2$ tends to the second moment at zero. All derivatives here exist by finite-volume integration.
+
+\topic{The remaining degrees of freedom}
+Take $\kappa\to\infty$ as in Section~3. A flat link field on the spatial torus is gauge equivalent to three seam angles $h\in(\RR/2\pi\ZZ)^3$. This follows by lifting to a box and integrating the link gradient. The three periods are the only obstruction to single-valuedness. They give a surjective homomorphism on the flat subgroup, so are distributed as product Haar. In the untwisted layer between $h_i,h_{i+1}$, divide $D$ by the ordinary spin partition function. This yields
+\[
+             \sum_q P_q\,\ee^{\ii q\cdot(h_{i+1}-h_i)} .
+\]
+In the distinguished layer add $\gamma$ to the difference. Integration in the independent $h_i$ forces all $s$ labels equal, including their two transverse components. The partition ratio consequently converges to
+\begin{equation}
+ \frac{\sum_q P_q^s\ee^{\ii q\cdot\gamma}}{\sum_q P_q^s} . \label{power}
+\end{equation}
+The derivatives converge as well, by the same compactness argument. This proves the finite-volume assertion of Theorem~\ref{thermal}. Taking a first-coordinate marginal before the power would in general give the wrong law.
+
+\parttitle{6}{Optimizing the ground energy in each sector}
+Every $P_q$ is positive, since integer multiples of three coordinate cycles are possible. Also $P_q\le P_{\vacq}$. Indeed $P_q/P_{\vacq}$ is a cosine expectation after integrating the spin twists. The same argument makes this ratio nondecreasing under addition of any spin bonds with nonnegative couplings and specified seam phases linear in the integrated twists.
+
+\begin{prop}\label{ratio}
+At each $L$ and $q$,
+\[
+       \sup_{\kappa\ge0}\frac{\lambda_q}{\lambda_{\vacq}}
+                          =\frac{P_q}{P_{\vacq}} .
+\]
+\end{prop}
+\begin{proof}
+Sections~4--5 imply
+\[
+  \sup_{\kappa\ge0}\frac{Z_{\kappa,s}(q)}{Z_{\kappa,s}(\vacq)}
+                        =(P_q/P_{\vacq})^s .
+\]
+For fixed $\kappa$, take $s$th roots and send $s$ to infinity to get the upper bound. In the other direction use, for $s\ge2$,
+\[
+ \frac{Z_{\kappa,s}(q)}{Z_{\kappa,s}(\vacq)}
+ \le
+ \left(\frac{\lambda_q}{\lambda_{\vacq}}\right)^{s-1}
+ \frac{\Tr T_\kappa}{\lambda_{\vacq}}
+ \le \ee^{2KM}\left(\frac{\lambda_q}{\lambda_{\vacq}}\right)^{s-1}.
+\]
+The prefactor is uniform at fixed section. Take the supremum, the $s$th root and the limit.
+\end{proof}
+It follows that
+\[
+     \exp(-\inf_\kappa E_\kappa(L))=\sup_{q_1\ne0}P_q/P_{\vacq}.
+\]
+The right side lies between $P_{\eone}$ and $p/P_{\vacq}$. We next estimate the two extremes up to factors subexponential in $L$. No simplicity or isolated-band assumption on the charged spectrum is needed.
+
+\parttitle{7}{An upper estimate from two distant cuts}
+The multiplicative inequality of Section~3 and reflection in the transverse coordinates yield for $x=(u,x_\perp)$
+\[
+             G(x)^2\le G(2u\eone)\le \ee^{-2\mo |u|} .
+\]
+Apply this in each coordinate. Let $G_L$ denote the periodic spin correlation. If $\mo>0$, for every $0<h<\mo$ there is $C_h<\infty$, independent of $L$, such that
+\begin{equation}
+              G_L(x,y)\le C_h\ee^{-h d_1(x,y)}, \label{dec}
+\end{equation}
+where $d_1$ is the periodic distance in the first coordinate.
+
+\begin{proof}
+Choose a fixed cube $B=[-R,R]^3$ with $|\partial B|\ee^{-(\mo-h)R}<1$. For $L>2R+2$ use the Lieb--Rivasseau inequality for the XY model \cite[Lemma~20]{el} on the torus. For $y$ outside $B+x$ it gives
+\[
+ G_L(x,y)\le
+        \sum_{u\in\partial B} G_B(0,u)\,G_L(x+u,y) .
+\]
+Here $\partial B$ consists of the inner boundary vertices and the first factor has free boundary. It is at most $G(u)\le\ee^{-\mo R}$. At a maximizing pair of $\exp(hd_1(x,y))G_L(x,y)$, the preceding inequality would multiply the positive maximum by a number strictly less than one. The maximizing pair therefore has $y\in B+x$. Bound it by $\exp(hR)$, enlarging the constant for the remaining sizes.
+\end{proof}
+
+Take cuts at first coordinate $0$ and $\lfloor L/2\rfloor$, with the indicated coordinate referring to the tail of each bond. Since the winding is conserved, the mixed twist derivative at zero gives
+\[
+ H=-K^2\sum_{e=(x,y),\,f=(u,v)}
+        \E\sin(\theta_x-\theta_y)\sin(\theta_u-\theta_v).
+\]
+Here $e$ and $f$ range over the two distinct cuts. There is no same-bond derivative.
+
+\parttitle{8}{Why the exponent is not halved}
+We need two factors in each term of the last sum. The classical XY mixed-component inequality \cite{blu} gives, writing $c_x=\cos\theta_x$ and $s_x=\sin\theta_x$,
+\[
+       0\le \E[c_xc_u s_y s_v]\le
+       \E[c_xc_u]\E[s_ys_v]=\tfrac14 G_L(x,u)G_L(y,v).
+\]
+Here is a direct argument for this use. Condition on $t_x=|c_x|$ at every vertex. The two sign systems are independent ferromagnetic Ising models with couplings $K t_i t_j$ and $K r_i r_j$, where $r_i=\sqrt{1-t_i^2}$. Their conditional pair expectations including magnitudes are nonnegative. The cosine one is increasing in $t$, the sine one decreasing, by the Ising Griffiths inequalities.
+
+The $t$ law is a product measure times the two sign partition functions. Each partition function has log with nonnegative mixed second derivatives in its own magnitudes. Indeed, differentiating once gives a sum of nonnegative multiples of bond expectations. Differentiating in a distinct magnitude gives a direct nonnegative term and a nonnegative sum of bond covariances. For $r$ as a function of $t$, both chain factors are nonpositive. The product is thus log-supermodular in $t$. The FKG inequality gives the asserted sign of the covariance. One can apply the finite chain version on interior quantile grids and take the limit by continuity.
+
+\topic{Combining the estimates}
+Each of the four terms from the sine expansion has one cosine pair and one sine pair joining the two cuts. Both separations in the first coordinate are at least $\lfloor L/2\rfloor-1$. Hence
+\begin{equation}
+            p\le H\le K^2 L^4 C_h^2\,
+                      \ee^{-2h(\lfloor L/2\rfloor-1)} . \label{upper}
+\end{equation}
+This proves an exponential rate at least $\mo$. When $\mo=0$, use the same bound with $h=0$ and $C_0=1$. In either case $H$ is at most polynomial.
+
+\parttitle{9}{A matching lower estimate from a narrow tube}
+Fix a transverse square $D=[-r,r]^2$ and keep only the bonds of the spin cylinder $(\ZZ/L\ZZ)\times D$. Place the transverse seams outside the square. Delete all other bonds, keeping the three twist integrations of Section~6. By monotonicity,
+\[
+       P_{\eone}/P_{\vacq}\ \ge\ P^D_1/P^D_0 ,
+\]
+where the right side uses the axial winding in the cylinder. For fixed $D$ the transfer along the cylinder has kernel
+\[
+     \exp\left(K\sum_{x\in D}\cos(\theta_x-\phi_x)\right)
+\]
+on Haar weighted by the unnormalized transverse spin weight of $D$ with free edges. Denote it by $T_D$. The kernel is strictly positive, and the absolutely summable positive Fourier expansion implies trace class and positivity of the operator. It commutes with all common spin shifts. Let its largest eigenvalues in slice charges zero and one be $\nu_0,\nu_1$. Both are positive. Indeed the Fourier rank-one terms include a constant and any single spin. The winding ratio is the ratio of the respective traces of the $L$th powers. Its $L$th root tends to $\nu_1/\nu_0$.
+
+The free two-point function $G_D(b)$ on $\ZZ\times D$ at axial distance $b$ between central sites satisfies
+\[
+             G_D(b)=
+       \langle S\Omega,(T_D/\nu_0)^b S\Omega\rangle
+                  \le(\nu_1/\nu_0)^b .
+\]
+Here $\Omega$ is the normalized positive eigenfunction and $S$ is multiplication by the spin at the central site. Reverse the sign of the label if necessary. The formula follows by sending both free ends to infinity, since the boundary function one has positive overlap with $\Omega$.
+
+Take the lower limit in $L$ first. Then send $r\to\infty$ at each fixed $b$, using monotone exhaustion, and optimize in $b$. This gives
+\begin{equation}
+       \liminf_L(P_{\eone}/P_{\vacq})^{1/L}
+                      \ge\sup_{b\ge1}G(b\eone)^{1/b}=\ee^{-\mo}.
+                                                        \label{lower}
+\end{equation}
+
+\parttitle{10}{All time lengths, including the ground state}
+By Section~8 and cubic symmetry, $\E|q|^2\le 3K^2 L^4$. At least half the mass lies in a ball of radius $1+\sqrt6 K L^2$. Since $P_{\vacq}$ is maximal, counting lattice points gives $P_{\vacq}\ge c_K(1+L)^{-6}$ for some $c_K>0$. Equations \eqref{lower} and \eqref{upper} now squeeze the exponential rates of $P_{\eone}$, $p$, $H$ and $\sup_{q_1\ne0}P_q/P_{\vacq}$ to the same $\mo$. This finishes Theorem~\ref{intro} apart from its numerical range.
+
+For the tilted probabilities in \eqref{power} observe that for every $s\ge1$,
+\[
+   P_{\eone}^s\le p_s^*\le H_s^*
+            \le \frac{H p^{s-1}}{P_{\vacq}^s}.
+\]
+Indeed the normalizing sum lies between $P_{\vacq}^s$ and one. On $q_1\ne0$ one can bound $P_q^{s-1}$ by $p^{s-1}$. Taking logs and dividing by $sL$ gives Theorem~\ref{thermal} without any growth restriction on $s$. In particular, the result on the lowest charged energy needs no assumption on how the first excited multiplets approach degeneracy.
+
+\medskip
+\includegraphics[width=\linewidth]{xy-cuts.pdf}
+\legend{Two cuts separated by nearly half the length give the upper bound on the winding probability. Keeping just a thin cylinder gives the reverse inequality on the exponential scale. The thickness is sent to infinity only after the length.}
+
+\topic{Scope of the optimization}
+A zero value of $\mo$ rules out an area coefficient uniform in all spatial couplings. It does not say that every finite spatial coupling is deconfined. A positive value supplies a uniform lower bound on confinement even if the spatial coupling depends on the size.
+
+\parttitle{11}{Letting the spatial coupling grow slowly}
+There is a stronger assertion. An arbitrarily slow divergence of $\kappa$ suffices for the optimal rates.
+
+\begin{theorem}\label{joint}
+If $\kappa_L\to\infty$ and $s=s(L)\ge1$ is integral, the four quantities
+\[
+ \frac{E_{\kappa_L}(L)}{L},\qquad
+ \frac{-\log\Pr_{\kappa_L,s}(q=\eone)}{sL},\qquad
+ \frac{-\log p_{\kappa_L,s}}{sL},\qquad
+ \frac{-\log H_{\kappa_L,s}}{sL}
+\]
+all tend to $\mo$. The same limit holds for
+\[
+        -\frac{1}{ab}\log W_{\kappa}(a,b)
+             \qquad\text{as }\min(a,b,\kappa)\to\infty.
+\]
+\end{theorem}
+
+\topic{Rectangles}
+For the last claim use reflection positivity. At fixed $\kappa>0$ the rectangle is positive by exhibiting the unit sheet in the character expansion on a finite box and then using monotonicity. Write $W(n)$ for varying just one side, setting $W(0)=1$. Then
+\[
+                      W(n+1)^2\le W(n)W(n+2).
+\]
+To see this, take free boxes symmetric about the reflection plane. Pair two open half-rectangles of depths $n/2$ and $(n+2)/2$ ending at the plane, with opposite orientations on the reflected half. For integer depths condition on the links in the plane. The two halves are independent mirror images. For half-integer depths first set crossing links to identity by a gauge change on one side. Their endpoints form disjoint pairs and the Haar change of variables costs nothing. Each crossing plaquette then has the positive kernel $\exp(J\cos(u-v))$ by Fourier expansion. Cauchy--Schwarz gives the inequality in both cases. Exhaust the boxes.
+
+Hence $-\log W_\kappa(a,b)/(ab)$ decreases weakly in each side and, by Ginibre, in $\kappa$. The joint limit is its infimum, computed in Section~3.
+
+\parttitle{12}{A sparse spatial action on a tube}
+Keep only the temporal plaquettes over the spatial tube of Section~9. On each time slice keep a subset of the spatial plaquettes described below, with strength $\kappa>0$. All unused links and sites integrate out. Denote the sector ratio for this modified gauge theory by $Z'_s(q)/Z'_s(\vacq)$, and its top sector eigenvalues by $\lambda'_q$. It suffices to keep the axial seam. Section~5, also applied to the deleted temporal couplings, gives
+\[
+ \frac{Z_{\kappa,s}(\eone)}{Z_{\kappa,s}(\vacq)}
+   \ \ge\ \frac{Z'_s(1)}{Z'_s(0)}
+   \ \ge\ \left(\frac{\lambda'_1}{d_0}\right)^s,
+\]
+where $d_0$ is the trace of the one-step transfer in sector zero on the tube. By the rank-one expansion of Section~4,
+\[
+ d_0=\sum_{\operatorname{div} n=0,\,q_1=0}w_n
+           \le \Tr T_D^L\le \nu_0^{L-1}\Tr T_D,\qquad
+ w_n=\prod_e I_{|n_e|}(K).
+\]
+All these spin currents live on the spatial tube. No spatial plaquette strength occurs in the trace at one step.
+
+\topic{The selected squares}
+Let $N=|D|$ and write $(y,z)$ for transverse coordinates. Take the spanning tree consisting of all $y$-edges and the $z$-edges at $y=0$, rooted at the center. Use two collections.
+\begin{itemize}\setlength{\itemsep}{2pt}
+\item At each axial step keep the axial squares built on tree edges.
+\item At each axial slice keep every elementary transverse square.
+\end{itemize}
+There are at most $2NL$ squares in total. Their oriented boundaries are independent over $\RR$. Vanishing of the axial bond coefficients first forces zero coefficients on the tree squares by leaf elimination. In each slice the planar face boundaries are independent by peeling from the outside. Thus the map from link angles to the selected plaquette angles is a surjective torus homomorphism. Their spatial law is a product with weight $\exp(\kappa\cos F)$ on each.
+
+\parttitle{13}{Filling bounded currents at linear cost}
+Let $n^0$ be unit flow along the central axial circle. If $n$ has zero divergence, winding one and $|n_e|\le B$ everywhere, $B\ge1$, then
+\begin{equation}
+ n-n^0=\sum_p h_p\partial p,\qquad
+ h_p\in\ZZ,\qquad
+ \sum_p h_p^2\le C_D B^2 L,\quad C_D=2N^3 .
+                                                       \label{fill}
+\end{equation}
+At each axial step the difference has axial coefficients summing to zero. Cancel them with the tree squares by moving subtree totals toward the root. Each coefficient has modulus at most $NB$, as the subtree away from the root excludes $n^0$.
+
+The remaining transverse flow in each slice has zero divergence. Its $z$-edge values at $y\ne0$ are unchanged. Fit those values by transverse square boundaries, sweeping in from each outer $y$ boundary towards $y=0$. Each square coefficient is a signed sum of at most $N$ original $z$-edge values, so has modulus at most $NB$. The remainder is a divergence-free flow on the tree and vanishes. This proves \eqref{fill}.
+
+With $R=I_1(\kappa)/I_0(\kappa)$, the one-angle moments satisfy
+\[
+     I_m(\kappa)/I_0(\kappa)\ge R^{m^2},\qquad m\ge0.
+\]
+Indeed the duplication inequality \eqref{pair} below is valid for one variable and potential $\kappa\cos F$. The product of the moments at indices $j+1,j-1$ is at least $R^2$ times the square at $j$. Divide to bound successive ratios from below, starting at $R$.
+
+Test the tube transfer with the unit-norm character of $n^0$, choosing the sector sign of Section~4. For each such $n$ its overlap with the trial vector is at least $R^{C_D B^2 L}$ by independence and \eqref{fill}. All terms are positive rank one, so
+\begin{equation}
+     \lambda'_1 \ge R^{2 C_D B^2 L}
+     \sum_{\operatorname{div} n=0,\,q_1=1,\, |n_e|\le B}w_n . \label{trial}
+\end{equation}
+
+\parttitle{14}{Taking the limits in the needed order}
+Replace the spin weights on every tube bond by their Fourier sums through $|n|\le B$. For sufficiently large $B$ these weights are strictly positive by uniform convergence. Realize $T_D$ on product Haar by splitting the transverse Boltzmann factor symmetrically. Use the same construction with these truncated weights, including the transverse ones, and denote the charge-one norm by $\nu_1(B)$. The kernels converge uniformly for fixed $D$, so $\nu_1(B)\to\nu_1$. These transfers are positive semidefinite by their axial Fourier coefficients. The restricted sum in \eqref{trial} equals their charge-one trace at length $L$, hence is at least $\nu_1(B)^L$.
+
+In particular at all large $L$ and all $s$,
+\[
+ \left(\frac{Z_{\kappa,s}(\eone)}{Z_{\kappa,s}(\vacq)}\right)^{1/(sL)}
+  \ge R^{2 C_D B^2}
+       \frac{\nu_1(B)}{\nu_0}
+       \left(\frac{\nu_0}{\Tr T_D}\right)^{1/L}.
+\]
+The same bound applies to $(\lambda_{\eone}/\lambda_{\vacq})^{1/L}$ by sending $s\to\infty$ first. To pass to absolute probabilities, \eqref{power} and $P_q\le P_{\vacq}$ imply
+\[
+                H_{\kappa,s}\le H_s^*\le H/P_{\vacq}.
+\]
+This is polynomial in $L$ uniformly in $s,\kappa$. The three-coordinate counting argument of Section~10 works again, since the zero sector is maximal by the cosine expectation in Section~5. Thus $\Pr_{\kappa,s}(q=\vacq)$ is bounded below by an inverse polynomial.
+
+First let $L\to\infty$ with $\kappa_L\to\infty$ at fixed $D,B$, so $R\to1$. Then send $B\to\infty$, and finally enlarge $D$ as in Section~9. This gives the upper bounds on all four energy or decay rates in Theorem~\ref{joint}. The matching lower bounds follow from Theorems~\ref{intro}--\ref{thermal} and $\Pr(q=\eone)\le p_{\kappa,s}\le H_{\kappa,s}$. No rate of approach to flatness at growing volume was used.
+
+\parttitle{15}{Estimating the spin rate at small coupling}
+We now give the computational part. The spin estimates use only the cubic lattice. A lower bound on the rate at $K_*$ holds also at all $0<K\le K_*$ by Lemma~\ref{dom}. The following table lists the tested values and the length factor $z$ that gives the bound $\mo\ge\log z$.
+\[
+\begin{array}{llrr}
+  \toprule
+  K_* & z & \text{history }k&\text{states}\\
+  \midrule
+  2/5       &107/100  &9&3\,083\\
+  43/100    &101/100  &11&46\,561\\
+  437/1000  &2501/2500 &15&12\,994\,573\\
+  7/16      &2001/2000 &17&229\,530\,080\\
+  \bottomrule
+\end{array}
+\]
+The third row is included for machines with less memory. Along with the last row, an unweighted calculation gives for the simple cubic self-avoiding walk counts $c_n$
+\[
+             \limsup_{n\to\infty} c_n^{1/n}\le 4.7267 .
+\]
+Our finite history test draws on the methods of P\"onitz and Tittmann \cite{pt} and Qiu \cite{qiu}. Qiu's preprint reports $4.73195$ for the unweighted bound. The integer weights in our main calculation come from conditional probabilities for the plane rotator currents. We do not compare the XY coupling directly to an Ising coupling.
+
+\topic{Plan of the estimate}
+Remove a simple path carrying one unit of current. This costs at most $r=I_1(K_*)/I_0(K_*)$ per bond. The improvement comes from the chance of a nonzero residual current on a removed bond. A product inequality controls that chance even if previous currents have already been revealed. Small networks of still available bonds give explicit cost reductions. Lastly we sum the resulting weights on paths of all lengths.
+
+\parttitle{16}{Removing one unit of flow}
+Work on a periodic cubic spin graph, of side $L\ge7$. Periodic bounds uniform in $L$ apply to $G$ by putting any finite free box inside a large torus and using monotonicity. Write $a_j=I_j(K_*)$, $r_j=a_{j+1}/a_j$ and $r=r_0$. The series gives
+\[
+     r_j=\frac{K_*}{2j+2+K_* r_{j+1}},\quad
+     r_j\le K_* /(2j+2).
+\]
+Thus $r_j\le r_1$ for $j\ge1$ in the table, since $r_1>K_*/6$. Similarly $r_1<r_0$. Set $\alpha=r_1/r$.
+
+The character numerator of $G_L(x,y)$ is the sum over flows of divergence $\delta_x-\delta_y$, up to reversal. Following bonds with strictly positive net flow in the direction of travel gives at least one directed simple path $\gamma$ from $x$ to $y$. Otherwise the set reachable from $x$ would have net outflow at most zero. Sum over all such paths for an upper bound. For one path subtract its unit flow. The remainder $m$ is divergence-free and has $m_e\ge0$ in the path direction on every path edge. Consequently
+\begin{equation}
+      G_L(x,y)\le\sum_{\gamma:x\to y}
+                r^{|\gamma|}\E_0\prod_{e\in\gamma} f(m_e),
+                                                        \label{remove}
+\end{equation}
+where $\E_0$ is the original source-free current expectation, including all windings, and
+\[
+     f(t)=
+      \begin{cases}
+       0 & t<0,\\
+       1 & t=0,\\
+       r_t/r\le\alpha & t\ge1 .
+      \end{cases}
+\]
+For fixed $\gamma$ addition of its unit flow is the inverse on the allowed remainders. Multiple admissible paths in the same original configuration only increase the sum. In particular no assertion about independence of the residual currents has been made.
+
+\parttitle{17}{Conditioning on the earlier path currents}
+For a graph $D$ let $Z_D(b)$ be the unnormalized current sum with integer site charge $b$, equivalently the unnormalized Fourier coefficient. For any two charges $a,b$,
+\begin{equation}
+ Z_D(b+a) Z_D(b-a)\ \ge\
+            Z_D(b)^2\big(Z_D(a)/Z_D(0)\big)^2 .             \label{pair}
+\end{equation}
+Indeed apply the cosine covariance statement of Lemma~\ref{dom} on two independent spin copies to $\cos(b\cdot(\theta+\psi))$ and $\cos(a\cdot(\theta-\psi))$. Their product expectation gives the left side divided by $Z_D(0)^2$.
+
+Consider a step $e=(u,v)$ in a fixed simple path and reveal the residual current values on all earlier steps. Let $D$ be the graph with those earlier edges and $e$ deleted. For some charge $b$ the conditional masses at $t=0,1,-1$ are proportional to
+\[
+            a_{|t|}Z_D(b-t a),\qquad a=\delta_u-\delta_v.
+\]
+Write these probabilities $p_0,p_+,p_-$. With $g\le G_D(u,v)$, $g\ge0$, inequality \eqref{pair} gives $p_+p_-\ge (p_0 r g)^2$.
+
+If $0\le d\le 1-\alpha$ satisfies
+\begin{equation}
+      d^2\le 4(1-d)(1-\alpha-d)(r g)^2,                       \label{loss}
+\end{equation}
+then $\E_0[f(m_e)\mid\text{earlier}]\le 1-d$. Indeed the two masses at unit current pay a deficit relative to $1-d$ of at least
+\[
+    (1-\alpha-d)p_+ +(1-d)p_-\ge d p_0
+\]
+by the arithmetic--geometric mean inequality. All other nonzero currents have nonnegative deficit. No division by $p_0$ is needed. For geometry-dependent $d$ independent of the revealed values, take conditional expectations from the last edge to the first to multiply the bounds.
+
+\parttitle{18}{Detours available in every history}
+Use an internal step $u\to v$, with preceding vertex $w$. A neighbor of a vertex is called fresh if unvisited at the time of that vertex, counting visits in the given path only up through that time. Let $i$ be the number fresh at $u$ (including $v$), and $j$ the number fresh at $v$. Both lie in $1,\ldots,5$. Let the transverse unit vectors have indices $0,1,2,3$ in opposite pairs. Put
+\[
+     A_l=u+e_l,\quad B_l=v+e_l\quad(l<4),\qquad
+     A_4=2u-v,\quad B_4=2v-u .
+\]
+The index $t$ such that $A_t=w$ is $4$ on a straight step. For a turn arrange names so $t=0$. Write $X$ for the indices of the $i-1$ fresh $A_l$ and $Y$ for the indices of the $j$ fresh $B_l$. In $D$ keep these bonds and paths:
+\begin{itemize}
+\setlength{\itemsep}{1pt}
+\item $uA_l$ for $l\ne t$, and every $vB_l$.
+\item $A_lB_l$ for $l<4$ belonging to $X\cup Y$.
+\item For each perpendicular pair of rays in $X$, join their tips by the other two sides of their square. Do the same for $Y$ at $v$.
+\end{itemize}
+The step into $u$ is the only earlier bond touching $u$, and $v$ has not been touched. Each additional middle or corner bond has at least one endpoint unvisited before this step. Thus no selected bond was deleted. Corner intermediate sites are all different and disjoint from both stars. This follows by comparing axial coordinates and the two transverse components. The axial coordinates relative to $u$ range from $-1$ to $2$, the transverse ones from $-1$ to $1$, so local periodic identifications cause no problem.
+
+Removing other bonds can only decrease $G_D$ by Lemma~\ref{dom}. We need no information about how the path will continue. All placements of the fresh sets of the specified sizes are considered, even if some are impossible.
+
+\parttitle{19}{Bounding the cost of a step}
+On one selected network let $N_\ell$ count simple paths from $u$ to $v$ of length $\ell$ and $C_\ell$ count oriented simple cycles of length $\ell$, modulo cyclic shifts. Normalize each bond weight by $a_0$. With lower and upper bounds $\rlo\le r\le\rhi$ put
+\[
+           B=\sum_\ell N_\ell \rlo^\ell,\qquad
+           C=\sum_\ell C_\ell \rhi^\ell.
+\]
+The normalized numerator is at least $B$, by the distinct unit currents on those simple paths. Every sourceless integer flow decomposes into simple directed cycles by following its signs and repeatedly subtracting a cycle. There is no cancellation of absolute currents. Fix any deterministic choices. The list determines the current, so it suffices to sum over all ordered lists. Since $a_j/a_0\le\rhi^j$, the normalized denominator is at most $\sum_{k\ge0}C^k$. All tabulated cases have $C<1$. Consequently $g=B(1-C)$ is a valid lower bound.
+
+\medskip
+\includegraphics[width=\linewidth]{xy-streets.pdf}
+\legend{A transverse slice of the two stars and a corner path at one endpoint. Dashed gray denotes an edge removed in the conditioning. The algorithm uses both transverse axes.}
+
+Take the minimum $g$ over placements at fixed $(t,i,j)$ and use \eqref{loss} with $\rlo$ and an upper bound on $\alpha$. The step thus costs at most $w_{tij}=\rhi(1-d)$, including its $r$ in \eqref{remove}. With
+\[
+       (b_1,\ldots,b_5)=(10045,10045,10030,10015,10000),
+       \qquad W_{ti}=\max_j w_{tij} b_i/b_j,
+\]
+we have $w_{tij}\le W_{ti} b_j/b_i$. These last factors telescope because the next departure has $i'=j$. Use only $r$ for the first and last edges so that no other sizes are required.
+
+\parttitle{20}{An integer test for every continuation}
+A torus path lifts to a self-avoiding walk in $\ZZ^3$. Keep recent positions relative to the current endpoint, in order from the most recent. Retain a vertex of age $l$ and relative position $u$ exactly while
+\begin{equation}
+                 1\le l\le k,\qquad l+\norm u_1\le k+1 .       \label{mem}
+\end{equation}
+The sum increases weakly with age as one traces back the path. Under a forward step it also cannot decrease. Discarded positions can never return to the test. Prefixes are taken modulo signed axis permutations. Assign axes by first use, with the first use positive in the forward direction of each letter. After one step this gives a nonempty canonical state $v$.
+
+There are at most five candidate steps from $v$. Exclude any that hit a kept position. For the others update the prefix according to \eqref{mem}, starting with the new letter. Let $u_d$ denote the successor for direction $d$. Old visits, including torus wrap-around, may forbid further steps. Therefore require the following comparison for \emph{every} nonempty subset $S$ of candidates:
+\begin{equation}
+   \sum_{d\in S} M_{t(d),|S|} X(u_d) < 10^8 X(v),
+     \qquad M_{ti}=\lceil 10^8 z W_{ti}\rceil .              \label{row}
+\end{equation}
+The witness $X$ is positive integral. The subset of all actually fresh neighbors has size $i$ and is among those tested. Candidate directions are counted with multiplicity, even if they have the same successor.
+
+\topic{Passing to arbitrary lengths}
+With $X$ at the end, the sum of tilted internal step products starting from any fixed path history is at most the starting $X$, by induction using \eqref{row}. Divide by $\min X$ and bound the starting value by $\max X$. The telescoping factor is at most $10045/10000$, and the two end steps cost at most $36(zr)^2$ including their choices. Shorter paths are bounded separately.
+
+\parttitle{21}{What the finite calculation certifies}
+For each tested $z>1$ the last paragraph bounds the total weight of the length-$n$ terms of \eqref{remove} by $C_* z^{-n}$, with $C_*$ independent of the volume. Sum from the graph distance to infinity, and use free exhaustion as in Section~16. This gives $\mo\ge\log z$. In the unweighted case replace $zW_{ti}$ by $10000/47267$ throughout \eqref{row}. The same induction gives $c_n\le C_* (4.7267)^n$.
+
+\topic{Rational inputs}
+In \texttt{xy\_walk.py} sum the series for $a_0,a_1,a_2$ through index 17. Add $1/1000$ of the last term for an upper bound, since the following ratios are at most $1/1001$. Enclose $r$ and round $\alpha$ upward on the grid $10^{-10}$. Enumerate the geometric cases of Section~18, suppressing the corner sites as length-two edges. Count cycles from their least-indexed vertex in both directions. Use a binary search for a feasible $d$ on the grid $10^{-9}$ and verify \eqref{loss}. Round the final products up as in \eqref{row}. For example, at $K_*=7/16$ the integer inputs are
+\[
+  \begin{array}{lrr}
+  \toprule
+    i & \text{straight} & \text{turn}\\ \midrule
+     1&21378472&21378472\\
+     2&21316217&21378472\\
+     3&21249770&21311157\\
+     4&21166784&21240257\\
+     5&21087471&21156031\\
+  \bottomrule
+  \end{array}
+\]
+A second program \texttt{xy\_detours.py} uses actual lattice coordinates, counts each oriented cycle from every vertex and divides by length. It checks 992 placements in 287 distinct classes including $(t,i,j)$. It bounds $r,r_1$ by continued fractions from $0\le r_{11}\le K_*/24$. It solves directly for the loss required by each proposed integer weight and verifies the squared inequality separately.
+
+\parttitle{22}{Checking every row}
+The program \texttt{xy\_walk.rs} builds a tree of retained words. Site coordinates are accumulated backwards, subtracting the forward letters. Starting with the most recent letter, a new axis can appear only in its positive orientation and must be the next unused axis. A non-root node records whether each potential next site coincides with one of the already seen positions. The previous site itself is never a candidate.
+
+\topic{Two ways to compute successors}
+In the fast traversal, all five successor prefixes are extended simultaneously as older letters are appended in the tree. Prepending an axis moves it to first place, with the chosen sign positive. Other axes preserve their relative order. Once the length or distance cutoff fails, extension of that prefix stops. A collision with any kept vertex still disallows the step. For a noncolliding step there is no other reason to leave the tree. The letter into the proposed endpoint is new and the old word was simple.
+
+In the optional audit the program reconstructs every word, checks all six tree child decisions, tests each of the five directions directly against the positions, and renames axes anew in order of first occurrence in the shifted word. Every successor index must agree. It also counts walks up to length $k+1$ from the root by integer matrix iteration and compares with \cite{saw}. These counts must be exact, since a collision with any vertex at age $\le k$ requires its distance before the last step to be one.
+
+\topic{Witnesses}
+Use zero at the illegal-step sentinel and initialize all other entries to $9\cdot10^8$. For either choice about including the straight step and each number of turns, take the largest legal turn entries. This maximizes the sum for that choice. Let $F_v$ be the largest resulting left side of \eqref{row}, including zero. Test $10^8 X(v)>F_v$ everywhere. If necessary try new entries $1+\lfloor F_v/10^8\rfloor$. The first successful tests were rounds $7,11,18,22$ in order of the table, and round $23$ for unweighted walks. The minimum integer slacks in the two largest checks were $78\,621\,528$ and $78\,843\,590$.
+
+\parttitle{23}{Reproduction and limits}
+Use Python 3.12 and Rust 1.95.0. From the repository root run
+\begin{quote}\ttfamily\small
+python -I -B tests/xy\_tube.py\\
+python -I -B tests/xy\_detours.py\\
+python -I -B tests/xy\_walk.py\\
+python -I -B tests/xy\_walk.py -{}-long -{}-audit
+\end{quote}
+The first command verifies the filling on two different bases on each of six tubes, up to cycle rank $2809$. On a ladder of length three it compares the Fourier transfer with enumeration of $19\,683$ assignments for the test weight $5+2\cos\theta$. The five winding weights are $125,35000,1972875,35000,125$. This checks the trace convention.
+
+The third command checks the three smaller walks. The fourth checks every case with direct reconstruction. Allow about 10 GiB of free RAM plus system overhead and several minutes for the last command. No numerical eigenvalue routine or saved witness is required. The comparisons use integer arithmetic with overflow checks.
+
+The file \texttt{formal/FluxXY.lean} checks finite algebra for the conditional loss, cycle bound, telescoping compensation, moment estimates and the cut argument. It does not formalize the integral inequalities, code or limiting arguments.
+
+\topic{Interpretation}
+Vettorazzo and de Forcrand \cite{vd,vdt} study flux and stiffness in compact gauge theory, including the XY factor at time period one. Here the extremization uses arbitrary time period. The conjugate winding is a vector and the exponent in \eqref{power} applies to the entire vector law. The equality in Section~6 concerns exact optimal ratios at each finite section. The exponent comparisons require large sections. The geometric identities and the walk estimate are logically separate.
+
+The argument depends strongly on scalar characters and on positive Fourier currents. In particular replacing the angle sums by noncommuting link products would require a further comparison theorem. The charged-sector estimate by itself gives no lower bound on the first neutral excitation, even for the Abelian model.
+
+\parttitle{24}{References and suggestions for review}
+\begingroup
+\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize Background}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{5pt}\setlength{\parskip}{0pt}
+\bibitem{gin} J. Ginibre, \href{https://doi.org/10.1007/BF01646537}{General formulation of Griffiths' inequalities}, Commun. Math. Phys. 16 (1970).
+\bibitem{el} D. van Engelenburg and M. Lis, \href{https://arxiv.org/abs/2110.09465}{An elementary proof of phase transition in the planar XY model}, arXiv:2110.09465, Appendix A, Lemmas 19 and 20 on finite graphs.
+\bibitem{blu} C. Benassi, B. Lees and D. Ueltschi, \href{https://arxiv.org/abs/1611.06019}{Correlation inequalities for classical and quantum XY models}, arXiv:1611.06019.
+\bibitem{vd} M. Vettorazzo and P. de Forcrand, \href{https://arxiv.org/abs/hep-lat/0311006}{Electromagnetic fluxes, monopoles, and the order of the 4d compact U(1) phase transition}, hep-lat/0311006.
+\bibitem{vdt} M. Vettorazzo and P. de Forcrand, \href{https://arxiv.org/abs/hep-lat/0409135}{Finite temperature phase transition in the 4d compact U(1) lattice gauge theory}, hep-lat/0409135.
+\bibitem{pt} A. P\"onitz and P. Tittmann, \href{https://www.combinatorics.org/ojs/index.php/eljc/article/download/v7i1r21/pdf/}{Improved upper bounds for self-avoiding walks in $\ZZ^d$}, Electron. J. Combin. 7 (2000).
+\bibitem{qiu} Z. Qiu, \href{https://arxiv.org/abs/2611.31872}{Upper and lower bounds for the critical point of the three-dimensional Ising model}, arXiv:2611.31872, Sections 4--5.
+\bibitem{saw} OEIS Foundation, \href{https://oeis.org/A001412}{A001412}, cubic self-avoiding walks.
+\end{thebibliography}
+\endgroup
+\topic{Three independent checks}
+A reader interested in the uniform confinement identity can check the integration over flat holonomies and the order of limits in the tube bound without running any program. For the spin range, one can inspect the conditional shift inequality and check which bonds remain after revealing a simple path. For the combinatorics alone, the constant-weight test needs only the integer comparison and the state update. Agreement of the computer checks is internal evidence. Independent mathematical review is needed for all three arguments.
+\end{document}

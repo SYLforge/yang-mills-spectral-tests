@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Electric flux in compact U(1) and the correlation length of the XY model**](papers/xy-transfer.pdf) · [TeX](papers/xy-transfer.tex)
+
+Fix the temporal Wilson coupling $K$ and vary the spatial coupling $\kappa$. We propose that the best simultaneous area coefficient in free volume equals the axial inverse correlation length of the three-dimensional XY model. On cubic spatial tori the energy of a winding per unit length tends to that same number for **any** $\kappa_L\to\infty$. The statement includes the thermal sector weights at arbitrary time lengths. The analytic identities in Sections 1–14 are separate from the computer-assisted estimate of at least $\log(2001/2000)$ through $K=7/16$. The walk calculation also gives a simple cubic connective constant bound of $4.7267$. The compact Abelian result concerns charged sectors at fixed lattice spacing.
+
 [**Open paths and winding loops in an SU(2) transfer**](papers/wires.pdf) · [TeX](papers/wires.tex)
 
 Marking a path between two static colors, or a closed strand with odd winding, leaves an ordinary transfer with reduced temporal couplings. Positive operator comparison and a walk estimate yield a fundamental area law and an odd-flux energy bound for $0<\beta\le0.841$ at fixed spacing. Proposed area exponents include $\log(15/8)$ through $\beta=3/4$, $\log(73/50)$ through $4/5$ and $\log(103/100)$ through $0.841$. The result holds along any periodic limit. Section 14 gives a two-point estimate for the three-dimensional classical O(4) model. This argument does not extend the neutral gap to $0.841$.
@@ -69,6 +73,19 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the XY current and compact U(1) estimates
+
+Use Python 3.12 and Rust 1.95.0 with `rustc` on the path.
+
+```sh
+python -I -B tests/xy_tube.py
+python -I -B tests/xy_detours.py
+python -I -B tests/xy_walk.py
+python -I -B tests/xy_walk.py --long --audit
+```
+
+The first checks two integer cycle bases and an exactly enumerable ladder. The second independently tests 992 detour placements against the proposed weights in the third. The default walk program covers $K\le0.437$ on fewer than 13 million states. The last command includes $7/16$ and the unweighted test. It reconstructs transitions for up to 229,530,080 states and compares short walk counts through length 18 with [A001412](https://oeis.org/A001412). Allow about 10 GiB of free RAM plus system overhead and several minutes. `--only 17` selects the two long cases. Omitting `--audit` retains the integer contraction test but omits the structural cross-check.
 
 ## Check SU(2) paths and winding loops
 
@@ -305,6 +322,7 @@ lake env lean ../yang-mills-spectral-tests/formal/ThreeColor.lean
 lake env lean ../yang-mills-spectral-tests/formal/OneLayer.lean
 lake env lean ../yang-mills-spectral-tests/formal/FixedExterior.lean
 lake env lean ../yang-mills-spectral-tests/formal/Wire.lean
+lake env lean ../yang-mills-spectral-tests/formal/FluxXY.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.

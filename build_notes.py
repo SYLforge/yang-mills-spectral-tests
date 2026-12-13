@@ -34,6 +34,7 @@ TITLES = {
     "one-layer": ("Center symmetry", "Static and winding energies from one temporal layer"),
     "fixed-exterior": ("Gibbs measures", "Wilson measures with arbitrary exterior links"),
     "wires": ("SU(2) lattice theory", "Open paths and winding loops in an SU(2) transfer"),
+    "xy-transfer": ("Compact U(1)", "Electric flux and the XY correlation length"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -791,6 +792,110 @@ def wires(path):
     c.save()
 
 
+def xy_cuts(path):
+    c = Canvas(str(path), pagesize=(500, 149), invariant=1)
+    c.setAuthor("")
+    c.setTitle("Two cuts and a tube")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for dx in (0, 255):
+        label(c, dx+5, 136, "A    TWO CUTS" if not dx else "B    A FIXED CROSS SECTION",
+              9, MUTED, "Helvetica-Bold")
+        c.setLineWidth(.6)
+        c.setFillColor(HexColor("#F2F6F7"))
+        c.setStrokeColor(HexColor(RULE))
+        c.rect(dx+10, 27, 220, 93, stroke=1, fill=1)
+        if dx:
+            c.setFillColor(HexColor("#C4E2DB"))
+            c.rect(dx+10, 54, 220, 39, stroke=0, fill=1)
+        for i in range(11):
+            x = dx+20+20*i
+            c.line(x, 27, x, 120)
+        for j in range(7):
+            y = 34.5+13*j
+            c.line(dx+10, y, dx+230, y)
+        c.setLineWidth(1.6)
+        if dx:
+            c.setStrokeColor(HexColor(SEA))
+            for j in (2, 3, 4):
+                c.line(dx+10, 34.5+13*j, dx+230, 34.5+13*j)
+            for j in range(11):
+                c.line(dx+20+20*j, 60.5, dx+20+20*j, 86.5)
+        else:
+            for x, color in [(70,SEA), (170,WARM)]:
+                c.setStrokeColor(HexColor(color))
+                c.setLineWidth(2.4)
+                for j in range(7):
+                    c.line(x-10, 34.5+13*j, x+10, 34.5+13*j)
+                c.setLineWidth(.9)
+                c.setDash([3, 2])
+                c.line(x, 23, x, 124)
+                c.setDash([])
+        for x in (13, 227):
+            c.setStrokeColor(HexColor(INK))
+            c.setLineWidth(1.4)
+            c.line(dx+x-4, 73.5-3, dx+x, 73.5)
+            c.line(dx+x-4, 73.5+3, dx+x, 73.5)
+        label(c, dx+120, 7, "two spin pairs cross half the period" if not dx else
+              "the tube wraps in one direction only", 9, MUTED, "Helvetica", "center")
+    c.showPage()
+    c.save()
+
+
+def xy_streets(path):
+    c = Canvas(str(path), pagesize=(500, 158), invariant=1)
+    c.setAuthor("")
+    c.setTitle("Available bonds around a deleted edge")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+
+    def line(a, b, color, width=1.8, dash=()):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*a, *b)
+        c.setDash([])
+
+    def point(p, name, dx, dy, color=INK):
+        c.setFillColor(HexColor(color))
+        c.circle(*p, 3.3, stroke=0, fill=1)
+        if name:
+            label(c, p[0]+dx, p[1]+dy, name, 11, color, "Times-Italic", "center")
+
+    label(c, 5, 145, "A    A TURN INTO THE STEP", 9, MUTED, "Helvetica-Bold")
+    label(c, 261, 145, "B    A SECOND WAY AROUND", 9, MUTED, "Helvetica-Bold")
+    u, v = (64,77), (163,77)
+    left, right = (15,77), (212,77)
+    a, b, w, h = (64,118), (163,118), (64,36), (163,36)
+    for p,q in [(left,u),(v,right),(b,v),(u,a),(v,h)]:
+        line(p,q,SEA)
+    line(a,b,WARM,2.6)
+    line(u,v,MUTED,1.6,(3,3))
+    line(w,u,MUTED,1.6,(3,3))
+    for p, name, dx, dy in [(u,"u",-9,-14),(v,"v",10,-14),(left,"",0,0),
+                            (right,"",0,0),(w,"w",-11,-4),(h,"",0,0)]:
+        point(p,name,dx,dy)
+    point(a,"A",-12,0,SEA)
+    point(b,"B",11,0)
+    label(c,115,6,"a fresh tip ensures the orange bond is free",9,MUTED,"Helvetica","center")
+    c0, a0, a1, corner = (319,43),(319,105),(365,68),(365,130)
+    v0, b0 = (446,43),(446,105)
+    for p,q in [(a0,c0),(a1,c0),(v0,b0),(a0,b0)]:
+        line(p,q,SEA)
+    line(a0,corner,WARM,2.6)
+    line(corner,a1,WARM,2.6)
+    line(c0,v0,MUTED,1.6,(3,3))
+    point(a0,"A",-12,-3,SEA)
+    point(a1,"A'",12,0,SEA)
+    point(b0,"B",11,-4)
+    point(corner,"",0,0,WARM)
+    point(c0,"u",-8,-13)
+    point(v0,"v",8,-13)
+    label(c,378,6,"two perpendicular fresh tips give two bonds",9,MUTED,"Helvetica","center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -846,6 +951,9 @@ def build(key, scratch, target, cached):
         wall_view(work/"wall-view.pdf")
     if key == "wires":
         wires(work/"wire-view.pdf")
+    if key == "xy-transfer":
+        xy_cuts(work/"xy-cuts.pdf")
+        xy_streets(work/"xy-streets.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
