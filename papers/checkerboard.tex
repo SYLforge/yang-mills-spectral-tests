@@ -1,0 +1,438 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.40}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\kk}{\kappa}
+\newcommand{\tht}{\theta}
+\newcommand{\ph}{\varphi}
+\newcommand{\om}{\omega}
+\newcommand{\Rr}{\mathcal R}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\nn}{\mathbf n}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\I}{\mathbf 1}
+\newcommand{\ddof}{\mathrm d}
+\newcommand{\ga}{\gamma}
+\newcommand{\qq}{\mathbf q}
+\newcommand{\step}{\mathcal A}
+\begin{document}
+\pdfbookmark[1]{Results}{intro}
+\noteheading{A sharp sampling threshold for the\\Wilson stress trace}
+\synopsis{At short times the trace anomaly fixes the limiting spacing at which all spatial directions in one gap test have the same sign. A checkerboard of alternating signs determines the transition. We compute the first correction for a finite cube and give two independent enclosures of the limiting threshold.}
+
+Work in a continuum hierarchy from the Wilson existence statement \cite{wil}, either in a reconstructed vacuum phase or in the unselected mixture. Let $S(s)$ be the two-point function of the Euclidean trace of the stress tensor at distance $s>0$, with the same unit subtraction as in \cite{loss}. Fix $t>0$ small. At site spacing $at$ define
+\[
+ K_j(z)=\frac{S(t\sqrt{j^2+a^2|z|^2})}{S(10t)},\qquad
+ A(z)=K_{11}(z)-K_{12}(z)-\tfrac14(K_{10}(z)-K_{11}(z))
+\]
+for $z\in\ZZ^3$. For a finite set $X\subset\ZZ^3$ write $A_X=[A(y-x)]_{x,y\in X}$.
+
+\begin{theorem}\label{main}
+For all sufficiently small $t$, there is a unique critical spacing ratio $a_c(t)$. Every $A_X$ is positive semidefinite exactly when $a\ge a_c(t)$. The limit as $t\downarrow0$ is independent of the phase and satisfies
+\[
+ \boxed{5.100855406611406<a_*<5.100855406611407.}
+\]
+Convergence is uniform over phases and the mixture in each fixed hierarchy. For all $a\ge6$ one has $A_X\ge0.005\,\I$ simultaneously for every finite $X$ and all sufficiently small $t$.
+\end{theorem}
+
+\readnote{AI-assisted mathematical manuscript for independent review. This is a threshold for sampling a short-distance correlation kernel. It has no interpretation as a particle mass or a phase transition of the Wilson measure. The infrared Yang--Mills gap remains open in this work.}
+
+\parttitle{1}{Why the sign matters}
+Let $H$ be a positive-energy generator and $v$ the trace point vector at imaginary time $5t$. Its spatial translates give the Gram matrices $K_j$ with the multiplier $\exp[-(j-10)tH]$, normalized by $\norm v^2$. This follows from the ordered tube and boundary identities as detailed in \cite{loss}. The subtraction in $S$ is the selected one-point value times the unit even when the phase varies. A constant term in the numerator cancels.
+
+If there were a gap of at least $(\log4)/t$, the multiplier
+\[
+       (1-\ee^{-tE})(\ee^{-tE}-1/4)
+\]
+would be nonpositive on the entire energy spectrum. It kills the vacuum. For a common such gap the same sign would hold in the mixture. Thus a positive eigenvalue rules out the proposed bound. Theorem~\ref{main} gives a regime in which all directions are positive with a uniform margin. Even a correction of rank $o(|X|)$ cannot reverse this sign on all directions. At a finer spacing a negative direction appears, while the diagonal remains positive. The failure of a test for a very large proposed gap leaves smaller candidates open.
+
+\topic{Plan of the proof}
+The input is the short-distance law for $S$ and a differential inequality from the forward cone. A Gaussian integral expresses the Fourier series in products of Jacobi theta functions. The coefficient in this integral changes sign, so knowing the minimizer of each positive Gaussian sum alone is insufficient. We compare their ratios, and then compare their increments divided by the first-order term. This second comparison gives a quantitative lower bound on the symbol which controls finite sections.
+
+For the geometry of shifted Gaussian lattice sums see \cite{bp,faul}. We use classical product and summation identities \cite{dlmf}. The proof of the finite-section estimates includes the arguments needed for the changing symbol. For background on extreme eigenvalues of Toeplitz matrices see \cite{serra}. No priority claim is intended.
+
+\parttitle{2}{Finite cubes and the fraction of negative modes}
+Write $X_n=\{1,\ldots,n\}^3$ and $\lambda_n(a,t)=\min\spec A_{X_n}$. Let $\lambda_n(a,0)$ denote the corresponding quantity for the limiting entries
+\[
+        K_j^0(z)=\frac{10^8}{(j^2+a^2|z|^2)^4}.
+\]
+Set $a_c(0)=a_*$. Let $\Phi(a,\tht)$ be the Fourier series of the limiting $A$ and $\kk=(\pi,\pi,\pi)$. Put
+\[
+        D=\partial_a\Phi(a_*,\kk),\qquad
+        C=\tfrac12\partial_{\theta_1}^2\Phi(a_*,\kk).
+\]
+Both are strictly positive.
+
+\begin{theorem}\label{boundary}
+For fixed real $b$, as $n\to\infty$ and $t\to0$ in any joint limit, including $t=0$,
+\[
+  (n+1)^2\lambda_n\left(a_c(t)+\frac b{(n+1)^2},t\right)
+       \longrightarrow D b+3\pi^2 C.
+\]
+The limit is uniform on compact $b$ intervals and over the choices of phase. In particular the sign boundary shifts by
+\[
+        -\frac{13.73404276\ldots}{(n+1)^2}
+                          +o((n+1)^{-2})
+\]
+relative to the infinite-grid threshold at the same $t$.
+\end{theorem}
+
+\begin{theorem}\label{proportion}
+For the limiting matrices at $a$ just below $a_*$ the fraction of negative eigenvalues in $X_n$ converges as $n\to\infty$. As $a\uparrow a_*$ the limiting fraction is
+\[
+          \frac{(D/C)^{3/2}}{6\pi^2}
+             (a_*-a)^{3/2}\big(1+o(1)\big).
+\]
+The leading constant is $0.05345433\ldots$.
+\end{theorem}
+Subtracting $a_c(t)$ is essential in the joint limit. No uniform rate of convergence to $a_*$ on the scale $n^{-2}$ is assumed for Wilson correlations.
+
+\parttitle{3}{The field-theory inputs}
+State the exact hypotheses used for a family of functions $S$. They apply to each of the Wilson choices on the first page.
+\begin{enumerate}\setlength{\itemsep}{2pt}
+\item $S$ is the Laplace transform of a positive Borel measure on $[0,\infty)$, finite at every positive argument.
+\item $S''(s)+3S'(s)/s\ge0$ for $s>0$.
+\item $S(10t)>0$ for small $t$ and $S(bt)/S(10t)\to(10/b)^8$ for every fixed $b>0$, uniformly over the family.
+\end{enumerate}
+A possible constant term in $S$ causes no difficulty.
+
+\topic{Wilson specialization}
+Here is how these inputs follow from the exposed reconstruction hypotheses in \cite{wil}. In each phase the centered trace is Hermitian. The scalar two-point function at equal spatial positions is $\ip{v_h}{\exp(-(s-2h)H)v_h}$ for $s\ge2h>0$, where $v_h$ is the trace point vector at height $h$. For the construction from smeared words and the ordered tube see Sections 9--11 of \cite{loss}. Reweight the spectral measure by $\exp(2hE)$ to remove $h$. The resulting locally finite measures agree by the semigroup identity. The mixture has the same property by positivity and integration.
+
+Rotation covariance of the trace follows by contracting the Euclidean stress transformation law. Translation invariance and the unit insertion give radial dependence even with the fixed subtraction. The four-dimensional Laplacian at $(s,0)$ inserts $E^2-|\bp|^2\ge0$ in the spectral integral, proving (2). The positive time buffer justifies differentiation. For (3) the selected anomaly is asymptotic to a positive constant times $s^{-8}\log^{-2}(1/s)$. After multiplication by $s^8\log^2(1/s)$ the differences across all phases and the mixture are bounded by $2\sqrt s\log^2(1/s)$ for small $s$. See \cod{ColdTrace.allEarly} in \cite{loss} for the ratio implication.
+
+\parttitle{4}{Summability uniform in the phase}
+Set $F(u)=S(tu)/S(10t)$. By (1) and (2), $-u^3F'(u)$ is nonnegative and nonincreasing. Integrating from $10$ to $u>10$ yields
+\[
+  1\ge F(10)-F(u)
+   \ge -u^3 F'(u)\frac{10^{-2}-u^{-2}}{2}.
+\]
+Consequently, for $R\ge20$ and $10\le s\le12$,
+\[
+  0\le-\frac{\ddof}{\ddof s}F(\sqrt{R^2+s^2})
+       \le \frac{200s}{R^4(1-100/R^2)}.
+\]
+Both first differences in $A$ are nonnegative and bounded by a constant times $(1+R)^{-4}$. At small $R$ use $F(u)\le1$ for $u\ge10$. Taking $R=a|z|$ proves absolute summability uniformly for $a$ bounded below by a positive constant.
+
+Let $\Phi_t(a,\tht)$ be the Fourier series $\sum_z A(z)\ee^{\ii z\cdot\tht}$ on $[-\pi,\pi]^3$ with opposite faces identified. For any compact interval of positive $a$,
+\[
+     \sup_{a,\tht}\abs{\Phi_t(a,\tht)-\Phi(a,\tht)}
+                 \longrightarrow0
+\]
+uniformly in the family. Indeed (3) and monotonicity in distance give uniform convergence on compact intervals of positive argument by a finite subdivision. The summable majorant then applies.
+
+\topic{Finite sets}
+For a finitely supported complex vector the quadratic form is the normalized integral of the symbol times the squared modulus of its Fourier polynomial. Hence the infimum of the Rayleigh quotients over all finite sets is the minimum of the symbol. For the reverse inequality use a plane wave on $X_n$, normalized by $n^{-3/2}$. At each fixed displacement the relative overlap of the cube with its translate tends to one, so dominated convergence applies.
+
+\parttitle{5}{A signed integral on a positive measure}
+For $v\ge0$ the function $F(\sqrt{100+v})$ is a Laplace transform in $v$. For positive $y$ this follows from the Gaussian integral
+\[
+ \ee^{-y\sqrt{100+v}}
+ = \frac{y}{2\sqrt\pi}\int_0^\infty u^{-3/2}
+        \exp[-y^2/(4u)-100u-uv]\dd u.
+\]
+One proof completes the square after setting $r=\sqrt{(100+v)u}$ and pairs $r$ with $y\sqrt{100+v}/(2r)$. For $y=0$ use a unit atom at zero. Apply (1) with $y=tE$. We obtain a probability $\nu_t$ on $[0,\infty)$ such that
+\[
+ F(\sqrt{100+v})=\int\ee^{-uv}\dd\nu_t(u).
+\]
+For small $t$ the density off zero is positive everywhere, since (3) excludes a constant $S$. At $t=0$ use instead
+\[
+       \dd\nu_0(u)=\frac{100^4}{6}\,u^3\ee^{-100u}\dd u .
+\]
+The laws converge weakly on the compactification $[0,\infty]$ uniformly in the family. Use $z=\ee^{-u}\in[0,1]$ and test first on nonnegative integral powers of $z$, then approximate any continuous function by polynomials.
+
+With $B(u)=\tfrac54\ee^{-21u}-\ee^{-44u}-\tfrac14$,
+\[
+           A(z)=\int B(u)\ee^{-a^2u|z|^2}\dd\nu_t(u).
+\]
+The function $B$ vanishes at zero, is positive on $(0,u_0)$ and negative on $(u_0,\infty)$ for some unique $u_0>0$. Indeed $\tfrac54 x-x^{44/21}-\tfrac14$ is strictly concave on $[0,1]$, negative at zero and zero at one with negative derivative there. Take $x=\ee^{-21u}$. The two nonnegative first differences from Section~4 justify all summations of this signed integral by absolute domination.
+
+\parttitle{6}{Two theta comparisons}
+For $v>0$ use the periodic Gaussian
+\[
+ \vartheta(v,\theta)=\sum_{m\in\ZZ}\ee^{-v m^2+\ii m\theta}
+    =\sqrt{\frac{\pi}{v}}
+        \sum_{\ell\in\ZZ}\ee^{-(\theta+2\pi\ell)^2/(4v)} .
+\]
+The second formula follows by Fourier expansion of the periodization. Put $J(v)=\vartheta(v,\pi)$. The Jacobi product \cite{dlmf} gives
+\[
+ J(v)=\prod_{k\ge1}(1-\ee^{-2kv})(1-\ee^{-(2k-1)v})^2 .
+\]
+It is strictly increasing from zero to one. More precisely, with $X=2+2\cos\theta$ we have
+\[
+ \frac{\vartheta(v,\theta)}{J(v)}
+    =\prod_{k\ge1}\big(1+c_k(v)X\big),\qquad
+ c_k(v)=\frac{\ee^{-(2k-1)v}}{(1-\ee^{-(2k-1)v})^2}.
+\]
+Every $c_k$ decreases strictly in $v$. Thus the ratio is at least one and nonincreasing in $v$, strictly so off $\pi$.
+
+\topic{Changing the spacing}
+For $b>a>0$ the ratio $J(b^2u)/J(a^2u)$ is strictly decreasing in $u$. To see this differentiate its logarithm with respect to $\log u$. Each factor $1-\exp(-\gamma u)$ contributes $\gamma u/(\exp(\gamma u)-1)$, strictly decreasing in $\gamma>0$. The derivatives converge locally uniformly. This proof also shows that $\partial_a\log J(a^2u)$ is positive and strictly decreasing in $u$.
+
+Write $W_a(u)=J(a^2u)^3$. A possible atom of $\nu_t$ at zero will always be omitted when integrating against $B$. For any $\tht$,
+\[
+   \Phi_t(a,\tht)=\int_{u>0} B(u) W_a(u)
+                  \prod_{j=1}^3\frac{\vartheta(a^2u,\theta_j)}{J(a^2u)}\dd\nu_t(u).
+\]
+
+\parttitle{7}{The exact critical spacing}
+Let $P_t(a)=\Phi_t(a,\kk)$. If $R$ is nonnegative and nonincreasing and the integrals exist, then
+\[
+     \int_{u>0} B W_a R\dd\nu_t\ \ge\ R(u_0) P_t(a).
+     \tag{1}\label{cross}
+\]
+This follows pointwise from $B(u)(R(u)-R(u_0))\ge0$. The inequality is strict for strictly decreasing $R$. By Section~6 the product of theta ratios serves as $R$. Therefore
+\[
+   P_t(a)\ge0\quad\Longrightarrow\quad
+       \min_{\tht}\Phi_t(a,\tht)=P_t(a),
+\]
+with the unique minimum at $\kk$. If $P_t(a)<0$ the corner itself excludes positivity. This proves an exact sign test.
+
+Take $R=W_b/W_a$ for $b>a$. By (1), once $P_t(a)\ge0$ we have $P_t(b)>P_t(a)$. Also $P_t'(a)>0$ at a zero by applying (1) to $\partial_a\log W_a$. Differentiation under the integral follows from the bounds of Section~8.
+
+\topic{Endpoints}
+As $a\to\infty$, $P_t(a)\to A(0)$ by dominated convergence. For small $t$ this is positive, since
+\[
+    A(0)\longrightarrow \tfrac54(10/11)^8-(10/12)^8-\tfrac14
+                     =0.100566\ldots .
+\]
+For $a\downarrow0$ the positive contribution is bounded by $\norm B_\infty W_a(u_0)$. The magnitude of the negative contribution is at least $c W_a(2u_0)$ using the mass on $[2u_0,3u_0]$, with $c>0$ for each law. The Gaussian series gives $J(v)\sim2\sqrt{\pi/v}\exp(-\pi^2/(4v))$ as $v\downarrow0$. Hence the positive contribution is eventually smaller. Continuity and the strict comparison prove existence and uniqueness of $a_c(t)$. The same proof applies at $t=0$.
+
+\parttitle{8}{Transferring the crossing to the Wilson family}
+Write $P=P_0$ and let $a_*$ be its unique zero. For each fixed pair of positive spacings strictly on either side of $a_*$ the signs persist uniformly for small $t$ by Section~4. Thus $a_c(t)\to a_*$ uniformly. Sections~14--16 give the numerical bounds, including $P(6)>0.00573$. By the increasing comparison on the positive side of the crossing, $P_t(a)>0.005$ for every $a\ge6$ once $t$ is small enough. This proves Theorem~\ref{main} subject to the numerical bounds.
+
+\topic{Derivatives at the corner}
+For $a$ on a compact interval of positive numbers and $\tht$ near $\kk$, the function
+\[
+       (u,a,\tht)\longmapsto B(u)\prod_j\vartheta(a^2u,\theta_j)
+\]
+and any fixed finite collection of derivatives in $a,\tht$ extend continuously to $u=0$ and $u=\infty$. At zero the periodized Gaussian and its derivatives are bounded by a polynomial in $1/u$ times $\exp(-c/u)$, uniformly since each angle is separated from $0$ modulo $2\pi$. Bound the differentiated summands using $|\theta+2\pi\ell|\ge c'(1+|\ell|)$. At infinity the original series and its derivatives have uniform exponential tails outside the constant term. Thus one may differentiate under the integral. Weak convergence from Section~5 gives uniform convergence of these derivatives on the indicated parameter sets, by a finite approximation in the uniform norm.
+
+In particular at the moving zero,
+\[
+ P_t'(a_c(t))\to D>0,\qquad
+ C_t(a_c(t))\to C,\qquad
+ C_t(a)=\tfrac12\partial^2_{\theta_1}\Phi_t(a,\kk).
+\]
+For clarity, the first limit uses the strict crossing and uniform convergence of derivatives. Positivity of $C$ follows from (1) for $R(u)=\sum_k c_k(a_*^2 u)$. The derivative of $2+2\cos\theta$ vanishes at $\pi$ and its quadratic coefficient is one. The sum grows at most as a constant times $u^{-2}$ near zero, which is harmless with $W_a$.
+
+\parttitle{9}{A global lower bound tangent at the corner}
+To control finite cubes we need a lower bound at all angles, even when $P_t(a)$ is slightly negative. Put
+\[
+   X_j=2+2\cos\theta_j,\qquad L=\sum_j X_j,\qquad
+   c(v)=\sum_{k\ge1} c_k(v).
+\]
+
+\begin{lemma}\label{chord}
+If $C_t(a)\ge0$, then
+\[
+     \Phi_t(a,\tht)\ge P_t(a)+C_t(a)L
+\]
+for every $\tht$. In particular this applies in a fixed neighborhood of $a_*$ for all sufficiently small $t$ and at $t=0$.
+\end{lemma}
+
+\begin{proof}
+Assume $L>0$. Write $y_{jk}=c_k(a^2u)X_j$. The ratio
+\[
+      R(u)=\frac{\prod_{j,k}(1+y_{jk})-1}{\sum_{j,k} y_{jk}}
+\]
+is at least one and nonincreasing. For a finite list of nonnegative $y$ the fraction is increasing in each entry in the weak sense. Hold the other entries fixed with product $p=\prod(1+y)$ and sum $s$. Differentiating in the remaining entry gives a numerator $ps-p+1\ge0$, since
+\[
+       1-\frac1p\le\sum\frac{y}{1+y}\le s.
+\]
+Take limits of finite products.
+
+The denominator is $c(a^2u)L$. The difference $\Phi_t(a,\tht)-P_t(a)$ is the integral of $B W_a c(a^2u)L R(u)$. Apply the sign comparison (1) with the additional positive weight $c(a^2u)$. The resulting lower bound is $L R(u_0) C_t(a)$, which proves the assertion. Integrability follows from absolute domination in Section~5 and the derivative bound at the corner. When $L=0$ equality holds.
+\end{proof}
+
+The same argument works for a finite product of possibly different rectangular theta factors, using the corresponding positive linear combination of the $X_j$ as the first term. We only need the cubic case.
+
+\parttitle{10}{A matching finite-cube upper bound}
+Let $h=\pi/(n+1)$, $\ell_n=2-2\cos h$. The Fourier multiplier $L$ compressed to the cube is the sum of three tridiagonal operators with diagonal 2 and off-diagonal entries 1. The lowest eigenvalue is $3\ell_n$, by the sine basis conjugated by alternating signs. Lemma~\ref{chord} gives
+\[
+             \lambda_n(a,t)\ge P_t(a)+3 C_t(a)\ell_n.
+\]
+For $a$ near $a_*$ we claim the reverse bound with a uniform $O(n^{-3})$ error.
+
+Uniform fourth derivative bounds near $\kk$, evenness in each angular displacement and symmetry in the axes give
+\[
+  0\le\Phi_t(a,\tht)-P_t(a)-C_t(a)L\le M L^2
+\]
+there, with a constant $M$. The same bound holds globally after increasing $M$, since away from the corner $L$ is bounded below and Section~4 bounds the symbol.
+
+Take the product of the three normalized ground states
+\[
+       f(j)=(-1)^j\sqrt{2/(n+1)}\sin(hj),\qquad 1\le j\le n.
+\]
+Extend the product by zero. The expectation of $L^2$ is the squared norm of applying the full-lattice operator $L$. The part in the cube has squared norm $9\ell_n^2$. Immediately outside the six faces the value comes from one boundary neighbor. The total squared norm there is $12\sin^2(h)/(n+1)$. There are no other contributions. It follows that
+\[
+ \lambda_n(a,t)\le P_t(a)+3 C_t(a)\ell_n+
+              M\left[9\ell_n^2+\frac{12\sin^2 h}{n+1}\right].
+\]
+This is the claimed error bound. In particular the boundary contribution at order $n^{-3}$ cannot be omitted by treating a finite compression of $L^2$ as the square of the compression of $L$.
+
+\parttitle{11}{The shift and an explicit interval of signs}
+For $a=a_c(t)+b/(n+1)^2$, Taylor expansion and Section~8 give
+\[
+     (n+1)^2 P_t(a)=b P_t'(a_c(t))+O(n^{-2}),\qquad
+     (n+1)^2 \ell_n=\pi^2+O(n^{-2})
+\]
+uniformly for bounded $b$. The two estimates in Section~10 prove Theorem~\ref{boundary}. In particular for $b<-3\pi^2 C/D$ the minimum is negative in the joint limit in the sense of eventual sign, and for $b>-3\pi^2 C/D$ it is positive. This local statement does not require a global monotonicity assumption on finite compressed eigenvalues. For large $n$ a zero lies between the sign tests by continuity.
+
+\begin{center}\includegraphics[width=\linewidth]{cubic-modes.pdf}\end{center}
+\legend{\tagtext{Figure 1.} At the corner adjacent sites have opposite signs. A product of alternating sine waves reduces the boundary error in a cube with free ends. The right panel uses $n=12$ and shows the one-dimensional factor of the trial state.}
+
+At the limiting spacing $a_*$ all finite matrices are strictly positive despite the zero of the symbol. Indeed a nonzero Fourier polynomial has positive squared integral, while the symbol is positive except at the single corner. The smallest eigenvalue of the cube decays as $3\pi^2 C/(n+1)^2$. This distinction between strict positivity in finite volume and a size-independent margin is important for the gap test.
+
+\parttitle{12}{How many modes change sign?}
+We give a proof for $t=0$. For $a$ close to $a_*$ on the lower side put $s=a_*-a$. Near the corner the expansion on the torus is
+\[
+  \Phi(a,\kk+\xi)=-D s+C|\xi|^2+
+          O\big(s^2+s|\xi|^2+|\xi|^4\big).
+\]
+By Lemma~\ref{chord} the negative set is contained in $|\xi|\le c\sqrt s$, using the representative with $|\xi_j|\le\pi$. Along rays from the corner the radial derivative is strictly positive for small nonzero radius. Thus the zero set has measure zero and the normalized volume of the negative region is
+\[
+       \frac{4\pi}{3(2\pi)^3}
+                  (D s/C)^{3/2}(1+o(1)).
+\]
+One must count one ball on the torus, including all fragments if the origin of the plotting cube lies at the center.
+
+\topic{From volume to eigenvalues}
+For fixed $a$ the empirical spectral law of the cube tends weakly to the distribution of $\Phi(a,\tht)$ under uniform angle. Here is the needed argument. The summable spatial kernel may first be truncated to a finite set of displacements. For each power $k$ of the truncated matrix, all sites farther than $k$ times the range from the boundary have the same diagonal of that power as the full convolution. Its value is the integral of the $k$-th power of the truncated symbol. The remaining fraction tends to zero. All norms are bounded by the original $\ell^1$ norm. The operator norm error after truncation is at most the tail sum on every cube, so moments of each fixed order pass to the untruncated case. Approximate continuous functions by polynomials on the common spectral interval.
+
+Since the boundary of the negative half-line has zero limiting mass in this calculation, the fraction below zero tends to the normalized volume just computed. This proves Theorem~\ref{proportion}. \hfill$\square$
+
+\parttitle{13}{What is sharp for the physical hierarchy?}
+\begin{center}\includegraphics[width=\linewidth]{corner-curve.pdf}\end{center}
+\legend{\tagtext{Figure 2.} The limiting corner value for the normalized stress-trace matrix. The plot uses the rapidly convergent Fourier sum of Section~14. The certified bounds below use interval arithmetic with a separate estimate of the omitted tail.}
+
+For $a<a_*$ fixed, the actual continuum kernel in every phase and in the mixture has negative directions for all sufficiently small $t$. One cube size suffices for all such small $t$, by applying a fixed plane wave near the limiting negative corner and then taking the uniform limit in the entries. The diagonal stays positive. For $a>a_*$ the lower bound on the positive symbol applies to every finite subset without choosing its shape in advance.
+
+\topic{Keeping the order of limits}
+For the unselected mixture use fixed separated insertions, first refining the Wilson mesh, then using the prescribed subsequence of increasing volumes \cite{wil,loss}. At fixed $t$, $a$ and finite $n$ a strict sign persists at sufficiently late regulators. One can also take a diagonal sequence by making the entry errors sufficiently small for each finite matrix in turn. For example, an $o(n^{-5})$ uniform error per entry is sufficient to preserve the scaled minimum in Theorem~\ref{boundary}, since the matrix has $n^3$ rows. We do not have a quantitative relation between these mesh requirements and $t$.
+
+The curves describe the spatial resolution of a particular trace observation. The trace need not detect every light state, and the short-distance law supplies no positive lower bound on the full mass gap.
+
+\parttitle{14}{A rapidly convergent corner formula}
+For the limiting profile on $\RR^3$, use the Fourier convention
+$\widehat f(q)=\int\exp(-\ii q\cdot x)f(x)\dd x$. Then
+\[
+ \mathcal F\left(\frac{10^8}{(s^2+|x|^2)^4}\right)(q)
+     =\frac{1000\pi^2}{24}
+       (10/s)^5\ee^{-z}(z^2+3z+3),\qquad z=s|q|.
+\]
+For instance the transform at exponent two without the numerator is $\pi^2\ee^{-s|q|}/s$ by the radial sine integral. It follows by differentiating the elementary cosine transform of $1/(s^2+x^2)$ in $s$ and then in frequency. Two more applications of $-(2j s)^{-1}\partial_s$ at exponents $j=2,3$ give the displayed formula.
+
+Define $w_{10}=-1/4$, $w_{11}=5/4$ and $w_{12}=-1$. At the corner set
+\[
+    p_v=\pi |v|/a,\quad z=s p_v,\quad
+    U_{v,s}=w_s(10/s)^5\ee^{-z},\quad
+    B_a=\frac{1000\pi^2}{24a^3},
+\]
+where each component of $v$ is an odd integer. Summing over $v$ and $s$ gives
+\begin{align*}
+ P(a)&=B_a\sum U_{v,s}(z^2+3z+3),\\
+ P'(a)&=\frac{B_a}{a}\sum U_{v,s}(z^3-2z^2-9z-9),\\
+ C_0(a)&=\frac{B_a}{6a^2}\sum U_{v,s}s^2(z^2-3z-3).
+\end{align*}
+The first formula follows by periodizing the transform at $(\tht+2\pi k)/a$ and using Fourier inversion for each coefficient. The second follows by differentiation. The third uses one sixth of the three-dimensional angular Laplacian at the corner, by symmetry. Exponential tails justify differentiation there.
+
+For a check of the last polynomial, let $g(z)=\ee^{-z}(z^2+3z+3)$. Then $g'=-\ee^{-z}(z^2+z)$ and $g''+2g'/z=\ee^{-z}(z^2-3z-3)$. Each angular derivative of the radial expression introduces a factor $s/a$ in the Laplacian formula.
+
+\parttitle{15}{Interval certification in momentum space}
+For $5\le a\le6$ truncate to $|v_i|\le 2J-1$ in all coordinates. In shell $\max_i |v_i|=2j+1$ there are
+\[
+ N_j=(2j+2)^3-(2j)^3
+\]
+points with $p_v\ge(2j+1)/2$. For $j\ge J\ge1$ the absolute summand after addition over the three values of $s$ is at most $66000\,p_v^3\ee^{-10p_v}$ for all three formulas before the outside prefactors. Use $p_v\ge1$, $s\le12$ and $\sum_s |w_s|=5/2$. The largest crude polynomial bound needed is $(5/2)12^2(12^2+3\cdot12+3)$.
+
+Since $p^3\le2\ee^p$ for $p\ge0$ and $\ee^{9/2}>64$, a common unscaled tail bound is
+\[
+       264000\,N_J\,64^{-(2J+1)}.
+\]
+Indeed the maximum of $p^3\ee^{-p}$ occurs at $3$. Use $\ee>8/3$ for both exponential inequalities. Consecutive terms of the shell bound have ratio at most $7/64^2<1/2$.
+
+\topic{Reproducible intervals}
+The script \cod{checkerboard.py} uses $J=16$, grouping by 276 squared radii in the positive octant, with 256-bit Arb ball arithmetic. Put
+\[
+        l=5.10085540661140649411101008241926730.
+\]
+It certifies $P(l)<-2.37\cdot10^{-38}$ and $P(l+10^{-35})>8.53\cdot10^{-39}$. On the interval between these arguments it gives
+\begin{align*}
+ 0.00323290405&<P'(a)<0.00323290406,\\
+ 0.00149958197&<C_0(a)<0.00149958198 .
+\end{align*}
+The tighter internal enclosures give $13.73404276<3\pi^2 C/D<13.73404277$ and the coefficient interval $(0.05345433,0.05345434)$ of Theorem~\ref{proportion}. A separate evaluation gives $0.00573699<P(6)<0.00573700$.
+
+\parttitle{16}{An integer calculation in position space}
+The script \cod{checkerboard\_direct.py} uses the exact rational profile on $[-m,m]^3$ with $m=192$. For $v>0$ the one-dimensional partial sum for $J(v)=\vartheta(v,\pi)$ has absolute value at most one, and the alternating series error is at most $2\exp[-v(m+1)^2]$. The error after cubing is at most $6\exp[-v(m+1)^2]$.
+
+With $Z=100+a^2(m+1)^2$ the direct error for the corner is bounded by
+\[
+            6\cdot23\cdot4\cdot10^8/Z^5.
+\]
+Indeed $B$ is the difference of two nonnegative terms $\ee^{-21u}(1-\ee^{-23u})$ and $(1-\ee^{-21u})/4$, so $|B|\le23u$. Integrate the cubic error with $\nu_0$. For an individual kernel $(s^2+a^2|z|^2)^{-k}$ the same proof with the gamma integral gives at most $6/Z^k$. Thus both derivative checks follow as well. Writing $Y=s^2+a^2|z|^2$ use
+\[
+ \partial_a Y^{-4}=-\tfrac8a(Y^{-4}-s^2Y^{-5}),\qquad
+ |z|^2Y^{-4}=a^{-2}(Y^{-3}-s^2Y^{-4}).
+\]
+The angular coefficient carries the factor $-|z|^2/6$ by permutation symmetry.
+
+\topic{Counting by distance}
+The coefficient of $x^r$ in $(1+2\sum_{k=1}^m x^{k^2})^3$ counts the triples of squared length $r$. Their sign is $(-1)^r$. Store the polynomial in digits of an integer whose base exceeds $(2m+1)^3$, so cubing has no carries. This reduces 57,066,625 points to 77,960 radii. Rounding each rational term down at scale $2^{160}$ incurs error at most $10(2m+1)^3/(4\cdot2^{160})$ before derivative factors. This calculation gives the shorter bracket in Theorem~\ref{main} without evaluating exponentials or trigonometric functions.
+
+\topic{Separating the signs}
+At the left and right endpoints of the short bracket, the two enclosures for $10^{21}P$ are respectively $[-1662,-1532]$ and $[1571,1701]$, after rounding outwards to integers. Thus the direct tail estimate is already sufficient to distinguish these spacings without the reciprocal-space calculation.
+
+\parttitle{17}{Finite matrices with certified signs}
+The table concerns $t=0$. At the smaller spacing the alternating sine trial gives a negative Rayleigh quotient. At the larger spacing the entire matrix is positive by Section~10. Both signs persist in every phase and in the mixture for sufficiently small $t$ at each fixed row of the table.
+
+\begin{center}\small
+\begin{tabular}{@{}rrll@{}}\toprule
+Side $n$ & Sites & Negative direction & Positive definite\\
+\midrule
+12 & $1\,728$ & 5.01630 & 5.02321\\
+16 & $4\,096$ & 5.05206 & 5.05457\\
+32 & $32\,768$ & 5.08810 & 5.08834\\
+64 & $262\,144$ & 5.097589 & 5.097611\\
+128 & $2\,097\,152$ & 5.1000282 & 5.1000305\\
+256 & $16\,777\,216$ & 5.10064719 & 5.10064750\\
+512 & $134\,217\,728$ & 5.10080317 & 5.10080323\\
+1024 & $1\,073\,741\,824$ & 5.100842329 & 5.100842335\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{\tagtext{Table 1.} Each entry in the last two columns is an exact decimal spacing ratio. The calculation uses a structured limiting kernel and does not simulate a gauge field of the indicated size.}
+
+For displacement $m=0,\ldots,n-1$, the absolute autocorrelation of the one-dimensional trial state is
+\[
+    f_m=\frac{(n-m)\cos(mh)+\sin((m+1)h)/\sin h}{n+1}.
+\]
+This follows by summing $2\sin(jh)\sin((j+m)h)$ with the cosine difference formula. The sign is $(-1)^m$. The polynomial of Section~16 now has coefficient $2 f_m$ at $m^2$ for $m>0$, and constant term one. Cubing gives the exact weight for each squared distance before attaching the sign. At side $1024$ only $2\,400\,328$ nonzero coefficients occur.
+
+\parttitle{18}{Reproduction and scope}
+\topic{Trial errors}
+In \cod{checkerboard\_boxes.py} round $f_m$ down to multiples of $2^{-80}$, checking the integer part with Arb. The factor at zero is exact. Each factor lies in $[0,1]$, so telescoping costs at most $3\cdot2^{-80}$ per triple. The absolute kernel bound $5/2$ and rounding the rational kernels at $2^{120}$ yield the total error
+\[
+       (2n-1)^3\left(\frac{15}{2\cdot 2^{80}}+
+                        \frac{10}{4\cdot 2^{120}}\right).
+\]
+The positive sign uses the interval evaluation of $P$ and $C_0$ at the given argument and checks $C_0>0$. At side 1024 the negative trial is below $-6.68\cdot10^{-12}$ and the lower bound at the larger spacing exceeds $1.79\cdot10^{-12}$.
+
+\topic{Lean}
+The file \cod{ThetaOrder.lean} checks the finite product comparison for Lemma~\ref{chord}, an integral version of (1), the order of ratios of successive blocks of powers, and rational tail inequalities. The separate proof in \cite{loss} checks the uniform trace ratios on the Wilson hierarchy. The theta product identities, limits, spectral arguments and numerical code have not been formally verified.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{wil} Yang--Mills group, \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317}{Wilson Yang--Mills comparators}, revision \cod{c1bb5a5566b2}.
+\bibitem{loss} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/b77ecfceea03b7a32aa4c08f2053fbe4e4b23c1c/papers/finite-loss.pdf}{How many exceptions can a relativistic gap test tolerate?}, companion review manuscript, Sections 7, 9--11 and 18--19.
+\bibitem{bp} L. B\'etermin and M. Petrache, \href{https://arxiv.org/abs/1607.08716}{Dimension reduction techniques for the minimization of theta functions on lattices}, arXiv:1607.08716.
+\bibitem{faul} M. Faulhuber, \href{https://doi.org/10.1007/s11139-019-00224-2}{An application of hypergeometric functions to heat kernels on rectangular and hexagonal tori and a Weltkonstante}, Ramanujan J.
+\bibitem{dlmf} NIST Digital Library of Mathematical Functions, \href{https://dlmf.nist.gov/20.5}{Section 20.5, infinite products}.
+\bibitem{serra} S. Serra, \href{https://doi.org/10.1016/S0024-3795(97)00231-0}{On the extreme eigenvalues of Hermitian (block) Toeplitz matrices}, Linear Algebra Appl. 270 (1998), 109--129.
+\end{thebibliography}
+\endgroup
+\end{document}

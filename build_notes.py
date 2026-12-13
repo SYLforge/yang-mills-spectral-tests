@@ -38,6 +38,7 @@ TITLES = {
     "spin-response": ("Continuous spins", "Two rotation tests for magnetic order and spin stiffness"),
     "anisotropic": ("Electric sectors", "Eight low states on an anisotropic SU(2) Wilson lattice"),
     "finite-loss": ("Spectral theory", "How many exceptions can a relativistic gap test tolerate?"),
+    "checkerboard": ("Spatial sampling", "A sharp sampling threshold for the Wilson stress trace"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1112,6 +1113,117 @@ def boost_bands(path):
     c.save()
 
 
+def cubic_modes(path):
+    from math import pi, sin
+    c = Canvas(str(path), pagesize=(500, 160), invariant=1)
+    c.setTitle("Alternating signs at the Fourier corner")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    label(c,6,148,"A    CORNER MODE IN A PLANE",9,MUTED,"Helvetica-Bold")
+    label(c,238,148,"B    SINE WEIGHT NEAR THE FACES",9,MUTED,"Helvetica-Bold")
+    c.setLineWidth(.45)
+    c.setStrokeColor(HexColor(RULE))
+    for i in range(7):
+        c.line(44,26+17*i,180,26+17*i)
+    for i in range(9):
+        c.line(44+17*i,26,44+17*i,128)
+    for i in range(9):
+        for j in range(7):
+            x,y=44+17*i,26+17*j
+            plus=(i+j)%2==0
+            c.setFillColor(HexColor(SEA if plus else WARM))
+            c.circle(x,y,5.2,stroke=0,fill=1)
+            c.setStrokeColor(HexColor("#FFFFFF"))
+            c.setLineWidth(1.1)
+            c.line(x-2.4,y,x+2.4,y)
+            if plus:
+                c.line(x,y-2.4,x,y+2.4)
+    label(c,112,5,"the next plane reverses all signs",9,MUTED,anchor="center")
+    def X(d):
+        return 244+18.5*d
+
+    c.setStrokeColor(HexColor(RULE))
+    c.setLineWidth(.75)
+    c.line(X(0),77,X(13),77)
+    for i in [0,13]:
+        c.line(X(i),23,X(i),131)
+    for sign in (-1,1):
+        p=c.beginPath()
+        p.moveTo(X(0),77)
+        for i in range(1,151):
+            p.lineTo(X(13*i/150),77+sign*53*sin(pi*i/150))
+        c.setDash([2,2])
+        c.drawPath(p)
+    c.setDash([])
+    for i in range(1,13):
+        y=77+(-1)**i*53*sin(pi*i/13)
+        col=HexColor(SEA if i%2==0 else WARM)
+        c.setStrokeColor(col)
+        c.setFillColor(col)
+        c.setLineWidth(1.75)
+        c.line(X(i),77,X(i),y)
+        c.circle(X(i),y,3.5,stroke=0,fill=1)
+    label(c,364,5,"zero at both exterior sites",9,MUTED,anchor="center")
+    c.showPage()
+    c.save()
+
+
+def corner_curve(path):
+    from math import pi, sqrt, exp, fsum
+    from collections import Counter
+    from itertools import product
+    shells=Counter(i*i+j*j+k*k for i,j,k in product(range(1,18,2),repeat=3))
+
+    def p(a):
+        def term(m,n,s,b):
+            z=s*pi*sqrt(m)/a
+            return b*n*(10/s)**5*exp(-z)*(z*z+3*z+3)
+
+        return (pi**2*1000/(24*a**3))*fsum(term(m,n,s,b)
+           for m,n in shells.items() for s,b in ((10,-2),(11,10),(12,-8)))
+
+    c = Canvas(str(path),pagesize=(500,193),invariant=1)
+    c.setTitle("Sign change in the limiting corner value")
+    c.setAuthor("")
+    label(c,4,182,"CORNER VALUE",9,MUTED,"Helvetica-Bold")
+    label(c,493,182,"SHORT-DISTANCE LIMIT",9,MUTED,"Helvetica-Bold","right")
+    def X(a):
+        return 51+218*(a-4)
+
+    def Y(b):
+        return 30+(b+.001)*19300
+
+    root=5.100855406611406
+    c.setLineWidth(.55)
+    for j in (-1,0,1,2,3,4,5,6):
+        y=Y(.001*j)
+        c.setStrokeColor(HexColor(MUTED if j==0 else "#DAE4E7"))
+        c.line(51,y,487,y)
+        label(c,43,y-3,("%.3f"%(j/1000)) if j else "0",8.2,MUTED,anchor="right")
+    for a in [4,4.5,5,5.5,6]:
+        label(c,X(a),17,"%g"%a,8.5,MUTED,anchor="center")
+    label(c,268,2,"grid spacing divided by time step",9,MUTED,anchor="center")
+    c.setStrokeColor(HexColor(MUTED))
+    c.setDash([2,2])
+    c.line(X(root),Y(0),X(root),Y(.0056))
+    c.setDash([])
+    label(c,X(root)-7,Y(.0053),"5.1008554...",10,INK,"Helvetica-Bold","right")
+    for a,b,col in [(4,root,WARM),(root,6,SEA)]:
+        line=c.beginPath()
+        line.moveTo(X(a),Y(p(a)))
+        for i in range(1,145):
+            u=a+(b-a)*i/144
+            line.lineTo(X(u),Y(p(u)))
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(2.1)
+        c.drawPath(line)
+    c.setFillColor(HexColor(INK))
+    c.circle(X(root),Y(0),3.4,stroke=0,fill=1)
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1178,6 +1290,9 @@ def build(key, scratch, target, cached):
         winding_lines(work/"winding-lines.pdf")
     if key == "finite-loss":
         boost_bands(work/"boost-bands.pdf")
+    if key == "checkerboard":
+        cubic_modes(work/"cubic-modes.pdf")
+        corner_curve(work/"corner-curve.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A sharp sampling threshold for the Wilson stress trace**](papers/checkerboard.pdf) · [TeX](papers/checkerboard.tex) · [Lean](formal/ThetaOrder.lean)
+
+At time separations $10t,11t,12t$ the vacuum-cancelling difference matrix in the [finite-loss gap test](papers/finite-loss.pdf) changes sign at a critical spatial spacing $a_c(t)t$. We obtain a uniform short-time limit $5.100855406611406<a_*<5.100855406611407$ in every reconstructed phase and the mixture. The sharp test is an alternating lattice sum. We derive the $1/(n+1)^2$ correction in a cube of side $n$ and the onset of a nonzero fraction of negative modes. These are spatial sampling results. They do not give a physical mass.
+
 [**How many exceptions can a relativistic gap test tolerate?**](papers/finite-loss.pdf) · [TeX](papers/finite-loss.tex) · [Lean](formal/bridge/WilsonCriterion.lean)
 
 Write $G_z(t)=\langle z,\exp(-tH)z\rangle$. A relativistic gap of at least $(\log 4)/t$ is equivalent to $G_z(t)-G_z(2t)\le (3/16)G_z(0)$ on the full field domain. The same conclusion holds if a single finite-dimensional quadratic correction is allowed. At short times the centered stress trace of the Wilson construction violates the uncorrected bound, uniformly in all phases and in the unselected mixture. Its normalized difference tends to $0.23393934\ldots$.
@@ -87,6 +91,19 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the spatial threshold and the finite cubes
+
+Use Python 3.12. The direct integer check uses only the standard library. The other two use `python-flint==0.9.0`. Run at the repository root.
+
+```sh
+python -I -B tests/checkerboard.py
+python -I -B tests/checkerboard_direct.py
+python -I -B tests/checkerboard_boxes.py
+python -I -B tests/checkerboard_boxes.py --large
+```
+
+The first uses Arb and a tail estimate on the odd reciprocal lattice. The second groups 57,066,625 spatial points by squared radius and uses an alternating-series bound. The third checks signs for finite sections of the limiting profile up to side 256, with optional sides 512 and 1024. The last case has $1024^3$ indices and uses 2,400,328 radii in the trial-state computation. It never builds a dense matrix. The selected Lean inequalities cover finite product and single sign-change comparisons.
 
 ## Check the spatial path and transfer identities
 
@@ -360,6 +377,8 @@ lake env lean ../yang-mills-spectral-tests/formal/Wire.lean
 lake env lean ../yang-mills-spectral-tests/formal/FluxXY.lean
 lake env lean ../yang-mills-spectral-tests/formal/SpinResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/SpatialModes.lean
+lake exe cache get Mathlib/Algebra/Ring/GeomSum.lean Mathlib/MeasureTheory/Integral/Bochner/Basic.lean
+lake env lean ../yang-mills-spectral-tests/formal/ThetaOrder.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
