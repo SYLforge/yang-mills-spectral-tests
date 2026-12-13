@@ -1,0 +1,459 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\la}{\lambda}
+\newcommand{\EE}{\mathbb E}
+\newcommand{\gr}{\gamma}
+\newcommand{\mc}{\mathcal C}
+\newcommand{\rk}{\mathcal R}
+\newcommand{\en}{\mathcal E}
+\newcommand{\op}{\mathrm{op}}
+\newcommand{\Qop}{\mathsf Q}
+\newcommand{\Nm}{\mathcal N}
+\newcommand{\Zt}{\mathcal Z}
+\newcommand{\iiq}{\mathbb H}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\dotp}{\mathbin{\cdot}}
+\newcommand{\Lw}{\mathsf L}
+\newcommand{\CT}{\mathsf C}
+\linespread{1.22}
+\begin{document}
+\pdfbookmark[1]{Results}{summary}
+\noteheading{Open paths and winding loops\\in an SU(2) transfer}
+\synopsis{The two-charge transfer has an expansion as a positive sum of ordinary transfers with reduced temporal couplings and a spatial path insertion on either side. For an electric winding we obtain an operator upper bound by marking one closed component. Both comparisons retain a product of one-link partition ratios.}
+
+\topic{Setting}
+Take a four-dimensional periodic pure $\SU(2)$ Wilson lattice with plaquette weight $\exp(\beta\operatorname{Re}\tr U_p/2)$ and product probability Haar. All lengths and energies are in lattice units.
+
+\begin{theorem}\label{result}
+For $0<\beta\le B$ in any row below, put $m=\log z$. In every periodic infinite-volume limit the fundamental rectangular loop with trace divided by two satisfies
+\[
+    \left(I_2(\beta)/I_1(\beta)\right)^{ab}
+             \le W(a,b)\le\ee^{-mab},\qquad a,b\ge1.
+\]
+For odd electric flux around a spatial circle of length $L$, the thermal fraction at time period $s$ satisfies $p_{s,L}\le(C A z^{-L})^s$ for transverse area $A$ and spatial periods at least four. The constant depends only on the row. The lowest relative energy with two static fundamental charges at axial distance $b$ is at least $mb-O(1)$ uniformly in spatial volume.
+\end{theorem}
+
+\[
+\begin{array}{rrr@{\quad\quad}rrr}
+\toprule
+ B&z&m\ \text{approx.}&B&z&m\ \text{approx.}\\\midrule
+ 1/2&89/20&1.49290 & 41/50&13/10&.26236\\
+ 64/125&17/4&1.44692 & 5/6&23/20&.13976\\
+ 7/10&11/5&.78846 &167/200&9/8&.11778\\
+ 3/4&15/8&.62861 &21/25&16/15&.06454\\
+ 4/5&73/50&.37844 &841/1000&103/100&.02956\\\bottomrule
+\end{array}
+\]
+\readnote{AI-assisted computer-aided proof for independent review. Periodic limits may be taken along subsequences. The theorem does not require or assert a neutral transfer gap or uniqueness of the Gibbs measure in the full stated range. It gives no continuum conclusion.}
+
+\parttitle{1}{The argument in brief}
+Temporarily fix the spatial links on either side of one time step. Identify each temporal link with a spin on the unit sphere in $\RR^4$. Its interactions with its six neighbors are dot products after orthogonal rotations. Closed spin paths in such an external background can have either sign. We use the two configurations of spatial links as the two arguments of an integral kernel.
+
+\medskip
+\includegraphics[width=\linewidth]{wire-view.pdf}
+\legend{An expansion has one strand per occurrence of a bond in the Taylor series. Pairing at sites joins them into components. A path may revisit a vertex, or share it with another component. Two strands using the same edge are drawn slightly apart.}
+
+For an open path, summing the remaining strands gives the exact spin integral with a random reduction of the bond strengths at its visited sites. This uses spherical moments in the spirit of the random-walk representation of Brydges, Fr\"ohlich and Spencer \cite{bfs}. In the gauge problem, this remaining integral is again a positive transfer. Its operator comparison contributes a factor on every bond incident to a visited vertex.
+
+An ordinary product-space H\"older inequality \cite{finner} converts those factors into functions of visit counts. A finite walk calculation bounds the sum over \emph{all} lengths and allows histories forgotten by the walk program. Its conclusion is exponential decay in the displacement.
+
+\topic{Related arguments}
+The conditioning in \cite{layer} was used to get a pointwise spin bound. Here the decisive comparison uses positive operators over the spatial links, and pointwise control of arbitrary rotated spin systems is unnecessary. Closed-walk bounds for a small neutral transfer are considered in \cite{frame}. We keep immediate reversals and self-intersections in this calculation.
+
+\parttitle{2}{The two transfers}
+Write $U,V$ for spatial configurations on a three-dimensional periodic grid and $g_x$ for the temporal links. Let $w(q)=\operatorname{Re}\tr q/2$, equivalently the real part of a unit quaternion. The spatial weight $B_{\rm sp}(U)$ includes all within-slice plaquettes. For an array $\mathbf b$ of temporal coefficients put
+\begin{align*}
+    O_e(q)&=U_e q V_e^{-1},\qquad e=(x,y),\\
+    L_{\mathbf b}(U,V)&=\int\exp\left(\sum_e b_e\,g_x\dotp O_e(g_y)\right)
+                                               \prod_x\dd g_x .
+\end{align*}
+Here $g_x\dotp O_e(g_y)=w(g_x V_e g_y^{-1} U_e^{-1})$ and the reversed orientation gives $O_e^\top$. The ordinary transfer is
+\[
+      T_{\mathbf b}(U,V)=B_{\rm sp}(U)^{1/2}L_{\mathbf b}(U,V) B_{\rm sp}(V)^{1/2}.
+\]
+Write $T$ for all $b_e=\beta$. The integral implements gauge projection of the product convolution. This projection commutes with the central convolutions and the spatial weights. Each convolution is positive by the tensor expansion, also for variable $b_e\ge0$. All operators have continuous kernels on compact spaces and are positive trace class \cite{luscher}.
+
+\topic{Static charges}
+For distinct sites $x,y$ the operator $\Qop$ inserts in the temporal integral at common $\beta$ the map
+\[
+                        M\longmapsto g_x M g_y^* .
+\]
+Use complex two-by-two matrices with inner product $\tr(M^*N)/2$. This is the complexification of quaternion space with its usual real inner product. Projection now includes the action on the two external colors, and $\Qop$ is positive as well.
+
+For a directed spatial path $\gr$ from $x$ to $y$ write $U_\gr$ for the ordered product, using inverses on reverse steps. Let $J_\gr$ multiply a scalar function by $U_\gr$. This is an isometry. For a closed path set $\chi_\gr(U)=\tr U_\gr$ and let $M_\gr$ denote multiplication by that real function.
+
+\parttitle{3}{Deleting a strand path}
+Expand every temporal bond exponential in its Taylor series. With $n_e$ copies of edge $e$, give the copies distinct labels and include the factor $\beta^{n_e}/n_e!$. A copy has two indices, one on each end, joined by the matrix $O_e$. At a site with $2q$ indices Haar integration gives a sum over all pairings of these indices, each pairing identifying matched indices and contributing the factor
+\[
+                    D_q=\frac{1}{2^q(q+1)!},\qquad D_0=1.
+\]
+Odd moments vanish. This follows by taking a standard four-dimensional real Gaussian and dividing the Wick moment by the radial moment.
+
+In the scalar case every component of a pairing is a closed strand path. For the tensor with two inserted spin coordinates, one at each of $x,y$, precisely one path joins these extra indices. It may use several different copies of a bond. Fix its ordered walk $\gr$ and let $p_v$ count its visits to vertex $v$, including both endpoints. With $a_e$ copies still unused at $e$, the number of label assignments cancels the factorial down to $1/a_e!$. Indeed the walk uses $n_e-a_e$ ordered distinct copies, in $n_e!/a_e!$ ways. All pairings along it are then specified. The matrix joining its free indices is
+\[
+                       O_\gr(q)=U_\gr q V_\gr^{-1}.
+\]
+
+\topic{Site identity}
+At site $v$ suppose the remaining pairing uses $2k$ endpoints. Its correction relative to a fresh pairing on those endpoints is
+\begin{equation}
+  \frac{D_{p+k}}{D_k}=D_p\,\EE S_p^k,\qquad
+  S_p\sim\mathrm{Beta}(2,p)\ (p>0),\qquad S_0=1 .              \label{beta}
+\end{equation}
+Here $p=p_v$ and $\EE S_p^k=(k+1)!(p+1)!/(p+k+1)!$. Use an independent $S_{p_v}$ at every vertex, denoted by $S_v$ for this walk. The correction $S_v^k$ places a factor $\sqrt{S_v}$ on each remaining half-edge. Summing the remaining pairings restores the original transfer at
+\[
+                           b_e=\beta\sqrt{S_v S_w},\quad e=vw .
+\]
+
+\parttitle{4}{An exact expansion with two external colors}
+Let $e_0,e_1,e_2,e_3$ be the quaternion basis. Since $\sum_j e_j H e_j^*=4\operatorname{Re}(H)$ for a quaternion $H$, contraction with the open path gives
+\begin{align*}
+ \sum_{i,j}(O_\gr)_{ij} e_i M e_j^*
+          &=\sum_j U_\gr e_j V_\gr^{-1}M e_j^*\\
+          &=4 U_\gr\,\ip{V_\gr}{M}.
+\end{align*}
+This holds on the complexification by linearity. Combining with \eqref{beta} proves the identity
+\begin{equation}
+ \boxed{\displaystyle
+    \Qop=4\sum_{\gr:x\to y}\beta^{|\gr|}
+      \left(\prod_v D_{p_v}\right)
+             J_\gr\,\EE_S[T_{\mathbf b}]\,J_\gr^* .}          \label{open}
+\end{equation}
+The sum runs over nearest-neighbor walks of every length. Each operator on the right is positive.
+
+\topic{Convergence at fixed section}
+The Taylor expansion and its pairing form converge absolutely in matrix entries, uniformly in $U,V$. For a crude bound at total degree $n$ there are at most $16^n$ choices of edge indices. The entries of the orthogonal matrices have absolute value at most one. For a given list of site indices the sum of the nonnegative pairing coefficients giving the absolute bound is at most one, since it is an even coordinate moment or zero. Inserting the exterior indices costs a fixed factor. The sum over bond multiplicities includes the global factorial, so polynomial factors in $n$ from marking components also cause no difficulty.
+
+The positive sums can be integrated on the diagonal, proving trace-norm convergence on each finite section. The later estimates ensure a useful dependence on the volume and separation. Absolute summation with the crude factor $16^n$ alone gives no such conclusion.
+
+\topic{Why the matrix argument matters}
+Even a single orthogonal path matrix can have negative trace. In \eqref{open} the product of endpoint transports occurs as an operator sandwich. This allows a comparison with the full transfer norm while preserving the normalization of the remaining spin integral.
+
+\parttitle{5}{Marking a closed component}
+A closed strand gives
+\[
+                \tr_{\RR^4} O_\gr=\chi_\gr(U)\chi_\gr(V).
+\]
+Indeed real left and right quaternion multiplication have product trace four times the product of the scalar parts. Thus the scalar transfer expansion, one complete pairing at a time, is a sum of positive rank-one kernels. Each vector in the sum is a product of closed characters times the spatial square-root weight.
+
+Fix a spatial cut around a circle of length $L$. Multiplying the links leaving one coordinate on that axis by $-1$ leaves each spatial plaquette unchanged. It acts on the vector by the parity of the total number of strands crossing the cut. Let $T_-$ be $T$ projected onto the odd space. In its expansion every term contains at least one component winding oddly. Mark one such component in every possible way and include even terms with such a mark too. This gives an upper bound in operator order.
+
+\begin{equation}
+ 0\preceq T_-\preceq
+    \sum_{\gr\ {\rm odd}}\frac{\beta^{|\gr|}}{2|\gr|}
+       \left(\prod_v D_{p_v}\right)
+                 M_\gr\,\EE_S[T_{\mathbf b}]\,M_\gr .        \label{odd}
+\end{equation}
+The sum is over rooted oriented walks closing on the torus and winding oddly along the specified axis. Count the initial vertex but omit the final repeated vertex in $p_v$.
+
+\topic{Multiplicity}
+With distinct copy labels a closed component of length $n$ has exactly $2n$ rooted oriented traversals. This holds also for a repeated projected word because the labels distinguish its occurrences. After choosing a traversal, deleting its labels cancels the edge factorials exactly as in Section~3. The correction at each site is \eqref{beta}. This proves \eqref{odd}, including all paths that close earlier and continue. No condition of being a simple cycle enters the argument.
+
+The odd projection is essential. In a sector invariant under the center, the vacuum term is present and a marked winding component is not required.
+
+\parttitle{6}{The residual transfer pays a one-link ratio}
+Set
+\[
+        F(t)=\int_{\SU(2)}\ee^{t w(U)}\dd U
+             =\sum_{j\ge0}\frac{(t^2/4)^j}{j!(j+1)!}.
+\]
+Let $P_t$ denote the corresponding unnormalized Haar convolution. For $0\le b\le\beta\le1$ we have
+\begin{equation}
+                    P_b\preceq\frac{F(b)}{F(\beta)} P_\beta .
+                     \label{mono}
+\end{equation}
+On constants there is equality. On the orthogonal complement every coefficient of the Taylor series for $P_t$ is a positive operator, starting in degree at least one. Therefore $tP'_t\succeq P_t$ there. Since $t F'(t)/F(t)\le t\le1$, $P_t/F(t)$ increases in operator order. Tensoring, projecting and applying the common spatial sandwich preserves the comparison.
+
+For the marked walk put
+\[
+  H(\beta,p)=\EE_S\prod_{e=vw}
+          \frac{F(\beta\sqrt{S_v S_w})}{F(\beta)},\qquad
+  W_\beta(\gr)=\beta^{|\gr|}\left(\prod_v D_{p_v}\right)H(\beta,p).
+\]
+We have $\EE_S T_{\mathbf b}\preceq H(\beta,p) T$. For all Schatten norms $1\le s\le\infty$, \eqref{open} and \eqref{odd} give
+\begin{align}
+  \norm{\Qop}_s&\le 4\norm T_s\sum_{\gr:x\to y} W_\beta(\gr),
+                                                        \label{normq}\\
+  \norm{T_-}_s&\le \norm T_s\sum_{\gr\ {\rm odd}}
+                       \frac2{|\gr|}W_\beta(\gr).       \label{normo}
+\end{align}
+Use spectral monotonicity, $\norm{M_\gr}\le2$ and the isometries. In particular we have not normalized each rotated spin measure separately. A comparison of that kind would have to account for its own partition function.
+
+\parttitle{7}{One endpoint of the coupling interval}
+The spatial graph has degree six. If a walk of length $n$ visits $v$ distinct vertices, at most $5v+1$ edges have a visited endpoint. Indeed the support is connected, so at least $v-1$ edges are counted twice in the $6v$ incidences. Thus at most $5n+6$ denominator factors in $H$ need consideration.
+
+The series gives $F'(t)/F(t)\le t/4$ for $t\ge0$ by comparing coefficients. At $0<\beta\le B$, each numerator in $H$ can only increase on replacing $\beta$ by $B$. Hence
+\begin{align*}
+  W_\beta(\gr)&\le W_B(\gr)\exp\left(
+       n\log(\beta/B)+(5n+6)(B^2-\beta^2)/8\right)\\
+              &\le W_B(\gr)\exp(6B^2/8).
+\end{align*}
+The second line follows from $\log u\le u-1$ and $5B^2\le4$, valid for each row. This constant is paid once per walk, even for long winding components.
+
+\topic{Product-space comparison}
+For independent variables $S_i,S_j'$ with the laws of \eqref{beta} define
+\[
+    V_{ij}=\EE\left[F(B\sqrt{S_i S_j'})^6\right],\quad
+    Y_i=\frac{\sqrt{V_{ii}}}{F(B)^3},\qquad
+    g_{ij}^*=\left(\frac{V_{ij}^2}{V_{ii}V_{jj}}\right)^{1/12}.
+\]
+The prime denotes an independent copy even for $i=j$. By the product-space H\"older inequality \cite{finner},
+\begin{equation}
+         H(B,p)\le \prod_v Y_{p_v}\prod_{e=vw}g^*_{p_v,p_w}.       \label{radius}
+\end{equation}
+In fact each independent radius is used six times. Integrate one coordinate at a time by H\"older with exponents six on its incident factors. This gives the product over edges of $V_{ij}^{1/6}/F(B)$. Splitting each such factor as $(Y_iY_j)^{1/6}g^*_{ij}$ proves the formula.
+
+This estimate also covers odd side lengths. It needs no bipartition of the graph.
+
+\parttitle{8}{How many visits have to be distinguished?}
+Write $F(B\sqrt{s})^6=\sum_{n\ge0}a_n s^n$. Then
+\[
+             V_{ij}=\sum_n a_n \phi_i(n)\phi_j(n),\qquad
+           \phi_i(n)=\frac{(n+1)!(i+1)!}{(n+i+1)!}.
+\]
+The sequence $\phi_i(n)$ decreases with $i$. Thus $Y_i$ decreases from $Y_0=1$ and $g^*_{ij}\le1$ by Cauchy--Schwarz.
+
+\begin{lemma}
+For an integer $l\ge1$, put $\bar i=\min(i,l)$. Then $g^*_{ij}\le g^*_{\bar i,\bar j}$.
+\end{lemma}
+\topic{Proof}
+It suffices to take $i\ge r\ge j$ and show $g^*_{ij}\le g^*_{rj}$. Give $n$ probability proportional to $a_n\phi_r(n)^2$. The ratio $a=\phi_i/\phi_r$ is nonincreasing in $n$ and $b=\phi_j/\phi_r$ is nondecreasing. Therefore
+\[
+          \EE[ab]\le \EE[a]\EE[b]\le\sqrt{\EE[a^2]}\EE[b].
+\]
+The first inequality follows by summing the nonpositive products of pairwise differences. This is the desired normalized inner-product comparison. When both indices exceed $l$, use the upper bound one. \hfill$\square$
+
+Choose a symmetric rational table $g_{ij}\ge g^*_{ij}$ through $l$, with $g_{ii}=1$, extended by clipping both indices. For a visit-count vector use
+\[
+         D(p)=\prod_v D_{p_v}Y_{p_v}
+                           \prod_{e=vw}g_{p_v,p_w}.
+\]
+This is an upper comparison for the weight without $B^n$. All subsequent vertex ratios refer to the same chosen rational table. We do not use an upper endpoint as if it were a lower bound on the actual Gram factor.
+
+\parttitle{9}{Growing a walk one vertex at a time}
+When a vertex with $i$ earlier visits is entered, put
+\[
+        b_i=g_{i+1,0}/g_{i,0},\qquad
+        R_{ij}=\frac{g_{i+1,j}}{g_{ij}b_i} .
+\]
+For its six neighbors with visit counts $j_1,\ldots,j_6$, the multiplier for $B^nD(p)$ is
+\begin{equation}
+       w_i\prod_{u=1}^6 R_{i,j_u},\qquad
+             w_i=\frac{B}{2(i+2)}\sqrt{V_{i+1,i+1}/V_{ii}}\, b_i^6 .
+             \label{change}
+\end{equation}
+There is one factor $B$ per step. At the starting vertex take the same expression divided by $B$. We used $D_{i+1}/D_i=1/[2(i+2)]$.
+
+Replace $R$ by the upper envelope
+\[
+       L_{ij}=\max_{\substack{\bar i\le p\le l\\0\le q\le\bar j}} R_{pq}.
+\]
+It decreases in $i$, increases in $j$ and is at least one. Define $d_i=\max_{j<l}(1-L_{ij}/L_{i,j+1})$. Then each extra visit to a neighbor increases this envelope by a factor at most $1/(1-d_i)$.
+
+\topic{A different grouping}
+Apply the six $L$ factors at a vertex when departing it, and the next $w$ when arriving at the new vertex. The intervening visit does not change any neighbor count of the departure vertex. The first $w_0/B$ and the final six factors are bounded by a row-dependent constant. This leaves a step from a site with $i$ previous visits in direction $u$ with weight
+\begin{equation}
+          \left(\prod_{v=1}^6 L_{i,j_v}\right) w_{j_u} z^{\delta_u}.
+                    \label{step}
+\end{equation}
+Here $j_v$ is the current visit count of neighbor $v$. The tilt uses the signed displacement $\delta_u=1,-1,0,0,0,0$ of a step lifted to the first coordinate on $\ZZ^3$. It will be removed after summation.
+
+\parttitle{10}{Remembering only recent positions}
+Use an odd history length $k$ and put $h=(k+1)/2\ge l$. For a walk of length at least $k$ read the last $k$ steps, most recent first. Starting at the current site, add the negatives of the letters in this order to recover the previous positions relative to it. Count occurrences of the origin as $p$ and of the six unit neighbors as $q_u$. These are lower bounds on the counts in \eqref{step}. In particular a torus return with a nonzero lift can be safely missed. Each $q_u\le h$ by parity in the lift.
+
+Use integer upper enclosures at scale $M=10^8$. For each direction take the table $W_{u,j}$ with
+\[
+      W_{u,j}/M\ge w_j z^{\delta_u},\qquad j<h.
+\]
+At $h$ use $B z^{\delta_u}/[2(h+2)]$ rounded up, covering all higher counts since $Y$ decreases and $b_i=1$ there. The checker verifies that every table is nonincreasing down to the last entry.
+
+\topic{The incomplete row}
+Let $x$ be a positive vector on histories. For the six continuation histories let $x_u$ denote its values. Put
+\[
+ A=\prod_u L_{p,q_u},\qquad T_0=\sum_u W_{u,q_u}x_u.
+\]
+For every history the program verifies
+\begin{align}
+                A\,T_0 &< M x_{\rm current},                       \label{pass}\\
+     (W_{u,q_u}-W_{u,j})x_u &\ge (j-q_u)d_p T_0,\quad q_u<j\le l .   \label{save}
+\end{align}
+In \eqref{pass} both the factors $L$ and their product are rounded upward. In \eqref{save} the program rounds $d_p$ up and the decrease per visit down. The vector $x$ is found by repeatedly multiplying by the incomplete rows and rescaling. No convergence assumption or approximate eigenvalue is used. The two tests on a single vector suffice.
+
+\parttitle{11}{Why forgotten visits cannot invalidate the test}
+Suppose the true neighbor counts are $j_u\ge q_u$, and that the true number of visits before this one to the current site is $i\ge p$. Put
+\[
+                       D=\sum_u(\bar j_u-\bar q_u).
+\]
+The true product of the $L$ factors is at most $A(1-d_p)^{-D}$. We used monotonicity in the current-site count first. On the other hand the true weighted arrival sum in integer units is at most
+\[
+       \sum_u W_{u,\min(j_u,h)}x_u\le(1-Dd_p)T_0
+                                                 \le(1-d_p)^D T_0.
+\]
+For a known count below $l$, use \eqref{save} with the new count clipped to $l$. Extra visits beyond $l$ need only monotonicity of the table. The final inequality is Bernoulli's inequality. Thus the two factors compensate. This works even when several directions have missed visits. A single most likely history would not give such a bound.
+
+\topic{Uniform summability}
+By \eqref{pass}, finiteness gives some $\theta<1$ such that for each full past the sum of \eqref{step} times $x_u$ is at most $\theta x_{\rm current}$. Iterate over all continuations. Absorb the ratio of the largest to smallest $x$ and the at most $k$ initial steps into a constant. Equations~\eqref{radius}--\eqref{step} give
+\begin{equation}
+ \sum_{\substack{\gr\ {\rm open}\\|\gr|=n,\ \gr(0)=x}}
+                 W_\beta(\gr)\, z^{\Delta(\gr)}\le C_0\theta^n,     \label{sum}
+\end{equation}
+where $\Delta$ is signed displacement along the distinguished lift. Here an open walk counts both endpoint visits even when the projected endpoint returns to $x$. By reflection the same bound holds for the opposite tilt. The constants depend only on the chosen row. Section~7 handles all $0<\beta\le B$.
+
+The graph need not be large relative to $k$. The six neighbors are distinct for the assumed periods. Each counted occurrence in a lifted history is an actual occurrence at the corresponding torus site.
+
+\parttitle{12}{Two charged energies}
+Take distinct endpoints at separation $b$ in one coordinate, $b$ at most half its period. Every lifted walk joining them has $|\Delta|\ge b$. Summing \eqref{sum} over lengths with either sign of the tilt gives
+\[
+                  \sum_{\gr:x\to y} W_\beta(\gr)\le C_1 z^{-b}.
+\]
+Together with \eqref{normq} this proves
+\begin{equation}
+              \norm{\Qop}_s\le 4 C_1 z^{-b}\norm T_s ,
+                      \qquad 1\le s\le\infty.                \label{pairq}
+\end{equation}
+At $s=\infty$ the negative log of the norm ratio is the lowest static energy relative to the vacuum in this finite section. This proves the stated bound on that whole space.
+
+\topic{Winding}
+An odd winding must have length $n\ge L$. Delete the final step of a rooted traversal. The resulting open walk has exactly the visit counts used in \eqref{odd}, and absolute lifted displacement at least $L-1$ in the given direction. The closing step costs one $\beta$. There are at most six choices, and one suffices when the projected endpoints are specified. By \eqref{sum}, the sum of the marked weights of this length from any given root is at most
+\[
+                       12 B C_0\, z^{-(L-1)}\theta^{n-1}.
+\]
+There are $AL$ roots. The denominator $n$ in \eqref{normo} absorbs $L$. Thus
+\[
+         \norm{T_-}_s\le C A z^{-L}\norm T_s,\qquad
+                 p_{s,L}=\frac{\tr T_-^s}{\tr T^s}\le(C A z^{-L})^s .
+\]
+The probability formula holds for integer $s\ge1$. It uses the trace of the full odd sector. In particular, for $\log A=o(L)$ the lower limit of the lowest odd energy divided by $L$ is at least $\log z$.
+
+\readnote{The energy in the static-pair statement refers to a transfer with two external indices. The odd energy instead belongs to the ordinary periodic transfer. The two lower bounds share an exponent without requiring equality of their optimal rates.}
+
+\parttitle{13}{Rectangles in the periodic measure}
+Let $P$ be the time period and take $0<a<P$. With $J$ the isometry for the straight path of length $b$, the gluing formula is
+\[
+ W_P(a,b)=\frac{\tr(T^{P-a}J^*\Qop^a J)}{\tr T^P}
+      \le\left(\frac{\norm{\Qop}_P}{\norm T_P}\right)^a
+      \le (4 C_1 z^{-b})^a.
+\]
+The trace is nonnegative. The first comparison is Schatten H\"older and the second is \eqref{pairq}. The spatial lengths are suppressed in the notation.
+
+\topic{Finite-size interpolation}
+For constant isotropic plaquette coefficients exchange the two loop axes. At fixed $a$ the normalized trace is log convex in $b$ by spectral decomposition with nonnegative weights, with value one at zero. As in \cite{layer}, Section~5, at $M$ equal to half the spatial period rounded down we get
+\[
+           0\le W_P(a,b)\le W_P(a,M)^{b/M}
+                  \le (4 C_1)^{ab/M} z^{-ab},\qquad b\le M.
+\]
+Let all periods grow through any convergent subsequence at fixed $a,b$. The result is the upper bound in Theorem~\ref{result}.
+
+\topic{Lower bound}
+The comparison \eqref{mono} gives $P'_\beta\succeq (F'(\beta)/F(\beta))P_\beta$. Change one temporal plaquette at a time, retaining the positive other convolutions, projection, spatial factors and remaining ordinary transfer steps. The derivative of the log partition function at the common coefficient is at least $F'(\beta)/F(\beta)=I_2(\beta)/I_1(\beta)$ by positivity of the trace pairing. It equals $W_P(1,1)$. Apply log convexity from zero separately in both lengths to get the stated lower bound.
+
+Consequently the area coefficient and the infinite-time static energy of the fundamental loop exist in each periodic limit. This uses monotonicity of the negative log per unit area in each side. Through $\beta=3/4$ there is a separate argument for a common periodic limit in \cite{frame}. We make no such extension here for larger $\beta$.
+
+\parttitle{14}{A spin-system consequence}
+The same weights give a direct two-point estimate for the ordinary classical four-component spin model in three dimensions. Take unit spins with bond weight $\exp(\beta s_v\cdot s_w)$ on the spatial torus. For each row of the table one has
+\[
+                 0\le\EE(s_x\cdot s_y)\le4 C_1 z^{-b}
+\]
+at axial separation $b$. More generally $b$ can be the largest circular coordinate separation. This estimate is for the periodic finite-volume measures and their limits.
+
+\topic{Proof}
+Evaluate the spin formulas at $U=V=I$ on every spatial link. The scalar kernel is the ordinary spin partition function times the common spatial factor. Taking the scalar matrix element between identity matrices in \eqref{open} gives the same partition times $\EE(s_x\cdot s_y)$. Indeed the scalar part of $g_xg_y^*$ is their inner product, and each path holonomy is identity in the comparison.
+
+On the diagonal, the positive operator comparison in Section~6 implies a pointwise comparison. A continuous positive operator on a compact space with a full-support measure has nonnegative kernel diagonal, by testing with normalized indicators of shrinking neighborhoods. Apply this to the operator difference. Thus even at these particular boundary values, the radial partition ratio for every marked path obeys the bound used in \eqref{normq}. Both inequalities follow, with the upper bound using any one separation coordinate in \eqref{sum}.
+
+This diagonal consequence makes no comparison between arbitrary frustrated spin correlations and their ferromagnetic values. The two-charge estimate for independent $U,V$ in Section~12 was in Schatten norms.
+
+\topic{Dependence on the spatial action}
+The comparison through Section~12 uses the same spatial sandwich on both sides. With uniform temporal coefficient $\beta$ it also works for other fixed positive gauge-invariant spatial multipliers preserving the cut symmetry. The final log-convex interpolation for the loop requires an appropriate transfer in the rotated direction. The statement on page~1 uses the isotropic Wilson model.
+
+\parttitle{15}{Obtaining the rational tables}
+All inputs to the finite-state proof are generated from $(B,z,k,l)$. The program \texttt{tests/wires.py} uses rational arithmetic with $t=B^2/4$ and
+\[
+        P(s)=\sum_{j=0}^{12}\frac{(ts)^j}{j!(j+1)!},\qquad
+        \epsilon=\frac{t^{12}}{12!13!}\,\frac{t}{13\cdot14-t}.
+\]
+On $[0,1]$, $P(s)\le F(B\sqrt s)\le P(s)+\epsilon$. Using the coefficients of $P^6$ and $\phi_i\phi_j$ gives lower enclosures for $V_{ij}$. Add $(P(1)+\epsilon)^6-P(1)^6$ to get upper enclosures by coefficient positivity.
+
+For $g_{ij}$ off the diagonal take the ceiling on a $10^{-9}$ grid of the twelfth root of the upper numerator divided by the lower denominator in Section~7. On the diagonal take one. Use this rational table to form $b_i,R,L,d$ exactly. Send $L,d$ rounded upward on the $10^{-8}$ grid, with $i,j$ clipped as in Section~8. Send the tilted $w_i$ from Section~10 rounded up on the same grid, checking the integer square-root enclosures.
+
+\topic{History sizes}
+The ten cases are ordered by increasing $B$. The following are the parameters and state counts. The number of steps in the witness search is not part of the hypothesis.
+\[
+ \begin{array}{lrrrr}
+ \toprule
+ B&k&l&\text{reduced}&\text{full}\\\midrule
+ 1/2,\ 64/125&7&1&11\,463&279\,936\\
+ 7/10,\ 3/4&9&1&274\,983&10\,077\,696\\
+ 4/5,\ 41/50,\ 5/6,\ 167/200&9&3&274\,983&10\,077\,696\\
+ 21/25,\ 841/1000&11&3&7\,302\,932&362\,797\,056\\\bottomrule
+ \end{array}
+\]
+The independent audit \texttt{wire\_ratios.py} checks the proposed table and integer inputs using a polynomial through degree 18 in $s$. Its uniform error is twice the next term at one, added to the constant before taking the sixth power. It uses factorial moments in place of the recurrence for $\phi_i$.
+
+\parttitle{16}{The two walk programs}
+Both programs check \eqref{pass} and \eqref{save} with integer arithmetic and overflow checks. The second program is an alternative to reasoning about the reduced state set.
+
+\topic{Recent positions that can matter}
+The first program, \texttt{wire\_steps.rs}, reads recent letters first. If a prefix of length $j$ has displacement $v$ and
+\[
+                         j+\norm v_1>k+1,
+\]
+then it cannot contribute to a counted return or neighbor during the remaining lifetime of those letters. Indeed after $r$ new steps the age rises by $r$ and the distance can fall by at most $r$. A position of age at most $k$ and distance at most one would contradict the inequality. The left side is also nondecreasing with $j$. Thus the first failure ends the retained prefix. Only the nonempty retained prefixes are needed after one step.
+
+The program fixes the signed first axis and relabels the two transverse axes by order of first appearance with first sign positive. It builds the tree of canonical retained prefixes. Prepending a letter maps a prefix to a new one. As each older letter is appended in the tree recursion, apply the new axis convention to that letter. Once an append fails the length test it and all older letters are dropped. The six outgoing choices are kept with multiplicity. The first witness vector has all entries $10^9$. The trial updates use integer division rounding down.
+
+\topic{Every word retained}
+The program \texttt{wire\_full.rs} retains every word of length $k$ as an integer in base six. It finds neighbor counts by tracing the displacements directly. Its six continuations from $i$ are $6i+u$ modulo $6^k$, $0\le u<6$. It starts with entries $8\cdot10^8$ and rounds updates up. The final test clears both denominators at once. At $k=11$ it uses about 4.2 GiB of memory.
+
+Both programs passed all ten cases. For $B=.841$ the two checks each found a positive witness at round 13. No infinite-walk sum is cut off at this round. The strict row inequalities control all further lengths.
+
+\parttitle{17}{Direct tests of the two component identities}
+The program \texttt{tests/wire\_moments.py} expands the coordinates on two triangles and a square with a diagonal. The rotations $O_e$ are signed permutation matrices from quaternion basis elements. For a monomial with exponents $2a_j$ at a site, the code uses the sphere integral
+\[
+                   D_{\sum a_j}\prod_j(2a_j-1)!! ,
+\]
+with the empty product one. A monomial with an odd exponent integrates to zero. The direct program expands each bond into its four signed coordinate products before integrating.
+
+A second calculation removes an ordered walk and computes the residual closed polynomial with the beta moments in \eqref{beta}. For each multidegree it compares all sixteen open matrix entries. It also marks an arbitrary closed component with weight equal to its length. Summing this mark over components multiplies a scalar coefficient by its total degree. The factor left for each rooted oriented choice is then $1/2$. The test includes walks with three or more visits to a single site.
+
+\[
+ \begin{array}{lrrr}
+ \toprule
+ \text{graph}&\text{degree}&\text{monomials}&\text{equalities}\\\midrule
+ \text{triangle, first rotations}&8&125\,970&2\,805\\
+ \text{triangle, center sign}&7&50\,388&2\,040\\
+ \text{square and diagonal}&6&230\,230&7\,854\\\bottomrule
+ \end{array}
+\]
+The two quaternion contractions are also tested on the full signed basis. These small examples check normalizations and repeated-copy multiplicities. The all-degree identities follow from the pairing argument, independent of the examples.
+
+\topic{Formal lemmas}
+The Lean file \texttt{formal/Wire.lean} verifies the factorial identity and one-visit ratio, a finite opposite-monotonicity inequality, a scalar Gram comparison, compensation for hidden visits, continuation of a positive comparison and the endpoint loss in Section~7. It does not formalize Haar integration, the infinite trace arguments or the Rust programs.
+
+\parttitle{18}{Scope and references}
+\topic{Reproduction}
+Use Python 3.12 with its standard library and Rust 1.95.0. With \texttt{rustc} available, run from the checkout root:
+\begin{quote}\ttfamily\small
+ python -I -B tests/wire\_moments.py\\
+ python -I -B tests/wire\_ratios.py\\
+ python -I -B tests/wires.py\\
+ python -I -B tests/wires.py --full
+\end{quote}
+The last command runs the all-word alternative and may take several minutes. None of the inequalities depends on exploratory measurements or on saved power-iteration results. The same coefficients feed both walk implementations. Their common analytic reduction merits independent checking.
+
+\topic{What remains}
+The zero-winding subspace includes the vacuum as well as local neutral excitations. A path crossing a specified distance or a strand winding around a circle was forced by the observable. For the first neutral excitation no such long marked path has been derived here. An area law or a lower bound on odd winding energy by itself does not settle the mass-gap problem.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{bfs} D. C. Brydges, J. Fr\"ohlich and T. Spencer, \href{https://doi.org/10.1007/BF01947075}{The random-walk representation of classical spin systems and correlation inequalities}, Commun. Math. Phys. 83 (1982).
+\bibitem{finner} H. Finner, \href{https://doi.org/10.1214/aop/1176989534}{A generalization of H\"older's inequality and some probability inequalities}, Ann. Probab. 20 (1992).
+\bibitem{luscher} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{layer} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/one-layer.pdf}{Static and winding energies from one temporal layer}, companion draft, Sections~1--8.
+\bibitem{frame} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/main/papers/loop-frame.pdf}{A loop bound for four-dimensional SU(2) Wilson theory}, companion draft, Sections~2--6 and 14--16.
+\end{thebibliography}
+\endgroup
+\end{document}

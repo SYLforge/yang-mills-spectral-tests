@@ -33,6 +33,7 @@ TITLES = {
     "su3-angle": ("Strong coupling", "A two-link bound and an area law for SU(3) Wilson theory"),
     "one-layer": ("Center symmetry", "Static and winding energies from one temporal layer"),
     "fixed-exterior": ("Gibbs measures", "Wilson measures with arbitrary exterior links"),
+    "wires": ("SU(2) lattice theory", "Open paths and winding loops in an SU(2) transfer"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -743,6 +744,53 @@ def wall_view(path):
     c.save()
 
 
+def wires(path):
+    c=Canvas(str(path),pagesize=(500,155),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Path removal and visits at a shared vertex")
+    label(c,2,143,"A    SPIN PAIRING",9,MUTED,"Helvetica-Bold")
+    label(c,253,143,"B    REMOVE THE OPEN PATH",9,MUTED,"Helvetica-Bold")
+    c.setLineCap(1)
+    def grid(dx):
+        c.setStrokeColor(HexColor("#CBDAD9"))
+        c.setLineWidth(.6)
+        for j in range(7):
+            x=14+dx+34*j
+            c.line(x,26,x,128)
+        for j in range(4):
+            y=26+34*j
+            c.line(14+dx,y,218+dx,y)
+    def line(off,points,color,width):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        p=c.beginPath()
+        for i,(x,y) in enumerate(points):
+            (p.lineTo if i else p.moveTo)(off+14+x*34,26+y*34)
+        c.drawPath(p,stroke=1,fill=0)
+    chain=[(0,1),(1,1),(2,1),(2,2),(1,2),(1,1),(1,0),(2,0),(3,0),(3,1),(4,1),(5,1),(6,1)]
+    for dx in (0,250):
+        grid(dx)
+        if dx:
+            c.setFillColor(HexColor("#CDE5E0"))
+            for i,j in set(chain):
+                c.circle(14+dx+i*34,26+j*34,6 if (i,j)==(1,1) else 4,stroke=0,fill=1)
+        else:
+            line(0,chain,SEA,2.5)
+        line(dx,[(4,1),(4.06,1.12),(4.06,2),(5,2),(5,3),(3,3),(3,2),
+                 (3.94,2),(3.94,1.12),(4,1)],WARM,2.1)
+        c.setFillColor(HexColor(INK))
+        for x in [14,218]:
+            c.circle(x+dx,60,3.1,fill=1,stroke=0)
+    label(c,15,45,"x",10,INK,"Times-Italic","center")
+    label(c,218,45,"y",10,INK,"Times-Italic","center")
+    label(c,297,74,"2",10,SEA,"Helvetica-Bold","center")
+    label(c,399,44,"1",10,SEA,"Helvetica-Bold","center")
+    label(c,116,5,"one open path and a closed component",9,MUTED,"Helvetica","center")
+    label(c,366,5,"the marked sites acquire radial factors",9,MUTED,"Helvetica","center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -796,6 +844,8 @@ def build(key, scratch, target, cached):
         layer_view(work/"layer-view.pdf")
     if key == "fixed-exterior":
         wall_view(work/"wall-view.pdf")
+    if key == "wires":
+        wires(work/"wire-view.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

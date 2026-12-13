@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Open paths and winding loops in an SU(2) transfer**](papers/wires.pdf) · [TeX](papers/wires.tex)
+
+Marking a path between two static colors, or a closed strand with odd winding, leaves an ordinary transfer with reduced temporal couplings. Positive operator comparison and a walk estimate yield a fundamental area law and an odd-flux energy bound for $0<\beta\le0.841$ at fixed spacing. Proposed area exponents include $\log(15/8)$ through $\beta=3/4$, $\log(73/50)$ through $4/5$ and $\log(103/100)$ through $0.841$. The result holds along any periodic limit. Section 14 gives a two-point estimate for the three-dimensional classical O(4) model. This argument does not extend the neutral gap to $0.841$.
+
 [**Wilson measures with arbitrary exterior links**](papers/fixed-exterior.pdf) · [TeX](papers/fixed-exterior.tex)
 
 In four dimensions we propose a heatbath gap of at least $1/100$ in boxes with arbitrary frozen exterior links and uniqueness of the infinite-volume Gibbs law. The coefficient ranges are $0\le b_p\le1/2$ for SU(2) and $0\le b_p\le6/5$ for SU(3), in the normalized-trace convention. At constant strength on spatial tori of minimum side 12, a pointwise slab estimate gives a full transfer gap of at least $2\log(13/8)$ and $\log(\operatorname{Tr} T^s/\lambda_1^s)\le2200 A (8/13)^{2s}$ for $s\ge12$ and section volume $A$. Sections 15–16 also derive an area bound using only this last trace estimate. The separate one-layer argument below gives a stronger area constant for these two models.
@@ -65,6 +69,19 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check SU(2) paths and winding loops
+
+Use Python 3.12 with the standard library and `rustc` 1.95.0 on PATH.
+
+```sh
+python -I -B tests/wire_moments.py
+python -I -B tests/wire_ratios.py
+python -I -B tests/wires.py
+python -I -B tests/wires.py --full --threads 3
+```
+
+The [moment test](tests/wire_moments.py) compares 12,699 coefficient identities, and the [ratio audit](tests/wire_ratios.py) checks 404 input entries by a longer series. The [runner](tests/wires.py) compiles one of two integer verifiers. The [prefix calculation](tests/wire_steps.rs) retains only recent positions that may still affect a short return. The [full alternative](tests/wire_full.rs) keeps every word, up to 362,797,056 per round. Allow about 4.2 GiB of available RAM and a few minutes for `--full`. Both should pass ten cases. Add `--case 9` to run only the last row. [Wire.lean](formal/Wire.lean) checks selected analytic and finite steps.
 
 ## Check boxes with fixed exterior links
 
@@ -287,6 +304,7 @@ lake env lean ../yang-mills-spectral-tests/formal/CenterArea.lean
 lake env lean ../yang-mills-spectral-tests/formal/ThreeColor.lean
 lake env lean ../yang-mills-spectral-tests/formal/OneLayer.lean
 lake env lean ../yang-mills-spectral-tests/formal/FixedExterior.lean
+lake env lean ../yang-mills-spectral-tests/formal/Wire.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
