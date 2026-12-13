@@ -59,6 +59,7 @@ TITLES = {
     "tube-centers": ("Wilson rectangles", "A smaller error in the perimeter law for four-dimensional Wilson rectangles"),
     "face-alignment": ("Joint fluctuations", "Estimating an adjoint Wilson link from two neighboring spatial slices"),
     "layer-screening": ("Conditional screening", "Screening of fluctuations on one conditional layer of Wilson theory"),
+    "color-schedule": ("Conditional dynamics", "Scheduling heatbaths and reflections on a conditional Wilson layer"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2220,6 +2221,45 @@ def screening(path):
     c.save()
 
 
+def color_schedule(path):
+    from math import sin,cos,pi
+    c = Canvas(str(path),pagesize=(500,163),invariant=1)
+    c.setTitle("Memory in a two-color Gaussian plane")
+    c.setAuthor("")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    def line(a,b,col,width=.65,dash=()):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(width)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+    def pt(x,y):
+        return 30+457*x,28+104*y
+    for y,txt in [(0,"0"),(.25,"0.25"),(.5,"0.5"),(.75,"0.75"),(1,"1")]:
+        line(pt(0,y),pt(1,y),RULE,.5)
+        label(c,25,pt(0,y)[1]-2.6,txt,8.5,INK,"Helvetica","right")
+    for x in range(6):
+        label(c,pt(x/5,0)[0],15,str(18*x),8.5,INK,"Helvetica","center")
+    label(c,257,1,"Plane angle in degrees",9,INK,"Helvetica","center")
+    # cost = 1 + (2 * 31) = 63 for all three schedules.
+    for x,txt,col,dash,f in [
+      (30,"62 gaps of 1",MUTED,(2,3),lambda t:cos(t)**124),
+      (173,"6 gaps of 10, then 2",WARM,(),lambda t:cos(10*t)**12*cos(2*t)**2),
+      (342,"Dyadic, N = 32, twice",SEA,(),lambda t:(sin(32*t)/(32*sin(t)))**4)]:
+        line((x,150),(x+22,150),col,1.75,dash)
+        label(c,x+29,147,txt,9,col,"Helvetica-Bold")
+        p=c.beginPath()
+        p.moveTo(*pt(0,1.))
+        for j in range(1,1153):
+            p.lineTo(*pt(j/1152,f(pi*j/2304)))
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(1.8 if col==SEA else 1.35)
+        c.setDash(list(dash))
+        c.drawPath(p,fill=0,stroke=1)
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2402,6 +2442,8 @@ def build(key, scratch, target, cached):
         angle_plot(work/"angles.pdf")
     if key == "layer-screening":
         screening(work/"screening.pdf")
+    if key == "color-schedule":
+        color_schedule(work/"schedule.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

@@ -1,0 +1,634 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.605}
+\setlength{\parskip}{.55em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\op}{{\rm op}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\CA}{C_{\rm a}}
+\newcommand{\Msc}{\mathcal M}
+\newcommand{\Hes}{\mathcal H}
+\begin{document}
+\pdfbookmark[1]{Two-color schedules for a Wilson layer}{intro}
+{\linespread{1.12}\noteheading{Scheduling heatbaths and reflections\\on a conditional Wilson layer}}
+\synopsis{Two descendants of the same field can retain very different amounts of memory in neighboring spatial modes. We use the geometry of two projections to choose the intervals between random updates. We then compare a nonlinear Wilson evolution with its Gaussian counterpart.}
+
+A step updates all sites of one parity in a spatial cube. Alternate parities. At step one use a heatbath, sampling the exact one-site conditional laws independently. For successive gaps
+\[
+                  1,\ 2,\ 4,\ \ldots,\ N/2,\qquad N=2^m,
+\]
+use reflections until the last step of each gap, when we use a heatbath. At $N=16$ two passes share one heatbath and take 31 steps.
+
+On a Gaussian plane of angle $\theta$, each pass multiplies the surviving linear amplitude by
+\[
+                  \boxed{\quad \frac{\sin(N\theta)}{N\sin\theta}.\quad}
+\]
+For typical pinned Wilson layers we propose a uniform comparison on normalized linear statistics. At fixed accuracy the step count is of order $\min(R,\sqrt\beta)$, compared with its square for heatbaths alone. Our comparison uses a stationary start. We also derive a limit law for pairs of descendants.
+
+\readnote{AI-assisted draft for mathematical review. The Wilson results use the conditional estimates of \cite{layer}. The time here counts algorithmic updates. It gives no lower bound on the energy spectrum of four-dimensional Yang--Mills theory.}
+
+\parttitle{1}{Which error is being reduced?}
+Let $\pi$ be a probability law, $\mathcal K$ a transition preserving it, and $Y$ a real centered observable with finite positive variance. Start at $U\sim\pi$ and, given $U$, generate $V,W$ independently using the same transition law. Then
+\[
+ \frac{\E(Y(V)-Y(W))^2}{2\E Y^2}
+                   =1-\frac{\norm{\mathcal K Y}_2^2}{\norm Y_2^2},
+       \qquad \mathcal K Y(U)=\E[Y(V)\mid U].                    \tag{1}
+\]
+The lost fraction of the stationary variance is the squared norm of a conditional mean after normalization. It need not be the square of a scalar autocorrelation. The identity follows by expanding the square and conditioning the cross term.
+
+In a free field the conditional mean on linear tests can be computed exactly. Sections~2--7 derive the schedule, a version for any fixed integer budget, and a lower bound. Sections~8--22 transfer the dynamics to a conditional law in a compact group. Sections~23--27 treat spatial sine modes and the lower bound on the number of updates. Sections~28 onward give numerical checks and limitations.
+
+Tuned hybrid overrelaxation for free fields already attains dynamic exponent one \cite{wolff}. Update ordering and the chosen error criterion matter \cite{hk}. Polynomial acceleration of normal samplers \cite{fp} and of alternating projections \cite{zc} gives related perspectives. We focus on schedules using just conditional resampling and reflection, and on the weak-coupling error incurred over the entire schedule. We make no priority claim.
+
+\parttitle{2}{The two projections}
+Consider a centered real Gaussian law of positive definite precision $D$ on two groups of coordinates. We call the groups colors or parities, separately from the internal Lie algebra directions used later. Write $\iota_A$ for inclusion from group $A$ and $u_A=\iota_A^*u$. Put $D_{AA}=\iota_A^*D\iota_A$ and
+\[
+        (u,v)_*=(u,D^{-1}v),\qquad |u|_*^2=(u,u)_* .
+\]
+Here $(\cdot,\cdot)$ denotes the ordinary Euclidean inner product. On a linear statistic $(u,z)$ the conditional expectation given the other group replaces $u$ by
+\[
+         P_A u=u-D\iota_A D_{AA}^{-1}u_A.                     \tag{2}
+\]
+Indeed one subtracts the centered conditional fluctuation with coefficient $u_A$. Direct calculation gives
+\[
+        |u|_*^2-|P_A u|_*^2=(u_A,D_{AA}^{-1}u_A).
+\]
+The residual is orthogonal to all coefficients vanishing on group $A$ in the star inner product. Thus $P_A$ is an orthogonal projection, and $Q_A=2P_A-I$ is an isometry. The latter update replaces the sampled coordinates by their reflection about the conditional mean.
+
+For a sequence of updates the terminal coefficient is pulled back to the start by the product of these maps, acting in reverse chronological order. We call this product $G$. It is a contraction in the star norm. In (1) the lost fraction for a coefficient $u$ is exactly $|Gu|_*^2/|u|_*^2$.
+
+\parttitle{3}{Principal planes and signed amplitudes}
+Let $D_{\rm d}$ retain the two diagonal blocks of $D$. Change the coefficient to $y=D_{\rm d}^{-1/2}u$. Its squared norm is $(y,T^{-1}y)$, where
+\[
+  T=D_{\rm d}^{-1/2} D D_{\rm d}^{-1/2}
+          =\begin{pmatrix} I&-C\\-C^*&I\end{pmatrix}.
+\]
+Use singular vectors of $C$ to split the space into planes with singular values $\cos\theta\in[0,1)$, plus any unmatched axes. In each plane the two coordinate lines have inner product $\cos\theta$ after normalization in the new metric, by inverting the two-by-two matrix. Here $0<\theta\le\pi/2$. Each projection retains one of these lines.
+
+Orient the two lines by unit vectors making angles $0$ and $\theta$. Starting on one line just after projection, take $d-1$ alternating reflections and project on the next line at step $d$. The coefficient in its oriented direction is multiplied by
+\[
+                             \cos(d\theta).                     \tag{3}
+\]
+Indeed reflection in angle $b$ sends angle $a$ to $2b-a$. Starting at zero the successive reflected angles are $2\theta,-2\theta,4\theta,-4\theta,\ldots$. The final difference from the target angle has magnitude $d\theta$. Interchanging the lines gives the same cosine.
+
+Consequently for heatbaths at both ends and successive gaps $d_i$, the norm on this plane is $|\prod_i\cos(d_i\theta)|$. The formula is unchanged on reversing the list. An unmatched one-dimensional axis is deleted by refreshing its own group. For the norm bound it can always be embedded in a plane with $\theta=\pi/2$ by adjoining an independent variable.
+
+\parttitle{4}{The dyadic schedule}
+\begin{theorem}\label{free}
+For $N=2^m$ with $m\ge1$ and $p\ge1$ passes, the schedule on the first page costs $1+p(N-1)$ steps and uses $1+pm$ heatbaths. The norm on each plane is $|b_N(\theta)|^p$, where
+\[
+        b_N(\theta)=\prod_{i=0}^{m-1}\cos(2^i\theta)
+                         =\frac{\sin(N\theta)}{N\sin\theta}.    \tag{4}
+\]
+If every angle is at least $\theta_0>0$, the norm on the full centered Gaussian $L^2$ space is bounded by $\min(1,1/(N\sin\theta_0))^p$.
+\end{theorem}
+
+The cost is a geometric sum. Apply (3) and iterate the double-angle identity. Unmatched axes vanish because the first gap is one. This proves the linear assertions.
+
+To see the full Gaussian bound, whiten the entire Gaussian vector to covariance $I$. For the joint stationary start and finish, the conditional mean of the finish is $Bx$ and the conditional covariance is $I-BB^*$. This follows from joint normality, also when the noise is degenerate. The norm of $B$ is the norm on linear tests. Rotate the input and output separately by singular vector matrices. Each coordinate then uses a scalar transition $x\mapsto a x+\sqrt{1-a^2}\,Z$, with independent standard normal noise. On the $k$th Hermite polynomial it acts by $a^k$ by the exponential generating function. Products of Hermite polynomials span Gaussian $L^2$ by density of polynomials, and any nonconstant product has multiplier at most $\norm B_{\op}$. This proves the theorem.\hfill$\square$
+
+\parttitle{5}{A choice of cost from the angle}
+Write $\operatorname{sinc} x=\sin(x)/x$ with value one at zero. Define $t_0$ to be the first positive nonzero root of $\tan t=t$ and $a_*$ by
+\[
+ \begin{split}
+       &\pi<t_0<3\pi/2,\qquad \rho=-\cos t_0=0.2172336282\ldots,\\
+       &0<a_*<\pi,\qquad \operatorname{sinc} a_*=\rho,
+                                     \quad a_*=2.5535658093\ldots .
+ \end{split}                                                     \tag{5}
+\]
+Then $\sup_{x\ge a_*}|\operatorname{sinc}x|=\rho$. Differentiate on $(0,2\pi)$ and use $1/(2\pi)<\rho$ beyond that interval.
+
+Suppose $\theta_0\to0$ and $N\to\infty$ along powers of two, with $N\theta_0\ge a_*-o(1)$. Uniformly for $\theta_0\le\theta\le\pi/2$,
+\[
+                         |b_N(\theta)|\le\rho+o(1).
+\]
+For small $\theta$ use (4) and $\theta/\sin\theta\to1$. Away from zero the bound in Theorem~\ref{free} tends to zero. After two passes the lost fraction in (1) is at most $\rho^4+o(1)$, with
+\[
+                        \rho^4=0.00222693849\ldots .
+\]
+
+For the massless cubic Dirichlet Laplacian of radius $R$ the minimum angle is exactly $\pi/(2s)$, $s=R+1$, by the product sine basis. Taking the first power of two $N\ge2s$ suffices. At finite $s$ a direct bound is $1/(N\sin(\pi/(2s)))\le s/N$ for one pass. The asymptotic bound and this finite one have different constants.
+
+
+\parttitle{6}{Spending an arbitrary budget}
+For $n\ge1$ prescribe $n$ steps after the initial heatbath. If $n+1$ is a power of two, use (4). Otherwise let $M$ be the largest power of two at most $\sqrt n$, and $b=n-M+1$. Use these successive positive gaps.
+\begin{enumerate}
+\item Take $\lfloor b/2^j\rfloor$ for $j=1,2,\ldots$ until the first zero, which is omitted.
+\item Append $1,2,\ldots,M/2$ in powers of two, with empty list for $M=1$.
+\item Append the number of ones in the binary expansion of $b$.
+\end{enumerate}
+The sum is $n$, as is seen by expanding $b$ in powers of two. The number of refreshes is $O(\log(2n))$. Write $b_{[n]}$ for the product in (3) for this list, including the power-of-two convention.
+
+In fact
+\[
+  \sup_{0\le\theta\le\pi/2}
+        |b_{[n]}(\theta)-\operatorname{sinc}(n\theta)|\longrightarrow0 .
+                                                               \tag{6}
+\]
+For $\theta\le n^{-1/4}$, the first list differs in product from the infinite list for $\operatorname{sinc}(b\theta)$ by $O(\theta\log(2n))$, by the cosine Lipschitz bound and the omitted geometric tail. The other gaps multiply by factors of modulus at most one. If $n\theta\to\infty$, the first product thus tends to zero. For $n\theta$ bounded the added factors tend to one and $(n-b)\theta\to0$. For larger $\theta$ the second list gives $O(n^{-1/4})$ by (4). The power-of-two convention satisfies (6) directly. Subsequence selection proves uniformity.
+
+\parttitle{7}{What a fixed list can achieve}
+For $n\theta_0\ge a_*-o(1)$ the construction of Section~6 therefore has worst amplitude at most $\rho+o(1)$ on $[\theta_0,\pi/2]$. A necessary bound for any fixed positive gaps summing to $n$ is
+\[
+   \sup_{\theta_0\le\theta\le\pi/2}
+          \left|\prod_i\cos(d_i\theta)\right|
+                     \ge \frac{1}{T_n(\sec\theta_0)},           \tag{7}
+\]
+where $0<\theta_0<\pi/2$ and $T_n(\cos\theta)=\cos(n\theta)$. Indeed the product is a degree $n$ polynomial of parity $n$ in $x=\cos\theta$, equal to one at $x=1$. Rescale $[-\cos\theta_0,\cos\theta_0]$ to $[-1,1]$. If the norm were strictly smaller, subtracting the normalized Chebyshev polynomial would force alternating signs at its $n+1$ extrema, in addition to a zero at $\sec\theta_0$. This is impossible. At $n\theta_0\to a_*$ the bound tends to $1/\cosh a_*=0.154671\ldots$. We do not claim an optimal constant for the fixed list.
+
+\includegraphics[width=\linewidth]{schedule.pdf}
+\legend{Squared memory in a Gaussian plane. A repeated spacing can leave a large peak between the slowest mode and the middle of the spectrum. Each curve uses 63 half sweeps and starts and ends with a heatbath.}
+
+\parttitle{8}{The Wilson conditional law}
+Let $G_0\subset{\rm U}(l)$ be a compact connected semisimple group of positive dimension $d$. Use the metric $\ip XY=\Rea\tr(X^*Y)/l$ and its norm $|X|$. In four dimensions, put the Wilson law with weight
+\[
+                   \exp\left(\beta\sum_p\Rea\tr U_p/l\right)
+\]
+relative to product Haar measure on positive links of a torus. Count each plaquette once and use inverses on reversal. Assume all periods are even. Condition on all links except those in the time direction on one time step over $\Omega=[-R,R]^3\cap\ZZ^3$. For fixed $0<a<b<\infty$ assume
+\[
+          \beta^a\le R\le\beta^b,\qquad
+          \text{shortest period}\ge4096(R+1).                 \tag{8}
+\]
+The exterior $\omega$ is drawn from its Wilson marginal. Denote the conditional law by $\pi$. A start at $\pi$ is part of our assertions. A second independent draw $Z\sim\pi$ will be used to define coordinates.
+
+Write $A_{xy},B_{xy}$ for the spatial links at the two ends of a time link. For any free site $x$, the six staples are $H_i=A_{xy}U_y B_{xy}^*$, one for each neighbor $y$, using the frozen link outside $\Omega$. Put $H=\sum_i H_i/6$. The one-site law of $q=U_x$ given the rest is
+\[
+                     \text{const.}\ \ee^{6\beta\ip qH}\dd q.   \tag{9}
+\]
+A heatbath samples this law. Within a parity all such samples are conditionally independent. We use exact sampling as a mathematical operation and count a parity update as one step. For general groups the count does not bound the computational cost of a one-site sampler.
+
+\parttitle{9}{Reflection at one site}
+Let $\Pi$ be the real orthogonal projection to the Lie algebra $\Lie$. Take $p_0=H_1$ with a fixed choice of direction. Set
+\[
+  p_{j+1}=\exp\!\big(\Pi(Hp_j^*-I)\big)p_j\quad (j=0,1),
+                \qquad p=p_2,\qquad q'=p q^*p .               \tag{10}
+\]
+Accept $q'$ with probability $\min(1,\exp(6\beta\ip{q'-q}{H}))$, retaining $q$ otherwise. This is a Haar-preserving involutive proposal since $p$ is fixed given the neighbors. Detailed balance follows by taking the smaller of the two weights at $q$ and $q'$. Use independent acceptance decisions within a parity. Each half step therefore preserves $\pi$. The center $p$ and the proposal transform as links under gauge transformations since $\Pi$ commutes with conjugation by group elements.
+
+For the defining $\SU(2)$ representation we also allow the exact choice $p=H/|H|$ for $H\ne0$, with the identity transition at $H=0$. Sums of quaternion matrices are quaternion matrices, and reflection keeps the component along the unit quaternion $p$. Hence the weight is unchanged and no acceptance test is needed.
+
+The two corrections in (10) serve a quantitative purpose. In a chart where all $H_i$ and $q$ are within $h$ of identity, $h$ small, we will show
+\[
+        |\Pi(Hp^*-I)|\le C h^5,\qquad
+                         |\ip{q'-q}{H}|\le C h^6 .             \tag{11}
+\]
+Our error over many time steps uses the square root of the rejection probability. A bound of order $h^4$ on the action difference would be too large for the argument.
+
+\parttitle{10}{The cancellation in the acceptance test}
+Write $E_j=Hp_j^*-I$, $T_j=\Pi E_j$. At all three stages $p_j$ is within $Ch$ of identity by the finite recursion. Each $H_i p_j^*=\exp Y_i$ with $Y_i\in\Lie$ of size $O(h)$. In this calculation the $Y_i$ depend on $j$. Expansion gives
+\[
+      |E_j-T_j|\le Ch^2,\qquad
+      |\operatorname{skew}E_j|\le |T_j|+Ch^3 ,
+\]
+where $\operatorname{skew}X=(X-X^*)/2$. Indeed the linear term is tangent, and the quadratic term is Hermitian. Moreover
+\[
+ \begin{split}
+      E_{j+1}&=(I+E_j)\exp(-T_j)-I\\
+        &= E_j-T_j-\tfrac12 T_j^2-(E_j-T_j)T_j
+                          +O(|E_j||T_j|^2+|T_j|^3).
+ \end{split}
+\]
+Projection annihilates the first difference and the Hermitian square. Thus $|T_{j+1}|\le C h^2 |T_j|$, which gives $|T_2|\le Ch^5$.
+
+Put $X=\log(qp^*)$. The difference in (11) is the pairing of $\exp(-X)-\exp X$ with $I+E_2$. The first factor is skew-Hermitian and equals $-2X+O(h^3)$. Its linear part pairs only with $T_2$ and the remainder costs $Ch^3|\operatorname{skew}E_2|$. This proves (11) and bounds the rejection probability by $C\beta h^6$.
+
+The order of the tangent residual was suggested by the numerical test of Section~28. In particular no numerical extrapolation enters the proof of (11).
+
+
+\parttitle{11}{Linear coordinates and a fixed precision}
+Set
+\[
+  \eps=\beta^{-1/2},\qquad s=R+1,\qquad r=\min(s,\sqrt\beta),
+                   \qquad L_\beta=\log(2\beta).
+\]
+Given $\omega,Z$ let $z_x=\eps^{-1}\log(U_x Z_x^*)$ on a small chart, smoothly extended using a site cutoff to zero outside a slightly larger chart. Work in fixed orthonormal axes on $\Lie$ at each site. Define
+\[
+           Y_u=(u,z-\E_\pi z).
+\]
+All coefficients are deterministic given $\omega,Z$. No cutoff is used in the transitions. Expectations and $L^p$ norms below hold $\omega,Z$ fixed unless indicated otherwise.
+
+On the product of charts let $F$ be the negative log density in $z$, including Haar Jacobians, and $\Hes=\nabla^2 F$. Use a product of fixed small unscaled log balls on which the coordinate cutoffs are identically one. Define $D$ to be the expectation of $\Hes$ conditional on this product. Thus $D$ does not depend on any later choices of frames, tolerances or patch sizes. Only typical $(\omega,Z)$ will be used, on which $D$ is positive definite for large $\beta$. It has the two-block structure of Section~2 with the diagonal blocks themselves diagonal in sites. Its use in analysis requires no evaluation of $D$ to perform a transition.
+
+We say an event holds with overwhelming probability when for any required fixed power $P$ the failure probability can be bounded by $C_P\beta^{-P}$, allowing constants in the event to depend on $P$. In all conditional uses we may increase the initial power and use Markov's inequality. Polynomial sizes of the arrays follow from (8). Consequently a polynomially bounded quantity on an exceptional event can be discarded to any fixed inverse power required.
+
+\parttitle{12}{A dynamic comparison}
+For a fixed word of parity updates let $n_H,n_Q$ count heatbaths and reflections. Write $\mathcal K$ for the Wilson transition on functions and $G$ for the pullback (2) and $Q_A$ for the same word using $D$. Put
+\[
+             \rho_\beta=\eps^2\sqrt r\,L_\beta^4 .
+\]
+In particular $r\rho_\beta\to0$ even with any further fixed logarithmic loss.
+
+\begin{theorem}\label{dyn}
+Under (8), on typical $(\omega,Z)$, uniformly over coefficients $|u|_*\le1$ and fixed words,
+\[
+ \begin{split}
+    \big|\,\norm{Y_u}_2-|u|_*\,\big|&\le C r\rho_\beta,\\
+    \norm{\mathcal K Y_u-Y_{Gu}}_2
+                 &\le C\rho_\beta(\sqrt{n_H}+n_Q).
+ \end{split}                                                   \tag{12}
+\]
+For each fixed $T$ and $|t|\le T$, set $\Delta=|u|_*^2-|Gu|_*^2$. Then
+\[
+ \norm{\mathcal K\ee^{\ii tY_u}
+             -\ee^{\ii t Y_{Gu}-t^2\Delta/2}}_1
+             \le C_T\rho_\beta(1+\sqrt{n_H}+n_Q).              \tag{13}
+\]
+Here typical events can be taken of overwhelming probability, with corresponding constants. The inequalities concern linear tests and their characteristic functions.
+\end{theorem}
+
+For $n_H=O(r^2)$ and $n_Q=O(r)$ the errors tend to zero. For two independent descendants of the same stationary start the difference of $Y_u$ divided by $\sqrt2$ then has characteristic function $\exp(-t^2\Delta/2)+o(1)$, by taking the squared modulus at $t/\sqrt2$ and integrating. The initial field cancels in this calculation. The same conclusion applies to any fixed list by linear combinations with bounded star norms.
+
+\parttitle{13}{Inputs from the static problem}
+We specify the dependence on the companion draft \cite[Sections 5--23]{layer}. In its notation let $L$ be the positive spatial Dirichlet Laplacian, acting componentwise, and put
+\[
+ \Msc=(2g_4(0)-1/4)\CA,\qquad
+          \CA X=-\sum_j [T_j,[T_j,X]],\qquad D_0=L+\eps^2\Msc,
+\]
+where the $T_j$ form an orthonormal basis and $g_4$ is the Green kernel of the positive nearest-neighbor Laplacian on $\ZZ^4$. The least eigenvalue $\mu_*^2$ of $\Msc$ is positive. Indeed $g_4(0)>1/8$ by the walk expansion and the Lie algebra has zero center.
+
+Here are the precise estimates we use. Take first a sequence with $s\eps$ bounded, or with $s\eps\to\infty$. In the first case use one patch. In the second use the patches of radius $\lfloor K/\eps\rfloor$ in \cite[Section 21]{layer}, $K$ fixed and large, intersected with the free cube. Patch frames are sitewise orthogonal changes $O_i$ on the log coordinates, fixed given $\omega,Z$. In each frame the two spatial fields, identifying upper and lower fibers using $Z$, are within $C\eps L_\beta$ of identity, including relevant neighboring links.
+
+There is a convex restriction $\mathcal D$ of overwhelming conditional probability, with $|z_x|\le C L_\beta$, on which
+$\Hes\succeq B$ for a fixed positive $B$. In any patch, the Hessian on supported tests in the local frame is bounded below on $\mathcal D$ and above on typical samples by
+\[
+             (1-\delta)D_{0,i},\qquad (1+\delta)D_{0,i},        \tag{14}
+\]
+respectively, where $D_{0,i}$ uses zero exterior. Here $\delta>0$ is arbitrarily small and fixed, using \cite[Eqs.~(15)--(17)]{layer}. The same two comparisons apply to $D$ with an arbitrarily small enlargement of $\delta$ by the choice of the fixed chart and the exceptional probability.
+
+\parttitle{14}{An inverse bound with spatial decay}
+Let $L_i$ be the patch Dirichlet Laplacian, $\chi_i$ the partition in \cite[Eq.~(19)]{layer}, with $\sum_i\chi_i^2=1$. Use one function identically one in the bounded case. By that localization and (14) we may take $B$ satisfying
+\[
+         (v,Bv)\ge c\sum_i
+                 (O_i\chi_i v,D_{0,i} O_i\chi_i v).
+\]
+Indeed the error per squared norm in the many-patch case is at most $C\eps^2/K^2$. It follows that $B\succeq cr^{-2}I$, by the Dirichlet eigenvalue on the small cube or by the positive shift on large cubes. The bounds give $D\succeq cr^{-2}I$ as well. Maximizing $2(u,v)-(v,Bv)$ separately on each patch gives
+\[
+           B^{-1}\preceq J=C\sum_i \chi_i O_i^* L_i^{-1}O_i\chi_i,
+ \qquad   |J_{xk,yl}|\le
+          \frac{C\one_{\{|x-y|\le Cr\}}}{1+|x-y|}.             \tag{15}
+\]
+Here $k,l$ denote internal coordinates. Use bounded overlap, the maximum principle and the three-dimensional Green bound $g_3(x)\le C/(1+|x|)$. The constants can be chosen by taking one patch up to a fixed large multiple of $\sqrt\beta$, and a fixed $K$ with the partition beyond that multiple. In this last use only patches, their collars and the localization inequality are needed. They fit in (8) if the multiple is sufficiently large. Equivalently, for uniformity on a bounded interval of $s\eps$, use the single patch with the bound for the endpoint of the interval.
+
+On the convex restriction, normalized to a probability $\pi_c$, Brascamp--Lieb \cite[Theorem 3.1]{bl} therefore gives
+\[
+             \operatorname{Var}_c f
+                       \le \E_c(\nabla f,J\nabla f).            \tag{16}
+\]
+For nonsmooth convex boundary use the interior approximation described in \cite[Section 20]{layer}.
+
+\parttitle{15}{Local derivatives in logarithmic variables}
+For any incident bond, in local frames let the scaled spatial logs be $a,b$ and the scaled site logs $z_x,z_y$. The bond potential up to a constant is
+\[
+     -\eps^{-2}\Rea\tr\big(\ee^{-\eps z_x}\ee^{\eps a}
+                                \ee^{\eps z_y}\ee^{-\eps b}\big)/l .
+\]
+The leading Hessian is that of $|z_x-z_y+b-a|^2/2$. In the term of total degree three every real trace involving a repeated anti-Hermitian factor vanishes, since its square is Hermitian. In particular there is no cubic term in the site variables alone, and no quadratic term in one site variable at this order.
+
+On $|z_x|,|z_y|,|a|,|b|\le C L_\beta$ the Taylor remainder, differentiated twice or three times in the site variables, is bounded by $C\eps^2 L_\beta^2$ or $C\eps^2 L_\beta$, respectively. The analytic log Jacobian has no linear term and its derivatives satisfy the required bounds. Orthogonal changes at each site preserve the estimates. Including all bonds, we obtain
+\[
+ \begin{split}
+   \Hes_{xx}&=6I+O(\eps^2 L_\beta^2),\qquad
+              D_{\rm d}=6I+O_{\op}(\eps^2 L_\beta^2),\\
+   |\partial_a\Hes_{bc}|&\le C\eps^2 L_\beta .
+ \end{split}                                                   \tag{17}
+\]
+Indices in the last line include sites and internal components. The term vanishes unless the sites lie on a common bond or coincide. The first bound applies also along an interpolation of one site's logs inside the indicated ball, without imposing the block constraints of $\mathcal D$. Both $D$ and the sampled Hessian on $\mathcal D$ have bounded operator norm by bounded incidence. The estimates on $D$ use its defining average and the negligible complement of $\mathcal D$.
+
+\parttitle{16}{A second use of the variance inequality}
+For a coefficient $v$ let $S_v$ be the negative weighted divergence of the constant vector $v$ in the log chart with smooth site cutoffs, as in \cite[Eq.~(21)]{layer}. Each site field depends linearly on its own component of $v$ and agrees with it where the coordinate cutoffs are one. Thus
+\[
+        \E_\pi S_v=0,\qquad \E_\pi S_v f=\E_\pi V_v f,
+\]
+where $V_v$ denotes the corresponding directional derivative. Within the small charts $S_v=(v,\nabla F)$. Define $D_c=\E_c\Hes$. We claim that
+\[
+          \norm{S_v-Y_{Dv}}_2\le C\eps^2\sqrt r\,L_\beta\norm v .
+                                                               \tag{18}
+\]
+All unmarked coefficient norms here are Euclidean. First work on $\pi_c$. By (16) the variance of $S_v-(D_c v,z)$ is bounded by
+\[
+            \E_c\, ((\Hes-D_c)v,J(\Hes-D_c)v).
+\]
+The vector $(\Hes-D_c)v$ is centered. Factor $J$ as a positive square and apply (16) to each component after multiplying by the square root. On expanding we get the upper bound
+\[
+         \E_c\sum_{i,j,a,b} J_{ij} J_{ab}\,
+              \partial_a(\Hes v)_i\,\partial_b(\Hes v)_j.       \tag{19}
+\]
+This step uses the matrix inequality before taking absolute values. The pointwise estimate on entries of $J$ was obtained for the majorant in (15). An operator inequality by itself would not imply entrywise domination of $B^{-1}$.
+
+\parttitle{17}{Summing the squared Green kernel}
+By (17), if $i$ is based at $x$, each derivative in (19) is supported in the unit neighborhood of $x$ and bounded in absolute value by
+\[
+         C\eps^2 L_\beta\, v^\#_x,\qquad
+                      v^\#_x=\sum_{|y-x|\le1}|v_y| .
+\]
+There are boundedly many choices for the differentiated site and internal index. Thus (15) bounds (19) by
+\[
+        C\eps^4 L_\beta^2
+          \sum_{x,y}\frac{\one_{\{|x-y|\le Cr+2\}}\,
+                                    v^\#_x v^\#_y}{(1+|x-y|)^2}
+                  \le C'\eps^4 L_\beta^2 r\norm v^2 .
+\]
+The last inequality uses $2ab\le a^2+b^2$ and sums over spherical shells. This linear growth of the row sum is the dimensional gain needed below.
+
+Changing $D_c$ to $D$ costs less than any required inverse power on typical $(\omega,Z)$. Indeed the two restrictions have overwhelming probability, the Hessian is polynomially bounded on the larger chart and all dimensions grow at most polynomially. Likewise the variance of the extended scalar expression under $\pi$ differs negligibly for $\norm v=1$, since scores, coordinate extensions and their first derivatives are polynomially bounded. The full-law mean of $S_v-Y_{Dv}$ is zero. This proves (18) by homogeneity.
+
+For $v=D^{-1}u$ we have $\norm v\le Cr |u|_*$ and
+$\E_\pi S_v^2=\E_\pi V_v S_v=|u|_*^2+O(\beta^{-P})|u|_*^2$ by integration by parts with cutoffs. Combine with (18) for the first inequality in (12). It follows in particular that all star-normalized linear tests have bounded variance, including on cubes much larger than $\sqrt\beta$.
+
+
+\parttitle{18}{One heatbath}
+Let $\mathcal P_A$ denote true conditional expectation given the other parity. For any coefficient $w$ on $A$ define
+\[
+      \xi_w=(w,z_A-\mathcal P_A z_A),\quad
+      v=\iota_A D_{AA}^{-1}w,\qquad
+      d_w=(w,D_{AA}^{-1}w).
+\]
+Using (17) we have a second approximation to the same score,
+\[
+      \norm{S_v-\xi_w}_2\le C\eps^2 L_\beta^3\norm w,\qquad
+                              \norm{\xi_w}_2\le C\norm w.        \tag{20}
+\]
+For the first inequality work at a single site. The score with vector supported there has conditional mean zero by integration by parts in that site. Subtracting the local linear term $(w_x,z_x)$ leaves a function with local gradient of size at most $C\eps^2 L_\beta^2|w_x|$ on the log ball when its neighbors are good, by (17). Compare its values on two independent conditional draws of that site with the same neighbors. Both configurations have marginal $\pi$ and the segment in logs stays within the ball. The difference is bounded by $C\eps^2 L_\beta^3|w_x|$ except on an event of negligible contribution in squared mean. Half its squared mean estimates the conditional variance after averaging. Centering gives exactly the one-site residual in (20).
+
+The centered residuals are orthogonal between distinct sites of the parity by conditional independence, so their squared errors add. The other bound in (20) follows from the score second moment used in Section~17, since $|D v|_*^2=d_w\le C\norm w^2$.
+
+Take $w=u_A$. Then $\mathcal P_A Y_u=Y_u-\xi_w$. Comparison of (18) and (20) yields
+\[
+           \norm{\mathcal P_A Y_u-Y_{P_Au}}_2
+                              \le C\rho_\beta\norm{u_A}.       \tag{21}
+\]
+
+\parttitle{19}{One reflection}
+Let $U'$ denote the state immediately after a reflection on $A$, including any rejections. In the joint law of a stationary input and this step,
+\[
+       \norm{Y_u(U')-Y_{Q_Au}(U)}_2
+                                 \le C\rho_\beta\norm{u_A}.    \tag{22}
+\]
+To prove the estimate use the local frame of Section~13 at each updated site. With overwhelming probability the staples, current site and $p$ are within $C\eps L_\beta$ of identity. In these frames the relative reference link is identity. Write $z_p=\eps^{-1}\log p$ there, using a bounded cutoff extension as before. It is fixed given the neighbors. For the proposed value,
+\[
+        \eps^{-1}\log(\ee^{\eps z_p}\ee^{-\eps z_x}\ee^{\eps z_p})
+                       = 2z_p-z_x+O(\eps^2 L_\beta^3).
+\]
+Indeed simultaneous negation in the three factors inverts the product, eliminating the quadratic term from the log. For (10) the probability of rejection here is at most $C\eps^4 L_\beta^6$ by (11). A rejection costs at most $C L_\beta$ in scaled coordinates. Thus $z_x(U')+z_x(U)-2z_p$ has $L^2$ norm at most $C\eps^2 L_\beta^4$. For the quaternion reflection the rejection term is zero.
+
+After centering conditionally on the other parity, the sum of the two coordinates is centered about $2\mathcal P_A z_x$ by invariance. Centering reduces the squared norm. These errors are conditionally independent across the updated sites, including the independent acceptance draws. Pair with $u_A$ and sum in squared mean to approximate $Y_u(U')$ by $(2\mathcal P_A-I)Y_u(U)$. Twice (21) completes (22). This argument controls the random output itself before averaging over the decisions.
+
+\parttitle{20}{Paying for a sequence of updates}
+Write $u_k$ for the coefficient just after step $k$ obtained by pulling the terminal coefficient $u$ backward through all later Gaussian updates. Thus $u_0=Gu$. For a heatbath at $k$ put $w_k=(u_k)_{A_k}$. The energy identity in Section~2 gives
+\[
+  \sum_{k\ {\rm heat}} d_{w_k}
+                 = |u|_*^2-|Gu|_*^2=\Delta,\qquad
+              \sum_{k\ {\rm heat}}\norm{w_k}^2\le C\Delta.      \tag{23}
+\]
+Reflections cost no energy, and $\norm{u_k}\le C |u_k|_*\le C$ at every step because $D$ has bounded operator norm. By Cauchy,
+\[
+         \sum_{k\ {\rm heat}}\norm{w_k}\le C\sqrt{n_H},
+       \qquad
+         \sum_{k\ {\rm refl}}\norm{(u_k)_{A_k}}\le C n_Q .
+\]
+Each true transition is a contraction of $L^2(\pi)$ by Jensen and stationarity. Telescope the one-step differences (21) and (22), averaging over the reflection decision where necessary. The displayed sums give the second assertion of (12). There is no requirement that the intermediate true functions be linear.
+
+For plain heatbath evolution the bound holds through diffusive time $O(r^2)$. A direct sum using only $\norm{u_k}\le C$ would give $O(\rho_\beta r^2)$ and would fail to justify that time scale. A dyadic schedule of length comparable to $r$ with a fixed pass count needs only $O(\log r)$ heatbaths.
+
+More generally the error in (12) still tends to zero whenever
+\[
+            \sqrt{n_H}+n_Q=o\big(\beta/(\sqrt r\,L_\beta^4)\big).
+\]
+Thus one can let the number of dyadic passes grow like $\log r$ to make both the Gaussian residual and the error of transfer tend to zero. Here $r\le\sqrt\beta$ and $r\to\infty$.
+
+\parttitle{21}{The noise in a heatbath}
+We need an estimate with a factor $\norm w^2$ for the conditional characteristic function of $\xi_w$ in Section~18. For $|t|\le T$ and $\norm w\le C$ let $\phi(t)=\mathcal P_A\exp(\ii t\xi_w)$. Then
+\[
+        \norm{\phi(t)-\ee^{-t^2d_w/2}}_1
+                          \le C_T\eps^2 L_\beta^3 \norm w^2 .  \tag{24}
+\]
+To prove it let $E_w=S_v-\xi_w$, with $\mathcal P_A E_w=0$. By (20),
+\[
+ \begin{split}
+   \norm{\mathcal P_A(E_w\ee^{\ii t\xi_w})}_1
+     &=\norm{\mathcal P_A(E_w(\ee^{\ii t\xi_w}-1))}_1\\
+     &\le |t|\norm{E_w}_2\norm{\xi_w}_2
+                        \le C|t|\eps^2 L_\beta^3 \norm w^2 .
+ \end{split}
+\]
+Here the subtraction of one uses the conditional centering before estimating the norm.
+
+For the score contribution integrate by parts in parity $A$ given its complement. The derivative $V_v\xi_w$ is $d_w$ where the cutoffs are one. The conditional expectation of the absolute derivative error has $L^1$ norm at most $C_P\beta^{-P}\norm w^2$ on typical data, since $V_v$ acts only on $z_A$, keeping its conditional mean fixed. Thus
+\[
+      \norm{\phi'(t)+td_w\phi(t)}_1
+                         \le C|t|\eps^2 L_\beta^3 \norm w^2 .
+\]
+Use the Gaussian integrating factor beginning at zero to obtain (24). This proof covers both concentrated and spatially diffuse coefficients.
+
+\parttitle{22}{The distributional comparison}
+\begingroup\linespread{1.53}\selectfont
+For a single heatbath with terminal coefficient $u_k$ one has the exact conditional factorization
+\[
+          \mathcal P_{A_k}\ee^{\ii tY_{u_k}}
+                  =\ee^{\ii t\mathcal P_{A_k}Y_{u_k}}\,\phi_k(t)
+\]
+where $\phi_k$ is (24) at $w=w_k$. Replace the first factor by $\exp(\ii tY_{u_{k-1}})$ using (21) and the second by $\exp(-t^2 d_{w_k}/2)$ using (24). The combined error in $L^1$ is at most
+\[
+          C_T\big(\rho_\beta\norm{w_k}
+                              +\eps^2 L_\beta^3\norm{w_k}^2\big).
+\]
+For a reflection the Lipschitz estimate on the exponential and (22) give the error $C_T\rho_\beta\norm{(u_k)_{A_k}}$, with no variance term. Telescope using $L^1$ contraction and (23). The scalar factors have modulus at most one. This proves Theorem~\ref{dyn}.\hfill$\square$
+
+A consequence is convergence of fixed moments for the normalized differences whenever their limiting covariance exists. Here are details to justify the use of moments. In a patch, (14) gives an upper bound also for $D$. On larger cubes localize $D$ by the same partition as in Section~14. Its off-diagonal blocks are bounded, giving the same $C\eps^2/K^2$ localization error in either direction. Hence $D\preceq C B$ for the localized choice of $B$ there. On $\pi_c$ the tilted variance bound of \cite[Section 20]{layer} yields a centered sub-Gaussian bound with proxy $(u,B^{-1}u)\le C|u|_*^2$. Returning to $\pi$ costs a negligible error at any fixed moment order. Each terminal marginal is still $\pi$, so the same fixed moment bounds apply to differences, regardless of their dependence.
+
+For any fixed polynomial $p$ and vanishing error in (13) at every bounded $t$, this also gives
+\[
+  \norm{\mathcal K p(Y_u)
+     -\E_{\zeta} p(Y_{Gu}+\sqrt{\Delta}\,\zeta)}_2=o(1)
+\]
+with $\zeta$ independent standard normal. First pass from $L^1$ to $L^2$ on characteristic functions by boundedness. Approximate the monomial $x^k$ by $((\exp(\ii h x)-1)/(\ii h))^k$. The pointwise error is at most $C_k |h| |x|^{k+1}$. Take the large-$\beta$ limit first, then $h\to0$. The moment bounds apply to both sides by Jensen.
+
+
+\endgroup
+\parttitle{23}{The slowest plane}
+Let $\theta_{\min}$ denote the smallest angle from Section~3 for $D$ and let $\lambda_1=12\sin^2(\pi/(4s))$. Put
+\[
+               \vartheta_*=\sqrt{(\lambda_1+\eps^2\mu_*^2)/3}.
+\]
+Under (8),
+\[
+                \theta_{\min}/\vartheta_*\longrightarrow 1
+                       \quad\text{in probability}.             \tag{25}
+\]
+Indeed $1-\cos\theta_{\min}=\lambda_{\min}(T)$ for the matrix $T$ in Section~3. The diagonal estimate (17) reduces this smallest eigenvalue to $(1+o(1))\lambda_{\min}(D)/6$. When $s\eps$ is bounded, (14) gives the result in one patch by taking $\delta$ arbitrarily small.
+
+For $s\eps\to\infty$, localization of $D$ gives the lower bound
+\[
+ \lambda_{\min}(D)\ge
+              (1-2\delta)\eps^2\mu_*^2-C\eps^2/K^2 .
+\]
+For an upper bound, in the central patch take a first Dirichlet eigenfunction of the patch times a unit eigenvector of $\Msc$ at $\mu_*^2$. In its local frame (14) bounds the quotient by
+$(1+2\delta)(\eps^2\mu_*^2+C\eps^2/K^2)$. Take $K$ arbitrarily large and $\delta$ arbitrarily small. Here $\lambda_1=o(\eps^2)$. Since $1-\cos\theta\sim\theta^2/2$ the claimed factor in (25) follows.
+
+In particular the schedule can be chosen using only the asymptotic lower angle, without estimating the exterior-dependent spectrum. The scale $\vartheta_*^{-1}$ is comparable to $r$. For $\SU(2)$ with defining trace, $\mu_*^2=0.4789342437\ldots$ in the conventions of \cite{layer}.
+
+\parttitle{24}{Uniform upper and lower bounds}
+\begin{cor}\label{rates}
+Take $n=\lceil a_*/\vartheta_*\rceil$ and $p$ fixed passes of Section~6. The worst lost fraction in (1) over nonzero linear tests $Y_u$ is at most $\rho^{2p}+o(1)$ in probability. The same holds for dyadic passes with $N=O(r)$ and $N\vartheta_*\ge a_*-o(1)$. Two passes therefore give an asymptotic loss below $0.00223$. To reduce the worst loss below any fixed value in $(0,1)$ takes order $r$ steps among heatbath and reflection words. Heatbaths alone take order $r^2$.
+\end{cor}
+
+The first statements follow from (4)--(6), (12) and (25). Normalize in star norm and use the first inequality of (12) on the input and output, with homogeneity. The uniform bound does not require a union over vectors or words.
+
+For a lower bound take the slowest plane. In ordinary orthonormal plane coordinates the two lines are at angles $\pm\theta_{\min}/2$ from their bisector. On the unit bisector either projection or reflection differs from the identity by at most $2\sin(\theta_{\min}/2)$. Telescoping on this vector by contractions shows that any word of length $o(r)$ retains norm $1-o(1)$. Even averaging words with that hard budget gives the same lower bound. For heatbaths alone a word of length $h\ge1$ has norm at least $\cos^{h-1}(\theta_{\min})$ by (3) and deleting repeated projections. Alternation attains this bound on the full Gaussian linear space for $h\ge2$. At $h\vartheta_*^2\to t>0$ its squared norm tends to $\ee^{-t}$. Equation (12) transfers these assertions for fixed words.\hfill$\square$
+
+These counts measure conditional memory in (1). They do not bound convergence in total variation from prescribed nonstationary Wilson starts.
+
+\parttitle{25}{Mode laws on the screening scale}
+Assume $s\eps\to c\in[0,\infty)$. For fixed positive indices $j=(j_1,j_2,j_3)$ set
+\[
+ f_j(x)=s^{-3/2}\prod_{k=1}^3
+                 \sin\frac{\pi j_k(x_k+s)}{2s},\qquad
+ \lambda_j=4\sum_{k=1}^3\sin^2\frac{\pi j_k}{4s},\qquad
+ \lambda_j^0=\pi^2|j|^2/4.
+\]
+Let $T(x)$ now denote the ordered lower spatial transport from zero to $x$. For descendants $V,W$ as in (1) measure
+\[
+        X_j=\frac{\sqrt{\lambda_j}}{\sqrt2\,\eps}
+               \sum_x f_j(x)\Pi\big(T(x)V_x W_x^*T(x)^*-I\big).
+\]
+For an internal eigenvalue $\mu^2$ of $\Msc$ write
+\[
+       w_{j,\mu}=\sqrt{(\lambda_j^0+c^2\mu^2)/3},
+       \qquad v_{j,\mu}=\frac{\lambda_j^0}{\lambda_j^0+c^2\mu^2}.
+\]
+
+\begin{theorem}\label{modes}
+For any fixed finite list of distinct $j$, the law given $\omega$ tends in probability to independent centered Gaussian vectors with covariance diagonal in the eigenspaces of $\Msc$. The entry for $\mu^2$ is
+\[
+ \begin{cases}
+ v_{j,\mu}\big(1-\operatorname{sinc}^{2p}(\alpha w_{j,\mu})\big)
+    &\text{for $p$ dyadic passes with $N/s\to\alpha$,}\\
+ v_{j,\mu}\big(1-\ee^{-\tau w_{j,\mu}^2}\big)
+    &\text{for $h$ alternating heatbaths with $h/s^2\to\tau$.}
+ \end{cases}                                                    \tag{26}
+\]
+Here $\alpha,\tau$ are finite and nonnegative. The same first formula holds for Section~6 with $n/s\to\alpha$. Fixed joint moments converge in probability and in mean.
+\end{theorem}
+
+\parttitle{26}{Concentration of the mode frequency}
+Work in a single patch. In its axes take a unit internal eigenvector $X$, set $\lambda'=\lambda_j+\eps^2\mu^2$ and $u=\sqrt{\lambda'} f_j X$. Put $y=D_{\rm d}^{-1/2}u$ and $t=\lambda'/6$. Then $|u|_*=1+O(\delta)+o(1)$ on the events of (14). For $\norm z_{T^{-1}}^2=(z,T^{-1}z)$,
+\[
+            \norm{(T-t)y}_{T^{-1}}
+                        \le O(\delta)t+o(t).                   \tag{27}
+\]
+Indeed the left side equals $|D D_{\rm d}^{-1}u-tu|_*$. Replacing $D_{\rm d}^{-1}$ by $I/6$ costs at most $C\eps^2 L_\beta^2\sqrt{\lambda'}=o(\lambda')$, by (17) and the upper bound on $D$. The remaining term is $|(D-D_0)u|_*/6$ since $D_0 u=\lambda'u$. Relative form comparison (14) bounds it by $C\delta (u,D_0u)^{1/2}=C\delta\lambda'$.
+
+In the $T^{-1}$ metric the spectral mass outside $[(1-\gamma)t,(1+\gamma)t]$ is thus at most $(O(\delta)+o(1))^2/\gamma^2$ for each $\gamma>0$. In this window the eigenvalue is $1-\cos\theta$, and $s\theta$ differs from $w_{j,\mu}$ by $O(\gamma)+o(1)$. The first projection in a pullback loses only $O(\lambda')$ in squared norm by (2). It preserves each principal plane. All further projections in the alternating schedules give exactly the factors (3). First send $\beta\to\infty$, then $\delta$ and $\gamma$ to zero in that order.
+
+For example the plane need not be identified with one fixed eigenvector of $T$. Nearby eigenvalues may split in the random exterior. Estimate (27) controls the entire projection to their cluster. If $B(\theta)$ is any bounded multiplier constant on each plane and varying by at most $\eta$ on the indicated window of low eigenvalues, the error of treating it as constant on $y$ is bounded in the weighted norm by $C\eta+C'\norm B_\infty(O(\delta)+o(1))/\gamma$. This follows by orthogonality of spectral projections.
+
+\parttitle{27}{From one direction to a family of modes}
+To make the joint conclusion explicit, let $P$ be the first projection in the pullback. If there are no steps the conclusion is immediate. For either schedule with at least one step, $G^*G$ in the star metric equals $P$ times the squared product of cosines on each plane. These scalar factors are constant on the whole plane, hence commute with $P$. By (27), on each of the stated inputs the action of this scalar operator differs in norm by a vanishing amount from multiplication by the corresponding loss in (26), namely the expression subtracted from one inside the parentheses. Use (4) or (6) in the first case and $(\cos\theta)^{2(h-1)}$ in the second. This includes $\alpha=0$ and $\tau=0$ by a direct bound on the sum of squared gap angles. Moreover $|Pu-u|_*=O(\sqrt{\lambda'})$.
+
+Distinct normalized inputs of Section~26 are orthonormal in the $D_0^{-1}$ metric, hence asymptotically orthonormal in the star metric as $\delta\downarrow0$. This proves the corresponding diagonal loss for each fixed linear combination, including degeneracies. Restoring $\sqrt{\lambda_j}$ instead of $\sqrt{\lambda'}$ gives $v_{j,\mu}$. Apply (13) to those combinations and use Section~22 for moments.
+
+Finally, \cite[Section 29]{layer} compares the two log fields to the measured relative product. For clarity, the Taylor error is $O(\eps L_\beta^2)$ per scaled site, hence $O(\eps L_\beta^2\sqrt s)$ after summation. The frame error in coefficient norm is $o(\sqrt{\lambda_j})$, which is $o(1)$ in star norm. Each descendant has the correct marginal and the means cancel, so the same estimates hold without independence given $\omega,Z$. The residual common rotation commutes with $\Msc$. Average over the independent reference $Z$ and use the fixed higher moment bounds and negligible exceptional events. This proves Theorem~\ref{modes}.\hfill$\square$
+
+
+\parttitle{28}{Finite mathematical checks}
+The script \cod{tests/dyadic\_gaussian.py} compares the two sides of (4) as integer polynomials, after multiplying by $N$ and using the second-kind Chebyshev polynomial on the right, up to $N=512$ along powers of two. It also compares 414 plane calculations and 20 independent dense Gaussian calculations with (3). The largest absolute singular-value discrepancy in the latter was below $4\times10^{-13}$ in our run.
+
+For the massless Dirichlet cubes the following are operator norms on linear functions with $2N-1$ half sweeps. The two columns compare two passes and plain heatbaths at the same count.
+\begin{center}\small
+\begin{tabular}{@{}rrrrr@{}}
+\toprule
+$R$&$N$&Steps&Dyadic&Heatbath\\
+\midrule
+5 &16 &31 &0.043735&0.353438\\
+10&32 &63 &0.047240&0.530304\\
+16&64 &127&0.011008&0.583539\\
+31&64 &127&0.047143&0.859105\\
+48&128&255&0.039966&0.877626\\
+\bottomrule
+\end{tabular}
+\end{center}
+The script \cod{tests/dyadic\_bound.py} encloses the constants in (5) by interval arithmetic. The schedule generator \cod{tests/refresh\_plan.py} checks 16,385 budgets and reports finite angle meshes. The meshes can show deviations at small budgets and give no uniform certificate.
+
+Finally \cod{tests/staple\_reflection.py} checks (10) on $\SU(l)$ for $l=2,3,4,6$, each with 64 sets of random tangent directions. When the step was halved from $0.025$ to $0.0125$, the root mean square tangent residual and action change gave estimated powers within $0.001$ of five and six, respectively. It also checks involution, gauge changes, unitarity, determinant and detailed balance.
+
+\parttitle{29}{A finite Wilson comparison}
+We use the paired $\SU(2)$ calculation of \cite[Sections 37--39]{layer} with its 32 smoothing steps on the spatial transport. Take $24^3\times8$ sites, with identity, commuting and Haar starts given equal weight. For each start the main run uses twelve independent chains, 1,024 initial outer cycles, then 32 measurements at stride twelve. An outer cycle consists of one heatbath sweep and two full reflections. Two copies split at each measurement. They continue independently in the temporal cubes only. We average over all time layers within each sample. The outer chains stay unchanged.
+
+Write $S_1$ for the measured squared length of $X_{111}$ divided by three and $S_2$ for the corresponding average over permutations of $(1,1,2)$. The experiments compare three choices of transition.
+\begin{enumerate}
+\item The fixed cycle uses two heatbath half sweeps followed by eight reflection half sweeps. We use eight or 48 cycles, giving 80 or 480 steps.
+\item Plain heatbaths use $N,2N-1$ or 80 steps.
+\item The dyadic schedule uses the same three counts. For 80 steps we repeat the gaps and truncate after the last available step.
+\end{enumerate}
+Here $N=16$ at $R=5$ and $N=32$ at $R=10$. The fixed cycles use the same exterior and inner random streams as the main scan of \cite{layer}. All 432 group summary numbers checked for these fixed controls agreed exactly. They do not supply independent confirmations. The other two schedules share the exterior and use separate inner streams.
+
+A repeat at $R=5$ uses fresh seeds, sixteen chains for each start, 1,536 initial cycles and 48 measurements at stride twelve. None of these finite lattices obeys the period separation in (8).
+
+\parttitle{30}{A resonance and a slow first mode}
+Each table entry is $(S_1,S_2)$ rounded to three decimals. $F,H,D$ denote fixed cycles, heatbaths and the dyadic schedule, respectively. $D_2$ here means two passes, taking 31 or 63 steps. The last two rows are the fresh repeats.
+\begin{center}\small
+\begin{tabular}{@{}rrcccc@{}}
+\toprule
+$\beta$ & $R$ & $F_{80}$ & $H_{80}$ & $D_2$ & $F_{480}$\\
+\midrule
+12&5& .790, .735 & .793, .897 & .803, .896 & .804, .894\\
+48&5& .938, .738 & .933, .976 & .935, .985 & .953, .974\\
+192&5& .962, .739 & .988, .992 & .989, .991 & 1.005, .989\\
+12&10& .526, .690 & .493, .680 & .527, .691 & .529, .694\\
+48&10& .834, .911 & .698, .885 & .837, .906 & .830, .913\\
+192&10& .954, .973 & .776, .934 & .954, .972 & .944, .979\\
+\midrule
+48&5& .934, .743 & .938, .978 & .943, .971 & .947, .974\\
+192&5& .985, .744 & .987, .994 & .980, .999 & .985, .988\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+The second mode at $R=5$ is sensitive to the fixed spacing. The massless prediction at 80 steps is $0.739866$ from \cite[Eq.~(28)]{layer}. In contrast, for $R=10$ plain heatbaths lose much of the first mode in this budget.
+
+For a paired comparison subtract $F_{480}$ on the same chains. Estimate the standard error from chain means separately in each initial group, combining the three independent groups at equal weights. The largest absolute difference in estimated standard errors among the two modes and six main settings was $44.27$ for $F_{80}$, $14.39$ for $H_{80}$, $2.70$ for $D_{80}$ and $2.24$ for $D_2$. For the fresh repeats the corresponding numbers were $61.35$, $1.35$, $1.80$ and $2.05$. The long control can itself retain memory.
+
+
+\parttitle{31}{Computational cost and limitations}
+The number of half sweeps and the elapsed time answer different questions. For a local timing comparison we run \cod{numerics/dyadic\_timing.py} with the same periods, $\beta=192$ and 36 chains. It measures one descendant on all eight time layers, synchronizing the device before and after each run. It excludes exterior evolution, allocating copies and measuring observables. After two untimed rounds for compilation and warmup it cycles the order of the five comparisons over 25 rounds.
+
+On one GeForce RTX 4090 the median times in milliseconds were
+\begin{center}\small
+\begin{tabular}{@{}rrrrrr@{}}
+\toprule
+$R$&$F_{80}$&$H_{80}$&$D_{80}$&$D_2$&$F_{480}$\\
+\midrule
+5&14.34&21.87&15.16&5.94&86.87\\
+10&96.30&148.48&95.52&74.69&578.05\\
+\bottomrule
+\end{tabular}
+\end{center}
+For $D_2$ the interquartile intervals were $[5.93,5.96]$ and $[74.65,74.81]$ milliseconds respectively. At equal count $D_{80}$ took a little longer than $F_{80}$ at the smaller radius.
+
+The measured times are machine dependent. Fixed and plain schedules each call the heatbath kernel a different number of times. Updating a parity with independent noise costs more here than reflecting it. The numbers apply only to the measured part of this implementation.
+
+In the statistics of Section~30 the largest absolute standardized change between early and late halves across individual start groups for the two modes was $2.85$ in the main run and $3.33$ for fresh seeds. Shared bias, outer-chain drift, small volumes and finite frame choices remain possible. No observation-window cutoff was used to remove chains. The measurements are finite comparisons of algorithms, with no equilibrium certificate.
+
+
+\parttitle{32}{Scope and references}
+The comparison for the nonlinear conditional law uses the static Hessian and common-chart results of the companion draft. Independent scrutiny of those inputs is particularly important. The sixteen declarations in \cod{formal/ColorSchedule.lean} cover finite identities and inequalities including projection, energy loss, the dyadic product and the kernel sum. The Wilson comparison, the asymptotics and the experiments have no formal verification claim.
+
+The stationary two-descendant calculation can be used to design conditional measurements. It leaves the preparation of the exterior and any mixing of the full four-dimensional field unresolved. In particular the algorithmic angle in (25) is not an energy of the physical transfer operator.
+
+\begingroup\linespread{1.38}\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{2pt}\setlength{\parskip}{0pt}
+\bibitem{layer} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2227b2a3a6c61cd4508e3159aea30e44af476901/papers/layer-screening.pdf}{Screening of fluctuations on one conditional layer of Wilson theory}, companion review manuscript.
+\bibitem{wolff} U. Wolff, \href{https://doi.org/10.1016/0370-2693(92)91972-C}{Dynamics of hybrid overrelaxation in the Gaussian model}, Phys. Lett. B 288 (1992) 166--170.
+\bibitem{hk} I. Horv\'ath and A. D. Kennedy, \href{https://arxiv.org/abs/hep-lat/9708024}{The LHMC algorithm for free field theory. Reexamining overrelaxation}, arXiv:hep-lat/9708024.
+\bibitem{fp} C. Fox and A. Parker, \href{https://arxiv.org/abs/1505.03512}{Accelerated Gibbs sampling of normal distributions using matrix splittings and polynomials}, arXiv:1505.03512.
+\bibitem{zc} D. Zheng and S. Chen, \href{https://arxiv.org/abs/2610.06150}{Polynomial acceleration of alternating projections. Chebyshev acceleration, convergence rates, and retractions}, arXiv:2610.06150.
+\bibitem{bl} A. V. Kolesnikov and E. Milman, \href{https://arxiv.org/abs/1310.2526}{Brascamp--Lieb-type inequalities on weighted Riemannian manifolds with boundary}, arXiv:1310.2526.
+\end{thebibliography}
+\endgroup
+\end{document}

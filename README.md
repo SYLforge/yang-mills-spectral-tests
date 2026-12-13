@@ -4,6 +4,10 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Scheduling heatbaths and reflections on a conditional Wilson layer**](papers/color-schedule.pdf) · [TeX](papers/color-schedule.tex) · [Lean](formal/ColorSchedule.lean) · [Schedule generator](tests/refresh_plan.py) · [CUDA comparison](numerics/dyadic_layer.py)
+
+Start both copies from the same stationary draw. Each step updates one parity, alternating throughout. A heatbath at step one followed by heatbaths at gaps $1,2,4,\ldots,N/2$ with reflections in between gives the exact signed factor $\sin(N\theta)/(N\sin\theta)$ on each Gaussian plane. The draft derives a uniform comparison on linear tests for pinned Wilson layers using the [static estimates](papers/layer-screening.pdf). It treats the error of a paired measurement, with no guarantee of convergence from arbitrary exterior configurations. The Gaussian full-space norm estimate has a narrower nonlinear analogue here.
+
 [**Screening of fluctuations on one conditional layer of Wilson theory**](papers/layer-screening.pdf) · [TeX](papers/layer-screening.tex) · [Lean](formal/LayerScreening.lean) · [Bond Hessian](tests/mass_hessian.py) · [Green function](tests/screen_green.py) · [Update bias](tests/sine_control.py) · [Paired samples](numerics/sine_layer.py)
 
 For a compact connected semisimple group, freeze everything except one cube of parallel links in one time step, with the exterior drawn from the Wilson law. We propose a Dirichlet Green function comparison with a shift proportional to the adjoint Casimir, and a weak-coupling normal limit for spatial sine modes. In the defining SU(2) case the shift is approximately $0.47893424/\beta$.
@@ -217,6 +221,29 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Reproduce the two-color schedules
+
+```sh
+python -I -B tests/refresh_plan.py --steps 16 --passes 2
+python -I -B tests/refresh_plan.py
+python -I -B tests/dyadic_gaussian.py
+python -I -B tests/dyadic_bound.py
+python -I -B tests/staple_reflection.py
+```
+
+The example spends 31 single-parity steps, with heatbaths at 1, 2, 4, 8, 16, 17, 19, 23 and 31. For general budgets the first heatbath is shared between successive passes. The tests use the Python standard library, NumPy, python-flint and SciPy. For the optional CUDA runs save the reference data by running the sine scan below, or use the saved sine scan from the screening check.
+
+```sh
+python -I -B numerics/sine_layer.py --scan > sine_scan.json
+python -I -B numerics/dyadic_layer.py --pilot
+python -I -B numerics/dyadic_layer.py --scan > dyadic_scan.json
+python -I -B numerics/dyadic_layer.py --repeat > dyadic_repeat.json
+python -I -B numerics/dyadic_summary.py dyadic_scan.json dyadic_repeat.json sine_scan.json
+python -I -B numerics/dyadic_timing.py --bench
+```
+
+Use a UTF-8 shell for redirection. The fixed-schedule control reuses random streams from the screening calculation. Its summary is compared directly. The fresh repeat uses new seeds. The timing script measures one descendant with outer updates and measurement excluded. Timings vary with the local machine.
 
 ## Check the conditional screening calculation
 
@@ -819,6 +846,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/ColorSchedule.lean
 lake env lean ../yang-mills-spectral-tests/formal/LayerScreening.lean
 lake env lean ../yang-mills-spectral-tests/formal/FaceAlignment.lean
 lake env lean ../yang-mills-spectral-tests/formal/TubeCenters.lean
