@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Magnetic response of a multicomponent Ginzburg–Landau condensate**](papers/gl-response.pdf) · [TeX](papers/gl-response.tex) · [Lean](formal/GLResponse.lean) · [Coefficients](tests/gl_coefficients.py) · [Field and energy](tests/gl_trial.py)
+
+In two dimensions let both the order parameter and the magnetic field vary. We propose a bulk energy estimate near the linear instability of the normal state, for either fixed or free mean induction. The error is relative to the cost of a finite component count. We also estimate the variance of the magnetic field and its correlation with total condensate density on minimizing sequences.
+
+The formula uses the variational Abrikosov ratio $\Gamma_k$. Its conditional identification with the triangular value uses [the preceding comparison](papers/magnetic-rank.pdf). The bounds in terms of $\Gamma_k$ and the finite trial calculations are separate from that identification. This continuum model does not specify a material or a transition temperature.
+
 [**Unit-length spin fields in a magnetic flux and the cost of a finite component count**](papers/magnetic-rank.pdf) · [TeX](papers/magnetic-rank.tex) · [Lean](formal/LandauRank.lean) · [Rational lower bounds](tests/rank_minorant.py) · [Interval upper bound](tests/triangular_spin.py)
 
 For constant abelian flux on an open square, optimizing over SU(2) vertex frames gives a unit spin in two complex components. In the weak-flux limit on large squares we obtain the proposed coefficient bounds $1.00243<e_2<1.013641$. The analytic argument uses rational sign certificates for the lower bound and an interval calculation on a triangular cell for the upper bound. It concerns a prescribed connection in two dimensions.
@@ -181,6 +187,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the Ginzburg–Landau calculations
+
+Use Python 3.12, NumPy 2.5.5 and python-flint 0.9.0. Keep [the rational signs](tests/rank_minorant.py) with the three scripts.
+
+```sh
+python -I -B tests/gl_coefficients.py
+python -I -B tests/gl_trial.py
+python -I -B tests/gl_coordinates.py
+```
+
+The coefficient and trial programs use ball arithmetic. The trial checks 24 energies by both the covariant gradient and the completed magnetic square. The coordinate examples are floating-point checks of curvature and phase conventions. None checks the full analytic theorem.
 
 ## Check the fixed-flux calculations
 
@@ -685,6 +703,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/GLResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/LandauRank.lean
 lake env lean ../yang-mills-spectral-tests/formal/TubeResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/GridInformation.lean

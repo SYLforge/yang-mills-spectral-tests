@@ -1,0 +1,813 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.605}
+\setlength{\parskip}{.58em plus .08em minus .04em}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\Corr}{\operatorname{Cov}}
+\newcommand{\LLL}{\mathcal L}
+\newcommand{\Eav}[1]{\left\langle #1\right\rangle}
+\newcommand{\Imx}{\operatorname{Im}}
+\begin{document}
+\pdfbookmark[1]{Magnetic response of a multicomponent condensate}{intro}
+{\linespread{1.14}\noteheading{Magnetic response of a multicomponent\\Ginzburg--Landau condensate}}
+\synopsis{We allow both the order parameter and the magnetic field to vary in a planar bulk problem near its upper critical field. The target accuracy is relative to the small energy cost of having only finitely many components.}
+
+Let $\psi$ have $k$ complex components, all of the same charge. Set $D_A=\nabla+\ii A$, $B=\partial_1 A_2-\partial_2 A_1$ and use the energy density
+\[
+   |D_A\psi|^2-(1+\eps)|\psi|^2
+             +\tfrac g2|\psi|^4+\tfrac\lambda2(B-1)^2 .
+\]
+Take fixed $\lambda>0$ and $a=g-1/\lambda>0$. Let $E_{k,\sigma}(\eps)$ be the limiting minimum per area on large free squares. For $\sigma=0$ the mean induction is free. For $\sigma=1$ require its mean to equal one.
+
+Write $\Gamma_k$ for the infimum of the total-density Abrikosov ratio of $k$ lowest-level sections on square magnetic tori. Define
+\[
+      m_0=\frac1{a+\sigma/\lambda},\qquad
+      m_*=\frac1{a\Gamma_k+\sigma/\lambda},\qquad
+                  \delta_k=\frac{m_0-m_*}{2}.
+\]
+\begin{theorem}\label{main}
+Uniformly for all integers $k\ge1$ and both choices of $\sigma$, as $\eps\downarrow0$,
+\[
+   \boxed{\quad
+       \frac{E_{k,\sigma}(\eps)}{\eps^2}+\frac{m_0}2
+                         =\delta_k\big(1+O(\eps)\big).\quad}
+\]
+\end{theorem}
+\readnote{AI-assisted manuscript for independent review. This is a continuum mean-field model. It makes no prediction of a material transition temperature.}
+
+\parttitle{1}{What is small in this estimate}
+The two numbers $m_0$ and $m_*$ use the same coupling constants. The first uses the algebraic lower bound one for an Abrikosov ratio. The second takes account of the spatial variation forced by having only $k$ components. The correction in Theorem~\ref{main} satisfies
+\[
+        \delta_k=\frac{a\,(\Gamma_k-1)}
+                        {2(a+\sigma/\lambda)(a\Gamma_k+\sigma/\lambda)} .
+                                                               \tag{1}
+\]
+In particular it is strictly positive and at most $C\exp(-2\pi k/\sqrt3)$ by Section~7. A bulk error bounded by a fixed multiple of $\eps^3$ alone could conceal this correction entirely.
+
+The proof works with $\Gamma_k$ as a variational number. It does not require knowing its exact value. Using the Gaussian minorant hypothesis specified in \cite[Section 4]{mag}, one can replace $\Gamma_k$ by
+\[
+        \Theta_k=\sum_{p,q\in\ZZ}
+                       \exp\!\left(-\frac Q2(p^2+pq+q^2)\right),
+                  \qquad Q=\frac{4\pi k}{\sqrt3}.
+\]
+The identification is conditional here. The finite tests and the proof of Theorem~\ref{main} in terms of $\Gamma_k$ do not need that hypothesis.
+
+For $k=2$, $g=2$ and $\lambda=1$ the finite ratio bounds alone give
+\[
+ \begin{array}{c|cc}
+     &m_* &\delta_2\\ \hline
+   \sigma=0 &[0.995778932,0.995779055]&[0.002110472,0.002110534]\\
+   \sigma=1 &[0.498942501,0.498942532]&[0.000528734,0.000528750].
+ \end{array}
+\]
+These are enclosures for the coefficients at the threshold. Section~35 identifies the rational calculation.
+
+All constants in the uniform estimates may depend on $g$ and $\lambda$. We take the limit of large squares at each fixed $\eps,k$ before comparing the resulting numbers. We claim no uniform finite-size estimate for arbitrarily fast growth of $k$ with the side length.
+
+\parttitle{2}{Which quantities follow from the energy}
+Write $\Eav{\cdot}$ for the area mean and $\norm{\cdot}_p$ for the corresponding normalized norms. Put
+\[
+            v=\psi/\sqrt\eps,\quad \rho=|v|^2,\quad
+            m=\Eav\rho,\quad \bar B=\Eav B .
+\]
+Use $\var$ and $\Corr$ for spatial variance and covariance. All estimates below on minimizing sequences are meant in the limit over the squares, so an additional $o(1)$ at fixed $k,\eps$ is understood.
+
+\begin{theorem}\label{resp}
+On any sequence approaching the limiting minimum, uniformly as in Theorem~\ref{main},
+\[
+ \begin{split}
+       |m-m_*|&\le C\sqrt{\eps\delta_k},\\
+       |\var(\rho)-(\Gamma_k-1)m^2|&\le C\eps\delta_k,\\
+       \left\|\frac{B-1}{\eps}+\frac{\rho-\sigma m}{\lambda}
+                    \right\|_2&\le C\sqrt{\eps\delta_k}.
+ \end{split}                                                     \tag{2}
+\]
+In particular
+\[
+ \begin{split}
+       \bar B&=1-(1-\sigma)\eps m_*/\lambda+
+                          O(\eps^{3/2}\sqrt{\delta_k}),\\
+       \frac{\var(B)}{\eps^2}&=
+             \frac{(\Gamma_k-1)m_*^2}{\lambda^2}
+                                             (1+O(\sqrt\eps)),\\
+       \frac{\Corr(B,\rho)}{\sqrt{\var(B)\var(\rho)}}&=-1+O(\eps).
+ \end{split}                                                     \tag{3}
+\]
+\end{theorem}
+The estimates concern averages and variances. They need neither pointwise alignment of the two fields nor a periodicity assumption on a minimizing sequence. The two signs of the fluctuations enter through a square in the magnetic energy.
+
+\parttitle{3}{Background and the scope of the claim}
+Abrikosov's account of the vortex lattice \cite{abr} explains the role of the lowest Landau level near the upper critical field. Moore, Newman, Bray and Chin \cite{moore} discuss a condensate of several components and a common gauge field. In particular their equations (12)--(15) relate induction, total density and a generalized Abrikosov ratio in the weak condensate regime.
+
+Periodic scalar solutions and their dependence on lattice shape are studied by Tzaneteas and Sigal \cite{ts}. For scalar bulk results and the separation of bulk and boundary effects, see Fournais and Helffer \cite{fh} and Fournais and Kachmar \cite{fk}. We use the dimensionless normalization on page one. In this normalization the bottom of the constant-field magnetic Laplacian at field one equals one, so the quadratic instability of the normal state occurs at $\eps=0$ in the bulk.
+
+Our question concerns variational bounds at fixed $g,\lambda$ for free squares of increasing size. The density can have any positive number of components and the magnetic field can vary. We seek uniform control of the difference from the energy obtained by replacing the total density ratio by one. No uniqueness of a lattice, crystallization of general minimizers, or dynamics in physical time is asserted.
+
+A separate issue is the minimization of the ratio in the lowest level. We use the companion manuscript \cite{mag} for bounds and for the conditional evaluation. The problem of minimizing the magnetic energy of a unit vector treated there has a prescribed connection and a pointwise length constraint. Both of those assumptions change here.
+
+\parttitle{4}{Proof strategy}
+There are three difficulties in transferring a lowest-level inequality to this variational problem.
+
+\topic{The domain can be arbitrarily large}
+The norm of a vector potential can grow with the side length even when the induction is close to constant. Sections~12--16 absorb the long-scale part into a change of coordinates. The map has small distortion in mean square. The remaining potential may be large on a small set, where a cutoff removes it.
+
+\topic{The quartic term is sensitive to concentration}
+A comparison through an ordinary $L^2$ projection need not preserve a fourth moment. In Sections~9--11 we replace the quartic function at large radius by a linear continuation. A commutator bound shows that this continuation leaves the relevant lowest-level lower bound intact, uniformly in the number of components.
+
+\topic{An absolute error loses the signal}
+Sections~17--22 keep two different error estimates. Terms with only one small factor are estimated in $L^2$. Products of two small factors are estimated in $L^1$. The continued potential and its square root are both Lipschitz, allowing these estimates to be used separately. The error is then proportional to the energy in (1).
+
+Sections~24--27 give the matching upper bound by deforming periodic minimizers of the ratio. Sections~28--35 give a more explicit triangular trial and numerical enclosures. Under the conditional evaluation of $\Gamma_k$, that trial shows that the relative order $O(\eps)$ cannot be improved to $o(\eps)$ for fixed $k$.
+
+\parttitle{5}{Free squares and the bulk limit}
+Take squares of side $L$ and smooth competitors up to the boundary. One can also use $H^1$ fields on each finite square by density and the embedding in $L^4$. For fixed mean induction the approximation can be corrected by an affine potential. The mean constraint applies to $B$ and leaves the boundary values of $A$ free. The zero order parameter with $B=1$ gives energy zero. The energy is bounded below by $-(1+\eps)^2/(2g)$.
+
+Radially clipping $|\psi|$ to $\sqrt{(1+\eps)/g}$ cannot increase the energy. The radial projection is contractive and commutes with phase rotations, so this follows for the kinetic term by parallel differences. After clipping one can set $\psi$ to zero on a collar of fixed width at cost at most $C/L$ per area. Use a cutoff $\chi$ joining zero to one with $|\nabla\chi|^2\le C(1-\chi^2)$. Then
+\[
+             |D_A(\chi\psi)|^2\le |D_A\psi|^2+
+                    \frac{|\nabla\chi|^2}{1-\chi^2}|\psi|^2
+\]
+on its transition set, with the evident bound where it is constant.
+
+Tile a much larger square by copies of this square, with the unused strip carrying $\psi=0,B=1$. A single potential exists for the assembled $L^2$ induction by solving a scalar Poisson problem on the large square. On each tile the difference from its old potential has zero curl, hence is a gradient. Adjust the phases on the tiles, which is possible because the fields vanish near their boundaries. The mean constraint is preserved if imposed. Taking near minimizers along a lower-limit sequence of tile sizes bounds the upper limit by the lower limit. This proves existence of $E_{k,\sigma}(\eps)$.
+
+\parttitle{6}{Two exact squares in the energy}
+Let $\LLL_A=D_{A,1}-\ii D_{A,2}$. With the boundary collar of Section~5 or with consistent magnetic periods, integration by parts gives
+\[
+            \norm{D_A v}_2^2=\norm{\LLL_A v}_2^2+\Eav{B\rho}.
+\]
+Write $R_0=\norm{\LLL_A v}_2$, $b_0=\sigma/\lambda$ and
+\[
+       Z_0=\frac{B-1}{\eps}+\frac{\rho-\sigma m}{\lambda}.
+\]
+Denote the energy per area of a given competitor divided by $\eps^2$ and shifted by $m_0/2$ by $D$. Completing squares gives
+\[
+ \begin{split}
+    D &= \frac{R_0^2}{\eps}+\frac\lambda2\norm{Z_0}_2^2
+           +\frac a2\Eav{(\rho-m_0)^2}+\frac{b_0}2(m-m_0)^2\\
+      &=\delta_k+\frac{a\Gamma_k+b_0}2(m-m_*)^2+
+              \frac a2(\Eav{\rho^2}-\Gamma_k m^2)
+                 +\frac{R_0^2}{\eps}+\frac\lambda2\norm{Z_0}_2^2 .
+ \end{split}                                                     \tag{4}
+\]
+For $\sigma=1$ the cross term uses $\bar B=1$. In both cases the first line is nonnegative. In the second line the term involving $\Eav{\rho^2}-\Gamma_k m^2$ can have either sign.
+
+In proving the lower bound it suffices to treat $D\le2\delta_k$. Then
+\[
+ \norm{\rho-m_0}_2\le C\sqrt{\delta_k},\qquad
+ R_0\le C\sqrt{\eps\delta_k},\qquad
+ \norm{B-\bar B}_2\le C\eps\sqrt{\delta_k}.                       \tag{5}
+\]
+In particular $\bar B=1+O(\eps)$. Only a mean square bound on the variation of $B$ is obtained here.
+
+\parttitle{7}{The variational ratio}
+On a square of side $L$ with $sL^2=2\pi N$, $N\ge1$ integral and $s>0$, take $A_s=(0,sx_1)$ and the conditions
+\[
+      f(x_1+L,x_2)=\ee^{-\ii sLx_2}f(x_1,x_2),\qquad
+      f(x_1,x_2+L)=f(x_1,x_2).
+\]
+Write $\LLL_s=\LLL_{A_s}$ and $P_s$ for projection onto its kernel componentwise. We take
+\[
+          \Gamma_k=\inf_{N\ge1}\ \min_{0\ne f\in\ker\LLL_s}
+                         \frac{\Eav{|f|^4}}{\Eav{|f|^2}^2}.
+\]
+The minimum for fixed $N$ exists by finite dimensionality. Rescaling to field one shows independence of $s$. Each component has $N$ scalar basis vectors by the one-dimensional oscillator decomposition in \cite[Section 7]{mag}.
+
+We use $1<\Gamma_k\le\Theta_k$. For strictness, the positive measures in \cite[Sections 9--10]{mag} at field one and mean density one satisfy $\nu(\{0\})=1$, $\widehat\nu(\{0\})\ge1/(2\pi k)$ and $\int\exp(-|x|^2/2)\dd\nu=\Eav{|f|^4}$. Their Fourier convention uses $2\pi$. Take any real smooth compactly supported function $p$ with $(\int p)^2>2\pi k\int p^2$, possible by dilation. Its autocorrelation $H$ has nonnegative transform. Thus
+\[
+        \int_{x\ne0} H(x)\dd\nu\ge\widehat H(0)/(2\pi k)-H(0)>0.
+\]
+On the support of $H$ the Gaussian dominates a positive constant times $H$. This gives a strictly positive excess uniform in $N$ for each $k$.
+
+\parttitle{8}{Projection and a change of cell}
+On the plane the kernel at the origin in symmetric gauge is
+\[
+          K_s(0,x)=\frac{s}{2\pi}\exp(-s|x|^2/4).
+\]
+At other centers the modulus is unchanged after translation. Applied to the magnetic extension of a torus function, this gives $P_s$ by \cite[Section 7]{mag} and scaling. In particular $\norm{P_s}_{{p\to p}}\le2$ for $1\le p\le\infty$.
+
+We need a more local identity. At a center taken as zero in the corresponding symmetric gauge, write $z=x_1+\ii x_2$. Then $\LLL_s=2\partial_z+s\bar z/2$, and
+\[
+         w(0)-P_s w(0)=-\frac1{2\pi}\int_{\RR^2}
+                \frac{\exp(-s|z|^2/4)}{\bar z}\,\LLL_s w(z)\dd z .
+                                                                 \tag{6}
+\]
+Use $2\partial_z(1/\bar z)=2\pi\delta_0$ distributionally and integrate by parts, with area measure in this integral. The kernel on the right has absolute integral $\sqrt{\pi/s}$. Hence the operator acting on $\LLL_s w$ in (6) is bounded on every $L^p$ above by this constant. This follows by translation of the center and Young's inequality applied to the periodic modulus. Approximation gives the identity also for $W^{1,1}$ sections.
+
+For the upper bound on $\Gamma_k$ take the bounded triangular vector in \cite[Section 12]{mag}. Cut it off on square tori of growing side with a collar of width one. The change of the second and fourth moments tends to zero. The new $\LLL_s$ derivative is supported on the collar with vanishing normalized $L^4$ norm. By (6) projection changes the fourth norm by $o(1)$. This proves $\Gamma_k\le\Theta_k$ and permits the conditional identification in Section~1.
+
+\parttitle{9}{A potential with bounded slope}
+Fix $0\le t\le T_0$, with $T_0$ independent of $k$. Write $V_t(r)=a(r^2-t)^2/2$ for $r\ge0$. For a large $M$ let $W_t$ equal $V_t$ on $[0,M]$ and its tangent at $M$ on the remainder of the ray. Then $0\le W_t\le V_t$. Both $W_t$ and $\sqrt{W_t}$ are Lipschitz with constants uniform in $t$, allowed to depend on $M$.
+
+\begin{lemma}\label{clip}
+A single $M$, depending on $T_0,a$, works for all square magnetic tori with $1/2\le s\le2$, all $k$, and all $f\in\ker\LLL_s$ in the inequality
+\[
+                 \Eav{W_t(|f|)}\ge \frac a2 t^2(1-1/\Gamma_k).
+                                                                 \tag{7}
+\]
+\end{lemma}
+
+For $V_t$ this follows by minimizing $\Gamma_k z^2-2tz+t^2$ in the mean density $z$. For the continued function we will show that every minimizing section for a fixed torus is uniformly bounded below the continuation radius.
+
+View $\CC^k$ as a real inner product space, with dot product $\Rea(v^*w)$. Let $G$ be the gradient of $W_t(|f|)$ in the vector argument and put $A_M(r)=\min(r^4,M^3 r)$. For $M$ sufficiently large, with constants independent of $M$,
+\[
+ \begin{split}
+      u\cdot G(u)&\ge c A_M(|u|)-C,\\
+      |v|\,|G(u)|&\le C\big(1+A_M(|v|)+A_M(|u|)\big).
+ \end{split}                                                     \tag{8}
+\]
+Indeed $|G(u)|\le C(1+\min(|u|^3,M^3))$. Compare $|u|$ and $|v|$ in the second line and use the positive slope at the continuation point in the first.
+
+\parttitle{10}{A local bound from the projected equation}
+On a fixed torus a minimum exists by finite dimensionality and linear growth at infinity. For a minimizing $f$, variations in the lowest level give $P_sG(f)=0$. Lift all sections to the plane. For any center $y$ let $\phi(x)=\exp(-|x-y|/R)$, with $R\ge1$. Then
+\[
+       \int\phi f\cdot G(f)=\int (I-P_s)(\phi f)\cdot G(f).
+\]
+Here the right side uses the plane projection. Its kernel is Hermitian, and the plane projection of the magnetically extended $G(f)$ vanishes. All integrations with $\phi$ are absolutely convergent by periodic bounds and Gaussian decay.
+
+Since $P_s f=f$, the last integral is bounded in absolute value by
+\[
+ \iint |K_s(x,z)|\,|\phi(x)-\phi(z)|\,|f(z)|\,|G(f(x))|\dd x\dd z .
+\]
+In the weight difference one may use either bound
+\[
+          |\phi(x)-\phi(z)|\le \phi(w)\,
+                   \frac{|x-z|}{R}\exp(|x-z|/R),\quad w=x,z.
+\]
+Apply (8) and in each term choose $w$ at the argument of $A_M$. Integrating the remaining Gaussian gives
+\[
+        \left|\int\phi f\cdot G(f)\right|
+                      \le\frac C R\int\phi(1+A_M(|f|)).
+\]
+Use the first inequality in (8) and fix $R$ large enough to absorb the last term. This gives $\int\phi A_M(|f|)\le C$ at every center. All integrals on this page are over the whole plane. The constant is independent of the torus, $k$ and $M$.
+
+\parttitle{11}{Consequences of the local bound}
+Since $r\le1+A_M(r)$ for $M\ge1$, applying the Gaussian projection formula at $y$ now gives $|f(y)|\le C$. Choose $M$ larger than this bound. The entire minimizing section is in the original part of the potential. The observation following (7) proves Lemma~\ref{clip}.
+
+There is a second application. Let $u$ minimize the ratio on a fixed torus with mean density one and value $\beta\le2$. Its Euler equation is
+\[
+                  P_s\big((|u|^2-\beta)u\big)=0 .
+\]
+This follows by differentiation of the ratio along every lowest-level vector. Apply the argument of Section~10 with $A_M(r)$ replaced by $r^4$ and $G(u)=(|u|^2-\beta)u$. Differentiating the Gaussian projection kernel covariantly then gives
+\[
+                      \norm u_\infty+\norm{D_{A_s}u}_\infty\le C.
+                                                                 \tag{9}
+\]
+Neither bound introduces a factor of $\sqrt k$. The integral estimates are in the Euclidean vector norm. In particular (9) is available along a sequence of ratios approaching $\Gamma_k$ since $\Theta_k\le\Theta_1<2$.
+
+For later use, if $w=f+h_1+h_2$ with $f=P_s w$, the Lipschitz properties give
+\[
+  \Eav{W_t(|f|)}
+       \le \left(\sqrt{\Eav{W_t(|w|)}}+C\norm{h_2}_2\right)^2
+                                                +C\norm{h_1}_1.    \tag{10}
+\]
+First subtract $h_2$ using the triangle inequality for the $L^2$ norm of the square root. Then subtract $h_1$ using the original continued potential. This order lets product errors enter with a single power of their $L^1$ norm.
+
+\parttitle{12}{Changing coordinates for the induction}
+Let $B$ be bounded on a square, regarded as a periodic scalar function, allowing a jump across the seam. Suppose $1/2\le s\le2$. Put $b=B-\bar B$ and $d=\norm b_2$. The following construction has no size-dependent constant.
+
+\begin{lemma}\label{map}
+There is a periodic Lipschitz displacement $X$ with $\norm{DX}_\infty\le1/4$ and $\norm{DX}_2\le Cd$, and a continuous periodic $H^1$ vector $Z$, such that
+\[
+ \begin{split}
+   B&=s\det(I+DX)+s\operatorname{div}Z+(\bar B-s),\\
+   \norm{DZ}_2&\le Cd,\qquad
+             \Eav{\one_{\{Z\ne0\}}}\le C d^2.
+ \end{split}                                                     \tag{11}
+\]
+\end{lemma}
+Use the Euclidean norm of matrices. The map $F(x)=x+X(x)$ is a bi-Lipschitz homeomorphism of the plane commuting with period translations. Indeed contraction solves for its inverse. Its Jacobian is between $(3/4)^2$ and $(5/4)^2$.
+
+The identity (11) is designed for a one-form. With $J(v_1,v_2)=(-v_2,v_1)$ the curl of $JZ$ is $\operatorname{div} Z$. The term $JZ$ is allowed to have large amplitude, but only on the exceptional set in (11). No bound on $\norm X_\infty$ independent of the size of the square is sought.
+
+We prove the lemma using a continuous truncation of a Sobolev displacement and a fixed point for a Jacobian equation. The truncation is applied before the nonlinear determinant is put on the right side of that equation.
+
+\parttitle{13}{A continuous Lipschitz truncation}
+Work on the periodic cover. For a continuous periodic vector $Y$ let $M_t(z)$ be its mean absolute oscillation about its mean on the ball of radius $t$ centered at $z$. Choose a Lipschitz $\zeta$ taking values in $[0,1]$, zero up to one and one from two onwards. For $\alpha>0$ put
+\[
+  r(x)=\sup_{z\in\RR^2,\ t>0}
+                 \big(t\zeta(M_t(z)/(\alpha t))-|x-z|\big)_+ .
+\]
+The supremum is finite since $M_t\le2\norm Y_\infty$. The function $r$ is periodic, 1-Lipschitz and depends continuously in uniform norm on $Y$. Indeed each $M_t$ changes by at most twice the uniform change of $Y$, and the factor $t$ cancels. For $u>r(x)$ we have
+\[
+                            M_u(x)\le2\alpha u.                 \tag{12}
+\]
+
+Let $K$ be a smooth nonnegative unit-mass kernel supported in the unit ball and write $K_\ell(x)=\ell^{-2}K(x/\ell)$. Set
+\[
+          T_\alpha Y(x)=(K_{2r(x)}*Y)(x)
+\]
+with the convention of point evaluation at zero radius. This operator is continuous for uniform convergence, by the continuity of $r$ in $Y$ and the modulus of continuity of the limiting vector. It does not increase the supremum norm.
+
+The output has Lipschitz constant at most $C\alpha$. To see this first use scale $\ell=2r(x)+\eta$ with $\eta>0$. At almost every point differentiation of the kernel costs at most $C\ell^{-3}$ including the variable-scale term, since $|\nabla\ell|\le2$. Subtract the mean on the ball before integrating the derivative and use (12). The estimate passes to the uniform limit as $\eta\downarrow0$.
+
+\parttitle{14}{Size of the exceptional set}
+If $Y\in H^1$ as well, then for $p=2$, or $p=4$ when $DY\in L^4$,
+\[
+  \Eav{\one_{\{r>0\}}}\le C_p\alpha^{-p}\norm{DY}_p^p,\qquad
+             \norm{D(T_\alpha Y)}_p\le C_p\norm{DY}_p.          \tag{13}
+\]
+If $r(x)>0$, some ball centered at $z$ has radius $t>|x-z|$ and $M_t(z)>\alpha t$. The ball Poincar\'e inequality implies that the mean of $|DY|$ on this ball is at least $c\alpha$. The ball of twice the radius about $x$ then has mean at least $c'\alpha$.
+
+Thus the first estimate follows from the maximal inequality on the periodic cover. For completeness, balls of radius larger than the side have mean at most a constant times the full-cell mean. The claim for them follows by H\"older. All smaller balls with centers in a fundamental square lie in a fixed enlargement. The weak $(1,1)$ maximal inequality there applied to $|DY|^p$ gives (13) after division by the area. Equivalently, select disjoint balls of large mean whose fivefold dilates cover the set in question.
+
+On $\{r=0\}$ the two vectors agree and their weak derivatives agree almost everywhere there. On the complement combine the Lipschitz bound with the first estimate of (13). This proves the second, with constant independent of $\alpha$.
+
+We will first use $p=2$ to treat arbitrary inductions. For the upper bound we will construct a smooth target with an $L^4$ bound and use the second exponent to reduce the error in the determinant.
+
+\parttitle{15}{The Jacobian equation}
+For periodic Lipschitz $X$, form
+\[
+          Y=\nabla\Delta^{-1}\!\left(b/s-\det DX\right).
+\]
+The right side in parentheses has zero mean since the integral of $\det DX$ vanishes by periodicity. This follows by the divergence formula for the determinant, first for smooth $X$ and then by approximation.
+
+The map $X\mapsto T_\alpha Y$ has a fixed point in the set of continuous periodic vectors with Lipschitz constant at most $C\alpha$ and sufficiently large supremum bound. In fact the determinant is uniformly bounded on this set. The periodic kernel of $\nabla\Delta^{-1}$ is integrable for each side, with a locally integrable singularity of order $|x|^{-1}$. Thus one can choose the supremum bound using the side and $\norm b_\infty$. The set is compact and convex in uniform norm.
+
+If $X_n\to X$ uniformly in this set, $\det DX_n\to\det DX$ in distributions. Use
+\[
+       \det DX=\partial_1(X_1\partial_2 X_2)
+                          -\partial_2(X_1\partial_1 X_2)
+\]
+and weak-star convergence of the bounded derivatives. Convolution with the integrable kernel gives uniform convergence of $Y_n$, by smooth approximation of the kernel in $L^1$. Section~13 gives continuity of the final map. Schauder's theorem proves the claim.
+
+At a fixed point, Parseval and (13) give
+\[
+        \norm{DY}_2\le 2d+C\alpha\norm{DX}_2
+                                 \le 2d+C'\alpha\norm{DY}_2 .
+\]
+Choose $\alpha$ small once and for all to absorb the last term and ensure $\norm{DX}_\infty\le1/4$. Put $Z=Y-X$. Expanding the determinant in (11) now gives the exact identity, and (13) proves the other bounds.
+
+\parttitle{16}{The potential and a removable exceptional set}
+Choose $s$ so that $sL^2/(2\pi)$ is a nearest integer to $\bar B L^2/(2\pi)$. In view of (5), $1/2\le s\le2$ for sufficiently small $\eps$ and large $L$. In the square there is a real scalar $\chi$ with
+\[
+        A=DF^{\mathsf T}A_s(F)+sJZ+(\bar B-s)(0,x_1)+\nabla\chi .
+                                                                 \tag{14}
+\]
+Indeed the pullback of the constant-field potential has distributional curl $s\det DF$, by approximation of the Lipschitz map. Equation (11) leaves a curl-free residual on a simply connected square. The affine term has supremum at most $\pi/L$.
+
+Let $\eta=\min(1,(2-|Z|)_+)$. It equals one wherever $Z=0$ and
+\[
+      \norm{\nabla\eta}_2+\norm{\eta Z}_2\le C d,\qquad
+                  \Eav{\one_{\{\eta\ne1\}}}\le C d^2 .          \tag{15}
+\]
+The derivative bound follows from the Sobolev chain rule. The other terms follow since $|\eta Z|\le2$ and $Z$ vanishes outside the exceptional set.
+
+Extend the collar-zero field $v$ from the square by magnetic translations compatible with the transformed cell, in the following precise sense. First set
+\[
+                         w(F(x))=\eta(x)\ee^{\ii\chi(x)}v(x)
+\]
+on the image of the square. Extend $w$ from this image to the plane using the multipliers of Section~7. The image is a fundamental domain by periodicity of the displacement. The zero collar makes the extension consistent. We use (14) only in the original square, so $\chi$ needs no boundary condition.
+
+\parttitle{17}{A local decomposition of the derivative}
+We continue with the clipped, collar-zero competitors from Section~5 and suppose (5) holds. There is a decomposition
+\[
+             D_Av=U+V,\qquad
+             \norm U_\infty\le C,\quad \norm V_2\le C\sqrt{\delta_k}.
+                                                                 \tag{16}
+\]
+The field $v$ itself has such a decomposition by clipping at a constant larger than $\sqrt{m_0}$ and using (5). In (16) we need constants independent even of the clipping height $O(\eps^{-1/2})$ for $v$.
+
+Take unit squares intersecting the support of $v$ from a regular tiling, with concentric triples inside the domain. Fix the original collar wider than four for this purpose. Use unnormalized integrals locally and for each square $C_0$ put
+\[
+   n^2=\int_{3C_0}
+        |\LLL_A v|^2+(\rho-m_0)^2+(B-\bar B)^2 .
+\]
+Finite overlap and (5) give $\sum n^2\le C L^2\delta_k$. For $n\ge1$ take the whole derivative as $V$ on $C_0$. Indeed for a cutoff $\tau$ equal to one there and supported on the triple,
+\[
+   \int_{C_0}|D_A v|^2\le
+       \int_{3C_0}|\LLL_A(\tau v)|^2+B\tau^2\rho
+                                           \le C(1+n^2).
+\]
+Use a cutoff of bounded derivative, Cauchy's inequality and the bound on $\bar B$. For clarity, both terms in each local integral are integrated over the indicated square.
+
+It remains to control the derivative in cells with $n<1$. There the constant part can be found from an analytic function after a local change of gauge.
+
+\parttitle{18}{Cells with small local error}
+On a triple with $n<1$, take a centered symmetric potential for the constant field $\bar B$. After a phase change the remaining potential $p$ can be chosen with $\norm p_{L^4(3C_0)}\le Cn$. For example extend $B-\bar B$ by zero outside the triple and convolve with the rotated gradient of the planar Laplace kernel. On this fixed box only bounded distances are involved. The kernel there is in $L^{4/3}$, so Young's inequality gives the claim. The difference of potentials with the same curl is a gradient.
+
+The new field $u$ has bounded $L^4$ norm on the triple. Thus the lowest-level derivative in the constant potential has $L^2$ norm at most $Cn$ by the bound on $p$ and the definition of $n$. In complex coordinates centered on the cell, $U_0(z)=\exp(\bar B|z|^2/4)u(z)$ satisfies
+\[
+                  \norm{2\partial_z U_0}_{L^2(3C_0)}\le C n .
+\]
+There exists $U_1$ with the same derivative there and $H^1$ norm at most $Cn$. Apply the fundamental solution $1/(2\pi\bar z)$ to the derivative extended by zero. Its local $L^2$ bound follows from integrability on bounded sets. The first derivative estimate follows by Plancherel, since the derivative multipliers divided by the symbol of $2\partial_z$ are bounded.
+
+The difference $U_0-U_1$ is antiholomorphic and has bounded $L^2$ norm on the triple. Interior Cauchy estimates bound it and its first derivatives on $C_0$. Undoing the weight, the $p u$ term has norm at most $Cn$ in $L^2$. Undoing the phase preserves norms of covariant derivatives. This proves (16) on summing the squared errors. All local estimates apply in the Euclidean component norm.
+
+\parttitle{19}{Transport of the lowest-level derivative}
+Let $d=\norm{B-\bar B}_2\le C\eps\sqrt{\delta_k}$. In the next estimates $o_L(1)$ denotes a quantity tending to zero as $L\to\infty$ at fixed $k,\eps$. The field $w$ of Section~16 satisfies
+\[
+    \LLL_s w=W_1+W_2,\qquad
+    \begin{cases}
+       \norm{W_1}_1\le C\eps\delta_k,\\
+       \norm{W_2}_2\le C(R_0+d)+o_L(1).
+    \end{cases}                                                 \tag{17}
+\]
+To see this, differentiate the definition of $w$ in the original square. Put $p=sJZ+(\bar B-s)(0,x_1)$. Then
+\[
+     (D_{A_s}w)(F)=
+              \ee^{\ii\chi}DF^{-\mathsf T}
+                    \big(\eta D_Av+(\nabla\eta-\ii\eta p)v\big).
+\]
+The sign of the phase in the definition of $w$ is positive for our convention $D_A=\nabla+\ii A$. The formula is valid weakly by the Sobolev chain and product rules. For each fixed square the original clipped field is bounded, $\chi$ can be taken in $H^1$, and $F$ has bounded distortion.
+
+Contract the two spatial components by $(1,-\ii)$. The identity part applied to $\eta D_A v$ contributes at most $C R_0$ to the second norm. The matrix $DF^{-\mathsf T}-I$ has $L^2$ norm at most $Cd$. In its product with (16) the bounded part gives an $L^2$ error $Cd$, and the other gives an $L^1$ error at most $C d\sqrt{\delta_k}$. The same estimates apply to the product with $v$ by (15), apart from the affine $O(1/L)$ term. Change of variables only costs a fixed factor. This proves (17).
+
+\parttitle{20}{Transport of the potential}
+Let $0\le t\le T_0$ satisfy $|t-m_0|\le C\sqrt{\delta_k}$. In this section all means involving $w$ are over the transformed cell and those involving $v$ over the original square. We have
+\[
+             \Eav{W_t(|w|)}\le
+                       \Eav{V_t(|v|)}+C\eps\delta_k.            \tag{18}
+\]
+In fact, write $j=\det DF$. The mean on the left equals $\Eav{jW_t(\eta |v|)}$ since the two cells have equal area. Where $\eta\ne1$,
+\[
+                 W_t(\eta r)\le W_t(r)+C
+\]
+for $0\le\eta\le1$. The potential is increasing beyond $\sqrt t$, while on the preceding interval it is bounded. Thus the cutoff costs at most $C d^2$.
+
+Next, $W_t(r)\le C|r^2-t|$ on the entire ray. On the original part this holds by boundedness of $r$, and on the continuation by linear growth. It follows that
+\[
+ \left|\Eav{(j-1)W_t(|v|)}\right|
+        \le C\norm{DX}_2\,\norm{\rho-t}_2
+                                 \le C d\sqrt{\delta_k}.
+\]
+Now use $W_t\le V_t$ to prove (18). Estimating the Jacobian only by its uniform bound here would give an error of the same order as the leading correction itself.
+
+The estimates use no smoothness of the induction beyond what is needed to justify the coordinate construction. Bounded inductions suffice in that construction because the original infima can be approached by smooth competitors. The constants in (17)--(18) require no supremum bound on $B$.
+
+\parttitle{21}{Recovering the quartic comparison}
+Take $t=\Gamma_k m$. Under $D\le2\delta_k$ the hypotheses of Section~20 hold by (1), (5) and $\Gamma_k\le2$, with $T_0$ fixed sufficiently large. From (6) and (17),
+\[
+       w=P_s w+h_1+h_2,\qquad
+       \norm{h_1}_1\le C\eps\delta_k,\quad
+       \norm{h_2}_2\le C(R_0+d)+o_L(1).
+\]
+Apply (7), (10) and (18). The mean of $V_t(|v|)$ is at most $C\delta_k$. Thus
+\[
+ \begin{split}
+      \tfrac a2 t^2(1-1/\Gamma_k)
+           \le \tfrac a2\Eav{(\rho-t)^2}
+               +C\big(\eps\delta_k+\sqrt{\delta_k}R_0+R_0^2\big)
+                    +o_L(1).
+ \end{split}
+\]
+For sufficiently small $\eps$ the last two error terms with $R_0$ can be bounded by $R_0^2/(2\eps)+C'\eps\delta_k$. Substitution of $t$ cancels the linear terms and yields
+\[
+       \tfrac a2(\Eav{\rho^2}-\Gamma_k m^2)
+                     \ge-\frac{R_0^2}{2\eps}-C\eps\delta_k-o_L(1).
+                                                                 \tag{19}
+\]
+In particular the loss incurred by leaving the lowest level is paid for by only part of the kinetic energy.
+
+This choice of $t$ is made after the competitor is given. Lemma~\ref{clip} has a uniform continuation radius for that reason. The comparison does not require fixing the mean density to its predicted value before minimizing.
+
+\parttitle{22}{Lower estimate and the cost of deviations}
+Using (19) in (4) gives the strengthened lower bound
+\[
+ \begin{split}
+     D\ge{}&\delta_k+\frac{a\Gamma_k+b_0}2(m-m_*)^2\\
+            &+\frac{R_0^2}{2\eps}+\frac\lambda2\norm{Z_0}_2^2
+                                -C\eps\delta_k-o_L(1).
+ \end{split}                                                    \tag{20}
+\]
+This proof applies under $D\le2\delta_k$. The lower bound $D\ge\delta_k(1-C\eps)-o_L(1)$ is automatic in the remaining case. Section~5 therefore gives the lower half of Theorem~\ref{main}.
+
+Suppose now that $D\le\delta_k(1+C'\eps)+o_L(1)$. This will hold for minimizing sequences by the construction below. At sufficiently small $\eps$ it allows (20) since $\delta_k>0$. In the large-square limit it follows that
+\[
+       (m-m_*)^2+R_0^2/\eps+\norm{Z_0}_2^2\le C\eps\delta_k .
+\]
+Substitution back into the exact second identity in (4), using both bounds on $D$, yields
+\[
+                    |\Eav{\rho^2}-\Gamma_k m^2|\le C\eps\delta_k .
+\]
+This proves (2) for the collar-zero fields.
+
+For an original minimizing sequence radial clipping can save at most $o_L(1)$ per area. The savings in potential alone are $g/2$ times the mean square of the removed part of $|\psi|^2$. Hence clipping changes $\rho$ by $o_L(1)$ in normalized $L^2$ for fixed $\eps$. The collar change also tends to zero in this norm by the fixed clipping bound. Neither changes $B$. Thus (2) transfers to the original fields, including limits obtained by smooth approximation.
+
+\parttitle{23}{The sign of the field fluctuation}
+Taking the mean in the third line of (2) gives the first assertion in (3). Put $u=\rho-m$ and $z=(B-\bar B)/\eps$. The other two conclusions follow from
+\[
+    \norm{z+u/\lambda}_2\le C\sqrt{\eps\delta_k},\qquad
+    \norm u_2^2=(\Gamma_k-1)m_*^2\big(1+O(\sqrt\eps)\big).
+                                                                 \tag{21}
+\]
+For the second estimate use $\delta_k\asymp\Gamma_k-1$ and the uniform lower bound on $m_*$. Both $\norm u_2$ and $\norm z_2$ are comparable to $\sqrt{\delta_k}$ at sufficiently small $\eps$. The triangle inequality gives the claimed estimate for $\var(B)$.
+
+Now normalize the two centered functions. Since $\lambda>0$,
+\[
+       \left\|\frac{z}{\norm z_2}+\frac{u}{\norm u_2}\right\|_2
+                      \le 2\,\frac{\norm{z+u/\lambda}_2}{\norm z_2}
+                      \le C\sqrt\eps .
+\]
+Squaring gives the correlation in (3). In particular the error in the correlation is of order $\eps$ even though the two standard deviations are controlled here to relative order $\sqrt\eps$.
+
+For instance at $g=2$, $\lambda=1$ and $k=2$ the limiting coefficient $\var(B)/\eps^2$ is in $[0.004203129,0.004203250]$ for $\sigma=0$ and in $[0.001055231,0.001055263]$ for $\sigma=1$, using the ratio bounds in Section~35.
+
+The statement is about the model's spatial averages in the stated limit. If an experiment averages a field over a region or includes thermal noise, both the magnitude and the correlation can change. Those operations have not been included in the variational problem.
+
+\parttitle{24}{A periodic trial with the correct ratio}
+For the upper estimate choose a sequence of square tori with minimizing ratios $\beta\to\Gamma_k$, $\beta\le2$. Interpreting (1) with $\beta$ in place of $\Gamma_k$, put
+\[
+       m_\beta=\frac1{a\beta+b_0},\qquad
+       d_\beta=\frac{m_0-m_\beta}{2},\qquad
+       s=1-\frac{(1-\sigma)\eps m_\beta}{\lambda}.
+\]
+Take $\eps$ small enough that $1/2\le s\le1$. Rescale the torus to field $s$ and normalize its minimizing section $f$ to have mean density $m_\beta$. Write $R=|f|^2$ in the original uniform coordinates $y$. By (9),
+\[
+ \begin{split}
+   \norm f_\infty+\norm{D_{A_s} f}_\infty&\le C,\\
+   \norm{R-m_\beta}_2^2&=(\beta-1)m_\beta^2\asymp d_\beta,\\
+   \norm{R-m_\beta}_4^4&\le C d_\beta.
+ \end{split}
+\]
+Choose the physical coordinates to make the induction vary at first order as $-\eps(R-m_\beta)/\lambda$ about $s$. The magnetic potential in uniform coordinates will be exactly $A_s$. This avoids a norm estimate for a primitive of $R-m_\beta$ on an arbitrarily large torus.
+
+The direction of the map here is from the uniform cell to the physical cell. In the lower estimate of Section~16 it was from the physical cell to the uniform cell. We use a fresh displacement in this direction.
+
+\parttitle{25}{A deformation for the trial}
+Let $Y$ be the periodic gradient with
+\[
+                  \operatorname{div}Y=\frac{\eps}{\lambda s}(R-m_\beta)
+\]
+obtained with $\nabla\Delta^{-1}$. Parseval and the $L^4$ estimate for the second-order Riesz transforms on a flat square torus give
+\[
+       \norm{DY}_2\le C\eps\sqrt{d_\beta},\qquad
+                       \norm{DY}_4^4\le C\eps^4 d_\beta.
+\]
+The latter is the ordinary periodic Calder\'on--Zygmund estimate. Its constant is independent of the side by rescaling to the unit torus.
+
+Take $X=T_\alpha Y$ as in Sections~13--14 at the same small fixed threshold. Then $\norm{DX}_\infty\le1/4$ and
+\[
+ \begin{split}
+    \norm{DX}_2&\le C\eps\sqrt{d_\beta},\qquad
+                  \norm{DX}_4^4\le C\eps^4 d_\beta,\\
+    \norm{DX-DY}_2&\le C\eps^2\sqrt{d_\beta}.
+ \end{split}
+\]
+For the last line apply H\"older on the exceptional set of area fraction at most $C\eps^4 d_\beta$. Smooth periodic approximation of $X$ preserves the uniform slope bound and converges in $W^{1,4}$. It suffices to work with smooth approximations, with arbitrarily small additional errors.
+
+Put $F(y)=y+X(y)$ and $j=\det DF$. Expanding the determinant now gives
+\[
+   \left\|j-1-\frac{\eps}{\lambda s}(R-m_\beta)\right\|_2
+                                              \le C\eps^2\sqrt{d_\beta}.
+                                                                 \tag{22}
+\]
+The $L^4$ bound controls the quadratic term. The mean of $j$ is exactly one.
+
+\parttitle{26}{Pulling the section into the physical cell}
+Define the physical trial by
+\[
+         v(F(y))=f(y),\qquad A=(F^{-1})^* A_s .
+\]
+The star here means pullback of a one-form. We have $B(F(y))=s/j(y)$ and the physical mean of $B$ is $s$. Thus the mean constraint is satisfied when imposed. Also
+\[
+     m=\Eav{jR}=m_\beta+O(\eps d_\beta).
+\]
+Use the zero mean of $j-1$ and Cauchy's inequality against $R-m_\beta$.
+
+Since $D_Av(F)=DF^{-\mathsf T}D_{A_s}f$ and $\LLL_s f=0$, the uniform derivative bound in (9) gives
+\[
+                          R_0\le C\eps\sqrt{d_\beta}.
+\]
+For the magnetic square, (22) implies
+\[
+          \norm{B(F)-s+\eps(R-m_\beta)/\lambda}_2
+                                             \le C\eps^2\sqrt{d_\beta}.
+\]
+Indeed $j^{-1}=1-(j-1)+(j-1)^2/j$ and $\norm{j-1}_4^2\le C\eps^2\sqrt{d_\beta}$. Therefore $\norm{Z_0}_2\le C\eps\sqrt{d_\beta}$ in physical coordinates. Bound the Jacobian in the change of norm and use the formula for $s$.
+
+For the potential, the error from the change of volume is
+\[
+    \left|\Eav{(j-1)(R-m_0)^2}\right|
+                                \le C\eps d_\beta .
+\]
+Here $\norm{(R-m_0)^2}_2\le C\sqrt{d_\beta}$ by boundedness and the variance estimate. Thus every cost is controlled at the scale of the excess in (1).
+
+\parttitle{27}{Upper estimate and the bulk infimum}
+The first line of (4), with the kinetic and magnetic squares just estimated, gives
+\[
+ \begin{split}
+     D &\le \frac a2\Eav{(R-m_0)^2}
+                  +\frac{b_0}2(m_\beta-m_0)^2+C\eps d_\beta\\
+       &=d_\beta(1+O(\eps)).
+ \end{split}
+\]
+Indeed $\Eav{R^2}=\beta m_\beta^2$ and $m_\beta$ is the minimizing mean for this ratio. All bounds are independent of the chosen torus.
+
+The trial extends to the plane by the lifted periodic deformation. Its density, induction and kinetic density are periodic and the magnetic integration by parts holds by cancellation of boundary terms. Restrict to squares of increasing side equal to integer multiples of the period. This gives the same average and preserves the constraint in the fixed-mean case. Now take the sequence $\beta\to\Gamma_k$. This proves the upper bound in Theorem~\ref{main}, completing the proof of both main theorems.
+
+For a general periodic trial on an oblique cell the same passage is available. Tile the interior of a large square by whole cells, leaving a strip of area $O(L)$ for a fixed lattice. If the mean must be one, use induction one in the strip. Cut off the order parameter in a fixed-width layer along the outer boundary of the tiled region. The construction of a potential and the gauge adjustment work as in Section~5, or one can use a large parallelogram of cells as a single tile before repeating this argument. This latter version keeps each gauge adjustment on a simply connected region.
+
+\parttitle{28}{An explicit trial for the first correction}
+We next obtain an upper bound with a negative correction to the energy predicted by the triangular ratio. Use the normalized vector $f$ of \cite[Section 12]{mag} at field one. Its density $R=|f|^2$ has mean one and second moment $\Theta=\Theta_k$. Write $r=R-1$, $S=\Theta-1$ and $\Phi=(-\Delta)^{-1}r$ with mean zero. All averages in Sections~28--32 are in uniform coordinates at field one.
+
+Define the three real coefficients
+\[
+ \begin{split}
+       A_k&=\Eav{R(R-\Theta)\Phi},\\
+       B_k&=\Eav{R(R-\Theta)^2},\\
+       C_k&=\Eav{R|\nabla R|^2}.
+ \end{split}                                                     \tag{23}
+\]
+Here $B_k$ is a scalar coefficient, distinct from the induction $B$. Set
+\[
+      m_T=(a\Theta+b_0)^{-1},\quad d_T=(m_0-m_T)/2,\quad
+      s=1-(1-\sigma)\eps m_T/\lambda.
+\]
+\begin{prop}\label{trial}
+Uniformly as $\eps\downarrow0$,
+\[
+ \frac{E_{k,\sigma}(\eps)}{\eps^2}+\frac{m_0}2
+   \le d_T-\frac{\eps m_T^3}{s}
+                  \left(\frac{2a A_k}{\lambda}+\frac{a^2 B_k^2}{C_k}\right)
+                        +O(\eps^2 S/Q^2).
+                                                                 \tag{24}
+\]
+The expression in parentheses is comparable to $S/Q$ with strictly positive constants.
+\end{prop}
+This is a variational improvement. It gives no matching value of the linear coefficient of the minimum.
+
+\parttitle{29}{Induction and amplitude in the triangular trial}
+With $x$ the physical coordinate set $y=\sqrt{s}\,x$ and
+\[
+     \phi(x)=\frac{m_T}{s\lambda}\Phi(y),\qquad
+     A=A_s+\eps J\nabla_x\phi .
+\]
+Then $B=s-\eps m_T r(y)/\lambda$, so the mean induction is $s$. The physical scaled section is
+\[
+ \begin{split}
+  v(x)&=\sqrt{m_T}\,p(y) f(y),\qquad p=1-\tau h,\quad
+        \tau=\eps m_T/s,\\
+  h&=\Phi/\lambda+\gamma(R-\Theta),\qquad
+                         \gamma=a B_k/C_k .
+ \end{split}                                                      \tag{25}
+\]
+For $\partial_-=\partial_{y_1}-\ii\partial_{y_2}$ the lowest-level derivative is
+\[
+   \LLL_A v=\sqrt{s m_T}\, f(y)
+                  \left(\partial_-p+\frac{\tau}{\lambda}p\partial_-\Phi\right).
+\]
+The terms of first degree in $\tau$ involving $\Phi$ cancel. Consequently
+\[
+       \frac{R_0^2}{\eps}
+           =\frac{\eps m_T^3}{s}\gamma^2 C_k+O(\eps^2 S/Q^2).   \tag{26}
+\]
+To check the error, Sections~31--32 give
+\[
+ \begin{split}
+       &\norm R_\infty\le C,\quad
+       \norm{\nabla R}_2\le C\sqrt{QS},\quad
+       \norm{\nabla\Phi}_2\le C\sqrt{S/Q},\\
+       &|\gamma|\le C/Q,\qquad \norm h_\infty\le C\sqrt S/Q.
+ \end{split}
+\]
+The remaining term in the derivative is $-\tau^2 h\,\partial_-\Phi/\lambda$. Its cross term and square obey the stated bound. No division by $R$ is needed at zeros.
+
+\parttitle{30}{The gain in the energy}
+It is convenient to use the expression before subtracting the mean in the magnetic square. In coordinates $y$ set $\rho=m_T R p^2$ and $z=(B-1)/\eps=-m_T(R-\sigma)/\lambda$. Then the shifted energy equals
+\[
+    \frac{m_0}2+\frac{R_0^2}{\eps}
+      +\Eav{-\rho+\frac a2\rho^2+\frac\lambda2(z+\rho/\lambda)^2}.
+                                                                 \tag{27}
+\]
+At $p=1$ the last three terms in the average together with $m_0/2$ give $d_T$. Their derivative in the density at that point is
+\[
+       -1+a m_T R+\sigma m_T/\lambda=a m_T(R-\Theta).
+\]
+Use $\rho-m_T R=-2\tau m_T Rh+\tau^2 m_T Rh^2$. The part linear in $\tau$ of the average is therefore
+\[
+          -\frac{2\eps m_T^3 a}{s}
+                             \left(A_k/\lambda+\gamma B_k\right).
+\]
+All remaining terms in the average are bounded by $C\eps^2 S/Q^2$, by (25) and the bounds of Section~29. Add (26) and complete the square in $\gamma$ to obtain (24).
+
+If $\Gamma_k=\Theta_k$, then $d_T=\delta_k$. At each fixed $k$ the strict sign proved below implies
+\[
+ \limsup_{\eps\downarrow0}
+       \frac{E_{k,\sigma}(\eps)/\eps^2+m_0/2-\delta_k}
+                          {\eps\delta_k}<0 .
+\]
+Thus, conditional on this identification, the relative error order in Theorem~\ref{main} is necessary. This conclusion is separate from the unconditional upper trial (24).
+
+\parttitle{31}{Signs and magnitudes of the coefficients}
+The density from \cite{mag} has nonzero Fourier coefficients indexed by $n=(i,j)\in\ZZ^2\setminus\{0\}$,
+\[
+       r_n=(-1)^{kij}\ee^{-Q b_n/4},\qquad
+            b_n=i^2+ij+j^2,\qquad |\xi_n|^2=Q b_n.
+\]
+The frequency is $\xi_n=\sqrt Q(i+j/2,-\sqrt3 j/2)$. For $k\ge2$ the shell bounds give
+\[
+         \sum |r_n|<0.17,\qquad
+         6\ee^{-Q/2}\le S\le 6.01\ee^{-Q/2}.
+\]
+Indeed there are six terms of length parameter one and two of parameter three at index radius one. At radius $l\ge2$ there are $8l$ indices with $3l^2/4\le b_n\le3l^2$. The bound on this tail follows by summing a decreasing geometric majorant from $l=2$, using $Q\ge14.5$.
+
+Thus $0.83\le R\le1.17$. By Parseval and the same shells $C_k\asymp QS$ and $B_k\asymp S$ because $\Eav{(R-\Theta)^2}=S+S^2$. Also
+\[
+  A_k=(1-S)\Eav{r\Phi}+\Eav{r^2\Phi},\qquad
+  Q\Eav{r\Phi}\ge6\ee^{-Q/2},\qquad Q\norm\Phi_\infty<0.17 .
+\]
+It follows that $A_k\asymp S/Q$ with positive lower bound of that order. The shell estimates also give $\sum|r_n|\le C\sqrt S$, proving the norm bounds in Section~29. The case $k=1$ is treated directly on the next page.
+
+\parttitle{32}{Checking the first shells and the scalar case}
+Write $T_j=\sum b_n^j r_n^2$ and let $U_j$ sum $b_l^j r_n r_m r_l$ over nonzero indices satisfying $n+m+l=0$. Then
+\[
+ \begin{split}
+    S=T_0,\quad QA_k&=(1-S)T_{-1}+U_{-1},\\
+          B_k&=S-S^2+U_0,\qquad
+          C_k/Q=T_1+U_1/2 .
+ \end{split}
+\]
+For the last identity use $C_k=-\Eav{R^2\Delta R}/2$. The program \cod{gl\_coefficients.py} retains index radius six. It bounds the omitted part of $\sum b_n |r_n|$ by
+\[
+                  e=2\cdot24\cdot7^3\exp(-3Q\cdot7^2/16).
+\]
+Successive majorants decrease by more than a factor two. If $H$ is the retained sum plus $e$, then $2eH$ and $3eH^2$ bound the omitted pair and triple sums for $j=-1,0,1$. This proves the scalar signs with ball arithmetic.
+\begin{center}
+\small
+\begin{tabular}{rrrrr}
+\toprule
+ $k$ & $S$ & $QA_k/S$ & $B_k/S$ & $C_k/(QS)$\\
+\midrule
+1 & $0.15959527$ & $0.4956635$ & $0.4909285$ & $0.8193091$\\
+2 & $0.00423896$ & $1.0490093$ & $1.0490351$ & $1.0266763$\\
+3 & $0.00011267$ & $0.9912201$ & $0.9912200$ & $0.9956662$\\
+4 & $0.00000299$ & $1.0014100$ & $1.0014095$ & $1.0007065$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{Rounded values. The program also tests ranks through 64. The proof for every $k\ge2$ uses the estimates of Section~31.}
+
+\parttitle{33}{Two computations of the same trial}
+The program \cod{gl\_trial.py} fixes $g=2,\lambda=1$ and evaluates (25) at positive $\eps$. Besides (27) it uses the original kinetic energy. In uniform coordinates put $u=\tau/\lambda$. Pointwise the kinetic density divided by $s m_T$ for the scaled field $v$ is
+\[
+ \begin{split}
+  &p^2(R+\Delta R/2)+p\,\nabla p\cdot\nabla R+R|\nabla p|^2\\
+  &\hspace{8mm}-u p^2\,\nabla\Phi\cdot\nabla R
+                             +u^2p^2 R|\nabla\Phi|^2.
+ \end{split}
+\]
+Indeed $|D_{A_1} f|^2=R+\Delta R/2$ since $D_{A_1}^*D_{A_1}f=f$. The current $\Imx(f^*D_{A_1}f)$ equals $-J\nabla R/2$ by the lowest-level equation. This checks the sign of the field correction independently of the square completion.
+
+The inputs are $R,\Phi,\Delta R$ and the two gradients divided by $\sqrt Q$. They are truncated at index radius eight, with all seven series bounded by 100. The omitted supremum error is at most twice $24 Q l^3\exp(-3Ql^2/16)$ at $l=9$. Both integrands have polynomial degree at most six in these inputs. The program bounds the absolute coefficient sum at radius 100 by $10^{18}$, which also bounds the sum of absolute first derivatives there since the degree is below 100.
+
+Thus one can first integrate the truncated polynomial and then add a uniform error. The $52$ by $52$ grid of the two independent phases integrates the polynomial exactly because each index has modulus at most $6\cdot8<52$. The final arithmetic uses real and complex balls.
+
+\parttitle{34}{The induction falls where density rises}
+\includegraphics[width=\linewidth]{gl-balance.pdf}
+\legend{A line through the two-component trial at $g=2$, $\lambda=1$, $\eps=0.1$, $\sigma=0$. The deviations shown use the triangular reference mean $m_T$ and field $s$. The horizontal coordinate is $\sqrt Q\, y_1/(2\pi)$ at $y_2=0$. This is a trial profile.}
+
+Here are selected values of the shifted energy $D$ of the trial. The last column gives the comparison at $\eps=0$ from the triangular ratio.
+\begin{center}
+\small
+\begin{tabular}{rcrrr}
+\toprule
+$k$ & $\sigma$ & $\eps=0.1$ & $\eps=0.01$ & $d_T$\\
+\midrule
+1 & 0 & $0.066935175$ & $0.068633037$ & $0.068815073$\\
+1 & 1 & $0.018201667$ & $0.018447134$ & $0.018475136$\\
+2 & 0 & $0.002013493$ & $0.002101335$ & $0.002110533$\\
+2 & 1 & $0.000517478$ & $0.000527601$ & $0.000528749$\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{Rounded to nine decimal places. The ball calculations enclose energies of explicit fields. The asymptotic lower bound has no specified numerical constant at these values of $\eps$.}
+
+The trial falls below $d_T$ in every row. Keeping $p=1$ with the same induction costs at least $d_T$ by (27). The full calculation also includes $\eps=0.04$ and the cases $k=3,4$.
+
+\parttitle{35}{Reproduction and limits of the checks}
+Use the Python environment in the repository instructions. From the reproduction directory run
+\begin{quote}
+\small\ttfamily
+python -I -B tests/gl\_coefficients.py\\
+python -I -B tests/gl\_trial.py\\
+python -I -B tests/gl\_coordinates.py
+\end{quote}
+The first program encloses (23). It also reruns the rational sign test in \cod{rank\_minorant.py} from \cite{mag} and propagates the bounds on $\Gamma_2$ to Sections~1 and 23. The second checks the 24 combinations of the field constraint, rank and $\eps$. The two enclosures of each energy must overlap, and every trial must give a strictly smaller shifted energy than $d_T$. All constants used in these calculations are contained in the files.
+
+The third program is a floating-point convention check. On a $128$ by $128$ grid it solves small smooth divergence equations by Fourier iteration, with and without a smooth variation of the displacement. In 18 examples the largest root mean square error among the tested curvature and gauge identities was below $2\cdot10^{-13}$. The iteration is a numerical test case for the identities. The proof in Section~15 uses a continuous truncation and a compact fixed point and does not require the iteration to converge.
+
+The Lean module \cod{GLResponse.lean} checks 13 algebraic statements, including both magnetic square identities, the choice of center in (19), the planar determinant calculation and the optimum in (25). It does not formalize the analytic estimates, the use of compactness or the numerical enclosures.
+
+The variational constant $\Gamma_k$ can be bounded independently of either external sharp certificate mentioned in \cite{mag}. For instance the degree-21 rational computation there gives $1.00423883<\Gamma_2\le\Theta_2<1.00423896$. The conditional evaluation is useful for the strict comparison in Section~30.
+
+\parttitle{36}{Sources and questions for review}
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{4pt}\setlength{\parskip}{0pt}
+\bibitem{abr} A. A. Abrikosov, \href{https://www.nobelprize.org/uploads/2018/06/abrikosov-lecture.pdf}{Type II superconductors and the vortex lattice}, Nobel lecture, 2003.
+\bibitem{moore} M. A. Moore, T. J. Newman, A. J. Bray and S.-K. Chin, \href{https://arxiv.org/abs/cond-mat/9707297}{Mixed phases in $U(N)$ superconductivity}, arXiv:cond-mat/9707297.
+\bibitem{ts} T. Tzaneteas and I. M. Sigal, \href{https://arxiv.org/abs/1112.1897}{On Abrikosov lattice solutions of the Ginzburg--Landau equations}, arXiv:1112.1897.
+\bibitem{fh} S. Fournais and B. Helffer, \href{https://ems.press/journals/jems/articles/1923}{Bulk superconductivity in type II superconductors near the second critical field}, J. Eur. Math. Soc. 12 (2010), 461--470.
+\bibitem{fk} S. Fournais and A. Kachmar, \href{https://arxiv.org/abs/0909.5451}{Nucleation of bulk superconductivity close to critical magnetic field}, arXiv:0909.5451.
+\bibitem{mag} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/b33de3825cd13b90d2756314cb00e2b6b5ffa62d/papers/magnetic-rank.pdf}{Unit-length spin fields in a magnetic flux and the cost of a finite component count}, companion review manuscript. See Sections 3--4, 7, 9--13 and 29--32.
+\end{thebibliography}
+\endgroup
+
+\topic{Review priorities}
+The delicate estimates concern the determinant equation at the scale of the entire sample, the mixed $L^1$ and $L^2$ bounds at the projection step, and uniformity in $k$ when the energy difference is exponentially small. In particular (20) should be checked before using the fluctuation law. The upper trial establishes the sign of an improvement under the stated hypotheses. Finding a matching response coefficient for the minimum is a separate question.
+\end{document}

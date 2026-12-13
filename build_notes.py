@@ -53,6 +53,7 @@ TITLES = {
     "grid-information": ("Information", "A plaquette approximation and a sharp test for sparse Wilson observations"),
     "tube-response": ("Conditional variance", "A sign change in the first correction to conditional Wilson link fluctuations"),
     "magnetic-rank": ("Magnetic fields", "Unit-length spin fields in a magnetic flux and the cost of a finite component count"),
+    "gl-response": ("Superconductivity", "Magnetic response of a multicomponent Ginzburg-Landau condensate"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1955,6 +1956,56 @@ def landau_density(path):
     c.save()
 
 
+def gl_balance(path):
+    import math
+    c=Canvas(str(path),pagesize=(500,208),invariant=1)
+    c.setTitle("Field and order parameter in the triangular trial")
+    c.setAuthor("")
+    x=lambda t:52+212*t
+    y=lambda t:103+435*t
+    for t in [-.15,-.10,-.05,0,.05,.10,.15]:
+        c.setStrokeColor(HexColor(MUTED if t==0 else RULE))
+        c.setLineWidth(.9 if not t else .5)
+        c.line(x(0),y(t),x(2),y(t))
+        label(c,42,y(t)-3,f"{t:.2f}" if t else "0",9,MUTED,anchor="right")
+    for i in range(9):
+        label(c,x(i/4),12,"%g"%(i/4),9,MUTED,anchor="center")
+    Q=8*math.pi/math.sqrt(3)
+    theta=1.00423895929896
+    m=1/theta
+    tau=.1*m/(1-.1*m)
+    gamma=.07041695237260923
+    pts=[[],[]]
+    for i in range(601):
+        t=i/300
+        R,P=1.,0.
+        for p in range(-4,5):
+            for q in range(-4,5):
+                b=p*p+p*q+q*q
+                if not b:
+                    continue
+                f=math.exp(-Q*b/4)*math.cos(2*math.pi*(p+q/2)*t)
+                R+=f
+                P+=f/(Q*b)
+        v=m*R*(1-tau*(P+gamma*(R-theta)))**2
+        pts[0].append((x(t),y(v-m)))
+        pts[1].append((x(t),y(-m*(R-1))))
+    for j,(col,msg) in enumerate([(SEA,"Scaled density deviation"),(WARM,"Field deviation divided by epsilon")]):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(1.9)
+        c.setDash([] if not j else [5,2.5])
+        xx=84+196*j
+        c.line(xx-30,192,xx-7,192)
+        label(c,xx,189,msg,10,INK,"Helvetica-Bold")
+        p=c.beginPath()
+        p.moveTo(*pts[j][0])
+        for u,v in pts[j][1:]:
+            p.lineTo(u,v)
+        c.drawPath(p,fill=0,stroke=1)
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2121,6 +2172,8 @@ def build(key, scratch, target, cached):
         conditional_sign(work/"signs.pdf")
     if key == "magnetic-rank":
         landau_density(work/"densities.pdf")
+    if key == "gl-response":
+        gl_balance(work/"gl-balance.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
