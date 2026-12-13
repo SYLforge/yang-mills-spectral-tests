@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Random reflection counts for two-color Gaussian sampling**](papers/random-gap.pdf) · [TeX](papers/random-gap.tex) · [Lean](formal/RandomGap.lean) · [Count sampler](numerics/random_gap.py) · [Fourth moments](numerics/random_layer.py)
+
+For a field-independent distribution of updates, one schedule must work at every plane angle from $a$ to $\pi/2$. We derive a hard-cap Chebyshev formula, a discrete minimum second moment of the count at $a=\pi/m$, and a different asymptotically optimal mean using the first eigenvalue of the killed Cauchy process on an interval. The paper treats all centered Gaussian observables for one random interval between heatbaths.
+
+In the [Wilson setting](papers/color-schedule.pdf) the comparison is conditional on the static and dynamic estimates of the companion drafts. Different update choices can agree in the variance and lead to different fourth moments of paired measurements. We give the proposed limiting mixtures and finite SU(2) comparisons.
+
 [**Scheduling heatbaths and reflections on a conditional Wilson layer**](papers/color-schedule.pdf) · [TeX](papers/color-schedule.tex) · [Lean](formal/ColorSchedule.lean) · [Schedule generator](tests/refresh_plan.py) · [CUDA comparison](numerics/dyadic_layer.py)
 
 Start both copies from the same stationary draw. Each step updates one parity, alternating throughout. A heatbath at step one followed by heatbaths at gaps $1,2,4,\ldots,N/2$ with reflections in between gives the exact signed factor $\sin(N\theta)/(N\sin\theta)$ on each Gaussian plane. The draft derives a uniform comparison on linear tests for pinned Wilson layers using the [static estimates](papers/layer-screening.pdf). It treats the error of a paired measurement, with no guarantee of convergence from arbitrary exterior configurations. The Gaussian full-space norm estimate has a narrower nonlinear analogue here.
@@ -221,6 +227,28 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Reproduce random reflection counts and fourth moments
+
+```sh
+python -I -B numerics/random_gap.py --m 12 --draws 5 --refresh
+python -I -B numerics/random_gap.py --m 12 --cap 15 --draws 5
+python -I -B tests/ising_gap.py
+python -I -B tests/zero_gap.py
+python -I -B tests/random_hermite.py
+python -I -B tests/cauchy_cost.py
+```
+
+The first example samples an unbounded gap with endpoint heatbaths. The second uses the periodic sign sampler and reflections only. Pure reflections preserve the Gaussian radius and can fail completely for squared observables. The tests cover rational sign sums, residues and tail estimates, Hermite tensors, and an interval bound using python-flint. The floating-point sampler is a numerical implementation of the analytic law.
+
+```sh
+python -I -B numerics/random_layer.py --check
+python -I -B numerics/random_layer.py --pilot
+python -I -B numerics/random_layer.py --scan
+python -I -B numerics/random_layer.py --repeat
+```
+
+These optional CuPy runs compare five treatments on the same exterior configurations. Only the shared-gap control reuses a random word between the two copies. The two deterministic schedules use separate heatbath draws. The output includes the first moment of squared length per component and the normalized fourth moment. The repeat uses independent seeds and a larger spatial volume.
 
 ## Reproduce the two-color schedules
 
@@ -846,6 +874,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/RandomGap.lean
 lake env lean ../yang-mills-spectral-tests/formal/ColorSchedule.lean
 lake env lean ../yang-mills-spectral-tests/formal/LayerScreening.lean
 lake env lean ../yang-mills-spectral-tests/formal/FaceAlignment.lean

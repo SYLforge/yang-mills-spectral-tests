@@ -1,0 +1,665 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.55}
+\setlength{\parskip}{.55em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\begin{document}
+\pdfbookmark[1]{Randomized two-color dynamics}{intro}
+{\linespread{1.13}\noteheading{Random reflection counts for\\two-color Gaussian sampling}}
+\synopsis{How many local updates does it take to remove the effect of a shared initial field on a paired variance measurement? We distinguish a cap on the count, its mean and its root mean square. They lead to different extremal problems.}
+
+Consider two heatbath projections and their two reflections. Suppose the angle between the retained lines on every principal plane is at least $a$. One random schedule must work at every angle in $[a,\pi/2]$. Count one parity update as one step. Choose the schedule independently of the field.
+
+For $a=\pi/m$ with $m\ge3$ an integer, we obtain the exact cost of annihilating the conditional mean of every centered linear statistic,
+\[
+               \boxed{\quad \min \E N^2=m^2-1.\quad}
+\]
+Here $N$ is the random number of steps. With a hard cap $n$, the optimal residual norm is instead $1/T_n(\sec a)$, with $T_n$ the Chebyshev polynomial.
+
+Reflections alone preserve an entire quadratic observable. We therefore also solve an optimization on the full centered Gaussian $L^2$ space for a single random interval between two heatbaths. A four-dimensional Wilson experiment measures the distinction using fourth moments.
+
+\readnote{AI-assisted manuscript for mathematical review. Gaussian optimality is over the stated class of updates. The nonlinear comparison uses a separate conditional result. The update count is unrelated to the physical time in a gauge theory.}
+
+\parttitle{1}{Model and loss}
+Take a centered nondegenerate Gaussian vector with two groups of coordinates. A heatbath redraws one group from its conditional law given the other. A reflection mirrors that group about its conditional mean. Both preserve the Gaussian law. We consider arbitrary finite sequences of these four operations, including the empty sequence. We call a sequence a word. Its length $N$ may be random and unbounded but is finite almost surely.
+
+For each use of the transition $\mathcal K$ average over the word as well as its heatbath noise. If $V,W$ are independent descendants given a common stationary start, then for any centered observable $Y$,
+\[
+    \tfrac12\E(Y(V)-Y(W))^2
+                  =\norm Y_2^2-\norm{\mathcal K Y}_2^2 .        \tag{1}
+\]
+Indeed the cross term is the squared norm of the conditional expectation. Independent words are needed for (1) to have the indicated averaged operator on the right. Sharing the word generally gives an average of squared norms.
+
+Our first loss $L_a$ is the supremum over admissible Gaussian systems of the operator norm on centered linear statistics. The second loss $B_a$ uses all centered square-integrable statistics. Thus $L_a^2$ is a worst fraction of missed linear variance in (1). The supremum includes every individual plane of angle at least $a$. There is no bound on the number of planes in a system, which is always finite. The schedule distribution may use $a$ but must be the same for every such system.
+
+We exclude choices made after observing the field. A calculation using the individual angles of a given finite matrix is a different design problem.
+
+\parttitle{2}{Principal planes}
+On linear functions the heatbath is the orthogonal projection onto the functions of the retained group. More precisely its range within linear functions is the span of the retained coordinates. Reflection acts on these functions by twice that projection minus identity. For a direct reduction, whiten each group to have identity covariance, then diagonalize the cross covariance by separate orthogonal changes. Nondegeneracy makes all singular values strictly less than one.
+
+Each pair now gives standard normal coordinates with covariance $\cos\theta$, where $0<\theta\le\pi/2$. Realize each pair in its own independent plane by projecting an isotropic normal vector onto the two lines with unit directions
+\[
+                u_\pm=(\cos(\theta/2),\ \pm\sin(\theta/2))^t .
+\]
+Write $P_\pm=u_\pm u_\pm^t$. The two reflections on linear tests are
+\[
+               Q_\pm=2P_\pm-I=
+             \begin{pmatrix}
+                  \cos\theta&\pm\sin\theta\\
+                  \pm\sin\theta&-\cos\theta
+             \end{pmatrix}.                                    \tag{2}
+\]
+Unmatched coordinates can be paired with independent dummy coordinates at $\theta=\pi/2$. The original functions are an invariant subspace, so all upper bounds for paired systems apply. Conversely each angle in $(0,\pi/2]$ occurs in such a two-dimensional system.
+
+A word acts on functions by pulling back from finish to start, so its matrices multiply in chronological order from left to right. For random words the matrix on the linear space is their expectation. Higher degrees require averaging the action on each degree separately.
+
+\parttitle{3}{The main results}
+For $0<a<\pi/2$ the following statements concern field-independent words.
+\begin{theorem}\label{cap}
+For an integer $n\ge1$, $\min_{N\le n} L_a=1/T_n(\sec a)$. A distribution of alternating reflections sampled from a periodic chain of signs attains it.
+\end{theorem}
+\begin{theorem}\label{exact}
+At $a=\pi/m$, integer $m\ge3$, the minimum of $\E N^2$ subject to $L_a=0$ equals $m^2-1$. At general $a$, the lower bound $\lfloor\pi/a\rfloor^2-1$ and the upper bound $\lceil\pi/a\rceil^2-1$ hold.
+\end{theorem}
+\begin{theorem}\label{cost}
+As $a\downarrow0$, under $L_a=0$,
+\[
+       \inf a\E N\to \Lambda,\qquad
+       \inf a\sqrt{\E N^2}\to\pi,\qquad
+                       \Lambda\simeq2.31554776739518
+\]
+where the displayed decimal for $\Lambda$ is rounded. The corresponding lower limits hold even if one only requires $L_a\to0$. The two bounds cannot be attained along the same sequence.
+\end{theorem}
+\begin{theorem}\label{whole}
+Consider one random gap with a heatbath at each end and alternating parities, as defined in Section~11. For $0<a\le\pi/4$,
+\[
+             \min_{L_a=0} B_a=(1+\cos^2 a)/4 .
+\]
+One can attain this bound while approaching either cost optimum of Theorem~\ref{cost}. At $a=\pi/m$ with $m$ even the minimum second moment of the gap is also attained.
+\end{theorem}
+
+\parttitle{4}{The characteristic function of a word}
+On linear tests replace every projection by $(I+Q_\pm)/2$. This is an average of choosing the identity or the stated reflection with equal probabilities. The replacement is an algebraic device on this subspace. It does not implement a heatbath on the full law.
+
+In the resulting random product cancel adjacent identical reflections until an alternating product of length $D\le N$ remains. Its diagonal entries are
+\[
+                       \cos(D\theta),\qquad (-1)^D\cos(D\theta).
+\]
+In fact on a vector at angle $t$ the action of $Q_\pm$ is $t\mapsto\pm\theta-t$. For an alternating product the final angle is $\pm D\theta+(-1)^D t$. The sign is set by the first matrix in the product.
+
+Let $K$ have the law of $D$ with an independent fair sign. Its real characteristic function $f(t)=\E\cos(Kt)$ satisfies
+\[
+           L_a\ge\sup_{a\le t\le\pi-a}|f(t)| .                 \tag{3}
+\]
+Indeed the two average diagonal entries are $f(\theta), f(\pi-\theta)$. Conversely, for any symmetric integer law on $K$, take $|K|$ alternating reflections and choose the first parity by a fair coin. The off-diagonal entries then average to zero, giving equality in (3) with $N=|K|$.
+
+This reduces the linear problem for every nondecreasing length cost to a Fourier problem on the integers. The same reduction gives no control of quadratic loss. Even for the best pure reflection words the squared radius in a fixed Gaussian plane, centered by its expectation, is invariant, so $B_a=1$ for those schedules.
+
+\parttitle{5}{A degree constraint and a sign sampler}
+If $N\le n$, then $f(t)$ in (3) is a polynomial of degree at most $n$ in $x=\cos t$, equal to one at $x=1$. With $s=\sec a$, Chebyshev alternation gives
+\[
+        \sup_{|x|\le 1/s}|f(\arccos x)|\ \ge\ 1/T_n(s).
+\]
+Otherwise subtracting $T_n(sx)/T_n(s)$ produces a polynomial with $n$ sign changes on the interval and another zero at $1$.
+
+To realize this extremizer let $v=\sqrt{s^2-1}$ and
+\[
+   A_t=\begin{pmatrix}\ee^{\ii t}&0\\0&\ee^{-\ii t}\end{pmatrix}
+        \begin{pmatrix}s&v\\v&s\end{pmatrix}.
+\]
+Its determinant is one and its trace is $2s\cos t$, so
+$\tr(A_t^n)=2T_n(s\cos t)$ by the two-term matrix identity or Cayley--Hamilton. Expanding the trace gives the sum over cyclic sign lists $\sigma_1,\ldots,\sigma_n$ of
+\[
+          s^{n-j}v^j\exp\!\left(\ii t\sum_i\sigma_i\right),
+           \qquad j=\#\{i:\sigma_i\ne\sigma_{i+1}\}
+\]
+with $\sigma_{n+1}=\sigma_1$. Normalize these positive weights at $t=0$. Thus $K=\sum_i\sigma_i$ has the required characteristic function. The absolute value has parity $n$ and is at most $n$. Use the fair first parity construction in Section~4. This proves Theorem~\ref{cap}.\hfill$\square$
+
+The sign distribution is the zero-field Ising law on a ring. No table of high-degree polynomial coefficients is needed.
+
+\parttitle{6}{Drawing the signs and interpreting the cap}
+Independently mark each of the $n$ cyclic edges with probability
+\[
+                   \frac{v}{s+v}=\frac{\sin a}{1+\sin a}.
+\]
+Repeat if the number of marks is odd. The probability of even parity is $(1+(1-2v/(s+v))^n)/2\ge1/2$. Take the initial spin fair and flip it at marked edges. For the absolute magnetization one can fix the initial spin instead. This produces the weights of Section~5 also for a ring of size one or two.
+
+Differentiating the characteristic function at zero gives
+\[
+        \E D^2=\frac{s T_n'(s)}{T_n(s)}
+           =\frac{n}{\sin a}\tanh\big(n\operatorname{arcosh} s\big).
+                                                               \tag{4}
+\]
+In particular when $na\to b>0$ as $a\to0$, the least possible linear norm tends to $1/\cosh b$, and this sampler has $\E D^2/n^2\to\tanh(b)/b$. A bounded value of $na$ cannot give vanishing norm. Sections~7--10 instead allow an unbounded count with finite second moment.
+
+Chebyshev optimization under a maximum degree is classical, as in the array construction of Dolph \cite{dolph}. The positivity of symmetrized Chebyshev coefficients was studied by Rivin \cite{rivin}. Related uses of Chebyshev polynomials in fixed-point quantum search \cite{ylc} use different allowed operations. Our calculation identifies the admissible average via (3) and uses the ring to sample it. We make no claim of priority for the polynomial or its positivity.
+
+
+\parttitle{7}{A lower bound from residue classes}
+Assume $L_a=0$ and $\E N^2<\infty$. Put $m=\lfloor\pi/a\rfloor\ge2$. The function $f$ from Section~4 is twice continuously differentiable and vanishes on $[a,\pi-a]$. The first two derivatives vanish even at the endpoints by continuity. For each of the sample points
+\[
+       t_j=j\pi/m,\qquad 0\le j<2m,\qquad j\ne0,m ,
+\]
+the values $f(t_j),f'(t_j),f''(t_j)$ vanish by periodicity and evenness. Also $f'(0)=f'(\pi)=0$ by symmetry and integrality.
+
+For $q=0,1,2$ consider the finite array
+\[
+            p_b^{(q)}=\E[K^q\one_{\{K\equiv b\bmod 2m\}}].
+\]
+Its Fourier transform with positive sign convention is $\ii^{-q} f^{(q)}(t_j)$, where $K^0=1$. By finite Fourier inversion $p_b^{(q)}$ depends only on the parity of $b$, and $p_b^{(1)}=0$. Thus in each parity of positive mass, every residue has the same probability and the same conditional second moment, with zero conditional first moment.
+
+In the parity of $m$, take the class $b=m$, where $|K|\ge m$. In the other parity take $b=m-1$. Here
+\[
+                 (K-(m-1))(K+(m+1))\ge0
+\]
+because the open interval between these two roots contains no representative. Averaging in this class gives $\E[K^2\mid b]\ge m^2-1$. Thus
+\[
+              \E N^2\ge\E K^2\ge m^2-1+\Pr(K\equiv m\bmod 2).
+                                                               \tag{5}
+\]
+Using the first derivative as well as the value and the second derivative improves the bound in the second parity.
+
+\parttitle{8}{An extremizer on the integer grid}
+For integer $m\ge3$ write $b=\pi/m$, $A=m-1$, $B=m+1$. On $[-\pi,\pi]$ define
+\[
+ h(t)=\begin{cases}
+ \dfrac{\sin(A(b-|t|))}{A}-\dfrac{\sin(B(b-|t|))}{B},
+                                              &|t|\le b,\\
+ 0,&|t|> b .
+ \end{cases}
+\]
+Extend periodically. This is $C^2$ at the edges because the linear terms cancel and the next terms are cubic. At zero the first derivative vanishes since $\cos(Ab)=\cos(Bb)=-\cos b$. Directly,
+\[
+       h(0)=\frac{2m\sin b}{m^2-1},\qquad h''(0)=-2m\sin b.
+\]
+The function is nonnegative. On $0<t<b$ its derivative is $-2\sin(m(b-t))\sin(b-t)$.
+
+We use the normalized combination
+\[
+            f(t)=\frac{h(t)+(-1)^{m-1}h(t+\pi)}{h(0)}.         \tag{6}
+\]
+It is zero on $[b,\pi-b]$, with $f(0)=1$ and $-f''(0)=m^2-1$. The second term selects one parity of Fourier coefficients. This selection is needed because $h$ alone need not be positive definite on the circle.
+
+To turn (6) into a probability law we must check signs at every retained integer, including frequencies where the general expression has a removable singularity. The compact support of the pulse alone would not suffice.
+
+\parttitle{9}{Positivity and exact cost}
+With normalization $h_k=(2\pi)^{-1}\int_{-\pi}^{\pi}h(t)\ee^{-\ii kt}\dd t$, integration gives
+\[
+            h_k=\frac{\cos(kb)+\cos b}{\pi}
+                  \left(\frac{1}{A^2-k^2}-\frac{1}{B^2-k^2}\right).
+                                                               \tag{7}
+\]
+Indeed the cosine integral of the first term on $[0,b]$ equals $(\cos(kb)-\cos(Ab))/(A^2-k^2)$, and similarly for $B$. Interpret (7) by continuity at $k=\pm A,\pm B$, where it gives $b\sin b/(2\pi A)$ and $b\sin b/(2\pi B)$ respectively.
+
+For $k\equiv m-1\bmod 2$ we have $\cos(kb)\ge-\cos b$ since this parity excludes $m$ modulo $2m$. There is no retained integer with $A<|k|<B$, so the parenthesis in (7) is nonnegative away from the removable singularities. Consequently
+\[
+    p_k=\begin{cases}
+             2h_k/h(0), & k\equiv m-1\bmod 2,\\
+             0,&\text{otherwise}
+        \end{cases}                                            \tag{8}
+\]
+is nonnegative. These coefficients are $O_m((1+|k|)^{-4})$, hence both the Fourier sum and its first two derivatives converge absolutely. The resulting function is (6) by uniqueness. Therefore $\sum p_k=1$ and $\sum k^2 p_k=m^2-1$.
+
+Take $K$ with law (8) and use Section~4. This attains (5) at $a=b$. For general $a<\pi/2$ take $m=\lceil\pi/a\rceil\ge3$. Then $b\le a$, so (3) gives zero norm for this construction. This proves Theorem~\ref{exact}.\hfill$\square$
+
+\parttitle{10}{Sampling without a frequency cutoff}
+The generator \cod{numerics/random\_gap.py} uses (8) for $|K|$. For $k\ge0$ of the retained parity the signed mass can be written
+\[
+ p_k=\frac{8(m^2-1)}{\pi\sin b\,(k+A)(k+B)}
+       \prod_{C=A,B}\frac{\sin((k-C)b/2)}{k-C}.                \tag{9}
+\]
+At $k=C$ use $b/2$ in the corresponding factor. Reduce the sine argument using the integer residue modulo $4m$.
+
+With probability $3/4$ propose uniformly from the $m$ retained nonnegative integers below $2m$. Otherwise propose $\lfloor2m U^{-1/3}\rfloor$ for a uniform $U$ in $(0,1)$. Let $q_k$ be the resulting mass. Accept with probability $(2-\one_{\{k=0\}})p_k/(3q_k)$ on the proposal support. The following bounds justify the factor three.
+
+First $h_k\le h_0$ by $h\ge0$, with $h_0$ denoting the Fourier coefficient at zero. Thus
+\[
+           p_k\le \frac{4\cot(b/2)}{\pi(m^2-1)}
+                 \le\frac{8m}{\pi^2(m^2-1)}<1/m.
+\]
+This suffices on the central part. For $k\ge2m$, $k^2-A^2\ge3k^2/4$ and $k^2-B^2\ge5k^2/9$. By (7) and $\sin b\ge2/m$,
+\[
+            2p_k\le7m^3/k^4,\qquad q_k\ge6m^3/(k+1)^4.
+\]
+Their ratio is less than three as $k\ge6$. The expected number of proposals is three in exact arithmetic. The program uses finite-precision random numbers. It is an implementation check, without a claim of exact real arithmetic.
+
+
+\parttitle{11}{A single gap with refreshment}
+We now use a random integer $D\ge0$ as an interval length. First use a heatbath. For $D\ge1$ follow with $D-1$ reflections and a second heatbath, alternating parities throughout. For $D=0$ use just the first heatbath. Thus $N=D+1$. The joint law of $D$ and the first parity is arbitrary and independent of the Gaussian vector.
+
+On a plane the linear pullback for a fixed word is
+\[
+    M=\cos(D\theta)\,u_s u_{s'}^t,\qquad s'=(-1)^D s,           \tag{10}
+\]
+where $s$ labels the line retained at the first step. The formula follows by successive reflections of the final line, then projection on the initial line, as in \cite[Section 3]{sched}. It includes $D=0$.
+
+Put $f(t)=\E\cos(Dt)$. For $L_a=0$, the average in (10) vanishes for $\theta\in[a,\pi/2]$. The vectors $u_+,u_-$ are linearly independent. Their four outer products form a basis of matrices. Thus the average of $\cos(D\theta)$ on each pair of endpoint signs, weighted by its probability, vanishes. In particular
+\[
+                  f(\theta)=f(\pi-\theta)=0 .
+\]
+Consequently (5) applies to the gap $D$ itself.
+
+Conversely if $D$ has fixed parity and $s$ is independent, $f(\theta)=0$ suffices. Taking (8) produces such a law. This time the initial and final projections also affect quadratic statistics. The distinction between the gap cost and the number of actual steps will be kept throughout.
+
+\parttitle{12}{A quadratic obstruction}
+Assume $0<a\le\pi/4$ and consider any one-gap law of Section~11 with $L_a=0$. On a plane with $\theta=a$ let $Z$ be the standard Gaussian vector, and define
+\[
+        e_\pm=\frac{(u_\pm^t Z)^2-1}{\sqrt2},\qquad
+        e=\frac{e_++e_-}{\sqrt{2+2\cos^2 a}} .
+\]
+Then $e_\pm$ have unit norm and inner product $\cos^2 a$ by the Gaussian fourth moment formula. Thus $e$ has unit norm and its inner product with either endpoint vector is $\sqrt{(1+\cos^2 a)/2}$.
+
+For a fixed word the map on the second Hermite degree has rank at most one and equals $\cos^2(Da)e_s e_{s'}^*$ in this notation. Indeed terminal and initial surviving scalar coordinates form a joint standard Gaussian pair of correlation $\cos(Da)$, and the second Hermite polynomial takes the square of the correlation. The heatbaths at the ends project onto the corresponding single-coordinate subspaces. The same formula applies to the one heatbath for $D=0$.
+
+Consequently
+\[
+ \begin{split}
+       B_a&\ge (e,\mathcal K e)
+          =\frac{1+\cos^2 a}{2}\E\cos^2(Da)\\
+          &=\frac{1+\cos^2 a}{4}\big(1+f(2a)\big)
+           =\frac{1+\cos^2 a}{4}.
+ \end{split}                                                    \tag{11}
+\]
+We have used $2a\in[a,\pi/2]$. The argument allows the initial parity to depend on the gap. It does not require self-adjointness of the averaged transition.
+
+\parttitle{13}{Every joint Hermite degree}
+Take an odd gap, with the first parity chosen independently and fairly. For a system of independent planes with angles $\theta_i$, decompose Gaussian $L^2$ into the tensor products of Hermite degrees $j_i$ on those planes. For a standard scalar normal write $\psi_j$ for its normalized Hermite polynomial of degree $j$. Let
+\[
+           E_\pm=\prod_i\psi_{j_i}(u_{\pm,i}^t Z_i),\qquad
+           c=(E_+,E_-)=\prod_i\cos^{j_i}\theta_i .
+\]
+These are unit vectors in the indicated tensor product. The stated inner product follows by multiplying the Gaussian generating functions. All expectations involving $D$ below use the \emph{same} gap for every plane.
+
+For a fixed word the endpoint heatbaths retain just one scalar direction in each plane. By (10) and the Hermite identity used in Section~12 the action on this joint degree is a rank-one map between the two resulting unit vectors. Averaging the word gives
+\[
+       \frac{b_j}{2}\big(E_+ E_-^*+E_- E_+^*\big),
+            \qquad b_j=\E\prod_i\cos^{j_i}(D\theta_i).         \tag{12}
+\]
+On $E_++E_-$ and $E_+-E_-$ its eigenvalues are $b_j(1+c)/2$ and $-b_j(1-c)/2$. It is zero on the orthogonal complement. Its norm is $|b_j|(1+c)/2$.
+
+There is no mixing between different lists of degrees. For each fixed word the Gaussian plane transitions act independently with linear conditional means and independent Gaussian innovations. The generating functions therefore preserve each list of degrees. An average over words retains this property even though the planes can become dependent. Gaussian polynomial density completes the decomposition.
+
+\parttitle{14}{Sharp contraction on centered functions}
+A sufficient condition for equality in (11) is an odd $D$ with independent fair first direction, such that
+\[
+          f(t)=0\quad(a\le t\le\pi/2),\qquad
+          f(t)\le0\quad(2a\le t\le\pi).                        \tag{13}
+\]
+Indeed the first degree is killed. For total degree at least two choose any two cosine factors in (12), counting multiplicities. By Cauchy and the bound one on the rest,
+\[
+   |b_j|\le
+      \sqrt{\E\cos^2(D\theta_i)\E\cos^2(D\theta_k)}
+                          \le\tfrac12 .
+\]
+Here each second moment equals $(1+f(2\theta))/2$. Also $c\le\cos^2 a$. Thus the norm on each nonconstant degree is at most $(1+\cos^2 a)/4$.
+
+Choose the least even $m\ge\pi/a$ and use $D=|K|$ from (8). The parity is odd and (6) satisfies (13) by $h\ge0$. This proves the exact norm asserted in Theorem~\ref{whole}. At $a=\pi/m$ with $m$ even it also attains the minimum $\E D^2=m^2-1$ by Section~11. We will give the mean-cost construction in Section~19.
+
+The full norm statement is for one interval. Repeating such transitions independently multiplies the upper bounds. The single-interval lower bound does not apply to an arbitrary sequence of intervals with multiple heatbaths. Reflections outside the two endpoints are also excluded from this optimization.
+
+\parttitle{15}{An alternative with a hard cap}
+For comparison, fix the initial parity and require an odd gap at most an odd integer $n$. Now (12) is the one oriented rank-one map with norm $|b_j|$. The exact worst norm over all systems is
+\[
+        \max\left\{\sup_{a\le t\le\pi/2}|f(t)|,\quad
+                         \sup_{2a\le t\le\pi}\frac{1+f(t)}2\right\}.     \tag{14}
+\]
+The same Cauchy argument gives the upper bound. Each term is tested by a single plane of degree one or two.
+
+Assume $0<a<\pi/4$. Since $f(\pi-t)=-f(t)$, the second supremum restricted to $[2a,\pi-2a]$ is at least $(1+1/T_n(\sec(2a)))/2$ by Section~5. Use the ring sampler with angle $2a$, cap $n$ and the fixed endpoint orientation. Write $s=\sec(2a)$. It gives $f(t)=T_n(s\cos t)/T_n(s)$. The second supremum attains the lower bound because $f$ is negative on $(\pi-2a,\pi]$. The first supremum is $T_n(s\cos a)/T_n(s)$ by monotonicity of $T_n$ on $[1,\infty)$.
+
+This solves the minimization of (14) in the range
+\[
+                    2T_n(s\cos a)\le 1+T_n(s).                 \tag{15}
+\]
+For instance the inequality holds for sufficiently small $a$ along $na\to3$ since $2\cosh(3\sqrt3)<1+\cosh 6$. Outside (15) this argument supplies bounds. It does not prove optimality there. The odd-gap and fixed-orientation constraints in this calculation differ from those of Theorem~\ref{whole}.
+
+
+\parttitle{16}{Mean cost and a continuous extremal problem}
+Use the Fourier convention $\widehat u(\xi)=\int_{\RR}u(x)\ee^{-\ii x\xi}\dd x$. For $p=1,2$ put
+\[
+ \Lambda_p=\inf_{\substack{\norm{u}_{L^2(\RR)}=1\\
+                     \supp u\subset[-1/2,1/2]}}
+           \int_{\RR}|\xi|^p|\widehat u(\xi)|^2\frac{\dd\xi}{2\pi}.
+                                                               \tag{16}
+\]
+All functions are zero outside the given interval. The claim in Theorem~\ref{cost} uses $\Lambda=\Lambda_1$. By the interval Dirichlet inequality $\Lambda_2=\pi^2$, with equality only for $u(x)=\sqrt2\cos(\pi x)$ on the interval up to constant phase. Indeed finite second energy gives a square-integrable derivative, zero traces, and the usual sine series argument.
+
+For the first energy the exterior restriction matters. We take the Fourier multiplier $|\xi|$ on the line before restricting the quadratic form. The resulting first eigenvalue is twice the first eigenvalue on $(-1,1)$ by scaling. It is the variational problem for the killed Cauchy process studied in \cite{cauchy}. Sections~21--23 give an independent numerical enclosure via an explicit matrix and its tail.
+
+The underlying continuous Fourier problem is classical. We use the one-dimensional Boas--Kac--Krein factorization as stated in \cite{egr}. That reference also treats the minimum second moment for characteristic functions of compact support. Randomizing a phase by a time distribution with such a Fourier transform appears in quantum eigenstate preparation \cite{bks}. The parity constraint, two projections and the count distribution on integers are relevant here.
+
+\parttitle{17}{A lower limit even for approximate annihilation}
+Consider any sequence of problems with $a\to0$ and $L_a\to0$. If $\liminf a^p\E N^p<\infty$, pass to a subsequence attaining it and use Section~4. Then $X_a=aK$ has bounded $p$th absolute moment, hence is tight. Take a distributional limit $X$ along a further subsequence. Its characteristic function $H(t)$ vanishes for $|t|\ge1$ since for each such fixed $t$ eventually $a|t|\in[a,\pi-a]$.
+
+By Boas--Kac--Krein there is a possibly complex $u$ of unit $L^2$ norm supported in $[-1/2,1/2]$ with
+\[
+                    H(t)=\int u(x+t)\overline{u(x)}\dd x .
+\]
+Thus the law of $X$ has density $|\widehat u(\xi)|^2/(2\pi)$ by Plancherel. Lower semicontinuity and $|K|\le N$ imply
+\[
+               \Lambda_p\le\E|X|^p\le\liminf a^p\E N^p .        \tag{17}
+\]
+This argument requires only convergence of the worst linear norm to zero. It does not require the exact vanishing used for the derivative identities of Section~7.
+
+For $p=2$ one can also see the lower bound without factorization. The function $H$ is twice continuously differentiable, and $H(j)=H''(j)=0$ for nonzero integers $j$. By uniqueness of Fourier series for finite measures on the circle, $X$ modulo $2\pi$ has uniform law and so does the projection of its law weighted by $X^2$ after normalization. Therefore the conditional expectation of $X^2$ given its residue equals $\E X^2$ almost everywhere. On residues arbitrarily close to $\pi$, every representative has absolute value at least $\pi-o(1)$, giving $\E X^2\ge\pi^2$.
+
+\parttitle{18}{Nonnegative approximate minimizers}
+In (16) it suffices to use nonnegative real $u$ smooth and supported strictly inside the interval. For the first energy use
+\[
+  \int |\xi|\,|\widehat u(\xi)|^2\frac{\dd\xi}{2\pi}
+     =\frac1{2\pi}\int_{\RR}\int_{\RR}
+                    \frac{|u(x+h)-u(x)|^2}{h^2}\dd x\dd h.     \tag{18}
+\]
+Indeed apply Plancherel and $\int_{\RR}(1-\cos t)t^{-2}\dd t=\pi$, the latter following by integration by parts and exponential damping of the sine integral. The pointwise reverse triangle inequality permits replacing $u$ by $|u|$ without increasing the energy. For $p=2$ use the derivative inequality for the modulus, or the explicit minimizer of Section~16.
+
+Compress the support by a factor $1-\delta$ about its center while preserving $L^2$ norm. This multiplies the energy by $(1-\delta)^{-p}$. Convolve with a smooth compactly supported nonnegative approximate identity supported in the remaining gap to the endpoints. Its Fourier multiplier has modulus at most one and tends to one. Dominated convergence gives convergence of both the norm and the energy. Then normalize again.
+
+The same argument applies to any nonnegative linear combination of the two energy forms when their coefficients are positive. It will also justify the variational calculation of Section~21. Compactly supported smooth test functions suffice for computing the infimum even though the optimal continuous profile need not be smooth at its endpoints.
+
+\parttitle{19}{Passing back to odd integer counts}
+Fix such a smooth nonnegative $u$ and set $H(t)=\int u(x+t)u(x)\dd x$. Then $H\ge0$, $H(0)=1$ and $H(t)=0$ for $|t|\ge1$. Periodize $H(t/a)$ with period $2\pi$, calling the result $g(t)$. The function
+\[
+                           f(t)=g(t)-g(t+\pi)
+\]
+has Fourier coefficients
+\[
+       p_k=\begin{cases}
+            a|\widehat u(ak)|^2/\pi,& k\text{ odd},\\
+            0,& k\text{ even}.
+            \end{cases}                                        \tag{19}
+\]
+This follows by integration over the line before periodization. The coefficients sum to one by absolute convergence and $f(0)=1$. The function vanishes on $[a,\pi-a]$ and is nonpositive on $[2a,\pi]$ for $0<a\le\pi/4$. It satisfies (13).
+
+Taking $D=|K|$ with signed masses (19), Riemann summation with spacing $2a$ and rapid Fourier decay gives
+\[
+            a^p\E D^p\longrightarrow
+               \int |\xi|^p|\widehat u(\xi)|^2\frac{\dd\xi}{2\pi}.
+\]
+This provides either a reflection word of cost $D$ or a single gap of cost $D+1$ with optimal full norm in Theorem~\ref{whole}. The difference of one has no effect on either limit. Taking profiles arbitrarily close to the corresponding infimum proves attainability in (17). One can use a diagonal sequence by choosing successive profiles once their Riemann sums have the desired precision.
+
+For a fixed $\gamma>0$ the same proof gives the sharp limit of the infimum of $a\E N+\gamma a^2\E N^2$ under zero linear loss. It is the infimum in (16) with weight $|\xi|+\gamma|\xi|^2$. The two terms must use the same profile.
+
+\parttitle{20}{Why the two optima differ}
+Suppose $L_a\to0$ and $a^2\E N^2\to\pi^2$. All subsequential limits in Section~17 attain the second-energy minimum. Their characteristic functions therefore equal the autocorrelation of the normalized first Dirichlet eigenfunction,
+\[
+              H(t)=(1-t)\cos(\pi t)+\frac{\sin(\pi t)}{\pi}
+                           \quad (0\le t\le1)
+\]
+with even extension and zero beyond one. Moreover $a^2\E K^2\to\pi^2$ by (17) applied to the auxiliary counts. Since $0\le N-|K|$ and $(N-|K|)^2\le N^2-K^2$, the two scaled first moments must have the same limit. The bounded second moments give uniform integrability of first moments.
+
+Integrating the identity used in (18) against this law, then integrating by parts, gives
+\[
+ \begin{split}
+     \lim a\E N
+          &=\frac2\pi\int_0^\infty\frac{1-H(t)}{t^2}\dd t\\
+          &= 2\int_0^\pi\frac{\sin t}{t}\dd t-\frac4\pi
+                      =2.43063455922977\ldots .
+ \end{split}
+\]
+In the second line use $H'(t)=-\pi(1-t)\sin(\pi t)$ inside its support. This value is strictly larger than $\Lambda$, as certified below. Even the test $u(x)$ proportional to $\sqrt{1-4x^2}$ on the interval gives first energy $3\pi/4$ by Section~21, enough for strict separation.
+
+The continuum squared-cost profile also gives an explicit upper bound at a fixed angle by (19). The cosine profile vanishes at the endpoints and its Fourier transform is $O((1+|\xi|)^{-2})$ by integration by parts. Thus we may differentiate the resulting Fourier sum twice. The discrete second moment is $\pi^2/a^2$. At $a=\pi/m$ the parity-specific construction (8) improves this by exactly one.
+
+
+\parttitle{21}{The energy matrix}
+For the numerical calculation use $(-1,1)$ and zero exterior. Write $x=\cos t$ on that interval and let $\phi_k(x)=\sin(kt)$ there, zero elsewhere, $k\ge1$. We claim that the first energy in (16), now on these functions, has matrix $H$ and the squared norm has matrix $G$ with
+\[
+ \begin{split}
+        H_{ij}&=\tfrac\pi2 i\,\one_{\{i=j\}},\\
+        G_{ij}&=\int_0^\pi\sin(it)\sin(jt)\sin t\dd t\\
+               &=\begin{cases}
+      (1-(i-j)^2)^{-1}-(1-(i+j)^2)^{-1},&i\equiv j\bmod2,\\
+       0,&i\not\equiv j\bmod2 .
+                  \end{cases}
+ \end{split}                                                    \tag{20}
+\]
+The second identity follows by product to sum. For the first, the energy equals the Dirichlet integral of the harmonic extension to the upper half-plane. Indeed the Fourier extension multiplier at height $y$ is $\exp(-y|\xi|)$, and integrating the sum of squared derivatives in $y$ gives the multiplier $|\xi|$. This equality also holds with infinite energies by Tonelli.
+
+The map $z=\cos(t-\ii v)$ sends the half-strip $0<t<\pi$, $v>0$ conformally onto the upper half-plane. To see this take $w=\exp(v+\ii t)$. The map $z=(w+w^{-1})/2$ has exactly one preimage of modulus greater than one for nonreal $z$ and the signs of the imaginary parts agree there. The interval corresponds to $v=0$, its exterior to the vertical sides. The harmonic extensions in the strip are $\sin(kt)\exp(-kv)$ by uniqueness of the bounded solution with those continuous boundary data. Conformal invariance cancels the scale in the Dirichlet integral. Integrating the gradients yields $H$.
+
+\parttitle{22}{A residual with an explicit spectral bound}
+For smooth test functions compactly supported in the interval the pulled-back boundary values on $0<t<\pi$ have rapidly decaying sine coefficients. Their finite expansions converge in both forms by (20) and the strip extensions. Conversely every finite expansion has finite energy and zero exterior. Thus Section~18 and scaling give
+\[
+            \Lambda=2/\lambda_{\max}(A),\qquad
+                           A=H^{-1/2}G H^{-1/2}
+\]
+on square-summable coefficient lists. We have $0\preceq A\preceq\operatorname{diag}(1/k)$ by $\sin t\le1$ in (20). Hence $A$ is compact, since the squared norm of its positive square root on the tail past $n$ is at most $1/(n+1)$. Its second eigenvalue is at most $1/2$ by the min-max principle.
+
+Take a finite real list $c$ and put $w=H^{1/2}c/\sqrt{c^t Hc}$. If $\sigma=(w,Aw)>1/2$, then
+\[
+       \sigma\le\lambda_{\max}(A)
+             \le\sigma+\frac{\norm{(A-\sigma)w}^2}{\sigma-1/2}. \tag{21}
+\]
+Indeed $(\lambda_{\max}(A)-x)(x-1/2)\le0$ on the spectrum. Integrate this inequality against the spectral measure of $w$.
+
+The squared residual equals
+\[
+     \frac2{\pi c^t H c}
+       \sum_{i\ge1}\frac{|(Gc)_i-\sigma H_{ii}c_i|^2}{i}.
+\]
+This expression retains the part outside the chosen trial subspace. A bound on the residual of a finite matrix alone would give no corresponding certificate for the infinite variational problem.
+
+\parttitle{23}{Enclosing the optimal mean}
+Use odd indices through an odd $n$, and sum the residual explicitly through $t=5n+1$. For $i>t$, $1\le j\le n$ of the same parity the absolute entry in (20) is
+\[
+    \frac{4ij}{((i-j)^2-1)((i+j)^2-1)}\le\frac{8j}{i^3}.
+\]
+Indeed $j<i/5$ and $i\ge7$. Opposite parities have zero entry. The omitted part of the sum in Section~22 before its prefactor is bounded above by
+\[
+                       \frac{64}{6t^6}\left(\sum_j j|c_j|\right)^2 .
+\]
+The script \cod{tests/cauchy\_cost.py} takes 45 ordinary power iterations on $H^{-1}G$ from the first vector, scaling the first component to one. It rounds each component to a multiple of $2^{-60}$ and then verifies this trial vector using 192-bit ball arithmetic. No accuracy assumption on power iteration is needed. Some bounds rounded outwards are
+\begin{center}\small
+\begin{tabular}{@{}rrl@{}}
+\toprule
+$n$ & Squared residual below & Enclosure of $\Lambda$\\
+\midrule
+15 & $1.48\cdot10^{-8}$ & $2.315548\ \pm 0.00000030$\\
+63 & $3.91\cdot10^{-12}$ & $2.3155477674\ \pm 2.2\cdot10^{-11}$\\
+127& $6.14\cdot10^{-14}$ & $2.315547767395\ \pm 3.7\cdot10^{-13}$\\
+511& $1.51\cdot10^{-17}$ & $2.3155477673951776\ \pm 8.4\cdot10^{-17}$\\
+\bottomrule
+\end{tabular}
+\end{center}
+The same script encloses $2\operatorname{Si}(\pi)-4/\pi$ in Section~20 using the sine integral. These estimates finish the cost and separation claims of Theorems~\ref{cost} and~\ref{whole}.\hfill$\square$
+
+
+\parttitle{24}{What transfers to a Wilson layer}
+Consider the conditional law of \cite[Sections 8--12]{sched}. We recall the setting. Place the Wilson law at inverse coupling $\beta$ on a four-dimensional torus of even periods. Its weight is proportional to $\exp(\beta\sum_p\Rea\tr U_p/l)$ relative to product Haar, with $G\subset {\rm U}(l)$ compact, connected, semisimple and of positive dimension. Resample the time links on one step over $\Omega=[-R,R]^3\cap\ZZ^3$. Freeze all other links at their Wilson marginal $\omega$, and use a stationary conditional start. For fixed $0<d_1<d_2$ assume
+\[
+        \beta^{d_1}\le R\le\beta^{d_2},\qquad
+            \text{shortest period}\ge4096(R+1).
+\]
+Heatbaths and reflections are those of \cite[Sections 8--10]{sched}, including the acceptance correction there for a general group. Time below always counts algorithmic updates.
+
+Set $s=R+1$, $r=\min(s,\sqrt\beta)$. Let $Z$ be an independent conditional reference and let $Y_u$ be a centered linear function in the smoothly extended scaled coordinates $\sqrt\beta\log(U_x Z_x^*)$. Use the conditional mean Hessian and its inverse metric $|\cdot|_*$ as in that reference. The metric may depend on the fixed reference. For a word $w$ let $\mathcal K_w$ be its true transition and $G_w$ the corresponding Gaussian coefficient map in these coordinates.
+
+Our nonlinear conclusions depend on the arguments of \cite{sched,layer}. We spell out the comparison and which Gaussian assertions it can transfer. In particular the full $L^2$ minimax theorem is used only in the Gaussian problem.
+
+\parttitle{25}{Linear memory for random words}
+On typical $(\omega,Z)$, uniformly for $|u|_*\le1$, \cite[Theorem 2]{sched} gives
+\[
+ \begin{split}
+   \left|\norm{Y_u}_2-|u|_*\right|&\le C r\rho_\beta,\\
+   \norm{\mathcal K_wY_u-Y_{G_wu}}_2&\le C\rho_\beta(N+1),\\
+   \rho_\beta&=\beta^{-1}\sqrt r\log^4(2\beta).
+ \end{split}
+\]
+Thus averaging any independent words with $\E N=O(r)$ incurs $o(1)$ error on this class. This allows unbounded counts. If using a comparison stated only on bounded multiples of $r$, one may also truncate at $A r$ and then send $A\to\infty$ by contraction and Markov's inequality.
+
+The least Gaussian angle is $(1+o(1))a_*$ in probability, where
+\[
+         a_*=\sqrt{\big(12\sin^2(\pi/(4s))+\mu_*^2/\beta\big)/3}.
+\]
+Here $\mu_*^2>0$ is the least shift from \cite[Section 13]{sched}. Choose the angle $a=a_*$ for a scheme with zero linear norm. The residual norm on Wilson linear statistics tends to zero in probability. To see this, a product of matrices in (2) and their projections is Lipschitz in angle in operator norm with constant at most $N$ by contraction. Its average is therefore Lipschitz with constant $\E N$. Extending a bound downwards by $o(a_*)$ costs $o(1)$ since $a_* r$ is bounded.
+
+The capped linear upper bound also transfers with additive $o(1)$ when $n=O(r)$. For these claims the Gaussian computations are upper bounds over a continuum of angles. They supply no matching minimax lower bound for a particular random Wilson spectrum.
+
+\parttitle{26}{A distributional test}
+Specialize to the defining $\SU(2)$ matrices. Suppose $s/\sqrt\beta\to c<\infty$ and $j$ is a fixed triple of positive integers. Let
+\[
+ \begin{aligned}
+ f_j(x)&=s^{-3/2}\prod_{i=1}^3\sin\frac{\pi j_i(x_i+s)}{2s},
+       &\lambda_j&=4\sum_{i=1}^3\sin^2\frac{\pi j_i}{4s},\\
+ \lambda_j^0&=\pi^2|j|^2/4,
+       &v_j&=\frac{\lambda_j^0}{\lambda_j^0+c^2\mu^2},
+ \end{aligned}
+\]
+where $\mu^2=0.4789342437\ldots$ is the scalar shift in \cite{layer}. Write $T(x)$ for lower-slice transport from zero to $x$ in coordinate order, and $\Pi$ for orthogonal projection onto the Lie algebra with normalized real trace metric. For two copies $V,W$ after the updates, use
+\[
+         X_j=\sqrt{\frac{\beta\lambda_j}2}
+                     \sum_x f_j(x)\Pi\big(T(x)V_xW_x^* T(x)^*-I\big).
+\]
+Take $m=2s$, so $a=\pi/m$ is the massless lowest angle. Use (8) and a fair initial parity. The following three treatments use that same law of $D=|K|$.
+\begin{enumerate}
+\item Use $D$ alternating reflections, with independent words on the two copies.
+\item Use the gap $D$ between heatbaths with independent words.
+\item Give both copies the same gap and initial parity between heatbaths. The heatbath draws remain independent.
+\end{enumerate}
+In all three cases the initial field is common. The third treatment deliberately departs from the independent-word convention of (1).
+
+\parttitle{27}{Three scale mixtures}
+\begin{theorem}\label{mixtures}
+Under Section~26, the conditional distribution given $\omega$ of each $X_j$ converges in probability to the law of $\sqrt{v_j B}\,Z_3$. Here $Z_3$ is a standard normal vector in three dimensions, independent of the angles $U_1,U_2$ which are independent uniform on $[0,2\pi]$. In the order of Section~26,
+\[
+             B=1-\cos(U_1-U_2),\qquad
+             1-\cos U_1\cos U_2,\qquad
+             1-\cos^2 U_1 .
+\]
+Fixed moments converge in probability and in mean.
+\end{theorem}
+
+For $S=|X_j|^2/3$, the first moment consequently tends to $v_j$, $v_j$ and $v_j/2$. Consider the dimensionless ratio
+\[
+                  J=\frac{3\E S^2}{5(\E S)^2} .
+\]
+For the limiting law this equals $\E B^2/(\E B)^2$. The three values are
+\[
+                          3/2,\qquad 5/4,\qquad 3/2.
+\]
+An independent Gaussian difference with a single deterministic variance gives one. This makes the distinction visible even where the first moments coincide. The predictions apply to the paired difference. Each individual copy has the original stationary marginal.
+
+Neither a nonzero variance in a mixture nor a value of $J$ near one identifies a mass gap. Here the initial fields come from a conditional law and the rotations in (2) describe an update rule.
+
+\parttitle{28}{Pairing two different words}
+Fix a scalar coefficient $u$ with bounded star norm. For a fixed word $w$, (13) of \cite{sched} compares the conditional characteristic function from a given initial field with
+\[
+    \exp\!\left(\ii tY_{G_w u}
+                     -\tfrac12 t^2(|u|_*^2-|G_wu|_*^2)\right)
+\]
+in $L^1$ over the stationary start, with error $O_t(\rho_\beta(1+N))$. We also use that $Y_z$ under the stationary law has characteristic function $\exp(-t^2 |z|_*^2/2)+o(1)$ uniformly for bounded star norm on the same typical data. Indeed pair it with the score in the inverse Hessian direction as in \cite[Sections 16--17]{sched}. The score differs in $L^2$ by at most $C r\rho_\beta$, and integration by parts against the exponential gives the Gaussian differential equation with vanishing error.
+
+Given the two words, multiply the characteristic functions at $t/\sqrt2$ and $-t/\sqrt2$, then average over the common start. The two heatbath streams are independent even if the words coincide. The result for the difference divided by $\sqrt2$ is
+\[
+    \exp\!\left(-\tfrac12 t^2\left(|u|_*^2-
+                      (G_{w_1}u,G_{w_2}u)_*\right)\right)+o(1).
+                                                               \tag{22}
+\]
+The errors vanish after averaging over either joint word law by Section~25. This calculation uses the inner product between the two individual pullbacks. Replacing it by its expectation inside the exponential would lose the variation of the conditional variance.
+
+The reference $Z$ is common to the two copies. Subtracting their coordinates removes all conditional means before the linear comparison to the observed product.
+
+\parttitle{29}{From a mode to an angle}
+For each scalar test of $X_j$, apply the coefficient comparison in \cite[Sections 25--27]{sched}. For a unit internal direction the coefficient has squared star norm $v_j+o(1)$. Apart from a part of vanishing star norm it lies on the slow bisectors of planes with
+\[
+          s\theta = w_j+o(1),\qquad
+                        w_j=\sqrt{(\lambda_j^0+c^2\mu^2)/3}.
+\]
+Indeed the eigenvalue $1-\cos\theta$ of the normalized two-block precision corresponds to the sum of the two unit line vectors in (2), hence to the first axis. For clarity the concentration statement follows there by restricting to any fixed relative window and then shrinking it. We can first restrict $D_i\le A s$ with a probability error $O(A^{-2})$ by Theorem~\ref{exact} and (8). On that event the inner product in (22) varies by $O(A)$ times the relative window width. Thus one can use the single angle $\theta_j=w_j/s$ first, and then let $A$ grow.
+
+For pure reflections the pullback sends the unit bisector to the vector at signed angle $\pm D\theta_j$. For a gap with endpoints it gives $\cos(\theta_j/2)\cos(D\theta_j)u_\pm$ by (10). In the second case both unit vectors $u_\pm$ tend to the bisector. Inner products between the two pullbacks therefore give the two forms of cosine dependence in Theorem~\ref{mixtures}.
+
+At every fixed positive integer $k$, eventually $a\le k\theta_j\le\pi-a$ since $w_j\ge\pi/2$. By (6) the signed phase modulo $2\pi$ has zero $k$th Fourier coefficient for all sufficiently large $s$. Trigonometric polynomial density gives convergence to the uniform phase. The two phases are independent in the first two treatments and identical in the third.
+
+\parttitle{30}{Recovering the measured variable}
+The scalar calculation gives the joint law of the three internal components by taking all linear combinations. The signed phases are common to all three coordinates. The shift is scalar, so the variance scale in (22) for an arbitrary test vector is its squared length times the same random scalar. This gives the isotropic mixtures stated.
+
+As in \cite[Section 27]{sched}, replacing the two scaled logarithms by the scaled projected relative product costs $O(\beta^{-1/2}\sqrt s\log^2(2\beta))$ in fixed moments on typical fields. Each marginal is stationary. The change from the patch frame to the ordered transport, up to a common orthogonal rotation, costs $o(1)$ in star norm for the coefficients. The conditional means cancel, and the fixed higher moment bounds of that comparison hold uniformly in the word because each terminal distribution is stationary. Thus these changes do not require independence given the exterior.
+
+Averaging over the independent reference gives the asserted conditional law in probability for $\omega$. The moment bounds, with arbitrarily small exceptional probabilities and polynomially bounded original observations, give uniform integrability of each fixed power. This proves Theorem~\ref{mixtures}.\hfill$\square$
+
+\includegraphics[width=\linewidth]{gap-law.pdf}
+\legend{Predicted variance divided by $v_j$ and fourth moment ratio $J$ for the three treatments. The bottom bar in each panel is a pair drawn independently from the conditional law. Matching the variance does not force the fourth moments to agree.}
+
+
+\parttitle{31}{Finite Gaussian predictions}
+For a massless Dirichlet cube the lowest mode has exactly angle $a=\pi/(2s)$ and its normalized coefficient is the bisector. Take $m=2s\ge6$, put $b=\cos^2(a/2)$, and use three independent internal directions with one shared word per copy. At this finite angle the factor $B$ in Section~27 is the conditional variance from (22) for a unit test. The Gaussian formulas are exact.
+\begin{center}\small
+\begin{tabular}{@{}lcc@{}}
+\toprule
+Rule & $\E B$ & $J$\\
+\midrule
+Reflections & $1$ & $3/2$\\[2pt]
+Two heatbaths & $1$ & $1+b^2(1+\cos^2 a)/8$\\[2pt]
+Shared gap and parity & $1-b/2$ & $1+b^2/(8(1-b/2)^2)$\\[2pt]
+Dyadic, $p$ passes & $1-b\,b_N(a)^{2p}$ & $1$\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $b_N(a)=\sin(Na)/(N\sin a)$ for $N$ a power of two. In the first three rows use $f(ka)=0$ for $1\le k\le4$ from (6), so $\E\cos^2(Da)=1/2$ and $\E\cos^4(Da)=3/8$. For the second row the inner product of two independent initial lines is one or $\cos a$ with equal probability. The third uses the same line twice. For the last row the word is deterministic with only heatbath noise varying, so $B$ is constant. Use \cite[Theorem 1]{sched} and the bisector projection.
+
+At $R=5$ the first three predicted ratios are $1.5$, $1.23346$ and $1.46706$. The shared-word mean is $0.50852$. The distinction between these numbers and the limits in Section~27 is relevant for finite measurements.
+
+\parttitle{32}{The four-dimensional experiment}
+We use the $\SU(2)$ experiment of \cite[Section 28]{sched} with new seeds and randomized words in the inner evolution. On $L^3\times8$ tori we choose $R=5$ and measure the first mode with 32 iterations of lower-frame averaging. The outer sampler alternates a heatbath sweep and two full reflections per cycle. The inner transitions change copies of the time links only. The active set in the GPU kernel shrinks as the shorter words finish. No sampled length is truncated by a predetermined budget.
+
+At $L=16$ we use 72 chains at each of $\beta=48,192$, divided equally between identity, commuting and Haar starts. Take 1,536 initial outer cycles, then 64 measurements at stride twelve. At $L=24$ we repeat with 54 chains at $\beta=192$, 1,792 initial cycles and stride sixteen. At each measurement and each time layer, generate two independent pairs of a gap and initial parity, one for each copy. They are reused across the different treatments for paired comparisons. In the shared treatment use the first pair in both copies. The heatbath streams remain separate. Dyadic comparisons use the common initial field with $N=16$ and two or six passes.
+
+For each chain we average $S$ and $S^2$ over time layers and measurements. Use the ratio of the resulting pooled moments for $J$, with equal weights for the three starts. Standard errors use independent chain means within each start group and first-order propagation of the two moments for $J$. For changes across treatments use the paired linearized estimates before computing their standard error. These are sampling diagnostics. The finite periods do not satisfy the separation hypothesis of Section~24, and we have no certificate of stationarity for the outer runs.
+
+\parttitle{33}{A fourth moment separates the schedules}
+The entries below are measurements. $Q$ uses only reflections, $P$ uses the two endpoint heatbaths, $S_h$ shares the schedule between copies, and $D_2,D_6$ use the indicated number of dyadic passes.
+\begin{center}\small
+\begin{tabular}{@{}rrlrrrrr@{}}
+\toprule
+$\beta$&$L$&Statistic&$Q$&$P$&$S_h$&$D_2$&$D_6$\\
+\midrule
+48 &16&Mean $S$& .9469& .9491& .4792& .9490& .9380\\
+   &  &$J$    &1.4929&1.2201&1.4633&1.0003&1.0008\\
+192&16&Mean $S$& .9865& .9884& .5029& .9906& .9928\\
+   &  &$J$    &1.5016&1.2336&1.4721&1.0017&1.0011\\
+192&24&Mean $S$& .9866& .9811& .5093& .9838& .9784\\
+   &  &$J$    &1.5095&1.2223&1.4489&1.0042& .9962\\
+\bottomrule
+\end{tabular}
+\end{center}
+
+At $\beta=192$, $L=16$, the difference in $J$ from six dyadic passes was $0.5005\pm0.0105$ for $Q$ and $0.2325\pm0.0085$ for $P$. At $L=24$ these differences were $0.5133\pm0.0122$ and $0.2261\pm0.0104$, with one estimated standard error shown. Thus a first-moment comparison alone misses a substantial difference in the distribution of the squared length. Some smaller differences remain, including a change of $0.0110\pm0.0056$ in the mean of $S$ between two and six dyadic passes at $\beta=48$.
+
+Across the three settings the largest absolute standardized change between the first and last halves of the pooled measurement window was $2.35$ or less. The largest gap in each run was 259, 435 and 265 respectively. A small mean count can coexist with occasional long runs.
+
+\parttitle{34}{How the calculations were checked}
+\topic{Word geometry}
+The script \cod{tests/ising\_gap.py} enumerates 24,570 sign configurations over 36 rational parameter cases. Their absolute sums agree in exact arithmetic with an independent Laurent recurrence. A second calculation tests all words through length five at three angles, 4,095 checks. The largest diagonal discrepancy in (3) was below $10^{-14}$.
+
+\topic{Fourier law}
+The script \cod{tests/zero\_gap.py} compares (7) and (9), sums residues and checks truncated cosine series on nine choices of $m$. At cutoff $320m$ the largest transform error on its angle grids was below $4.2\cdot10^{-9}$, within the analytic tail bound. Calls to the sampler include a finite-precision test of the envelope. The infinite identities are justified in Sections~7--10.
+
+\topic{Quadratic and higher degrees}
+The script \cod{tests/random\_hermite.py} checks tensor products through degree five, with 363 angle lists for each of four meshes. The full contraction predictions are compared with finite truncations of the gap distribution. It also checks nine instances of the capped problem in Section~15. The variable-length CUDA kernel in \cod{numerics/random\_gap.cu} was compared with the original one-word kernel on 24 layers with and without endpoint refreshes. The maximum coordinate discrepancy was zero in our run.
+
+\topic{Formal scope}
+The 19 declarations in \cod{formal/RandomGap.lean} include finite algebraic and trigonometric identities, the residue inequality, and inequalities for the tensor norm and the residual bound. They do not formalize Fourier inversion, the Gaussian or Wilson limiting arguments, or the numerical enclosures.
+
+
+\parttitle{35}{Scope and references}
+The chief distinction is between annihilating the mean of a linear statistic and independently reproducing its law. Formula (1) can hold with zero loss while fourth moments still detect dependence. The one-gap norm accounts for that dependence in Gaussian systems. Sampling in a nonlinear gauge field requires additional estimates. In particular no spectral gap for the continuum theory follows from the optimization of these update counts.
+
+\begingroup\linespread{1.39}\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{dolph} C. L. Dolph, \href{https://doi.org/10.1109/JRPROC.1946.225956}{A current distribution for broadside arrays which optimizes the relationship between beam width and side-lobe level}, Proc. IRE 34 (1946), 335--348.
+\bibitem{rivin} I. Rivin, \href{https://arxiv.org/abs/math/0301241}{Symmetrized Chebyshev polynomials}, arXiv:math/0301241.
+\bibitem{ylc} T. J. Yoder, G. H. Low and I. L. Chuang, \href{https://arxiv.org/abs/1409.3305}{Fixed-point quantum search with an optimal number of queries}, arXiv:1409.3305.
+\bibitem{bks} S. Boixo, E. Knill and R. D. Somma, \href{https://arxiv.org/abs/0903.1652}{Quantum state preparation by phase randomization}, arXiv:0903.1652.
+\bibitem{egr} W. Ehm, T. Gneiting and D. Richards, \href{https://doi.org/10.1090/S0002-9947-04-03502-0}{Convolution roots of radial positive definite functions with compact support}, Trans. Amer. Math. Soc. 356 (2004), 4655--4685.
+\bibitem{cauchy} T. Kulczycki, M. Kwa\'snicki, J. Ma{\l}ecki and A. Stos, \href{https://doi.org/10.1112/plms/pdq010}{Spectral properties of the Cauchy process on half-line and interval}, Proc. London Math. Soc.
+\bibitem{sched} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/5ba7198b0dc7cbdecd226edb771cc3efa48dc092/papers/color-schedule.pdf}{Scheduling heatbaths and reflections on a conditional Wilson layer}, companion review manuscript.
+\bibitem{layer} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/2227b2a3a6c61cd4508e3159aea30e44af476901/papers/layer-screening.pdf}{Screening of fluctuations on one conditional layer of Wilson theory}, companion review manuscript.
+\end{thebibliography}
+\endgroup
+\end{document}

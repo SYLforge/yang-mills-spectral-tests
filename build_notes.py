@@ -60,6 +60,7 @@ TITLES = {
     "face-alignment": ("Joint fluctuations", "Estimating an adjoint Wilson link from two neighboring spatial slices"),
     "layer-screening": ("Conditional screening", "Screening of fluctuations on one conditional layer of Wilson theory"),
     "color-schedule": ("Conditional dynamics", "Scheduling heatbaths and reflections on a conditional Wilson layer"),
+    "random-gap": ("Randomized updates", "Random reflection counts for two-color Gaussian sampling"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2260,6 +2261,34 @@ def color_schedule(path):
     c.save()
 
 
+def gap_law(path):
+    c=Canvas(str(path),pagesize=(500,139),invariant=1)
+    c.setTitle("Second and fourth moments for different update choices")
+    c.setAuthor("")
+    def rule(x,y,u,v,color,width=1):
+        c.setStrokeColor(HexColor(color))
+        c.setLineWidth(width)
+        c.line(x,y,u,v)
+    for x,name,vals,top in [(5,"A    VARIANCE",[(1,"1"),(1,"1"),(.5,"0.5"),(1,"1")],1.14),
+                             (257,"B    FOURTH MOMENT RATIO",[(1.5,"1.5"),(1.25,"1.25"),
+                                (1.5,"1.5"),(1,"1")],1.68)]:
+        label(c,x,126,name,9.5,INK,"Helvetica-Bold")
+        x0=x+80
+        def pt(z):
+            return x0+133*z/top
+        for y in [0,1]:
+            rule(pt(y),13,pt(y),115,RULE,1)
+            label(c,pt(y),1,str(y),8,MUTED,"Helvetica","center")
+        for j,(v,txt) in enumerate(vals):
+            h=103-26*j
+            sub=["Reflections","Two heatbaths","Shared gap","Independent"][j]
+            label(c,x,h-3,sub,9,INK)
+            rule(x0,h,pt(v),h,[SEA,SEA,WARM,MUTED][j],9)
+            label(c,pt(v)+6,h-3,txt,9,INK,"Helvetica-Bold")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2444,6 +2473,8 @@ def build(key, scratch, target, cached):
         screening(work/"screening.pdf")
     if key == "color-schedule":
         color_schedule(work/"schedule.pdf")
+    if key == "random-gap":
+        gap_law(work/"gap-law.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
