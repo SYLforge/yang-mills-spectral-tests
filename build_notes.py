@@ -46,6 +46,7 @@ TITLES = {
     "perimeter": ("Wilson loops", "A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops"),
     "torons": ("Finite volume", "Logarithmic corrections and the law of a full-period loop in SU(2) lattice theory"),
     "stacks": ("Concentration", "Simultaneous fluctuations of parallel rectangles in Wilson lattice theory"),
+    "static": ("Static charges", "Static charge energies and an upper bound on the Wilson area coefficient"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1579,6 +1580,46 @@ def corner_paths(path):
     c.save()
 
 
+def source_paths(path):
+    c=Canvas(str(path),pagesize=(500,192),invariant=1)
+    c.setTitle("Early currents and the shared displacement")
+    c.setAuthor("")
+    c.setLineWidth(.5)
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for x in [88,412]:
+        for radius,fill in [(69,"#F3F8F8"),(43,"#E6F1F1"),(22,"#C8E5E0")]:
+            c.setFillColor(HexColor(fill))
+            c.setStrokeColor(HexColor(RULE))
+            c.rect(x-radius,93-radius,2*radius,2*radius,stroke=1,fill=1)
+    c.setStrokeColor(HexColor(MUTED))
+    c.setLineWidth(.95)
+    c.setDash(4,3)
+    c.line(88,93,412,93)
+    c.setDash()
+    def route(points,ink):
+        c.setFillColor(HexColor(ink))
+        c.setStrokeColor(HexColor(ink))
+        c.setLineWidth(2)
+        for (x,y),(u,v) in zip(points, points[1:]):
+            c.line(x,y,u,v)
+        for x,y in [points[0],points[-1]]:
+            c.circle(x,y,2.8,stroke=0,fill=1)
+    route([(88,93),(92,93),(92,98),(99,98),(99,106),(107,106),(107,109)],SEA)
+    route([(412,93),(408,93),(408,96),(401,96),(401,101),(392,101)],SEA)
+    route([(107,109),(123,109),(123,122),(69,122),(69,147)],WARM)
+    route([(392,101),(428,101),(428,113),(393,113),(393,147)],WARM)
+    route([(69,147),(393,147)],INK)
+    label(c,249,157,"common offset",10,INK,"Helvetica-Bold","center")
+    label(c,250,80,"straight line",9,MUTED,anchor="center")
+    label(c,250,54,"early walk",9,SEA,"Helvetica-Bold","center")
+    label(c,250,35,"late connectors",9,WARM,"Helvetica-Bold","center")
+    label(c,88,9,"first source",9,INK,anchor="center")
+    label(c,412,9,"second source",9,INK,anchor="center")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -1729,6 +1770,8 @@ def build(key, scratch, target, cached):
         toron_scan(work/"toron-scan.pdf")
     if key == "stacks":
         corner_paths(work/"corners.pdf")
+    if key == "static":
+        source_paths(work/"currents.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

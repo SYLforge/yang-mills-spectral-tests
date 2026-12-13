@@ -4,6 +4,16 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Static charge energies and an upper bound on the Wilson area coefficient**](papers/static.pdf) · [TeX](papers/static.tex) · [Lean](formal/StaticSlope.lean) · [Exit flux](tests/exit_flux.py) · [Split rays](tests/ray_current.py)
+
+For the four-dimensional periodic Wilson law at large $\beta$ with even periods at least $\beta$, we propose
+
+$$
+-\log W_\rho(s,t)\le C_\rho\left((s+t)/\beta+st/\beta^{5/2}\right).
+$$
+
+This would bound the lattice area coefficient by $C_\rho/\beta^{5/2}$ in every periodic limit. The proof estimates two separated charges from both sides. Their leading self energy cancels in a difference of potentials. The proof relies on the [joint fluctuation](papers/stacks.pdf) and [perimeter](papers/perimeter.pdf) estimates. It allows positive tension and gives no lower bound on the vacuum mass gap.
+
 [**Simultaneous fluctuations of parallel rectangles in Wilson lattice theory**](papers/stacks.pdf) · [TeX](papers/stacks.tex) · [Lean](formal/StackTilt.lean) · [Tilt and turns](tests/stack_tilt.py)
 
 For $m$ parallel translates of a rectangle with sides $s\ge t$, we propose a joint exponential moment for the sum of squared matrix defects at scale $s\exp(C\sqrt{\log(2t)})/\beta$ per copy. This bound allows neighboring planes. It requires $s\max(4,\log(2\beta))$ no larger than the shortest period. The proof uses ratios of positive polynomials in a periodic transfer and an average of lines with randomized turns. It also controls a spatial derivative of averaged adjoint transports uniformly in the path radius in the stated regime.
@@ -131,6 +141,18 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the two-source construction
+
+With Python 3.12, `python-flint==0.9.0` and `numpy==2.5.5`, run from the repository root
+
+```sh
+python -I -B tests/exit_flux.py
+python -I -B tests/ray_current.py
+python -I -B tests/ray_current.py --large
+```
+
+The first program encloses the redistribution of exit flux using lattice Green functions and solid angles. The others compare split and unsplit transport by deterministic quadrature. The large option adds radii 10 and 16. [StaticSlope.lean](formal/StaticSlope.lean) checks finite sums and algebraic reductions.
 
 ## Check the polynomial tilt and the path construction
 
@@ -530,6 +552,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/StaticSlope.lean
 lake env lean ../yang-mills-spectral-tests/formal/StackTilt.lean
 lake env lean ../yang-mills-spectral-tests/formal/ToronMoments.lean
 ```
