@@ -63,6 +63,7 @@ TITLES = {
     "random-gap": ("Randomized updates", "Random reflection counts for two-color Gaussian sampling"),
     "ward-flow": ("Neutral excitations", "A field-dependent variation for low neutral energies in Wilson theory"),
     "finite-range": ("Weak coupling", "Local Maxwell fields and neutral energies on growing Wilson boxes"),
+    "odd-arcs": ("Wilson curvature", "Time reversal and the Maxwell limit of four-dimensional Wilson curvature"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -2438,6 +2439,101 @@ def frame_comparison(path):
     c.save()
 
 
+def arc_cooling(path):
+    """Uncooled moments and variation across starts. Use chill_summary.py."""
+    c=Canvas(str(path),pagesize=(500,214),invariant=1)
+    c.setTitle("Window means before cooling in two SU(2) runs")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    data=[[[[0.50806694,0.008978643],[0.506544326,0.010117488],[0.750511606,0.066588834]],[[0.498111906,0.006905426],[0.505021052,0.005312534],[0.618301983,0.067564924]],[[0.500701765,0.002926304],[0.510560601,0.009183081],[0.579075533,0.03662292]],[[0.501515578,0.004984704],[0.494206467,0.004521089],[0.489666163,0.005460065]]],[[[0.506927153,0.008837206],[0.511870018,0.010080417],[1.140245265,0.429839846]],[[0.496370061,0.005592061],[0.483995869,0.002332215],[0.610146218,0.055533649]],[[0.488228065,0.009835784],[0.499484962,0.006662741],[0.580125007,0.050054911]],[[0.506812148,0.007123184],[0.486994209,0.003077819],[0.502098037,0.01066251]]]]
+    def line(a,b,col,w,dash=()):
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(w)
+        c.setDash(list(dash))
+        c.line(*a,*b)
+    colors=[SEA,"#6556A6",WARM]
+    def point(a,b,j):
+        c.setFillColor(HexColor(colors[j]))
+        if j==0:
+            c.circle(a,b,2.6,fill=1,stroke=0)
+        elif j==1:
+            c.rect(a-2.4,b-2.4,4.8,4.8,fill=1,stroke=0)
+        else:
+            p=c.beginPath()
+            p.moveTo(a,b+3.5)
+            p.lineTo(a+3.3,b-2.4)
+            p.lineTo(a-3.3,b-2.4)
+            p.close()
+            c.drawPath(p,fill=1,stroke=0)
+    for i,(rows,beta) in enumerate(zip(data,[48,192])):
+        x=34+250*i
+        label(c,x-24,197,"AB"[i]+"    BETA  "+str(beta),9.8,MUTED,"Helvetica-Bold")
+        top=max(v+e for row in rows for v,e in row)
+        ymax=(int(top*10+1.2))/10.
+        bottom=.4
+        def xy(k,j,v):
+            return x+10+58*k+6*(j-1),47+130*(v-bottom)/(ymax-bottom)
+        for v in (.5,(ymax+.5)/2,ymax):
+            y=xy(0,0,v)[1]
+            line((x-5,y),(x+201,y),INK if v==.5 else RULE,.75,(3,3) if v==.5 else ())
+            label(c,x-9,y-2.8,("%.2f"%v),8,INK,"Helvetica","right")
+        for k,z in enumerate(rows):
+            label(c,xy(k,1,.5)[0],31,str(k+1),9,INK,"Helvetica","center")
+            for j,(v,e) in enumerate(z):
+                a,b=xy(k,j,v)
+                if k:
+                    line(xy(k-1,j,rows[k-1][j][0]),(a,b),colors[j],1.2)
+                line(xy(k,j,v-e),xy(k,j,v+e),colors[j],.98)
+                for w in (v-e,v+e):
+                    y=xy(k,j,w)[1]
+                    line((a-2,y),(a+2,y),colors[j],.8)
+                point(a,b,j)
+    for j,(x,txt) in enumerate([(125,"Identity"),(221,"Commuting"),(340,"Haar")]):
+        point(x,11,j)
+        label(c,x+9,8,txt,9,colors[j],"Helvetica-Bold")
+    c.showPage()
+    c.save()
+
+
+def arc_levels(path):
+    c=Canvas(str(path),pagesize=(500,128),invariant=1)
+    c.setTitle("Disjoint intervals for each application of the trace sign")
+    c.setAuthor("")
+    c.setLineCap(1)
+    c.setLineJoin(1)
+    def pt(k):
+        return 27+43*k
+    for k in range(9):
+        x=pt(k)
+        c.setStrokeColor(HexColor(RULE))
+        c.setLineWidth(.5)
+        c.line(x,18,x,117)
+        label(c,x,3,str(k),8.3,MUTED,"Helvetica","center")
+    for a,(h,txt) in enumerate([(1,"8 increments"),(2,"4 corrections"),
+                                (4,"2 corrections"),(8,"1 correction")]):
+        y=23+27*a
+        col=SEA if h==1 else WARM
+        for i in range(0,8,h):
+            x,x1=pt(i),pt(i+h)
+            c.setStrokeColor(HexColor(col))
+            c.setLineWidth(1.6)
+            c.line(x+3,y,x1-3,y)
+            c.setFillColor(HexColor(col))
+            c.circle(x,y,2.7,fill=1,stroke=0)
+            c.circle(x1,y,2.7,fill=1,stroke=0)
+            if h>1:
+                m=(x+x1)/2
+                c.setFillColor(HexColor("#FFFFFF"))
+                c.circle(m,y,3,fill=1,stroke=1)
+                label(c,m,y+7,"D",8.2,col,"Helvetica-Bold","center")
+            else:
+                label(c,(x+x1)/2,y+5,"J",8.2,col,"Helvetica-Bold","center")
+        label(c,394,y-3,txt,10,col,"Helvetica-Bold")
+    c.showPage()
+    c.save()
+
+
 def toron_scan(path):
     """Values from the five-coupling series in numerics/toron_sampling.py."""
     import math
@@ -2629,6 +2725,9 @@ def build(key, scratch, target, cached):
         ward_curve(work/"ward-check.pdf")
     if key == "finite-range":
         frame_comparison(work/"frame-comparison.pdf")
+    if key == "odd-arcs":
+        arc_levels(work/"arc-levels.pdf")
+        arc_cooling(work/"arc-cooling.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

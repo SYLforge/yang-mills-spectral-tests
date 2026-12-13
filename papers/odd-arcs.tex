@@ -1,0 +1,1119 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.57}
+\setlength{\parskip}{.55em plus .08em minus .04em}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\Ad}{\operatorname{Ad}}
+\newcommand{\HS}{\mathrm{HS}}
+\newcommand{\diag}{\operatorname{diag}}
+\newcommand{\var}{\operatorname{Var}}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\gr}{\mathsf g}
+\newcommand{\cu}{\mathsf C}
+\newcommand{\Rop}{\mathsf R}
+\newcommand{\compL}{\lesssim_{\log}}
+\newcommand{\Cform}{\mathsf C_0}
+\newcommand{\Fld}{\mathsf Y}
+\begin{document}
+\pdfbookmark[1]{Time reversal and curvature}{intro}
+{\linespread{1.15}\noteheading{Time reversal and the Maxwell limit\\of four-dimensional Wilson curvature}}
+\synopsis{On a finite time arc, disjoint copies of a matrix observable that changes sign on reversal have nonpositive cross moments. We apply this twice, to a weighted open-path difference and to the error when joining two time intervals.}
+
+Consider the ordinary pure Wilson measure with large inverse coupling $\beta$ on even four-dimensional tori. Fix a compact matrix group $G\subset {\rm U}(m)$ of positive dimension and use the real metric $\ip XY=\Rea\tr(X^*Y)/m$. Let $\Pi$ project onto its Lie algebra $\Lie$. The density relative to product Haar is proportional to
+\[
+                   \exp\left(\beta\sum_p\Rea\tr U_p/m\right).
+\]
+Count plaquettes once and take inverse links in reverse traversal.
+
+With $\eps=\beta^{-1/2}$ and a common path frame $F_x$, study the two-form
+\[
+       \Fld_t=t^{-2}\sum_x y_x\,\delta_{x/t},\qquad
+             y_{x,\mu\nu}=\eps^{-1}\Pi(F_x(U_{x,\mu\nu}-I)F_x^*).
+\]
+We obtain a proposed Gaussian limit up to lengths of order $\sqrt\beta$ divided by a fixed logarithmic power. In particular we treat the field as a random distribution in four variables. The proof uses several elementary transfer estimates from \cite{ward} and develops the finite-range comparison of \cite{finite} at a longer scale.
+
+\readnote{AI-assisted review draft. The frame and growth conditions are part of the claim. This weak-coupling limit at mesoscopic distances does not construct an interacting continuum Yang--Mills field or prove a mass gap.}
+
+\parttitle{1}{Statement and lengths}
+Set $\ell=\log(2\beta)$. Choose a dyadic integer $s$ and take
+\[
+              \beta^{2/5}\le s\le\sqrt\beta/\ell^{P_0},
+                \qquad r=s^2,\qquad D_{\min}\ge 65536 r .        \tag{1}
+\]
+Here $D_{\min}$ is the shortest period. Use the frame of Section~3 and the sum on the first page over $[-r,r]^4$ in a lift. The outer box will eventually contain every fixed compact set in rescaled coordinates.
+
+\begin{theorem}\label{field}
+There exist $P_0,B>0$ such that, under (1), as $\beta\to\infty$ and
+\[
+                        t\to\infty,\qquad t\le s/\ell^B ,
+\]
+the laws of $\Fld_t$ converge in $H^{-2-\delta}_{\rm loc}(\RR^4)$ for every $\delta>0$. The limit is centered Gaussian with variance on real smooth compactly supported Lie-valued two-forms $\psi$ given by
+\[
+              \boxed{\quad\int_{\RR^4}
+                 \frac{|\Cform(k)^*\widehat\psi(k)|^2}{|k|^2}
+                                       \frac{\dd k}{(2\pi)^4}\quad} \tag{2}
+\]
+where $(\Cform(k)v)_{\mu\nu}=\ii(k_\mu v_\nu-k_\nu v_\mu)$, $\mu<\nu$. For each fixed finite list of tests the second moments converge. If the limiting covariance on the list is positive definite the joint convergence is in total variation.
+\end{theorem}
+
+Use the Fourier transform with phase $-k\cdot x$ and count the six orientations in the two-form metric. Matrix multipliers are in the complexified metric. Formula (2) is the Maxwell projection, separately in each real Lie direction. For every fixed nonzero smooth compact cutoff, the localized limiting distribution almost surely fails to belong to $H^{-2}$. We give the regularity argument after the finite-list comparison.
+
+\parttitle{2}{What the time estimate buys}
+Use positive links with multiplication in traversal order. For a site potential let $\gr_\mu f(x)=f(x)-f(x+e_\mu)$. Define
+\[
+          \cu a_{\mu\nu}=\gr_\nu a_\mu-\gr_\mu a_\nu,\qquad
+         q=\gr^*\gr,\qquad H=\cu^*\cu=q I-\gr\gr^* .
+\]
+Here $\cu a_{\mu\nu}$ means $(\cu a)_{\mu\nu}$. Adjoints use counting measure. Upper and lower link bases are identified by fixed unit shifts when estimating decay. Use $\langle x\rangle=1+|x|_\infty$ in four dimensions.
+
+Write $X\compL Y$ if $X\le C\ell^C Y$. Constants and powers in the estimates used to choose $P_0$ will be independent of that choice. A scalar weight $p_t$ has support in a box of side $Ct$ and satisfies
+\[
+                      |\nabla^j p_t|\le C t^{-4-j}
+                                       \qquad(0\le j\le2),     \tag{3}
+\]
+where $\nabla^j$ is any product of $j$ coordinate differences. There is no sign restriction.
+
+Let $a$ denote the scaled framed link projection in Section~3 and $R=(Ha-S)/\eps$ the nonlinear force remainder of Section~23. Three estimates for all $1\le t\le s$ at interior centers are needed. We impose (3) also for $j=3$ in the third line.
+\[
+ \begin{split}
+       \norm{\textstyle\sum_x p_t(x)(\cu a)_x}_{L^2}&\compL t^{-2},\\
+       \norm{\textstyle\sum_x p_t(x)a_x}_{L^2}&\compL t^{-1},\\
+       \norm{\textstyle\sum_x p_t(x) R_x}_{L^2}&\compL t^{-2}.
+ \end{split}                                                   \tag{4}
+\]
+The first comes from time reversal, the second from a path identity, and the third needs an additional score calculation. Probability norms always refer to the unmodified Wilson measure unless a different measure is indicated.
+
+\parttitle{3}{The common frame}
+For a starting site $x$ use independent jumps at dyadic widths $j=1,2,4,\ldots,r$. At each width traverse in order the four negative coordinate directions by uniform lengths in $\{0,\ldots,j-1\}$, independently on each axis. After the last stage descend in direction 4 to the plane $x_4=-128r$, then proceed in coordinate order there to $o=(0,0,0,-128r)$. Define $D_x$ as the mean of the transports from $x$ to $o$.
+
+Let $p$ be nearest point projection to $G$ near the group, smoothly cut to zero in a slightly larger tube. Use an invariant cutoff in the squared distance. This is smooth and equivariant under group multiplication on either side. Put
+\[
+       F_x=p(D_x)^*,\qquad
+       \widehat U_{x,\mu}=F_x U_{x,\mu}F_{x+\mu}^*,\qquad
+           a_{x,\mu}=\eps^{-1}\Pi(\widehat U_{x,\mu}-I).          \tag{5}
+\]
+Use this construction throughout $[-64r,64r]^4$ as needed. It is the frame of \cite[Section 5]{finite} with extra room for estimates on translated boxes. In particular $F_x$ does not use any of the outgoing positive links based at $x$. Each of the variables $y_x$ on the first page transforms by conjugation at the same anchor under a change of gauge.
+
+Two sorts of transported averages occur below. Formula (5) is a spacetime construction. An auxiliary frame on a single slice will be used only to estimate a temporal increment. It will never be differentiated in a score calculation. Comparing the two frames requires a bound on rectangle holonomies, which we record next.
+
+\parttitle{4}{Uniform estimates from the transfer}
+We write $O_*(X)$ for a bound $C_N\ell^C X$ outside a set of probability at most $C_N\beta^{-N}$ for each fixed $N$. The exponent of the logarithm in the initial estimates can be taken independently of $N$. We use simultaneous bounds on regions of size polynomial in $\beta$. The formulas at issue are polynomially bounded off such events, by smooth cutoff, compactness and polynomial path lengths and kernel sums. We may thus absorb discarded contributions into any fixed inverse power.
+
+For every coordinate rectangle in the lift of interest with longer side $u\le512r$, the perimeter estimate of \cite[Sections 6--11]{ward} gives
+\[
+                       U_{\rm rect}-I=O_*(\eps\sqrt u).         \tag{6}
+\]
+In detail, the bin tail in Section~10 there for a normalized open-path difference is at most $C\exp(C\ell-c j^2)$ at bin $j$. Its $L^p$ norm for $p=\lceil\ell\rceil$ is $O(\sqrt\ell)$ by summation from $C'\sqrt\ell$. The two connector constructions of Sections~10--11 there use only a fixed number of applications of this estimate by Minkowski, with logarithmic factors from rearranging legs. Use Markov at that moment order with a sufficiently large constant depending on $N$, then a union bound. This explains the uniformity needed in (1). At unit size the same tail with $C\ell/D_{\min}$ instead of $C\ell$ gives
+\[
+                           \sup_x\E |y_x|^2\le C               \tag{7}
+\]
+by the straight one-step comparison and boundedness of $F_x$.
+
+A fixed number of ordered paths of extent $u$ can be compared by reordering their legs, using (6) at each interchange and canceling retraced segments. For geometrically increasing stages merge successive ordered connectors. Thus all full paths for $D_x$ agree within $O_*(\eps\sqrt r)$. Take $P_0$ large enough in (1) that this tends to zero. Then $F_x$ belongs to $G$ on the event.
+
+\parttitle{5}{Short paths in the full frame}
+We recall the coupling from \cite[Sections 7--8]{finite}. After two prefixes differ in position by $O(j)$, couple the uniform landings at subsequent widths $k$ independently by coordinate. For coordinate distance $d\le k$ make the landings coincide on the overlap, and land at distance $k$ otherwise. For $d>k$ take equal jumps. This preserves each uniform marginal and the conditional mean distance. Nonzero distance just after the step is at least $k$, so the probability of being apart there is at most $Cj/k$.
+
+Insert ordered connectors between the two paths at each stage before meeting. By (6) the path-averaged difference after aligning the starting points costs at most
+\[
+        O_*\left(\eps\sqrt j+\sum_{k\ge j}\frac jk\eps\sqrt k\right)
+                              =O_*(\eps\sqrt j),                 \tag{8}
+\]
+including the last return and with dyadic summation. This applies also when fixing an entire prefix through stage $j$ and comparing with the unconditional mean. The initial distance for the coupling is then $O(j)$. For starting distances larger than $r$ but bounded by a fixed multiple of $r$ use the full path comparison directly.
+
+It follows by projection and equivariance that any ordered connector of size $u$ in the interior, in frames at both ends, differs from identity by $O_*(\eps\sqrt u)$. The same holds for a geometric prefix. For all such paths $\pi$,
+\[
+             U^F(\pi)=I+\eps a(\pi)+O_*(\eps^2 u),\qquad
+                       a(\pi)=\sum_{e\in\pi}\pm a_e .           \tag{9}
+\]
+Indeed a single framed link has chart error $O_*(\eps^2)$ in this expansion. Joining two subintervals costs the product of their increments. Balanced bisection of straight segments costs $O_*(\eps^2u)$ per level, and there are only logarithmically many levels. Thus $a(\pi)=O_*(\sqrt u)$. Summation by parts on lines gives $\sum p_t a=O_*(t^{-1/2})$ for (3). We will improve it in $L^2$.
+
+
+\parttitle{6}{A finite temporal arc}
+Choose any coordinate as time, of period $m_0$. Give one spatial slice reference measure $\mu$, proportional to product Haar times the in-slice Wilson weight. Let $\mathcal P$ denote the orthogonal projection by averaging all slice gauge changes. Use
+\[
+           K(U,V)=\exp\left(-\frac\beta2\sum_e |U_e-V_e|^2\right),
+        \qquad T=K\mathcal P,\qquad Z_0=\tr T^{m_0}.
+\]
+The sum uses the three spatial directions. Here $K$ denotes both a kernel and its integral operator on $L^2(\mu)$. It commutes with $\mathcal P$ by simultaneous gauge invariance. It is positive trace class by the Gaussian factorization below, so $T$ is positive trace class too.
+
+On $d<m_0$ consecutive steps, change gauges so that all intervening temporal links are identity. The joint law of the $d+1$ spatial slices $U_0,\ldots,U_d$ is
+\[
+       \frac1{Z_0}\left(\prod_{i=1}^d K(U_{i-1},U_i)\right)
+                   T^{m_0-d}(U_d,U_0)\prod_{i=0}^d \dd\mu(U_i). \tag{10}
+\]
+This follows by expanding the time-link Haar averages in the cyclic Wilson integral, as in \cite[Section 6]{ward}. At successive vertices absorb the time links on the arc into the spatial slice variables. The exterior part still has its projection and is invariant in each endpoint. Integrating away steps at either end gives (10) for any shorter subarc, since $K^aT^b=T^{a+b}$ for $b\ge1$.
+
+We work in the coordinates of (10) throughout an arc. In particular matrices from different times may be added there. Later the expression is returned to the common spacetime frame in (5). Common gauge changes of the slice fields preserve all matrix norms in that comparison.
+
+\parttitle{7}{A sign for disjoint increments}
+Let $J$ be a bounded real function of $h+1$ successive configurations with
+\[
+                  J(U_h,\ldots,U_0)=-J(U_0,\ldots,U_h).
+\]
+Integrate $J$ times the product of the $h$ transition kernels $K$ over its $h-1$ internal slices. This gives a real Hilbert--Schmidt kernel $A$ with $A^*=-A$, by reversal and symmetry of $K$.
+
+For two copies in (10), with disjoint step sets separated by $a\ge0$ steps, the cross expectation is
+\[
+                Z_0^{-1}\tr(A K^a A T^b)
+                   =-Z_0^{-1}\norm{K^{a/2} A T^{b/2}}_{\HS}^2
+                   \le0,\qquad b=m_0-2h-a\ge1 .               \tag{11}
+\]
+The trace follows by integrating the exterior of the two copies using Section~6. The square uses the positive square roots and cyclicity. Touching at one slice is allowed. For a symmetric function the sign in (11) is positive instead, allowing zero. Entrywise positivity alone would not suffice for the argument.
+
+Consequently for any $n$ such copies $J_i$ in one arc,
+\[
+                  \left\|\sum_i J_i\right\|_{L^2}
+                                \le \sqrt n\,\norm J_{L^2}.     \tag{12}
+\]
+For matrix values sum the squared estimates in fixed real components. Each occurrence in (12) must use the same function, including its spatial weights, and the same length. There is no assumption of independence. We will use the estimate separately at each length. For related time-reversal ideas in the setting of reversible Markov processes see \cite{gold}. Our calculation retains the two kernels of (10) at a finite period.
+
+\parttitle{8}{Weights depending on the endpoints}
+Let $Z_i$ be real polynomials on the ambient real slice coordinates, and $b_i$ bounded real functions there on group inputs. In the one-step law of (10), write $U,V$ for the endpoints and
+\[
+     D_i=Z_i(U)-Z_i(V),\quad A_U=\sum_i b_i(U)D_i,\quad
+                          A_V=\sum_i b_i(V)D_i .
+\]
+Define the symmetric-weight increment $J=(A_U+A_V)/2$. It is odd under time reversal. We use the bound
+\[
+ \begin{split}
+          \E J^2 &\le
+              \sum_{j\ge1}\frac{\beta^{-j}}{j!}
+                 \E\left|\sum_i b_i(U)\nabla^j Z_i(V)\right|^2\\
+            &\quad+\tfrac14\E\left|\sum_i(b_i(U)-b_i(V))D_i\right|^2 .
+ \end{split}                                                   \tag{13}
+\]
+Here $\nabla^j$ denotes ambient derivatives, with all ordered coordinate tuples counted in the squared norm. No derivatives fall on $b_i$. In particular the derivative in the first line is taken at the opposite endpoint from the weight.
+
+For the proof, write the Gaussian vectors and differential operators on the ambient $\RR^N$ as
+\[
+       g_U(z)=(2\beta/\pi)^{N/4}\ee^{-\beta|z-U|^2},\qquad
+                 D'_j=z_j+(2\beta)^{-1}\partial_{z_j}.
+\]
+Then $\ip{g_U}{g_V}=K(U,V)$, $D'_j g_U=U_j g_U$ and $[D'_i,(D'_j)^*]=\beta^{-1}\delta_{ij}$. For the closing kernel $T^{m_0-1}/Z_0$ use a real Hilbert space representation as $\ip{h_U}{h_V}$. This exists by positivity and continuity on a compact space with full support, as in \cite[Section 49]{ward}. Put $L_i=Z_i(D')$ on the first tensor factor and $F_i=\int b_i(U)g_U\otimes h_U\dd\mu(U)$. All polynomial operations under these integrals are justified by uniform Gaussian decay.
+
+\parttitle{9}{The crossed derivative in the commutator}
+The mixed expectation in (13) satisfies
+\[
+ \begin{split}
+       \E A_U A_V
+         &=\sum_{i,j}\ip{F_i}{[L_i,L_j^*]F_j}
+                           -\left\|\sum_i (L_i-L_i^*)F_i\right\|^2 .
+ \end{split}                                                   \tag{14}
+\]
+Indeed the four products of evaluations between $F_i,F_j$ correspond to
+\[
+         L_i L_j+L_i^*L_j^*-L_i^*L_j-L_j^*L_i .
+\]
+This equals $[L_i,L_j^*]-(L_i^*-L_i)(L_j-L_j^*)$. Keeping the order of the mixed adjoints matters.
+
+Move adjoints to the left using the scalar commutator in Section~8. With a tuple $\alpha$ of nonnegative integers indexing the ambient variables this gives
+\[
+ [L_i,L_j^*]=
+       \sum_{|\alpha|\ge1}\frac{\beta^{-|\alpha|}}{\alpha!}
+          (\partial^\alpha Z_j)(D')^*(\partial^\alpha Z_i)(D').
+\]
+The coefficient counts the matched derivative pairs as in \cite[Section 7]{ward}. Applied between $F_i,F_j$ the derivative of $Z_j$ is evaluated at $U$ and that of $Z_i$ at $V$. Summation in $i,j$ yields the product of
+\[
+       \sum_i b_i(U)(\partial^\alpha Z_i)(V)\quad\text{and}\quad
+                      \sum_j b_j(V)(\partial^\alpha Z_j)(U).
+\]
+By symmetry and Cauchy the expectation is at most the expectation of the first square. Convert the sum over $\alpha$ into ordered derivatives. Finally $J^2=A_U A_V+(A_U-A_V)^2/4$. This proves (13). It applies to each real component of a matrix observable separately and only requires a finite sum of polynomials.
+
+\parttitle{10}{A counterexample to omitting the correction}
+The final term in (13) cannot in general be omitted, even for a linear $Z$. Consider a single real variable with two possible values $0,4$ and reference masses $M=10^6,1$. Use the kernel $K(u,v)=\exp(-(u-v)^2/2)$ with closing factor one and divide by the total joint mass. These kernels satisfy the positive factorization used for (13). We are testing the weighted inequality in isolation here, without the periodic Wilson assumptions.
+
+Take $Z(u)=u$ and $b(0)=0,b(4)=1$. Put $a=M\ee^{-8}$. Before the common normalization, the squared increment on the left of (13) integrates to $8a$ since the two off-diagonal pairs have weight $a$ each. The derivative term on its own integrates to $1+a$. We have
+\[
+                          7<\frac{8a}{1+a}<8.
+\]
+The correction contributes another $8a$ and restores the bound. In the application below it is small for a different reason, namely the one-step continuity of the averaged slice frames.
+
+Likewise, for (11) take the two-state matrices
+\[
+       K=\begin{pmatrix}1&3\\3&1\end{pmatrix},\qquad
+        A=\begin{pmatrix}0&3\\-3&0\end{pmatrix},\qquad
+        T=\begin{pmatrix}2&2\\2&2\end{pmatrix}.
+\]
+Then $A$ comes from multiplying $K$ entrywise by an odd one-step function, and $T$ from projection onto constants. All entries of $K$ are strictly positive but it has eigenvalue $-2$. The trace $\tr(A K A T)=72>0$. These finite counterexamples distinguish two separate hypotheses used in the time estimate.
+
+\parttitle{11}{Derivative counts for a spatial path}
+At a scale $l\ge1$, use spatial matrix words $Z_\pi$ containing a link or its adjoint at each occurrence. For a word $\pi$ let $N_e(\pi)$ count occurrences of link $e$ without orientation, and suppose $\sum_e N_e^2\le Cl$. Suppose nonnegative weights $p_\pi$ of bounded total mass satisfy
+\[
+                    \sum_e\left(\sum_\pi p_\pi N_e(\pi)\right)^2
+                              \le C W .
+\]
+For any coefficients at $U$ bounded by $C p_\pi$, the squared norm of the derivative sum at arbitrary $V$ on the group is at most
+\[
+                  C^j W l^{j-1},\qquad j\ge1.                 \tag{15}
+\]
+Fixed-size linear maps on matrix entries are allowed in the coefficients. Each derivative on an occurrence costs a bounded factor. The undifferentiated factors have operator norm one. For a tuple of links the result is thus bounded by $C^j\sum_\pi p_\pi\prod_k N_{e_k}(\pi)$. Square and sum. For two words this gives the $j$th power of the inner product of their counts, with ambient component constants absorbed. Bound $j-1$ powers by $Cl$ and sum the remaining power using $W$. This proves (15).
+
+For $l\le Cr$ the first term of (13) is consequently bounded by
+\[
+          C\eps^2 W\sum_{j\ge1}(C l/\beta)^{j-1}/j!
+                          \le C'\eps^2 W .                     \tag{16}
+\]
+The proof allows $W$ much smaller than one. For coefficients independent of $U,V$ the second term of (13) vanishes. Apply (12) to the telescoping sum of the resulting one-step differences. The $L^2$ norm of the difference across $k$ steps is then at most $C\eps\sqrt{kW}$. This argument is for second moments and does not require a lower bound on $kW/l$.
+
+\parttitle{12}{An auxiliary frame in three dimensions}
+Take a spatial box of diameter $O(l)$, with a fixed site $b$ in it. For each site $x$ in the box use a convex average of paths to $b$ inside an enlarged box. In detail, start from $x$ and $b$ separately. At each dyadic size $j=2,4,\ldots,l'$ choose a vertex uniformly in the cube of side $j$ centered up to one lattice unit at the respective starting site. Visit these vertices in sequence with ordered coordinate steps. Here $l'$ is the largest dyadic at most $l$. Finally visit the same uniform vertex in a common cube of side comparable to $l$. The earlier choices are independent on both paths, and the last choice is independent of them. Concatenate the path from $x$ and the reverse from $b$.
+
+The count conditions of Section~11 hold with $W=1$. Each leg of length $O(j)$ has count norm $O(\sqrt j)$ and summing over geometric lengths gives $O(\sqrt l)$. At each stage the mean count of any spatial link is at most $C/j^2$, since the two transverse coordinates must be specified and are independent with maximum point masses $C/j$. The first stage uses a larger constant. The last stage has the same estimate at scale $l$. The sum of mean counts at a stage is at most $Cj$, so the norm of its mean list is at most $C/\sqrt j$. These norms sum to a bounded number. The common last vertex needs only the indicated marginal for each path.
+
+Let $B_x(U)$ be the adjoint of the smooth projection $p$ of that mean transport. Since $p$ is globally Lipschitz, (16) gives
+\[
+                   \norm{B_x(U_i)-B_x(U_{i+k})}_{L^2}
+                                          \le C\eps\sqrt k .    \tag{17}
+\]
+This estimate is in temporal gauge on (10). No choice of the slice frames is made using a future configuration. The bound uses the mean before the projection.
+
+
+\parttitle{13}{Spatial lines and a small one-step cost}
+Fix temporal and spatial axes $\nu,\mu$ with $\mu\ne\nu$, an integer length $l$, a straight spatial line of length $w\le Cl$ from $x$ to $x'=x+w e_\mu$, and its product $Z_x(U)$. Vary $x$ in a three-dimensional box of side $Cl$ with deterministic signed weights $\alpha_x$ satisfying $|\alpha_x|\le C l^{-3}$. Use Section~12 for one box covering all the endpoints. Write
+\[
+         b_x(U)Z=B_x(U) Z B_{x'}(U)^*,\quad
+ J(U,V)=\tfrac12\sum_x\alpha_x\big(b_x(U)+b_x(V)\big)
+                                               (Z_x(U)-Z_x(V)). \tag{18}
+\]
+For now all spatial and temporal extents including collars are in the region of (6). We use $l\le r$.
+
+Each spatial link occurs in at most $Cl$ of the lines, hence the maximum weighted absolute count is $C/l^2$. Their total weighted length is at most $Cl$. Thus in (16) for the words $Z_x$ we may use $W=1/l$. The matrix coefficients $b_x$ are uniformly bounded.
+
+In the open temporal gauge, the difference $Z_x(U_i)-Z_x(U_{i+k})$ has norm given by a rectangle of width $w$ and height $k$. For $k\le Cl$ this is $O_*(\eps\sqrt l)$ by (6). Also (17) holds for the operator difference of $b_x$ by the product rule for differences. It follows by (13) and Minkowski that
+\[
+                  \norm{J(U_i,U_{i+1})}_{L^2}
+                          \compL\eps/\sqrt l+\eps^2\sqrt l .    \tag{19}
+\]
+In estimating the correction of (13) we took a probability norm on the coefficient change and a simultaneous bound on the line change. Their correlation may be arbitrary.
+
+\parttitle{14}{The error of joining two intervals}
+For a block $U,V,W$ at times $i,i+k,i+2k$, define
+\[
+                    D(U,V,W)=J(U,W)-J(U,V)-J(V,W).
+\]
+With the weights and spatial words from (18), twice this difference equals
+\[
+ \begin{split}
+        &\sum_x\alpha_x(b_x(W)-b_x(V))(Z_x(U)-Z_x(V))\\
+        &+\sum_x\alpha_x(b_x(U)-b_x(V))(Z_x(V)-Z_x(W)).
+ \end{split}                                                   \tag{20}
+\]
+By (17) and the rectangle comparison the $L^2$ norm of $D$ is bounded up to logarithms by $\eps^2\sqrt{kl}$ whenever $2k\le Cl$. This is a bound for one block.
+
+Both $J$ and $D$ change sign under reversal. For $D$ reverse the whole block, with its middle slice fixed. Thus if $n$ identical copies of $D$ occur on intervals with disjoint step sets, their sum costs at most $\sqrt n$ times the single-block norm by (12). This is the point where keeping the midpoint and the two endpoints together makes a difference. Applying (12) separately to the individual terms of (20) would require an oddness they need not possess.
+
+Dyadic joining is related to the organization of random sums in stochastic sewing \cite{sew}. Here we need a finite sum with at most a logarithm per full range of lengths. The saving for a family of disjoint blocks follows from the sign of a transfer trace. We use no adaptedness of a spatial transport relative to a temporal filtration.
+
+\parttitle{15}{A full time interval}
+Take a dyadic length $d\le Cl$ in (10). At the finest scale the sum of $d$ one-step increments (18) has norm bounded up to logarithms by
+\[
+                   \sqrt d\,(\eps/\sqrt l+\eps^2\sqrt l).
+\]
+Join consecutive equal intervals in pairs and repeat until only the full interval remains. At a step joining pairs of length $k$ the change in the sum consists of $d/(2k)$ copies of (20) divided by two. Sections~7 and 14 bound the norm of this change up to logarithms by
+\[
+                 \sqrt{\frac d{2k}}\eps^2\sqrt{kl}
+                                         \le C\eps^2 l .
+\]
+Each joining level fits the same bound, so logarithmically many levels give
+\[
+                    \norm{J(U_0,U_d)}_{L^2}
+                                \compL \eps+\eps^2 l .          \tag{21}
+\]
+At each level the slice functions, spatial line lengths, signs of weights and slice anchors are fixed over the whole calculation.
+
+For a non-dyadic $d$ use the binary expansion and compare with the sum on consecutive dyadic subintervals. Each has the bound (21) by its marginal law. Joining at most logarithmically many times with unequal lengths costs $C\eps^2 l$ up to logarithms at each join. In fact (20) is algebraic and (17) applies separately to each length. This proves (21) for all such intervals, including the trivial length zero.
+
+Equation (21) requires no differences of the spatial weights.
+
+\includegraphics[width=\linewidth]{arc-levels.pdf}
+\legend{Eight steps. The first row is summed using (12). Every higher row is a separate application of (12) to the joining errors. Hollow points are the middle configurations in (20).}
+
+\parttitle{16}{Returning to a spacetime frame}
+On the gauge-fixed arc use $F_{x,i}$ for (5) at spatial point $x$ and time $i$. On the event of Section~4,
+\[
+     F_{b,i} B_x(U_i)=F_{x,i}+O_*(\eps\sqrt l),\qquad
+             F_{x,d}=F_{x,0}+O_*(\eps\sqrt l).                 \tag{22}
+\]
+For the first estimate each averaged slice connector in the frames of (5) differs from identity by $O_*(\eps\sqrt l)$ using Section~5 and the geometric lengths of the two half-paths. Project the mean by equivariance. The second estimate uses the straight temporal line with identity links. Each path comparison uses gauge-invariant bounds in (6), so it remains true in the gauges of (10).
+
+Conjugate (18) by $F_{b,0}$. Use (22) and the line difference bound to replace its two frame factors by $F_{x,0},F_{x',0}^*$ at cost $O_*(\eps^2 l)$ after summing. Since $Z_x(U_d)$ in the two frames at time zero differs from identity by $O_*(\eps\sqrt l)$, we can also replace $F_{x',0}^*$ by $Z_x(U_d)^*F_{x,0}^*$ at that cost. Thus each summand is now its weight times the increment of a framed rectangle based at $(x,0)$. By (9) its linear part is $\eps$ times the circulation of $a$.
+
+Let $R_{x,i}(w,d)$ denote the plaquettes of the rectangle in the ordered plane $\mu,\nu$ starting at $(x,i)$, with the orientation of that order. Then (21) and telescoping along its boundary give
+\[
+      \left\|\sum_x\alpha_x
+                \sum_{p\in R_{x,i}(w,d)}(\cu a)_p\right\|_{L^2}
+                                    \compL 1+\eps l .           \tag{23}
+\]
+The quantities on the left use (5) in the original Wilson law. A possible common conjugation at the anchor disappears in their norm.
+
+\parttitle{17}{Recovering general test weights}
+We explain why (23) controls general four-dimensional weights satisfying (3). Take $t=l$ integral, using the ceiling for nonintegral lengths. Write $u,v$ for the two rectangle coordinates, $z$ for the transverse pair, and $f(u,v,z)=(\cu a)_{\mu\nu}$. Write $p$ for the weight. Pick starting coordinates $b,c$ below the corresponding coordinate projections of its support by at least one unit. They will range independently over intervals of $l$ consecutive integers just below that support.
+
+With $D=\gr_\mu\gr_\nu p$ use the identity
+\[
+  \sum_{u,v,z}p(u,v,z)f(u,v,z)=
+      \sum_z\sum_{i\ge b,\,j\ge c}D(i,j,z)
+                          \sum_{u=b}^{i}\sum_{v=c}^{j}f(u,v,z). \tag{24}
+\]
+Expand the right side by interchanging sums. The coefficient at $u,v$ is the double telescoping sum $p(u,v,z)$ in the quadrant, and it vanishes outside. Take $b,c$ low enough that the shifted support of $D$ is included. Now average over $b,c$.
+
+Group by width $i-b+1$, height $j-c+1$ and temporal base $c$. For each group the spatial starting point $(b,z)$ is free. Each coefficient in its sum is at most $C l^{-8}$, from the averaging factor $l^{-2}$ and the mixed difference bound $C l^{-6}$. Thus (23) applies at cost $C l^{-5}(1+\eps l)$ up to logarithms per group. At most $C l^3$ groups occur. Consequently
+\[
+               \norm{\textstyle\sum_x p_t(x)(\cu a)_x}_{L^2}
+                           \compL t^{-2}+\eps/t .              \tag{25}
+\]
+Keeping $b$ free among the spatial variables is essential. A calculation with the same starting edge on every line would not give the mean-count estimate in Section~13.
+
+\parttitle{18}{Range of the rectangle estimate}
+We specify the room needed in this argument. At lengths $1\le t\le C_0 s$ with fixed $C_0$, the support constants in (3) may be any fixed numbers for all sufficiently large $s$. Centers in $[-32r,32r]^4$ leave enough room for (22) and the paths of Section~12. The range of each construction is $O(t)$ beyond the initial support. All four coordinate choices of propagation are available since the Wilson law is isotropic and the minimum period is bounded below in (1). The frame (5) stays the same regardless of the chosen propagation direction.
+
+At longer scales $s<t\le r$ we will only need weights centered in $[-16r,16r]^4$ with support within coordinate distance $4t$ of the center. Indeed the long kernels used below come from prefixes whose total displacement per coordinate is at most $2t$. To check room in (24), the two lower intervals can be taken within $6t$ of the center. The upper endpoints are within $4t+1$, so the widths and heights are at most $12t$. The slice anchor and common last cube in Section~12 may be centered at the spatial center of this box, using a common cube of side at most $2t+2$. All paths stay in the frame region, and all connector rectangles fit the bound in (6). Thus (25) applies through $r$ with these margins.
+
+At $t\le s$, (25) already gives the first line of (4). We retain the longer estimates to control the contributions of the distant path stages in the next argument. The contribution $\eps/t$ in (25) is allowed to be larger than $t^{-2}$ at those stages. No adjustment of the coefficient at a fixed spatial test is required when changing the time length.
+
+
+\parttitle{19}{The row of signed visits}
+For the spacetime frame use $U_j$ also to denote the scalar averaging operator over one stage of width $j$, now on four-dimensional sites. Let $S_j$ take the mean signed sum of a link field on just that stage starting at a given point. Write
+\[
+      T_{<j}=\prod_{k<j}U_k,\qquad T_{\rm end}=\prod_{k\le r}U_k,
+       \qquad \Gamma_j=T_{<j}S_j,\qquad
+                             \Gamma=\sum_{j\le r}\Gamma_j .
+\]
+Widths are dyadic. These are translation-invariant operators, excluding the terminal return. Telescoping a site potential along each path gives $\Gamma\gr=I-T_{\rm end}$. The support of a kernel at $j$ is within coordinate distance $2j$ and
+\[
+   |\nabla^a T_{<j}(x)|\le C_a j^{-4-a},\qquad
+                    |\nabla^a\Gamma_j(x)|\le C_a j^{-3-a}.      \tag{26}
+\]
+For the first assertion bound one uniform cube factor by its maximum and allocate each difference to another of the last $a+1$ cube factors with cost $C_a/j$ in absolute sum. The remaining factors have mass one. Small widths use a larger constant. For the second assertion use the $O(j)$ absolute sum of $S_j$. The same bound applies to the unsigned visits.
+
+As a contraction on two-forms we use $\Gamma$ in the sense
+$(\Gamma f)_\mu=\sum_\nu\Gamma^{(\nu)} f_{\mu\nu}$, with antisymmetric extension and $\Gamma^{(\nu)}$ the indicated component of the row. Then, exactly,
+\[
+                   a=T_{\rm end}a+\gr\Gamma a+\Gamma\cu a .    \tag{27}
+\]
+This follows by expanding the curl and commuting the translations, as in \cite[Section 11]{finite}. To use (27) we need a more accurate estimate of the middle term than the direct bound of that manuscript.
+
+\parttitle{20}{Retaining the whole mean}
+Let $A_x^{(j)}$ be the mean of paths to the anchor starting at stage $j$, multiplied on the left by $F_x$. Write $A_x=A_x^{(1)}$ and use $A_x^{(2r)}$ for the framed terminal return. On the event $p(A_x)=I$ and $\Pi(A_x-I)=0$. Also $|A_x-I|=O_*(\eps\sqrt r)$ by (6). For a prescribed path through stage $j$ from $x$ to $y$, its conditional full mean differs from $A_x$ by $O_*(\eps\sqrt j)$ by (8). Removing the prefix in frames therefore gives
+\[
+          A_y^{(2j)}=A_x+O_*(\eps\sqrt j).
+\]
+Also $A_x-A_y=O_*(\eps\sqrt j)$ for arbitrary $y$ at distance $O(j)$ by the two-start estimate (8) with a framed connector.
+
+Define a real linear map on $\Lie$ by $L_x Z=\Pi(Z A_x)$ and put $z_x^{(j)}=\eps^{-1}\Pi(A_x^{(j)}-I)$. All $L_x$ have inverse norm at most two on the event for large $\beta$. In the one-stage recursion
+\[
+             A_x^{(j)}=\E_{\rm jump}
+                              [U^F(x,y) A_y^{(2j)}]
+\]
+apply (9), retaining $A_x$ in the linear term. We obtain
+\[
+           z^{(j)}=L S_j a+U_j z^{(2j)}+e_j,\qquad
+                         e_j=O_*(\eps j).                      \tag{28}
+\]
+Indeed the difference of the suffix and $A_x$, times the increment in (9), costs $O_*(\eps^2 j)$ before division by $\eps$. This avoids a cost proportional to the deviation of the whole mean from identity times the length of a short stage. Such a cost would be significant at (1).
+
+\parttitle{21}{A gradient estimate by freezing the coefficient}
+Unroll (28) from $z^{(1)}=0$ and take a difference $\gr_\mu$ at $x$. The two starting points in this difference use a single frozen map $L_x$. In detail,
+\[
+ \begin{split}
+      \gr_\mu T_{<j}(L S_j a)(x)
+         &=L_x\gr_\mu\Gamma_j a(x)\\
+         &\quad+\sum_y(\gr_\mu T_{<j})(x-y)
+                               (L_y-L_x)(S_j a)(y) .
+ \end{split}
+\]
+The last line is $O_*(\eps)$ by the $C/j$ absolute sum of the differenced kernel, the bound $O_*(\eps\sqrt j)$ on the map difference, and $S_j a=O_*(\sqrt j)$. The term with $e_j$ has the same cost by (26)--(28). The terminal term is $O_*(r^{-1/2})$ by differencing $T_{\rm end}$ and using $z^{(2r)}=O_*(\sqrt r)$. Bounded invertibility yields
+\[
+                   \gr\Gamma a=O_*(\eps+r^{-1/2})
+                                           =O_*(1/s).          \tag{29}
+\]
+This uniform estimate is valid in $[-16r,16r]^4$, as are all the preceding path recursions used there. The sum over stages only costs a logarithm.
+
+We have used a difference of the smoothing kernel at the two starting points. It is important to subtract the same $L_x$ in the two terms. If one used separate maps at $x$ and $x+e_\mu$, an undifferentiated long path sum would multiply the difference of these maps. Formula (29) controls the gradient term in (27) without that loss.
+
+\parttitle{22}{Consequences for link averages}
+At stage $j\le r$ the kernel $\Gamma_j/j$ satisfies (3) at scale $j$. Thus its contribution to the last term in (27), before division by $j$, has $L^2$ norm bounded up to logarithms by $1/j+\eps$, by (25). With an additional weight $p_t$ at $t\le s$, the contribution is bounded by
+\[
+                C\ell^C j\left(m^{-2}+\eps/m\right),
+                   \qquad m=\max(t,j).
+\]
+Indeed use the difference bounds on the larger-scale kernel and absolute sums on the other one. The displacement of the previous stages is at most $2j$ and the additional support has radius at most $Ct$. For $j$ comparable to $s$ with a larger constant, use the first range of Section~18. For $j$ larger than that constant times $s$ the asserted $4j$ bound applies.
+
+The sum over $j$ is bounded up to logarithms by $1/t+\eps$. The middle term of (27) costs $O_*(1/s)$ by (29), and $T_{\rm end}a=O_*(1/s)$ by (26) and the line bound of Section~5. We have proved
+\[
+       \norm{\textstyle\sum_x p_t(x)a_x}_{L^2}\compL 1/t,\qquad
+               \norm{a_x-(\Gamma_{\le t}\cu a)_x}_{L^2}
+                                              \compL 1/t       \tag{30}
+\]
+for $1\le t\le s$ and centers in $[-12r,12r]^4$, with $\Gamma_{\le t}=\sum_{j\le t}\Gamma_j$. For the second estimate sum only $j>t$ in (27). The same estimates on smoothed fields hold with deterministic cutoffs whose first two differences satisfy $|\nabla^j h|\le C r^{-j}$. For the weighted estimate of (30) we use the two derivatives in (3).
+
+\parttitle{23}{Force and differential conventions}
+Use the action $\mathcal A=\eps^{-2}\sum_p(1-\Rea\tr U_p/m)$. At a link based at $x$, in an orthonormal Lie coordinate $Z$, write $\partial_i$ for left multiplication with infinitesimal velocity $\eps\Pi(F_x^* Z F_x)$. The index $i$ includes the link and the coordinate. Since $F_x$ is independent of this outgoing link as a function of link variables, the derivative has zero Haar divergence. With $S_i=\partial_i\mathcal A$ we have
+\[
+          \E S_i f=\E\partial_i f,\qquad Ha=S+\eps R .         \tag{31}
+\]
+The second equality defines $R$. We use the chart expansion of \cite[Section 21]{finite},
+\[
+              R=\cu^* A_2+B(a,\cu a)+\eps A_3+O_*(\eps^2).    \tag{32}
+\]
+Here $A_2$ is a finite sum of brackets of nearby links, $B$ a finite sum of brackets with bounded shifts in both arguments, and $A_3$ a local homogeneous cubic. In particular $R=O_*(1)$. In the near-identity chart $\eps a_e=\Pi(\widehat U_e-I)$ the face projection divided by $\eps$ is the curl plus $\eps/2$ times the sum of brackets of successive signed entries over ordered pairs, with $O_*(\eps^2)$ error. This gives the first term of (32) upon collecting the signed contributions. The first correction to an inserted generator from its prefix gives the second term. Further expansion of the analytic chart gives the stated cubic.
+
+The differential of (5) on the frame event has the form
+\[
+           \partial a=I-\gr\Rop+E,\quad
+           E_{ei}=O_*(\eps\langle e-i\rangle^{-3}),            \tag{33}
+\]
+where $\Rop_{xi}Z=-\dot F_x F_x^*$ for an unscaled variation in the frozen frame at the input link. We state the required precision for this operator next.
+
+
+\parttitle{24}{A sharper column comparison}
+Only indices within $[-8r,8r]^4$ are needed for the active derivatives. Write $\gamma_{xi}$ for the signed expected visit count on the terminal return, and $\Gamma_{xi}$ for the signed count before it. Their sums are scalar on Lie coordinates. We have
+\[
+ \begin{split}
+       |\Rop_{xi}|&\le C\langle x-i\rangle^{-3},\\
+      \Rop_{xi}&=(\Gamma_{xi}+\gamma_{xi})I+
+                        O_*(\eps\langle x-i\rangle^{-5/2}) .
+ \end{split}                                         \tag{34}
+\]
+The bound for $\gamma$ is $Cr^{-3}$ on a set of diameter $O(r)$ since three transverse coordinates are prescribed on the descent, and the anchor plane misses the active links. The previous stages use the unsigned version of (26). This proves the first line by differentiating the path average and projection. For the second, a visit at stage $j$ gives an error of order $O_*(\eps\sqrt j)$ relative to the signed scalar insertion by (8), as in \cite[Section 17]{ward}. We detail a refinement below.
+
+For a prescribed prefix through width $j$, let $A_{\rm cond}$ be the conditional mean of the full path from $x$ in its frame. Then
+\[
+      A_{\rm cond}-A_x
+             =\eps L(a) A_x+O_*(\eps^2 j+\eps j/\sqrt r).       \tag{35}
+\]
+Here $L(a)$ is a Lie-valued linear combination of translates of $a$, with deterministic coefficients depending on the prefix and absolute sum at most $C j\ell$. These coefficients are unrelated to $L_x$ of Section~20. The key feature is the factor $A_x$ on the right of the linear term. The projection derivative is evaluated at this same matrix.
+
+\parttitle{25}{Proof of the refinement}
+Couple a completion of the prescribed prefix with an unconditional path by (8). For a first meeting at width $k\ge j$ the difference of the two products to the meeting site is $\eps$ times the difference of the two signed link sums, with error $O_*(\eps^2 k)$ by (9). This difference of products has size $O_*(\eps\sqrt k)$. The mean common suffix in the landing frame differs from $A_x$ by $O_*(\eps\sqrt k)$ by Section~20, conditional on the two prefixes. Replacing it by $A_x$ therefore costs another $O_*(\eps^2k)$.
+
+The meeting at $k$ has probability at most $C j/k$. The sum of absolute coefficients of the two prefix sums is $O(k)$. Thus averaging and summing yields the first error and the linear coefficient bound of (35). With probability at most $Cj/r$ there was no meeting. The difference of the two full products is then estimated by $O_*(\eps\sqrt r)$, giving the last error. Up to meeting the rule commutes with translations, and no term involving a terminal return is kept in $L(a)$.
+
+Now differentiate at an occurrence in the prescribed prefix. If $P$ is the prefix to the positive link base, including the reverse step in case of negative traversal, the generator insertion on the left is
+\[
+            \pm\Ad(U^F(P)) Z=\pm\big(Z+\eps[a(P),Z]
+                                              +O_*(\eps^2j)\big).
+\]
+Multiply by $A_{\rm cond}$ and use (35). Subtract the signed $Z A_x$. The conjugation term $[a(P),Z] A_x$ has the desired tangent form. The product $Z L(a) A_x$ from (35) requires a separate observation. It need not be tangent to the group orbit at $A_x$.
+
+\parttitle{26}{The non-tangent insertion}
+Write $D p_A$ for the real derivative of the projection map at $A$. When $p(A)=I$, left and right equivariance give
+\[
+               D p_A(Z A)=D p_A(A Z)=Z\qquad (Z\in\Lie).
+\]
+For the product in Section~25 we need $D p_{A_x}(Z L(a) A_x)$. Replacing this map by its value at identity without further analysis could cost a term of size $\eps^3 r$ in the final trace. We use the following additional fact about the projection.
+
+For $A$ near identity with $p(A)=I$, the projection condition gives $\Pi A=0$. For arbitrary ambient $W$ one has
+\[
+      D p_A(W)=L_A^{-1}\Pi W,\qquad L_A Z=\Pi(Z A).
+\]
+Indeed differentiate $\Pi(p(A)^* A)=0$ and use the inverse from Section~20. Thus the bilinear map
+\[
+                M_A(Z,H)=D p_A(Z H A)
+\]
+is smooth on the required set, with bounded derivatives there. We retain its dependence on $A_x$. In particular for nearby $x,y$ at distance $O(j)$ it varies by $O_*(\eps\sqrt j)$, by Section~20.
+
+For example take $G=\mathrm{SU}(3)$, $A=\diag(1+d,1-d,1)$, $Z=\ii\diag(1,1,-2)$ and $H=E_{12}-E_{21}$, using matrix units and $d$ small. Then $p(A)=I$ by positivity of the diagonal. Here $Z H=\ii H$ is Hermitian but
+\[
+                 M_A(Z,H)=-\ii d(E_{12}+E_{21}) .
+\]
+Indeed $L_A$ acts as identity on the off-diagonal pair in question. We will use the spatial regularity of this variable coefficient in the next estimate.
+
+
+\parttitle{27}{Multiplying by a variable coefficient}
+Suppose $M_x$ is a bounded array of linear maps on the event, with
+\[
+                |M_x-M_y|=O_*(\eps\sqrt j)
+                          \qquad\text{for }|x-y|_\infty\le Cj .
+\]
+For each fixed shift $u$ within the range of (30),
+\[
+                  \left\|\sum_x p_t(x)M_x a_{x+u}\right\|_{L^2}
+                                     \compL 1/t+\eps .          \tag{36}
+\]
+We take polynomially bounded extensions as before. This applies to the contraction of $M_{A_x}$ with a fixed coordinate in Section~26. No independence between the two arrays is required.
+
+For dyadic $j$ use a partition of unity $\phi_{j,y}(x)$ on the grid $y\in j\ZZ^4$ with support $|x-y|_\infty\le j$, difference bounds $C j^{-b}$ through order two and $\phi_{1,y}(x)=\one_{\{x=y\}}$ at lattice points. One may take the fourfold product of the translates of $1-10u^3+15u^4-6u^5$ at $u=|x_i-y_i|/j\le1$, extended by zero. Let $M_j(x)=\sum_y\phi_{j,y}(x)M_y$.
+
+Start at the dyadic scale comparable to $t$ just above it. There are boundedly many overlapping tiles on the support of $p_t$, and (30) bounds the weighted term for $M_j$ by $1/t$ up to logarithms. Expand each successive difference as
+\[
+       M_j(x)-M_{2j}(x)=
+               \sum_{y,z}\phi_{j,y}(x)\phi_{2j,z}(x)(M_y-M_z).
+\]
+There are $O((t/j)^4)$ contributing pairs if $j\le t$, with $|y-z|_\infty\le3j$. For each, $p_t\phi_{j,y}\phi_{2j,z}$ has the bounds in (3) at $j$ times $(j/t)^4$. By (30) the total cost is at most $\eps/\sqrt j$ up to logarithms. Sum over the scales to obtain (36).
+
+\parttitle{28}{The contracted trace}
+Write $\partial a=B_{\rm sc}+B_{\rm end}+B_{\rm err}$ as in \cite[Eq.~(18)]{finite}, with
+\[
+       B_{\rm sc}=I-\gr\Gamma,\qquad B_{\rm end}=-\gr\gamma,
+       \qquad |(B_{\rm err})_{xi}|=O_*(\eps\langle x-i\rangle^{-5/2}).
+\]
+The first two parts are scalar in Lie indices. The first is translation invariant and the second has entries bounded by $C r^{-3}$, with row and column norms at most $C/r$. These assertions follow from (33)--(34). Let $D$ be a fixed trace-free real Lie endomorphism and $K$ any scalar kernel of support $O(s)$ bounded by $C\langle x\rangle^{-3}$. For fixed directions and bounded offsets $b,c$ we have
+\[
+ \left\|\sum_{x,i}p_t(x)K(x+c-i)
+            \tr(D\,(\partial a)_{x+b,i})\right\|_{L^2}
+                 \compL \eps/t+\eps^2+\eps/\sqrt r .           \tag{37}
+\]
+We use $1\le t\le s$. The support of $K$ can exceed the averaging length $t$.
+
+To prove this, the scalar parts vanish. First consider $\Rop$ in (33), for an occurrence in a negative stage of width $j$. The calculation of Sections~24--26 shows that, after removing the signed scalar insertion, its contribution is linear in translates of $a$ with the coefficient maps of Section~26, plus an error bounded by (35)'s error. The total deterministic linear coefficient sum before the common maps is at most $C\eps j\ell$. In detail it comes from $[a(P),Z]$ and $L(a)$ in (35). The product of the first conjugation correction with $A_{\rm cond}-A_x$ costs $O_*(\eps^2 j)$ by (8) and (9). The remainder after applying $D p_{A_x}$ uses its bounded norm. For each fixed displacement $i-x$ the prefix weights and linear translations commute with shifts of $x$.
+
+\parttitle{29}{Summation in the trace}
+Apply (36) to each linear term for each displacement, including the possible unit displacement of a frame base in $\gr\Rop$. A fixed link is visited in the stage with weight at most $C j^{-3}$, zero outside displacement $Cj$. The absolute sum of $K$ over that region is at most $Cj$. Thus the cost per stage, up to logarithms, is at most
+\[
+             C j^{-2}\big(\eps j/t+\eps^2 j+\eps j/\sqrt r\big).
+\]
+Every shift used in (36) comes from a prefix before terminal return, hence is within $2r$ per coordinate apart from bounded offsets. The terminal visit contributes at most $O_*(\eps\sqrt r\,r^{-2})$ by the return bound following (34). Summing gives (37) for the frame derivative part.
+
+For the term $E$ in (33), the exact projected expression for the variation at $e=(x,\mu)$ on input $v$ is
+\[
+            \Pi\big((v_e-(\Rop v)_x)\widehat U_e+
+                                  \widehat U_e(\Rop v)_{x+\mu}\big).
+                                                               \tag{38}
+\]
+Thus $E$ comes from using $\widehat U_e-I$. Expand this factor as $\eps a_e+O_*(\eps^2)$ and use (34) on the other factors. Errors are bounded by $O_*(\eps^2\langle e-i\rangle^{-5/2})$, summable against $K$. The leading terms have fixed linear coefficients using signed counts. Apply (30) to them, treating the terminal count directly by the absolute bound $Cr^{-3}$ times the absolute kernel sum. This proves (37).
+
+The distinction between a variable $M_{A_x}$ and a fixed map in (35) matters for (1). A direct estimate of the operator difference from its value at identity would involve the full scale of the normal mean. In (36) only its local variations enter the error.
+
+\parttitle{30}{A score inequality with two differences}
+For a test array $Z_i$ supported in a deterministic set of interior links set
+$|Z|_2^2=\sum_i |Z_i|^2$ and $|\partial Z|_2^2=\sum_{i,j}|\partial_j Z_i|^2$ on those indices. Extend by zero for spatial differences. Write $\mathcal Z_e=\Pi(F_x^*Z_e F_x)$ for the unscaled lift. Its score is
+\[
+             S(\mathcal Z)=\mathcal Z\mathcal A-\operatorname{div}\mathcal Z,
+\]
+where divergence uses product Haar. The product rule gives
+\[
+       (Z,S)=\eps S(\mathcal Z)+\tr(\partial Z).                \tag{39}
+\]
+For our smooth fields with polynomial bounds we have
+\[
+     \norm{\eps S(\mathcal Z)}_{L^2}
+       \compL\big(\E[|\nabla Z|_2^2+\eps^2|Z|_2^2+
+                                     |\partial Z|_2^2]\big)^{1/2}
+                                                     +\beta^{-10}. \tag{40}
+\]
+We justify the improved factor $\eps^2$ relative to \cite[Eq.~(28)]{finite}.
+
+In the unscaled right-invariant link coordinates let $J$ be the derivative matrix of $\mathcal Z$. By \cite[Eq.~(3)]{ward}, $\E S(\mathcal Z)^2$ equals the expected frozen action Hessian plus the expected traces of $J^2$ and $J\operatorname{ad}_{\mathcal Z}$. Both rows and columns in the traces may be restricted to the active links. Rotating the scaled derivatives on the event gives $\eps J$ equal to $\partial Z$ up to a matrix of row norms at most $C\eps|Z_e|$, by (34). The scaled adjoint action has squared Hilbert--Schmidt norm bounded by $C\eps^2 |Z|_2^2$. Thus the traces after multiplication by $\eps^2$ have the required bounds by Cauchy. The active sets include all possible nonzero entries of $Z$.
+
+\parttitle{31}{A cancellation in the frozen action}
+For a face let $P$ be its framed product and let $X_i$, $i=1,\ldots,4$, be the signed variations transported by the appropriate prefixes to its base in frames. The exact Hessian times $\eps^2$ is
+\[
+              -\Rea\tr\left(\left[(\textstyle\sum_i X_i)^2+
+                               \sum_{i<j}[X_i,X_j]\right]P\right)/m
+\]
+as in \cite[Eq.~(36)]{ward}. Up to $O_*(\eps)$ times the corresponding link value in norm, $X_i$ equals the signed $Z_i$ on that link. Hence the squared sum costs at most a constant times the squared curl and $O_*(\eps^2)$ times the four squared link norms.
+
+The bracket pairs only with $\Pi(P-I)=\eps(\cu a)_p+O_*(\eps^2)$. Replace both transported variations by signed link values, at another $O_*(\eps^2)$ cost times their squared norms. The remaining terms, with fixed shifts and signs, are of type
+\[
+              \eps\sum_x \ip{[Z_{x+b}, Z_{x+c}]}{(\cu a)_x}.
+\]
+Sum the difference on $a$ by parts. The product rule puts one difference on a $Z$ factor, giving a bound $O_*(\eps)|\nabla Z|_2|Z|_2$ by Cauchy and the simultaneous bound on $a$. There is no derivative in the probability variables in this summation. All links needed are in the frame region. Completing the elementary square and using the polynomial bound on the exceptional set proves (40).
+
+This argument allows the $Z$ factors to be random and correlated with $a$. Estimating the absolute values before summing the bracket term would have left a cost of order $\eps |Z|_2^2$ up to logarithms.
+
+
+\parttitle{32}{Finite-range kernels}
+We recall the polynomial filters from \cite[Sections 18--19]{finite}. In Fourier variables on $\ZZ^4$ put $\cos\theta=1-q/16$ with $q=\sum_\mu|1-\ee^{\ii p_\mu}|^2$. For dyadic $l\ge1$ use
+\[
+    W_l=\left(\frac{\sin(l\theta)}{l\sin\theta}\right)^{16},
+      \qquad Q_l=\frac{1-W_l^2}{q},\qquad
+      Q_{2l}-Q_l=B_l W_l,\quad B_l=W_l\frac{1-\cos^{32}(l\theta)}q .
+\]
+There are removable values at zero. These are polynomials by the Chebyshev identities. For the finite kernels we use the convention that a piece of order $-d$ at scale $l$ has support of radius $C l$ and
+\[
+                    |\nabla^a K(x)|\le C l^{d-4-a}.            \tag{41}
+\]
+We need derivatives through three after forming products, and up to six for the initial pieces. The orders of $W_l$ and $B_l$ are $0$ and $-2$, respectively. Indeed their multipliers are bounded by constants times $(1+l|p|)^{-16}$ and $l^2(1+l|p|)^{-16}$, and their degrees are $O(l)$. Integration against powers of $|p|$ gives (41). See also \cite{bau} for finite propagation and Chebyshev polynomials.
+
+Use
+\[
+              K_t=\cu Q_t=\sum_{l<t}\cu B_l W_l,\qquad
+                              U_t=\Gamma_{\le t}K_t.           \tag{42}
+\]
+In the filter calculations $U_t$ denotes this convolution, no longer a slice or jump. The two kernels are sums of pieces of orders $-1,-2$, respectively. For the second, group pairs by the larger scale and put derivatives on that scale, using the absolute sum bound on the smaller. In particular $K_t,U_t$ have decay at most $C\langle x\rangle^{-3}, C\langle x\rangle^{-2}$ and row norms at most $C,C\sqrt\ell$, respectively.
+
+\parttitle{33}{The initial force estimate and replacements}
+For a given box use $\mathcal B\ge1$ to bound
+\[
+              l^2\norm{(W_l R)_x}_{L^2},\qquad
+                            1\le l\le s\quad(l\text{ dyadic}). \tag{43}
+\]
+We work inside this box with a margin of a sufficiently large fixed multiple of $s$. The initial bound is $\mathcal B\compL s^2$. From (42),
+\[
+         \norm{(K_t R)_x}_{L^2}+\norm{(U_t R)_x}_{L^2}
+                                  \compL \mathcal B .           \tag{44}
+\]
+A piece $\cu B_l W_l R$ costs at most $C\mathcal B/l$. For its composition with $\Gamma_j$, if $j\le l$ use the absolute sum $C jl$ before $W_l$. If $j>l$ put the curl on $\Gamma_j$ for a bound $C l^2$. Multiplying by $\mathcal B/l^2$ and summing costs at most logarithms.
+
+For dyadic $t\le s$ the exact curl identity and (30) give
+\[
+ \begin{split}
+          \cu a &= K_t S+\eps K_t R+\cu W_t^2 a,\\
+             a &= U_t S+\eps U_t R+e,\qquad
+                                      \norm{e_x}_{L^2}\compL t^{-1}.
+ \end{split}                                                   \tag{45}
+\]
+Indeed $\cu H=q\cu$ and $qQ_t=1-W_t^2$. The low term $\cu W_t^2 a=W_t^2\cu a$ has $L^2$ norm at most $t^{-2}$ up to logarithms by (25). Applying $\Gamma_{\le t}$ to this term costs at most $Ct$ in absolute sum. In addition we will use the pointwise estimate $O_*(t^{-3/2})$ for this low term by (9) with the curl placed on the filter. The distinction between the two estimates matters for products.
+
+\parttitle{34}{A general test coefficient}
+For $D=K_t$ or $U_t$ write $d=1$ or $2$ respectively and consider
+\[
+                    Z_i=\sum_x p_t(x)D(x+b-i)m_x .             \tag{46}
+\]
+Use fixed contractions of lattice and Lie indices. Each $m_x$ is a product of at most two entries of $a$ with fixed multilinear coefficients, with offsets of size at most $Ct$ as also allowed for $b$. Sums over a fixed number of components will be suppressed. On the simultaneous event,
+\[
+                |Z|_2=O_*(t^{d-2}),\qquad
+            |\nabla Z|_2+|\partial Z|_2=O_*(t^{d-3}).          \tag{47}
+\]
+The spatial bounds follow by Young and (41). For the derivative, absolute row inner products for $\partial m$ at $x,y$ have upper bound a fixed sum of $O_*(\langle x-y+c\rangle^{-2})$ since (33)--(34) have inverse-cube decay. This uses the convolution of two inverse cubes, bounded by $C\langle x-y\rangle^{-2}$ by splitting at half the separation and summing outer annuli.
+
+The corresponding absolute row inner products for $D$ are bounded by $C\langle x-y\rangle^{-2}$ if $d=1$, by $C\ell$ if $d=2$. Multiply the two bounds by $Ct^{-8}$ and sum over $x,y$ in the support. For $d=1$ the two inverse squares in displacement have product summable up to a logarithm by Cauchy, uniformly in shifts. For $d=2$ one inverse square sums to at most $Ct^2$. This proves (47) as in \cite[Section 23]{finite}.
+
+If $D=K_t$ and $m$ is linear, then (30) yields the improved bounds
+\[
+       \norm{Z_i}_{L^2}\compL t^{-4},\qquad
+                          |Z_i|=O_*(t^{-4}\sqrt t).            \tag{48}
+\]
+On each piece at $l$ the product of $p_t$ and the kernel is a weight at $l$ times $C t^{-4} l$. Apply (30) for the first estimate and Section~5 for the second.
+
+\parttitle{35}{Averages of brackets and cubics}
+First use $D=U_t$ for a bracket of $a$ with $U_t S$ or for a product of two $a$ entries and $U_t S$. All factors may be shifted by up to $Ct$. In (39) the score term costs at most $1/t$ up to logarithms by (40), (47) and $\eps t\le1$. The trace here and in the next section is over active columns containing the entire filter support.
+
+For a bracket, the derivative of the other factor contracts against a trace-free map on Lie coordinates by invariance of the inner product. Thus $B_{\rm sc}$ contributes zero. For a cubic, keeping $B_{\rm sc}$ when either factor is differentiated gives, at fixed shifts, a translation-invariant deterministic coefficient times the remaining $a$ entry. The coefficient has size at most $C\sqrt\ell$ by row Cauchy. Its average therefore costs at most $1/t$ up to logarithms by (30). The other two parts of the derivative in Section~28 cost $O_*(1/r+\eps)$ by row Cauchy. These are sufficient for both types of product.
+
+Use the second line of (45) on one factor of the original product. The error in that line can be paired with the remaining factors at a cost of only logarithms by the simultaneous bounds. Apply (44) to the term involving $R$. For $M$ any bracket of two translates of $a$ or any cubic product of three translates with fixed contractions and offsets up to $Ct$ this gives
+\[
+              \left\|\sum_x p_t(x)M_x\right\|_{L^2}
+                             \compL 1/t+\eps\mathcal B.         \tag{49}
+\]
+The derivatives required of the weight are those of (3) through two. If a difference has first been transferred from a field to that weight, the original weight must therefore have the corresponding third difference bound.
+
+\parttitle{36}{A score inside a bracket}
+Use $D=K_t$ and linear $m$ in (46). With bounded offsets, the bracket pairing of $a$ with $K_t S$ has derivative trace bounded by (37) since $K_t$ has inverse-cube decay. In (40) we use (47) with $d=1$. Since $\eps t\le1$, $t\le\sqrt r$, this gives
+\[
+              \left\|\sum_x p_t(x)[a,K_t S]_x\right\|_{L^2}
+                                         \compL t^{-2}.        \tag{50}
+\]
+We use brackets of arrays as notation for a fixed component of any indicated shifted bracket. Each scalar kernel entry acts identically on the Lie directions. The trace argument applies separately to each such entry.
+
+One also has
+\[
+        \left\|\sum_x p_t(x)[a,K_t[a,K_t S]]_x\right\|_{L^2}
+                                         \compL t^{-1}.        \tag{51}
+\]
+For this expression define, suppressing shifts,
+\[
+        U_y=\sum_x p_t(x) K_t(x-y)a_x,\qquad
+                  Z_i=\sum_y K_t(y-i)(a_y U_y) .               \tag{52}
+\]
+Here $U_y$ is the coefficient from the outer bracket, distinguished by the site subscript from the convolution in (42). The products in the schematic formula use the actual bracket pairings. For example the inner pairing is of type $\ip{U_y}{[a_y,S_i]}$ times a scalar kernel. By (47)--(48),
+\[
+           \norm{|U|_2}_{L^2}+\norm{|\partial U|_2}_{L^2}
+                                  \compL t^{-2},\qquad
+                          \sum_y\norm{U_y}_{L^2}\compL1 .       \tag{53}
+\]
+The same $\ell^2$ and derivative bounds apply to $a_y U_y$ using the bounded derivative row of $a_y$ and the simultaneous size bound. The absolute kernel sum $Ct$ then gives a cost of $1/t$ up to logarithms for the score part of (39), using $|\nabla Z|_2\le C|Z|_2$. We turn to its trace.
+
+\parttitle{37}{The two places to differentiate}
+When $\partial_i$ in the trace hits the inner $a_y$ in (52), the scalar parts vanish by the bracket. The rest costs at most $\eps$ up to logarithms after summing $\norm{U_y}_{L^2}$ by (53) and using row Cauchy. The small factor here has a simultaneous bound by Section~28.
+
+When it hits the original $a_x$, contract first with $B_{\rm sc}$. For fixed $x-y$ the contraction of the inner kernel with this derivative is deterministic and at most $C\langle x-y\rangle^{-2}$ by the convolution bound of Section~34. The remaining field $a_y$ costs $1/t$ up to logarithms by (30) at that translate. Finally $\sum_z\langle z\rangle^{-2}|K_t(z)|\le C$.
+
+For the terms which need not be translation invariant, the terminal contribution costs at most $O_*(t^2/r^3)$ by absolute sums. The error part from Section~28 costs at most
+\[
+    O_*\left(\eps\sum_z\langle z\rangle^{-3}
+              \sum_v\langle v\rangle^{-3}\langle z-v\rangle^{-5/2}\right)
+                                =O_*(\eps).
+\]
+The inner sum decays as $C\langle z\rangle^{-3/2}$ by the same annular split. This proves (51).
+
+The next calculation uses a third bracket. Its purpose is to handle a product of two terms that are small only in second moment. Assuming their product has second moment controlled by the two separate second moments would be unjustified. Directly using the weaker simultaneous bound in (48) on the whole product would cost an extra $\sqrt t$ in the force estimate.
+
+\parttitle{38}{Splitting a remaining product at square root length}
+With $U_y$ as in (52), we claim
+\[
+             \left\|\sum_y U_y\, a_y (K_t R)_y\right\|_{L^2}
+                              \compL 1+\mathcal B .             \tag{54}
+\]
+The products here use the fixed contractions from two nested brackets, and allow bounded offsets. Take $h$ the largest dyadic at most $\sqrt t$. For each piece of $K_t-K_h$ at $l\ge h$, use the simultaneous bound $O_*(t^{-4}\sqrt t)$ from (48) for $U_y$ and the bound $C\mathcal B/l$ for the probability norm of that piece applied to $R$. The $O(t^4)$ sites and $\sum_{l\ge h}\sqrt t/l\le C$ give the claimed estimate for this part.
+
+In $K_h R$ insert (32). The kernel $K_h\cu^*$ has absolute sum at most $C\ell$ by (41)--(42). Thus its term is bounded pointwise up to logarithms, as is the cubic and remainder part by $\eps h\le1$. Apply (53). For $K_h B(a,\cu a)$ insert (45) at $h$ in the inner curl. The low term after the outer kernel has size $O_*(h\cdot h^{-3/2})$ by the simultaneous bound of Section~33. The term with another $R$ has size $O_*(\eps h^2)$ by the local bound in (32). Both are sufficient since $h^2\le t$. Again use (53).
+
+It remains to bound
+\[
+                     \sum_y U_y a_y K_h[a,K_h S]_y .           \tag{55}
+\]
+We will obtain a logarithmic bound without another use of $\mathcal B$. If $t=1$, the kernels $K_t,K_h$ vanish and (54) holds trivially.
+
+\parttitle{39}{A third nested test}
+The coefficient of the score in (55) has the form
+\[
+       Z_i=\sum_{y,z} U_y a_y K_h(y-z)a_z K_h(z-i)
+\]
+with contractions specified by the brackets. Each kernel costs at most $Ch$ in absolute sum. The $\ell^2$ and Hilbert--Schmidt derivative norms in $L^2$ are both bounded up to logarithms by $h^2 t^{-2}$ by (53). For the derivative use the product rule, taking the row norm of a differentiated $a$ before summing against absolute kernels. The score contribution of (39) is thus sufficient by (40).
+
+For its trace we have three types of terms.
+
+\topic{Inner field}
+When differentiating $a_z$, the inner Lie bracket annuls the scalar blocks. The remainder costs at most $\eps h$ up to logarithms by row Cauchy against $K_h(z-i)$, the absolute sum of $K_h(y-z)$ and the last estimate of (53).
+
+\topic{Middle field}
+When differentiating $a_y$ contract its inverse-cube bound with the inner kernel. The result is at most $C\langle y-z\rangle^{-2}$, summable against the outer inverse cube. Thus (53) suffices.
+
+\topic{Outer field}
+When differentiating $U_y$, use (33)--(34) in (52), giving
+\[
+                    |\partial_i U_y|
+                                  =O_*(t^{-4}\langle y-i\rangle^{-2}).
+\]
+The convolution of the two remaining absolute kernels costs at most $C\langle y-i\rangle^{-2}$, so the sum in $i$ on the support costs at most $O_*(t^{-4})$ including logarithms. Sum over $O(t^4)$ sites $y$. This proves (54), retaining every differentiated factor.
+
+\parttitle{40}{Closing the force calculation}
+For later use combine the estimates in the particular pairing
+\[
+            \left\|\sum_x p_t(x)[a,K_t R]_x\right\|_{L^2}
+                            \compL t^{-1}+\eps\mathcal B.       \tag{56}
+\]
+Indeed insert (32). For $K_t\cu^*A_2$ use its logarithmic absolute kernel sum before $A_2$ and (49) on the cubic at each translate. The term with $\eps A_3+O_*(\eps^2)$ uses the outer coefficient $U_y$ and (53) at cost $\eps$ up to logarithms. In $K_t B(a,\cu a)$ insert (45). The score gives (51). The low term costs $t\cdot t^{-2}$ up to logarithms in $L^2$ by (25) and the absolute sum of the outer kernel. The last term costs $\eps(1+\mathcal B)$ up to logarithms by (54). This proves (56).
+
+Now take $p_t$ with (3) also for order three. In its pairing with (32), move the difference off $A_2$ at cost $t^{-1}$ times (49). Apply (49) also to $A_3$. For $B(a,\cu a)$ use (45) once. By (50) and (25) the score and low parts cost at most $t^{-2}$ up to logarithms. The other term is bounded by $\eps$ times (56). We obtain
+\[
+            t^2\left\|\sum_x p_t(x)R_x\right\|_{L^2}
+                        \compL 1+(\eps t+\eps^2 t^2)\mathcal B . \tag{57}
+\]
+Although (54) used a second split inside the iteration, the number of kernels in a single use of (57) is fixed. Thus the margin needed for every call to (43) in this inequality is at most a fixed multiple of $s$.
+
+
+\parttitle{41}{Iteration and useful consequences}
+Let $\mathcal B(\Lambda)$ be the maximum of one and (43) on centers in $\Lambda$. Take weights in (57) equal to rows of $W_t$. They satisfy the required three difference bounds by (41) with fixed constants. For an inner box $\Lambda'$ with margin $C_0 s$ in $\Lambda$ we have
+\[
+     \mathcal B(\Lambda')\le C_1\ell^{C_1}
+          + C_1\ell^{C_1}(\eps s+\eps^2s^2)\mathcal B(\Lambda).
+\]
+The constants in the calculation are uniform in (1) once $\eps\sqrt r$ times the initial logarithmic losses is sufficiently small. For the other inequalities before this iteration we used only $\eps s\le1$, $s^2=r$ and $\log r\le\ell$. Take $P_0$ large enough for all these requirements and for the coefficient to be at most $1/2$.
+
+Start on $[-6r,6r]^4$ and iterate $\lceil 10\log_2(2\beta)\rceil$ times. Margins total $O(s\ell)=o(r)$. The initial $O(s^2)$ up to logarithms is absorbed. All uses of the longer paths, notably in (29) and (37), are direct estimates and require no calls to (43). Thus $\mathcal B([-5r,5r]^4)\compL1$.
+
+For centers in $[-4r,4r]^4$ and $1\le t\le s$, (49) and (57) give
+\[
+       \left\|\sum_x p_t(x)M_x\right\|_{L^2}\compL t^{-1},
+          \qquad
+       \left\|\sum_x p_t(x)R_x\right\|_{L^2}\compL t^{-2}.       \tag{58}
+\]
+Use the next dyadic scale as necessary, adjusting weight constants. The second estimate uses the third difference bound. Also
+\[
+             \left\|\sum_x p_t(x)[a,K_s R]_x\right\|_{L^2}
+                                     \compL t^{-1}.             \tag{59}
+\]
+Apply (56) and bound the tail beyond the chosen scale by summing $C\mathcal B/l$ and using the simultaneous bound on $a$. This completes (4).
+
+\parttitle{42}{The error in a macroscopic test on the box}
+Use a smooth test supported within the observation box at lattice length $t$, with weight $\psi_t(x)=t^{-2}\psi((x-z)/t)$, allowing a translated center $z$. For the estimates allow $1\le t\le s$. Write
+\[
+       Y=(\psi_t,y),\quad u=\cu^*\psi_t,\quad
+           X=(u,a),\qquad \phi=Q_s u,\qquad G=(\phi,S).
+\]
+The letters $G,Y$ here denote real random variables. The estimates are uniform if support radii in scaled coordinates and derivatives of $\psi$ through order three, including order zero, are uniformly bounded.
+
+The face expansion and (58) give $\norm{Y-X}_{L^2}\compL \eps t+\eps^2t^2$, using the bracket part of (58) with the normalized weight $\psi_t/t^2$. Since $\gr^*u=0$, we have
+\[
+                      X=G+\eps(\phi,R)+(\psi_t,W_s^2\cu a).
+\]
+By (25) the last term costs $t^2/s^2$ up to logarithms. The pieces $\phi_l=\cu^*B_l W_l\psi_t$ satisfy, for $m_l=\max(t,l)$,
+\[
+           |\nabla^j\phi_l|\le C l t^2 m_l^{-4-j},\qquad
+               \supp\phi_l\ \text{within }C m_l\text{ of }z,
+                  \qquad j=0,1,2,3 .                           \tag{60}
+\]
+Use (41) and put differences on the larger-length factor. Thus (58) costs at most $C l t^2/m_l^2$ up to logarithms in the pairing of $\phi_l$ with $R$. The sum of $l/m_l^2$ over dyadic $l$ is at most $C/t$. We conclude
+\[
+                    \norm{Y-G}_{L^2}
+                       \compL \eps t+\eps^2 t^2+t^2/s^2 .      \tag{61}
+\]
+
+\parttitle{43}{A smooth input to the frame derivative}
+For each of the comparison directions $\phi$ in Section~42 we have on the event
+\[
+             \norm{\gr\Rop\phi}_{\ell^\infty}
+                               =O_*(1/t+\eps)                  \tag{62}
+\]
+on the required sites. To see this, first note that $\norm\phi_{\ell^\infty}\le C/t$. Along any straight coordinate segment the sum of its absolute values is at most $C$, since (60) costs at most $C l t^2/m_l^3$ on that segment and the sum over $l$ is bounded. Thus its absolute sum along any path defining the frames is at most $C\ell$ by the number of segments. These are deterministic estimates for the variation in current axes.
+
+For two adjacent starting sites couple the paths as in Section~5, using the same suffix after they meet. In computing the unscaled derivatives of the path means use the two current frames held fixed on the left. The derivative contribution from links in each prefix up to a first meeting at stage $j$ has norm at most $C j/t$ by length. The common suffix contribution differs between the two starting points by at most $O_*(\eps\sqrt j)$ times $C\ell$, because the two prefix transports to the common landing point in their frames are within $O_*(\eps\sqrt j)$ of identity. The derivative of the suffix uses the same frozen link directions for both paths.
+
+The probability of this first meeting is at most $C/j$. The no-meeting event has probability at most $C/r$ and can use the bound $Cr/t$ for the derivative. Summing gives a difference bound $O_*(1/t+\eps)$. Finally $D p$ evaluated at $A_x$ differs from its value at the neighboring mean by $O_*(\eps)$ by Section~20. Each input derivative is bounded by $C\ell$. This proves (62). The comparison uses the actual two means in projecting. Individually bounding the nonscalar part of each column of $\Rop$ would lose a power of the length in (62).
+
+\parttitle{44}{The comparison matrix}
+Fix a list of tests and use the corresponding $Y_i,G_i,u_i,\phi_i$. Denote by $\partial_{\phi_j}$ the sum of the derivatives of Section~23 against $\phi_j$. Set
+\[
+                   V_{ij}=(u_i,Q_s u_j),\qquad
+                           M_{ij}=\partial_{\phi_j}Y_i .
+\]
+We claim
+\[
+                           M_{ij}=V_{ij}+O_*(\eps t).          \tag{63}
+\]
+Indeed (33) gives $\partial_{\phi_j}X_i=V_{ij}+(u_i,E\phi_j)$, killing the entire gradient by $\gr^*u_i=0$. By (60) the inverse cube in (33) costs at most $C m_l$ in absolute sum on each support, so
+\[
+       |(E\phi_j)_x|=O_*\left(\eps\sum_{l<s}\frac{l t^2}{m_l^3}\right)
+                             =O_*(\eps).
+\]
+Use $\norm{u_i}_{\ell^1}\le Ct$. By (62) the derivative of each local $a$ entry in the direction $\phi_j$ is $O_*(1/t)$. The differential of the face projection divided by $\eps$ minus its linear curl, in the local $a$ variables, has coefficients $O_*(\eps)$ by the analytic chart. Since $\norm{\psi_t}_{\ell^1}\le Ct^2$, this proves (63).
+
+The matrix $V$ is positive semidefinite and bounded, since its quadratic form on one test is
+\[
+              \int_{[-\pi,\pi]^4} (1-W_s^2)
+                         \frac{|\cu(p)^*\widehat{\psi_t}(p)|^2}{q(p)}
+                                                \frac{\dd^4p}{(2\pi)^4}.
+                                                               \tag{64}
+\]
+Here $\cu\cu^*/q$ is an orthogonal projection off the origin. Use $0\le W_s^2\le1$ and Parseval. Integration by parts (31) gives $\E Y_iG_j=\E M_{ij}$ and $\E G_j=0$.
+
+\parttitle{45}{Bounds uniform in position and test size}
+Take $B$ in Theorem~\ref{field} sufficiently large that the errors of (61) and (63) are $o(1)$ even after multiplication by $\ell$ for $1\le t\le s/\ell^B$. This is possible by (1), increasing $B$ without changing $P_0$. The diagonal of the mixed moment identity in Section~44 gives
+\[
+                  \E Y_i^2\le C+\norm{Y_i}_{L^2}
+                                            \norm{Y_i-G_i}_{L^2}.
+\]
+It follows that $\E Y_i^2\le C'$ uniformly for the whole family of translated tests of Section~42. This includes bounded test lengths above one. This uniformity is needed to identify the topology of convergence.
+
+For fixed tests and $z=0$ take $t\to\infty$ as in Theorem~\ref{field}. The matrix $V$ converges to the matrix $\Sigma$ defined by polarization of (2). In (64) put $k=t p$, so $t\cu(k/t)\to\Cform(k)$, $t^2q(k/t)\to |k|^2$ and $W_s(k/t)\to0$ at nonzero $k$. Also $t^{-2}\widehat{\psi_t}(k/t)\to\widehat\psi(k)$ by Riemann sums. Successive lattice differences for the fixed smooth test give a bound $C_N(1+|k|)^{-N}$ throughout the growing domain, using a coordinate of largest momentum. Apply dominated convergence. Equations (61), (63) and the mixed moment identity now give convergence of the first two moments.
+
+For any scalar linear combination, again denoted by $Y$, let $v$ be its quadratic form in $V$. Integration by parts with $\exp(\ii bY)$ gives
+\[
+                    \E Y\ee^{\ii bY}=\ii b v\,\E\ee^{\ii bY}+o(1)
+\]
+uniformly on every bounded $b$ interval by (61) and (63). Integrate the equation for the characteristic function with value one at zero. This proves joint convergence in law on every finite list, allowing singular $\Sigma$.
+
+\parttitle{46}{Total variation on nonsingular lists}
+If $\Sigma$ is positive definite, $V$ has all eigenvalues in a fixed compact subinterval of $(0,\infty)$ for large $\beta$. We give the details that allow \cite[Sections 39--41]{finite} to apply at the new scales. Put $e_0=\max_i\norm{Y_i-G_i}_{L^2}$ and $e_1=\max_{ij}\E |M_{ij}-V_{ij}|$. For smooth bounded functions with bounded first two derivatives, (31) yields
+\[
+    |\E(Y\cdot\nabla f(Y)-\tr(V\nabla^2 f(Y)))|
+        \le C(e_0\norm{\nabla f}_\infty+e_1\norm{\nabla^2 f}_\infty).
+\]
+Take a smooth cutoff $\chi(M)$ equal to one near $V$ and supported where the inverse norm of $M$ is bounded. By (63) the probability that the cutoff differs from one is $O(\beta^{-10})$. The fields and their derivatives through two are bounded globally by fixed powers of $\beta$ by the finite supports, path lengths and smooth definitions. In particular $\chi M^{-1}$ extended by zero and its first derivatives have such bounds.
+
+Use (31) on $\sum_j(\chi M^{-1})_{ji}\partial_{\phi_j}f(Y)$ to bound $|\E\chi\partial_i f(Y)|$ by $C\beta^K\norm f_\infty$. With enlarged $K$ the same holds for $\partial_i f(aY+z)$ and $Y_i\partial_i f(aY+z)$, $1/2\le a\le1$, by the product rule, uniformly in $z$. For $N$ an independent normal of covariance $V$ put
+\[
+              P_v f(x)=\E f(\ee^{-v}x+\sqrt{1-\ee^{-2v}}N).
+\]
+Integrate the shift and dilation derivatives with the cutoff, discarding its complement at the endpoints. For $0\le v\le1/4$,
+\[
+       |\E f(Y)-\E P_v f(Y)|\le
+                   C(\beta^K\sqrt v+\beta^{-10})\norm f_\infty . \tag{65}
+\]
+
+\parttitle{47}{Gaussian smoothing and the small scales}
+The Gaussian kernel gives
+\[
+     \norm{\nabla^j P_v f}_\infty\le
+                 C_j\ee^{-jv}(1-\ee^{-2v})^{-j/2}\norm f_\infty
+                          \qquad (j=1,2).
+\]
+Also $\partial_v P_v f=\tr(V\nabla^2 P_v f)-x\cdot\nabla P_v f$. Integrate this identity from $v_0=\beta^{-2K-4}$ to infinity, applying the first inequality of Section~46 and using (65) at $v_0$. We obtain
+\[
+                 |\E f(Y)-\E f(N)|
+                    \le C(e_0+\ell e_1+\beta^{-2})\norm f_\infty.
+\]
+The right side tends to zero uniformly for smooth tests bounded by one. Regularity of the two laws gives the total variation bound, and the Gaussian densities converge in $L^1$ since $V\to\Sigma>0$.
+
+We now return to the full distribution, without a nondegeneracy assumption. Fix a smooth cutoff $\chi$ in a bounded open cube of $\RR^4$, embed its support strictly inside a flat torus and use periodic convolution. For $0<h\le1$ put $\rho_h(x)=h^{-4}\rho(x/h)$ with $\rho$ a smooth compactly supported mollifier of mass one. Choose the torus margin larger than its support radius. We claim
+\[
+                 \E\norm{\rho_h*(\chi\Fld_t)}_{L^2(\text{torus})}^2
+                                               \le C h^{-4}.  \tag{66}
+\]
+For $th\ge1$, at each point $z$ this is a test at lattice scale $th$ about $tz$ with scaled profile $\chi(z+h u)\rho(-u)$ and an extra factor $h^{-2}$. The profiles satisfy the uniform bounds in Section~42, including when the center is nonintegral. The support is inside the observation region for large $\beta$. Apply Section~45 and integrate the resulting bound on the fixed torus.
+
+\parttitle{48}{Tightness as distributions}
+For $th<1$ at most a bounded number of terms of the sum defining the convolution overlap at any point. There are $O(t^4)$ relevant sites for $t\ge1$. Equation (7), the prefactor $t^{-2}$ and $\norm{\rho_h}_{L^2}^2=C h^{-4}$ give (66) also in this case.
+
+Since $\widehat\rho$ is bounded away from zero near zero, Parseval with $h$ a sufficiently small constant times $1/R$ gives
+\[
+         \E\sum_{|n|\le R}|\widehat{\chi\Fld_t}(n)|^2
+                                          \le C R^4,\quad R\ge1 .
+\]
+Here $n$ ranges over the dual lattice of the fixed torus and normalizations are absorbed in $C$. Sum over dyadic shells with weights $(1+|n|^2)^{-2-\delta/2}$. The resulting $H^{-2-\delta/2}$ norm has uniformly bounded second moment.
+
+On the torus balls in this last norm are relatively compact in $H^{-2-\delta}$. Indeed Fourier tails there are uniformly small and each finite frequency list is bounded. Markov thus gives tightness after localization. Use a countable exhaustion with smooth cutoffs equal to one on the preceding supports. Choose compact sets with complementary probabilities summable and arbitrarily small. A diagonal subsequence on these sets gives compactness in the local topology, with compatible restrictions because multiplication by a fixed smooth cutoff is continuous. Equivalently one may work on the closed compatibility subspace of the product of the localized Hilbert spaces.
+
+The finite-test laws of Section~45 determine every subsequential limit, using a countable dense family of localized smooth tests. The limiting covariance is the bounded projection in (2). This proves the distributional assertion of Theorem~\ref{field}.\hfill$\square$
+
+\parttitle{49}{Failure at the limiting Sobolev exponent}
+Fix a nonzero smooth compactly supported cutoff $\chi$ as before. Use one real Lie direction and a normalized real trigonometric basis $e_n$ on the containing torus, counting sine and cosine modes separately. Sum the six variances obtained with $\chi e_n$ in the six face orientations. The sum is
+\[
+                               3\norm{\chi e_n}_{L^2}^2 .
+\]
+Indeed off zero the projection onto exact two-forms in four dimensions has rank three, so this follows by taking its trace in (2) and using Parseval on $\RR^4$. The factors $\chi e_n$ are extended by zero before transforming.
+
+Let $D_R$ be the weighted sum of the six squared Gaussian coefficients through frequency $R$, with $w_n=(1+|n|^2)^{-2}$. Pair the sine and cosine of each frequency. Their squared basis functions sum to a constant. Thus $\E D_R$ diverges logarithmically since $\sum_{|n|\le R} w_n$ does in four dimensions.
+
+For the full covariance matrix $C_R$ of these coefficients the operator norm is bounded by $\norm\chi_\infty^2$ since the Maxwell projection has norm one. By the Gaussian fourth moment identity,
+\[
+            \var D_R=2\sum_{i,j}w_i w_j |(C_R)_{ij}|^2
+                         \le C\sum_i w_i^2\le C' .
+\]
+Here the weights repeat across orientations, and we used $2w_iw_j\le w_i^2+w_j^2$ and the row norm bound. Consequently $D_R\to\infty$ in probability. By monotonicity it tends to infinity almost surely. This proves failure of $H^{-2}$ for the localized limit. The assertion is about the regularity of a Gaussian curvature field in this scaling regime.
+
+
+\parttitle{50}{Interpretation of the field limit}
+A finite collection of scalar two-form profiles can be tested in all Lie basis directions. For each profile the results form a vector at the single anchor in (5), and a gauge change acts on every vector by the same orthogonal map. Thus the Gram matrix has a gauge-invariant law accessible directly by taking the inner products before choosing any basis. Its limit is the Gram matrix for independent Lie components with spatial covariance (2). For a nonsingular profile covariance this follows also in total variation by applying the measurable Gram map to the joint assertion. No claim of higher-moment convergence follows from total variation alone for unbounded functions.
+
+For example, take a single nonzero scalar profile on orientation $1,2$. The multiplier for its variance is
+\[
+                          \frac{k_1^2+k_2^2}{|k|^2}.
+\]
+It is positive almost everywhere. For a coordinate-permutation-invariant profile with $L^2$ norm one the limiting variance is $1/2$ per real Lie direction by symmetry. Thus the squared norm tends in total variation to half a chi-squared variable of dimension $\dim\Lie$. The mean also converges by Section~45. This example helps interpret the numerical appendix.
+
+The underlying law here is pure Wilson theory. For different settings with Gaussian comparisons see \cite{gs} on Abelian loop estimates and \cite{ch} on a gauge theory with a Higgs field. These results are background and are not used to supply any of our estimates. The finite-list comparison uses the same type of score and correction as \cite{finite}. The argument of Sections~6--22 increases the available length, and Sections~24--41 control the resulting force error. A check of these estimates is needed independently of the numerical tests.
+
+\parttitle{51}{Tests of the arc sign}
+The repository tests are intended to detect algebraic and implementation errors. For the time-reversal sign, \cod{arc\_sign.py} uses twelve four-state systems with positive semidefinite transfer and a distinct closing kernel obtained by projection. It forms endpoint kernels for a one-step difference and two lengths of the three-slice error. The computation uses integers, with no fitting of the sign.
+
+For each choice of length the test varies the separation between two identical blocks, maintaining a nonempty exterior. In 336 cases the odd cross terms are all strictly negative. The absolute values of the block functions give symmetric functions for which all 336 cross terms are positive. Replacing the transfer by the indefinite kernel of Section~10 gives the positive odd cross term $72$.
+
+The program then expands 196,608 weighted arcs directly, using six steps with three two-step blocks. It compares the integrated square of the sum with the result from separate trace products and compares the sum of diagonal terms with three copies of one block. In these examples the ratio of the full second moment to the diagonal contribution ranges from $0.995399$ to $0.999899$. The useful statement is the control by the diagonal sum even if the cancellation is slight. A fixed improvement by a factor strictly smaller than one is not assumed in (12).
+
+The file \cod{OddArcs.lean} includes twenty-two checks using Lean and Mathlib. Among them are the trace factorizations for odd and even matrices, the squared norm inequality for vectors with nonpositive pairings, the order of the four operators in (14), the error in joining intervals and its sign. These checks are finite-dimensional. Their axiom lists are requested in the file. They do not address the domain of a differential operator on the Gaussian space, the probability bounds or the convergence of distributions.
+
+\parttitle{52}{Which endpoint is differentiated?}
+The program \cod{arc\_commutator.py} uses two-dimensional Gaussian vectors and rational polynomials of degrees two through five. For each pair of points $u,v$ it evaluates the kernel of the discarded square in (14) without normal ordering. On a polynomial times $g_u$, the adjoint of $D'_j$ acts on the polynomial by
+\[
+                    2z_j-u_j-(2\beta)^{-1}\partial_{z_j}.
+\]
+After dividing by the Gaussian kernel the inner product uses independent Gaussian coordinates with mean $(u+v)/2$ and variance $1/(4\beta)$. Their moments are rational on the inputs and can be computed recursively.
+
+The second calculation uses just ordinary partial derivatives and the ordered commutator of Section~9. The two expressions agree exactly for 400 ordered pairs across sixteen polynomial families. Reversing the sign of the discarded square is detected on all 400 pairs. In the first implementation the polynomial selected by the coefficient at $U$ was differentiated at $U$. This failed the independent test. The correct argument differentiates it at $V$. The same-endpoint substitution now serves as a control and fails on 320 pairs.
+
+The test then uses 192-bit ball arithmetic for the exponential kernel factors and checks the integrated inequality, including the discarded term and the endpoint correction. It also verifies the interval in Section~10 for the ratio with the correction omitted. Neither the example nor (13) permits replacing an arbitrary random coefficient by a deterministic value without a separate estimate.
+
+\parttitle{53}{Reconstruction and matrix checks}
+\topic{Rectangles}
+The program \cod{rectangle\_average.py} tests six lengths and six ordered choices of axes per length. Integer data in four dimensions give 3,155,520 rectangle entries in 6,384 groups. It compares sums of oriented boundaries with double sums of the lattice curl and checks the averaged formula (24). Reversing its sign and dropping one of the two differences are both detected in every system and axis choice.
+
+\topic{Temporal gauge}
+The program \cod{arc\_su2.py} uses explicit complex matrices, 27 spatial bases and 64 possible common landing sites. It compares (18) in temporal gauge before and after a change of site axes. The test uses a short slice frame with a single random common vertex. The largest discrepancy across reversal and gauge comparisons is below $3.3\cdot 10^{-16}$. On the last halving of the input amplitude, the one-step sum has observed order $0.9961$. The two joining levels have orders $1.9908$ and $2.0055$. The discrepancy with the linear circulation has order $1.9998$. This calculation varies perturbation amplitude at a fixed geometry.
+
+\topic{Normal component}
+The program \cod{projection\_column.py} checks the example of Section~26 by singular value decomposition after independent left and right changes of axes. For these inputs the unrestricted polar projection has determinant one. The finite-difference error is below $6.2\cdot10^{-11}$ and dropping the term is detected at all six nonzero choices of $d$. A separate rational calculation checks the cardinal partition from Section~27 with 128 locations and 73,055 contributing ordered pairs.
+
+The last example is specific to a non-scalar normal direction. Testing only normalized quaternions would not have exposed this effect in the derivative formula. This is why (36) allows the bilinear coefficient to vary.
+
+\parttitle{54}{A longer SU(2) experiment}
+The short $32^4$ windows in \cite[Section 60]{finite} showed a dependence on initialization. We followed the same twelve chains at each of $\beta=48,192$ for 19,968 cycles. There are four starts of each type, identity, commuting constant links and independent Haar links. A cycle consists of one checkerboard heatbath sweep and two overrelaxation sweeps. The four observation windows each contain 96 measurements spaced by sixteen cycles. They end at cycles $3,392$, $6,144$, $10,752$ and $19,968$. These are consecutive observations within each window, with gaps between windows.
+
+Use the averaged path frame of \cite[Section 58]{finite} at maximum jump width eight. For each face orientation let $Y$ be the three projected components of a weighted face average divided by $\eps$, taking a product of the bump factors
+\[
+                \exp(-x^2/(t^2-x^2))\one_{\{|x|<t\}}
+\]
+in the four coordinates about the center, with the factor defined as zero outside. Normalize the weights in $\ell^2$. The displayed measurements use $t=4$ and average $|Y|^2/3$ over the six orientations, chains and observation times within the indicated start and window. Denote this statistic by $v$. For $L=32$ the corresponding periodic Maxwell reference with the constant mode removed is $0.499381$.
+
+These small boxes use a shorter terminal return and a different relation between the box, test and frame lengths from (1). The measurements serve to distinguish finite-window behavior from a claim of equilibrium. Even agreement with the free reference is insufficient to establish equilibration or total variation convergence. No empirical tolerance appears in the proof.
+
+\parttitle{55}{Cooling a copy}
+To investigate the large start effects, we minimize the local Wilson action successively on a separate copy of the links at the end of each window. A sweep uses coordinate directions in order and two parities per direction. Put the link equal to the normalized staple sum when its squared norm exceeds $10^{-24}$, retaining its value otherwise. This cannot increase the action since it maximizes the local linear pairing, and links in a single simultaneous update share no plaquette. For background on cooling and topological charge in pure $\mathrm{SU}(2)$ see \cite{bc}. We do not assign integer sectors.
+
+The program records diagnostics after $0,12,48,192$ cooling sweeps. On the copy write $F_{ij}(x)$ for the vector part of the mean of the four oriented $ij$ plaquettes meeting at $x$, based there. The four orientations are chosen consistently. For $i,j$ numbered from one, let
+\[
+        d_x= F_{12}\cdot F_{34}-F_{13}\cdot F_{24}+F_{14}\cdot F_{23}.
+\]
+Denoting the scalar part of a face product by $p_0$, the code records
+\[
+     \frac{1}{2\pi^2}\left(\sum_p(1-p_0),\
+      \tfrac12\sum_{x,i<j}|F_{ij}|^2,\ \sum_x d_x,\ \sum_x |d_x|\right).
+\]
+We call these $A,C,Q,Q_{\rm abs}$. They obey
+\[
+                     |Q|\le Q_{\rm abs}\le C\le A .
+\]
+The middle bound is the two-factor Cauchy inequality. For the last use convexity of the squared norm and $1-p_0^2\le2(1-p_0)$, counting each plaquette four times in the leaf averages. These are discrete unrounded measurements. The inequality alone says nothing about persistence of topological charge in a continuum limit.
+
+
+\parttitle{56}{Before cooling, by initial condition}
+Below are the second moments $v$ from the unmodified trajectories. For each start the mean and standard error use four chain averages. The same chains recur across windows. Their successive estimates are dependent.
+\[
+\begin{array}{rr|rrr}
+ \beta&\text{Window}&\text{Identity}&\text{Commuting}&\text{Haar}\\ \hline
+ 48&1&0.5081&0.5065&0.7505\\
+   &2&0.4981&0.5050&0.6183\\
+   &3&0.5007&0.5106&0.5791\\
+   &4&0.5015&0.4942&0.4897\\[1pt]
+ 192&1&0.5069&0.5119&1.1402\\
+   &2&0.4964&0.4840&0.6101\\
+   &3&0.4882&0.4995&0.5801\\
+   &4&0.5068&0.4870&0.5021
+\end{array}
+\]
+\includegraphics[width=\linewidth]{arc-cooling.pdf}
+\legend{Each panel uses its own vertical scale for $v$. The four windows are equally spaced here for legibility. Bars show one standard error across chain means. The dashed line is $1/2$.}
+
+For the Haar starts in the first window the standard errors are $0.0666$ and $0.4298$ at $\beta=48$ and $192$, respectively. In the last window they are $0.0055$ and $0.0107$. The first-window values at all four test sizes match the earlier short runs at both couplings. Adding measurements at a later time changes the interpretation of the apparent large effect at the higher $\beta$.
+
+\parttitle{57}{A diagnostic that separates the chains}
+After 192 cooling sweeps on the copies, the numbers of chains with $A>1/4$ in each window are
+\[
+   \begin{array}{c|rrrr}
+                &1&2&3&4\\ \hline
+        \beta=48&4&2&2&0\\
+        \beta=192&3&2&2&0
+   \end{array}
+\]
+All entries counted are among the four Haar starts at each coupling. The counts are unchanged using $1/10$ or $1/2$ as the threshold. Over all windows and both couplings, all remaining values of $A$ are below $0.007$. The threshold here is a descriptive choice made after inspecting the outputs.
+
+At $\beta=192$ the four Haar chains in the first window illustrate why an average alone was misleading. In their original order we find
+\[
+   \begin{array}{c|rrr}
+   \text{Chain}&v\text{ before cooling}& A & Q\\ \hline
+         9&0.9361&1.9966&-1.9845\\
+        10&0.5173&0.0005&0.0000\\
+        11&2.4039&3.9806&3.9182\\
+        12&0.7037&1.9979&-1.9894
+   \end{array}
+\]
+In windows two and three, chains 9 and 12 still had $A$ near two. By the last window every chain at that coupling had $A<0.0015$. The pooled fourth ratio $3\E|Y|^4/(5(\E|Y|^2)^2)$ over the twelve chains went from $1.8836$ to $0.9982$.
+
+Here $v$ is averaged over a whole observation window, whereas the copied field is taken only at the end of that window. The association of a large residual with a large moment in the early data is a diagnostic, with very few chains. It does not identify the cause of the slow transition or determine the probability of such fields at equilibrium.
+
+\parttitle{58}{Reproducing the longer experiment}
+The program \cod{coarse\_memory.py} reuses the measurement kernels of \cite{finite}. A short independent matrix calculation checks a full deterministic sweep and all four diagnostic densities at 1,536 sites on six small lattices. The maximum component discrepancies were below $6.7\cdot10^{-16}$ for the sweep and $4.2\cdot10^{-15}$ for the site measurements. The original field array stayed unchanged during the copy test.
+
+The two longer modes reuse the original seeds and the same update rule, extending the time horizon. The summary script compares the results of the first observation window at all four bump sizes to the output of \cod{coarse\_faces.py --repeat}. It takes each window separately, recomputes the start-specific second moments and standard errors from the chain means and checks the order of the four diagnostic quantities and decrease of the action along each cooling sequence. The numerical runs here use the same hardware and software for the matching trajectories. A repeat with different floating-point choices can change the sampled paths.
+
+Only the measurements before cooling occur in the estimates of $v$. We used no rejection criterion based on the cooled action, and we did not pool the successive windows as independent data. In particular the last window was not selected separately for each initial state or based on the first disappearance of the residual. This experiment follows two specified finite tori with the same geometry and two couplings. Testing other sizes or protocols would be necessary to study the time scale of the effect.
+
+\parttitle{59}{Points for independent review}
+\topic{Temporal arc}
+The sign in (11) uses the real antisymmetric endpoint kernel with the interior integrated out. The factor on the complement includes the slice gauge projection. The single-step commutator in (14) has the crossed derivatives of Section~9. Both details are essential when an observable depends on the initial and final spatial frames.
+
+\topic{Spatial averages}
+The bounds (23)--(25) use a free spatial starting coordinate and deterministic signed weights. The comparison of the gauge on the arc with the spacetime frame occurs only after estimating (18). In the long row (27) the normal part of a path mean remains inside $L_x$, and the two terms in a spatial difference must use the same frozen linear map.
+
+\topic{Random coefficients}
+Sections~26--29 keep the true derivative of the projection on products of two Lie elements. In (54) the two scales are separated before using any product bound. The third test in (55) has three derivative terms. These are checks on the claimed analytic proof, independent of the finite examples.
+
+\topic{Physical scope}
+All conclusions use polynomially growing lengths in the bare inverse coupling. Distances comparable to an inverse lattice spacing in a theory with logarithmically running bare coupling lie outside this range. We have not controlled that regime, the existence of an interacting four-dimensional continuum limit, or the positive physical lower gap in the problem of Jaffe and Witten \cite{clay}. A free field at shorter distances is compatible with nontrivial physics at much longer distances. No claim of priority is made for the comparison.
+
+\parttitle{60}{References and reproducibility}
+The manuscript is an argument for mathematical review. Its claims depend on the analytic estimates stated here and in the two companion manuscripts. The formal and numerical checks cover the indicated parts only. The public repository includes the TeX source, the scripts to recreate the figures, and instructions to repeat the calculations.
+
+\begingroup\linespread{1.31}\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{3pt}\setlength{\parskip}{0pt}
+\bibitem{ward} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/5280c344b600c219cff9eb8d93cf5240ef469190/papers/ward-flow.pdf}{A field-dependent variation for low neutral energies in Wilson theory}, companion review manuscript, especially Sections 4--11, 16--17 and 49--50.
+\bibitem{finite} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d21d73084b5a108ea91de14877c5b38b50eac0bb/papers/finite-range.pdf}{Local Maxwell fields and neutral energies on growing Wilson boxes}, companion review manuscript.
+\bibitem{gold} S. Goldstein, \href{https://www.numdam.org/item/AIHPB_1995__31_1_177_0/}{Antisymmetric functionals of reversible Markov processes}, Ann. Inst. H. Poincar\'e Probab. Statist. 31 (1995).
+\bibitem{sew} K. L\^e, \href{https://arxiv.org/abs/1810.10500}{A stochastic sewing lemma and applications}, Electron. J. Probab. 25 (2020).
+\bibitem{bau} R. Bauerschmidt, \href{https://arxiv.org/abs/1206.2212}{A simple method for finite range decomposition of quadratic forms and Gaussian fields}, arXiv:1206.2212.
+\bibitem{gs} C. Garban and A. Sep\'ulveda, \href{https://arxiv.org/abs/2107.04021}{Improved spin-wave estimate for Wilson loops in $U(1)$ lattice gauge theory}, arXiv:2107.04021.
+\bibitem{ch} S. Chatterjee, \href{https://arxiv.org/abs/2401.10507}{A scaling limit of $\mathrm{SU}(2)$ lattice Yang--Mills--Higgs theory}, arXiv:2401.10507.
+\bibitem{bc} B. A. Berg and D. A. Clarke, \href{https://doi.org/10.1103/PhysRevD.97.054506}{Topological charge and cooling scales in pure $\mathrm{SU}(2)$ lattice gauge theory}, Phys. Rev. D 97 (2018).
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

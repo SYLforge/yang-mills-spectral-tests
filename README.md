@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Time reversal and the Maxwell limit of four-dimensional Wilson curvature**](papers/odd-arcs.pdf) · [TeX](papers/odd-arcs.tex) · [Lean](formal/OddArcs.lean) · [Odd arcs](tests/arc_sign.py) · [Endpoint derivatives](tests/arc_commutator.py) · [SU(3) projection](tests/projection_column.py)
+
+The proposed comparison takes the curvature of the pure Wilson measure to a Gaussian random distribution on growing boxes up to lengths of order $\sqrt{\beta}$ divided by a fixed power of $\log\beta$. It gives local convergence in $H^{-2-\delta}$ for every $\delta>0$, and total variation on nonsingular finite lists of tests. Sections 6–17 apply a negative cross term to both the one-step observable and the error of joining consecutive intervals. Sections 24–29 and 38–41 handle the projection and a remaining product of random errors.
+
+The conclusion concerns a common path frame at mesoscopic lengths. The physical continuum problem is open here. Two small counterexamples in Section 10 distinguish positivity of entries from positivity of an operator and show why an endpoint correction is required. The numerical appendix follows the earlier short SU(2) windows for longer and cools copies of the fields.
+
 [**Local Maxwell fields and neutral energies on growing Wilson boxes**](papers/finite-range.pdf) · [TeX](papers/finite-range.tex) · [Lean](formal/FiniteRange.lean) · [Frame derivatives](tests/curvature_derivative.py) · [SU(2) measurements](numerics/coarse_faces.py)
 
 For the usual four-dimensional Wilson lattice the paper gives a proposed upper estimate $\Delta_{\rm n}\le C\beta^{-3/4}(\log\beta)^A$ at spatial sides at least $C\beta^{3/4}/(\log\beta)^A$. It also compares smoothly smeared curvature in a common path frame with the Maxwell projection for growing test sizes $t\le\beta^{1/3-\eta}$. Section 41 gives a total variation argument for a fixed nondegenerate list of tests. The estimates use the preceding field-dependent variation paper. Sections 14–17, 23–31 and 44–49 are particularly important to review.
@@ -239,6 +245,28 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check time reversal and the longer SU(2) windows
+
+```sh
+python -I -B tests/arc_sign.py
+python -I -B tests/arc_commutator.py
+python -I -B tests/rectangle_average.py
+python -I -B tests/arc_su2.py
+python -I -B tests/projection_column.py
+```
+
+The CPU checks use NumPy and python-flint. They cover the finite trace identity, endpoint dependence in the polynomial commutator, signed sums of rectangles, temporal gauge in SU(2), the non-tangent insertion in SU(3) and a smooth partition. The Lean declarations address the indicated finite-dimensional steps.
+
+```sh
+python -I -B numerics/coarse_memory.py --check
+python -I -B numerics/coarse_faces.py --repeat > repeat.json
+python -I -B numerics/coarse_memory.py --long > long.json
+python -I -B numerics/coarse_memory.py --second > second.json
+python -I -B numerics/chill_summary.py repeat.json long.json second.json
+```
+
+These GPU runs require CuPy with CUDA, the earlier numerical sources and sufficient device memory. Use a shell that redirects stdout as UTF-8. The last script compares the first windows at all four lengths with the original repeat, recomputes standard errors from chain means, and checks the inequalities for the diagnostics at every cooling depth. The cooling sweeps never enter the sampling transitions. The finite examples address start dependence, and give no guarantee about equilibration. Different hardware and floating-point implementations may change trajectories.
 
 ## Check the finite-range comparison
 
@@ -919,6 +947,7 @@ lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
 lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
+lake env lean ../yang-mills-spectral-tests/formal/OddArcs.lean
 lake env lean ../yang-mills-spectral-tests/formal/FiniteRange.lean
 lake env lean ../yang-mills-spectral-tests/formal/WardFlow.lean
 lake env lean ../yang-mills-spectral-tests/formal/RandomGap.lean
