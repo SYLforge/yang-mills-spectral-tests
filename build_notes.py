@@ -1974,10 +1974,10 @@ def build(key, scratch, target, cached):
         midpoint_force(work/"midpoint.pdf")
     if key == "columns":
         three_walks(work/"meeting.pdf")
+        column_window(work/"column-window.pdf")
     if key == "grid-law":
         grid_tubes(work/"grid-tubes.pdf")
         two_cells(work/"shared-edge.pdf")
-        column_window(work/"column-window.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")
