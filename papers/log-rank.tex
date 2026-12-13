@@ -1,0 +1,471 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.32}
+\newcommand{\eps}{\varepsilon}
+\newcommand{\BB}{\mathcal B}
+\newcommand{\HH}{\mathcal H}
+\newcommand{\RRR}{\mathcal R}
+\newcommand{\DD}{\mathcal D}
+\newcommand{\TT}{\mathbb T}
+\newcommand{\eev}{\mathbf e}
+\newcommand{\rk}{\operatorname{rank}}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\newcommand{\EM}{\mathcal E}
+\newcommand{\av}[1]{\left\langle #1\right\rangle}
+\newcommand{\PP}{\mathcal P}
+\newcommand{\HHH}{\mathcal J}
+\newcommand{\sig}{\sigma}
+\newcommand{\ww}{\varphi}
+\newcommand{\II}{\mathbf 1}
+\newcommand{\vol}{\operatorname{vol}}
+\begin{document}
+\pdfbookmark[1]{Results}{intro}
+\noteheading{Spatial rank at logarithmic time\\and a relativistic mass gap}
+\synopsis{We recover the bottom of the positive spectrum from the fraction of eigenvalues above a polynomial threshold in a positive correlation matrix. A determinant test and a one-sided prediction test give the same criterion. We derive the laws for unselected Wilson correlations, and show why one finite rank measurement can give a misleading answer even in a free theory.}
+
+In a continuum Wilson hierarchy sample $n$ sites on a spatial line with spacing $\pi L$, at imaginary-time lag $L\log n$. Subtract the same correlation a fixed time $s>0$ later. Section~3 specifies the positive Toeplitz matrix $B_n$ using a growing list of separated point words. Let $m$ be the infimum of the invariant mass gaps of all reconstructed vacuum phases, in inverse units of length. Then
+\[
+  \lim_{n\to\infty}\frac{\#\{\lambda(B_n)>1/n\}}{n}
+           =\sqrt{(1-L^2m^2)_+}.
+\]
+In particular a common positive gap is equivalent to
+\[
+   \boxed{\quad\liminf_{n\to\infty}
+         \frac{\log\det(I+nB_n)}{n\log n}<\frac12 .\quad}
+\]
+The same two tests for positivity can use the energy density alone under its local translation identity. Then the measured threshold can exceed the mass gap by a factor of at most two.
+
+A second formulation needs only a linear combination on one side of the origin using $O(\log n)$ spatial lags. It asks for a regularized squared norm below $n^{-1/2-\delta}$ for some $\delta>0$ along an unbounded sequence. A two-sided combination would give a false criterion.
+
+\readnote{AI-assisted review manuscript. We have not proved the strict determinant bound, or the equivalent prediction estimate, for the four-dimensional Wilson theory. The Yang--Mills mass gap remains open in this work \cite{clay}.}
+
+\parttitle{1}{A general result for positive spectral data}
+Write $\av{f}=\int_{-\pi}^{\pi}f(\theta)\dd\theta/(2\pi)$ and $u_+=\max(u,0)$. For $m\ge0$ let
+\[
+ V(\theta)=\sqrt{(Lm)^2+(\theta/\pi)^2},\qquad -\pi\le\theta\le\pi,
+\]
+extended continuously to the circle. Use a sequence of finite positive measures $\mu_n$ on pairs $(y,\theta)$ with $y>0$. Assume
+\begin{enumerate}\setlength{\itemsep}{1pt}
+\item $\mu_n$ increases to a finite measure $\mu$.
+\item $y\ge V(\theta)$ almost everywhere for $\mu$.
+\item For every rational $b>0$, the angular marginal of $\mu$ restricted to $y<b$ dominates $g_b(\theta)\dd\theta/(2\pi)$ with $g_b>0$ almost everywhere on $\{V<b\}$.
+\end{enumerate}
+No positive lower bound on $g_b$ or regularity at threshold is needed. If the measures are eventually constant, use that fixed measure. For $t_n>0$ tending to infinity with $t_n=o(n)$ define
+\[
+ (B_n)_{ij}=\int\ee^{-t_n y}\ee^{\ii(j-i)\theta}\dd\mu_n(y,\theta),
+                            \qquad 0\le i,j<n .
+\]
+This matrix is positive semidefinite. The variable $y$ will be $LE$ with $E$ the energy. We use $t_n=\log n$ for $n\ge2$ unless otherwise stated.
+
+\begin{theorem}\label{pressure}
+For $p>0$, the two limits are
+\begin{align*}
+ \frac{\log\det(I+\ee^{p t_n}B_n)}{n t_n}
+       &\longrightarrow F_m(p)=\av{(p-V)_+},\\
+ \frac1n\#\{\lambda(B_n)>\ee^{-p t_n}\}
+       &\longrightarrow R_m(p)=
+             \min\{1,\sqrt{(p^2-L^2m^2)_+}\}.
+\end{align*}
+The rank limit also holds for thresholds $\exp[-p t_n+o(t_n)]$.
+\end{theorem}
+
+\parttitle{2}{The two curves}
+\begin{center}\includegraphics[width=.99\linewidth]{rank-curves.pdf}\end{center}
+\legend{\tagtext{Figure 1.} The eigenvalue fraction and the normalized log determinant as functions of the threshold parameter. The determinant curve is the integral of the count curve. Equality of two counts after saturation conveys little information about mass.}
+
+Put $a=Lm$, $r=R_m(p)$. Then
+\[
+ F_m(p)=\int_0^r\big(p-\sqrt{a^2+x^2}\big)\dd x
+       =p r-\frac{r\sqrt{a^2+r^2}+a^2\operatorname{arsinh}(r/a)}{2}
+\]
+for $a>0$, with the continuous interpretation at zero. Since each level set of $V$ has angular measure zero, $F_m'(p)=R_m(p)$ at every $p>0$, including the two breakpoints. At $p=1$ the massless value is $1/2$. For positive mass the integrand defining $F_m(1)$ is strictly smaller on $0<x<1$.
+
+\topic{Quantitative consequences}
+If the limiting fraction at one is $r<1$, then $m\ge\sqrt{1-r^2}/L$, with equality for $r>0$. If $F_m(1)\le 1/2-\delta$, then $m\ge\delta/L$ since $V(\theta)-|\theta|/\pi\le Lm$. These are implications from a limit or an asymptotically uniform estimate. Section~17 gives an exact example where the raw finite rank count vanishes for more than $300$ billion consecutive matrix sizes despite a massless spectrum.
+
+\parttitle{3}{The Wilson observation}
+Fix a hierarchy on a prescribed refined sequence of volumes in \cite{wil}. Use only the \emph{unselected} separated point correlations. The following analytic application uses the ordered-tube construction of point vectors detailed in Sections~9--11 of \cite{loss}. It does not require a unique phase or a unique hierarchy.
+
+Let $w$ be a finite ordered word of physical labels, spatial points and strictly increasing imaginary times in a fixed open subinterval of $(0,\infty)$. The reflected word $w^\dagger$ has reversed order, negative times and adjoint labels. Write
+\[
+ C_w(T,x)=\langle w^\dagger\, (w+T)_{x\eev_1}\rangle_{\rm mix}
+\]
+for the moment with the second word translated by $T\ge0$ in time and by $x$ on one spatial axis. All arguments are separated even at $T=x=0$. Choose $s>0$ and set
+\[
+ b_{w,n}(k)=C_w(L t_n,\pi L k)-C_w(L t_n+s,\pi L k).
+\]
+The difference removes all zero-energy contributions, including different vacuum means in the phases.
+
+\topic{Choosing a countable family}
+Enumerate words $w_j$, $j\ge1$, using rational spatial positions, rational ordered heights in the chosen interval and bases in each finite-dimensional grade of the hierarchy. Include the empty word. Choose one token representative for each basis label. The star token is available by the common adjoint property. In every phase the word vectors have dense linear span, by continuity in positions, multilinearity, grade coverage and the density result of \cite{loss}.
+
+For any nondecreasing integer sequence $J_n\to\infty$, however slowly, take
+\[
+   (B_n)_{ij}=\sum_{l=1}^{J_n}\frac{2^{-l}}{1+C_{w_l}(0,0)}
+                           b_{w_l,n}(j-i).
+\]
+Normalization is independent of the observation time and ensures summable total mass. Growth of $J_n$ is needed for this general construction. Section~6 gives an alternative with one fixed label.
+
+\parttitle{4}{Why the whole spectrum is visible}
+\begin{theorem}\label{all}
+For the matrices of Section~3, Theorem~\ref{pressure} holds with $m=\inf_\chi m_\chi$, where $m_\chi$ is the positive-energy threshold of phase $\chi$. It equals its invariant mass threshold with the origin excluded.
+\end{theorem}
+
+\begin{proof}
+In each phase the word vector has a finite joint spectral measure $\sigma_{\chi,w}$ and
+\[
+ C_{\chi,w}(T,x)=\int\ee^{-TE+\ii x p_1}\dd\sigma_{\chi,w}(\bp,E).
+\]
+These measures can be averaged over phases. Their mixed transforms are measurable by continuity of the separated Euclidean moments. In detail use nonnegative integer times and rational spatial translations in all three axes. This self-adjoint algebra of tests contains constants and generates the joint Borel sets, so the bounded monotone class theorem gives measurability for every bounded Borel test. Total masses are bounded per word by compactness of the character space.
+
+Multiply the measures by $1-\ee^{-sE}$, integrate over phases and sum with the positive coefficients of Section~3. Map to $y=LE$ and $\theta=\pi Lp_1$ modulo $2\pi$. The partial sums are $\mu_n$ and their increasing limit $\mu$ is finite with mass at most one. The spectral cone and boost equivalence \cite{loss} give $E^2\ge m^2+|\bp|^2$ off the origin. Folding the frequency can only reduce the chosen absolute component. This proves (1) and (2) of Section~1.
+
+To prove (3) it suffices to show that every positive-length Borel subset of $\{V<b\}$ has positive angular mass from $0<LE<b$. Indeed a zero set of the absolutely continuous density of positive length would retain positive length after removing a singular carrier. This would contradict the assertion. The proof of positive mass continues on the next page.
+\renewcommand{\qedsymbol}{}
+\end{proof}
+
+\readnote{If the positive spectrum is empty in a given phase we assign threshold $+\infty$. The stress-trace short-distance law excludes an empty positive spectrum for all phases here. No quantitative lower bound on individual overlaps is used.}
+
+\parttitle{5}{Filling the projected interval}
+Take a Borel set of positive angular length inside $\{V<b\}$. By shrinking it, choose $m<e<b/L$ so its principal physical frequencies $q=\theta/(\pi L)$ satisfy
+\[
+                  0<|q|<\sqrt{(b/L)^2-e^2}.
+\]
+Call this frequency set $D$. In some phase the projection to $0<E<e$ is nonzero. One countable word sees it. The same holds throughout an open neighborhood of this phase. Indeed test an interior piece of the band by a nonnegative continuous function of $\exp(-E)$. The integral is continuous in the phase by polynomial approximation using the integer-time moments. This neighborhood has positive probability by full support.
+
+\topic{Inside any such phase}
+Choose a nonzero spectral support point with $0<E<e$ in a word measure. Its invariant mass $r$ is less than $e$. Take a nonzero density point $q_*$ of $D$ in the open interval above. By rotating and boosting, one can reach momentum $(q_*,0,0)$ with energy $\sqrt{r^2+q_*^2}<b/L$. For $r>0$ use the rest frame first. For $r=0$ use a rotation to set the sign and a boost to dilate the null ray. The transformed point lies in the support of some vector's measure by covariance of translations.
+
+Apply an additional axial boost of small rapidity $u$. The first component becomes $p_1\cosh u+E\sinh u$, whose derivative is the new positive energy. On a small rapidity interval and for momenta close to the specified point this is a diffeomorphism onto an interval covering a common neighborhood of $q_*$. The new energy stays below $b/L$. A positive-measure set of rapidities thus lands in $D$ for each such starting momentum. Fubini yields a boosted vector with positive mass over $D$ in the required energy band.
+
+The projection to that set is nonzero, so some word from the countable family sees it, possibly a different word in each phase. The positive sum consequently has positive mass on the whole phase neighborhood in the sense that its integrand is positive there. This proves (3) and completes Theorem~\ref{all}. \hfill$\square$
+
+\parttitle{6}{A single physical field}
+There is a second choice of $B_n$. Use only the energy density $T_{00}$, at a fixed positive height, with no normalization depending on $n$. In each phase assume the Hermitian symmetric conserved tensor and the local translation identity used in \cite{energy}. In the notation there, for a unit-integral compact smearing $J$ of $T_{00}$ and any compact word $A$,
+\[
+      \int_{\RR^3} [J(t,\bx),A]\Omega\dd\bx=H A\Omega .
+\]
+Under these conditions the local generator argument of \cite{energy} gives the one-point density threshold $M_\chi$ between $m_\chi$ and $2m_\chi$. The specialization to the exposed Wilson stress implementation is explained there. The one-field conclusions in this section depend on that separate analytic argument. Theorem~\ref{all} does not.
+
+\begin{cor}\label{single}
+Theorem~\ref{pressure} holds for the single density with parameter $M=\inf_\chi M_\chi$ in place of $m$. In particular $m\le M\le 2m$, and the strict determinant test at $p=1$ is again equivalent to $m>0$.
+\end{cor}
+
+\begin{proof}
+Use the positive tensor spectral representation as derived in \cite{samples}, including the null orbit. Up to a constant absorbed into a positive mass measure, the positive-energy point law at height $h$ has the form
+\[
+      \ee^{-2hE}|\bp|^4\,\frac{\dd^3\bp}{2E}\dd\rho_\chi(u),
+         \qquad E=\sqrt{u^2+|\bp|^2}.
+\]
+The support infimum of $\rho_\chi$ is $M_\chi$. This proves the cone bound for this observation with $M$. For $e>M$, an open set of phases has $M_\chi<e$ by the same continuity argument as before. At masses below $e$, integration over the two transverse components gives positive density on $|p_1|<\sqrt{(b/L)^2-e^2}$ for $e<b/L$. The factor $|\bp|^4$ does not remove any positive-length part of the interval. This proves the visibility condition in Section~1.
+\end{proof}
+
+\parttitle{7}{Prediction and a lower bound on every error}
+We now prove Theorem~\ref{pressure}. Let $\sigma_n$ denote the angular measure obtained from $\ee^{-t_n y}\mu_n$, so that $B_n$ is its Toeplitz matrix. For a complex polynomial $P$ with $P(0)=1$ set
+\[
+ \mathcal E_{n,p}(P)=\int |P(\ee^{\ii\theta})|^2\dd\sigma_n
+            +\ee^{-pt_n}\av{|P(\ee^{\ii\theta})|^2}.
+\]
+The first term is the squared residual for predicting one observation using sites to one side. Parseval identifies the second with the penalty on the squared norm of all coefficients, including the constant. The penalty is essential for controlling the cost of large coefficients.
+
+Write $q_p=\min(p,V)$, $Q_p=\av{q_p}=p-F_m(p)$. We show
+\[
+         \mathcal E_{n,p}(P)\ge\exp[-t_n(Q_p+o(1))]
+                  \quad\text{uniformly over all such polynomials.}       \tag{2}
+\]
+Let $f_n$ be the density of the absolutely continuous part of $\sigma_n$ with respect to normalized angle. The lower angular mass hypothesis is enough. For each rational $b>0$ let $h_{n,b}$ be the absolutely continuous density of the angular projection of $\mu_n$ restricted to $y<b$. These may be chosen increasing in $n$, outside a common null set. Their limits are the densities of the corresponding projections of $\mu$, since the countable union of the supports of the singular parts can be replaced by a common null carrier. Thus $f_n\ge\ee^{-b t_n} h_{n,b}$ and
+\[
+ \liminf_n\frac1{t_n}\log\big(f_n+\ee^{-p t_n}\big)\ge-q_p
+                       \qquad\text{almost everywhere}.
+\]
+The normalized logarithm is bounded below by $-p$. Fatou's lemma gives the same lower bound after angular averaging. Jensen's inequality for the logarithm and $\av{\log|P|}\ge\log|P(0)|=0$ prove (2), discarding any singular part. The last polynomial inequality follows by factoring into linear terms, allowing integrable logarithmic singularities on the circle.
+
+\parttitle{8}{A short filter attains the exponent}
+For every fixed tolerance $\eps>0$ there is a constant $C_\eps$ and polynomials $P_n$ with $P_n(0)=1$, degree at most $C_\eps t_n$ for large $n$, and
+\[
+            \mathcal E_{n,p}(P_n)\le\exp[-t_n(Q_p-\eps)] .       \tag{3}
+\]
+Approximate the continuous even function $q_p$ uniformly within $\eps/8$ by a real even trigonometric polynomial $b$. Write
+\[
+    b(\theta)=b_0+2\operatorname{Re}G(\ee^{\ii\theta}),
+            \qquad G(z)=\sum_{j=1}^d b_j z^j .
+\]
+The analytic function $H_n(z)=\exp(t_nG(z))$ has constant term one and squared boundary modulus $\exp[t_n(b-b_0)]$. Since $b-b_0\le q_p-Q_p+\eps/4$ and $y\ge V(\theta)$, the two terms in the proposed error are bounded together by
+\[
+      (1+\mu(\text{all}))\,\exp[-t_n(Q_p-\eps/4)].
+\]
+This uses the support estimate even on singular angular measures.
+
+For a polynomial take the Taylor truncation at $k=\lceil C t_n\rceil$. Cauchy's bound on $|z|=2$ gives uniform boundary error at most
+\[
+              \exp(t_n\max_{|z|=2}|G(z)|)\,2^{-k}.
+\]
+Choose $C$ so this is at most $\exp[-(p+1)t_n]$. Using the triangle inequality for the norm of the direct sum of the two weighted spaces proves (3).
+
+\topic{Fixed filters}
+Equivalently approximate $\exp(G)$ once on the unit disk by a fixed polynomial $P$ with $P(0)=1$. It is possible to approximate its log modulus uniformly since $\exp(G)$ is bounded away from zero there. Then $P^{\lfloor t_n\rfloor}$ gives (3), after allowing a small extra tolerance. The degree grows linearly in time while the base polynomial is independent of $n$.
+
+\parttitle{9}{A determinant from the prediction errors}
+The matrix $B_n+\ee^{-pt_n}I$ is the positive definite Gram matrix of the monomials $1,z,\ldots,z^{n-1}$ for the angular measure with the added constant density. Gram--Schmidt gives
+\[
+   \det(B_n+\ee^{-pt_n}I)
+     =\prod_{j=0}^{n-1}\inf_{\deg P\le j,\,P(0)=1}
+                           \mathcal E_{n,p}(P).
+\]
+Indeed, reversing and conjugating the coefficients of a monic polynomial of degree $j$ preserves its modulus on the unit circle and sets the constant term to one. This is the usual prediction identity from Toeplitz theory, related to the Szeg\H{o} formulas \cite{szego}. Here the symbol and the added constant both change with $n$.
+
+Estimate (2) applies to all $n$ factors. For the opposite bound use the trivial polynomial one on the first $\lceil C_\eps t_n\rceil$ factors and use (3) on the rest. The first group has size $o(n)$, and each of its factors is at most $1+\mu(\text{all})$. It follows after letting $\eps\downarrow0$ that
+\[
+    \frac{\log\det(B_n+\ee^{-p t_n}I)}{n t_n}
+                      \longrightarrow -Q_p .
+\]
+Factoring out the constant gives the first conclusion of Theorem~\ref{pressure}.
+
+\begin{cor}\label{pred}
+For $t_n=\log n$, positivity of the measured threshold is equivalent to the existence of $C,\delta>0$ and infinitely many $n$ admitting $P_n(0)=1$ of degree at most $C\log n$ such that
+\[
+       \mathcal E_{n,1}(P_n)\le n^{-1/2-\delta}.
+\]
+The sufficient direction remains true with arbitrary finite degrees.
+\end{cor}
+Indeed $Q_1>1/2$ exactly for a positive threshold. Apply (2) and (3). This gives a target involving only $O(\log n)$ spatial lags for each observation. It still requires a bound at arbitrarily large scales.
+
+\parttitle{10}{Counting without differentiating a limit formally}
+For $t>0$, $x\ge0$ define $f_t(p,x)=\log(1+\ee^{tp}x)$ and $c_t(p,x)=\one_{\{\ee^{tp}x>1\}}$. For $h>0$ we have
+\begin{align*}
+ f_t(p,x)-f_t(p-h,x)-\log2 &\le th c_t(p,x),\\
+ th c_t(p,x) &\le f_t(p+h,x)-f_t(p,x)+\log2 .
+\end{align*}
+For example if $\ee^{tp}x>1$ then $\ee^{th}(1+\ee^{tp}x)\le2(1+\ee^{t(p+h)}x)$. When the inequality fails, $f_t(p,x)\le\log2$. Monotonicity of $f_t$ and its slope bound $t$ give the remaining inequalities.
+
+Sum over the nonnegative eigenvalues and divide by $n t_n$. By the determinant limit, the lower and upper limiting fractions are squeezed between the left and right difference quotients of $F_m$ at $p$. Let $h\downarrow0$. Since $F_m'=R_m$, this proves the count law, with no assumption on the multiplicity of an eigenvalue right at the cutoff. A perturbation of $p$ tending to zero is handled by monotonicity and continuity of $R_m$. \hfill$\square$
+
+\topic{Why the scaling matters}
+The eigenvalue count in the theorem is a limit of positive fractions. It is possible that very few, or even none, pass the test at a particular large $n$. Conversely a threshold a little lower at finite $n$ can make every eigenvalue pass even in a gapped model. The data in Section~19 show both effects. The proof requires $t_n=o(n)$ for the short predictions to occupy a vanishing fraction of the Gram--Schmidt steps. No extrapolation to $t_n$ proportional to $n$ is used here.
+
+\topic{A check in Lean}
+The file \cod{RankPressure.lean} proves the scalar inequalities, their finite sums, integral slope bounds, and the limiting count implication conditional on the normalized determinant limits. It also proves the strict $1/2$ and rank deficit tests for the limiting profiles.
+
+\parttitle{11}{Two-sided prediction gives a false test}
+The constant term condition on $P$ distinguishes the observed site. If negative as well as positive powers were allowed, the regularized error could approach the exponent one even with a massless spectrum. Here is an explicit family that works for \emph{all} the measures of Section~1.
+
+Let $\psi(\theta)=(1-\cos\theta)/2$ and use the Laurent polynomial
+\[
+           U_k(\ee^{\ii\theta})=\psi(\theta)^k/\av{\psi^k}.
+\]
+It has constant term one, with sites on both sides. The denominator is $\binom{2k}{k}/4^k\ge1/(2k+1)$ from the binomial sum. For a fixed $0<\eps<1$, separate two regions. On $|\theta|\ge(1-\eps)\pi$ we have $y\ge1-\eps$. Elsewhere $\psi\le\cos^2(\pi\eps/2)<1$. Thus for $k=\lceil C_\eps t_n\rceil$ with $C_\eps$ sufficiently large,
+\[
+      \mathcal E_{n,1}(U_k)\le
+      (1+\mu(\text{all}))(2k+1)^2\exp[-(1-\eps)t_n].
+\]
+The same construction would pass the strict prediction criterion whenever $\eps<1/2$ and the requested excess was small enough. Jensen's lower bound in Section~7 no longer applies. This is a structural restriction on using the criterion with symmetric interpolation routines.
+
+\topic{A consequence for choosing error scales}
+In the one-sided problem $P(0)=1$ implies the coefficient norm is at least one. A uniform bound on that norm is not required. At $t_n=\log n$, the strict test requires its square to be at most $n^{1/2-\delta}$. The cost includes the unit coefficient to make the Gram identity exact. The two-sided example has only polynomial growth in $\log n$ of its coefficient norm, so imposing this norm bound would not fix the failure.
+
+\parttitle{12}{A concrete bound to seek on Wilson lattices}
+For a fixed prescription of states let $c_0=1$, $c_1,\ldots,c_k\in\CC$, and put $P(z)=\sum_{j=0}^k c_j z^j$. For one word the sufficient inequality of Corollary~\ref{pred} is
+\[
+   \sum_{i,j=0}^k \overline{c_i}c_j b_{w,n}(j-i)
+          +\frac1n\sum_{j=0}^k |c_j|^2\le n^{-1/2-\delta} .
+\]
+Use the single energy-density hypothesis of Section~6 or replace $b_{w,n}$ by the sum of Section~3 for the full criterion. The latter requires the same coefficients for all terms of that sum. The two uses have different thresholds. A bound with fixed $\delta>0$ for infinitely many $n$ gives $Q_1\ge1/2+\delta$, whence $m\ge\delta/L$ for the full construction and $m\ge\delta/(2L)$ for the density.
+
+\topic{Order of limits}
+All entries are unselected separated correlations. Choose token representatives and approximate the finite configurations by lattice nodes. For each fixed $n,k$ the fixed-period point limit and the subsequent prescribed infinite-volume limit give these entries, by the properties of \cod{Construction.Realizes} in \cite{wil}. These limits are taken before $n\to\infty$. A proof directly on the regulators can use a common tail at each $n$ for these finitely many entries. One must control the same observation choices and hierarchy throughout.
+
+\topic{Entrywise accuracy for a prediction}
+If the errors of all lags are at most $\eta$ the change of the quadratic form is at most $\eta(k+1)\sum |c_j|^2$. Thus $\eta=o(1/(n(k+1)))$ is enough to make this change negligible compared with the explicit penalty. In particular one need not resolve individual eigenvalues in order to check a proposed prediction with a strict margin.
+
+No such estimate for the left hand side at unbounded scales is derived from the short-distance laws. The criterion isolates an infrared problem with specified coefficients, accuracy and order of limits.
+
+\parttitle{13}{Perturbations of the full matrix}
+Set $t_n=\log n$. A Hermitian perturbation of rank $o(n)$ changes the count at any fixed threshold by $o(n)$ by subspace intersection. A further perturbation of operator norm $o(n^{-p})$ shifts the threshold by a relative $o(1)$, also harmless by Theorem~\ref{pressure}. For example, at $p=1$ it suffices that the additional entry errors be uniformly $o(n^{-3/2})$. Their Frobenius norm squared is then $o(1/n)$. For any fixed $\eps>0$ the number of singular values above $\eps/n$ is $o(n)$, and one can take $\eps<1$ and split off these directions.
+
+\topic{A determinant test allowing large outliers}
+For measured matrices $Y$ one can instead use
+\[
+   \mathcal L_n(Y)=\frac1{n\log n}
+       \sum_{j=1}^n \min\{3\log n,\log(1+n\,s_j(Y))\}
+\]
+with singular values $s_j$. On $B_n$ this agrees eventually with the normalized determinant since $\tr B_n\le n\mu(\text{all})$. An arbitrary perturbation of rank $o(n)$ changes this bounded statistic by $o(1)$ by interlacing, even if the perturbed matrix is indefinite.
+
+Suppose also that $\norm E_{\rm F}/\sqrt n\le n^{-1+o(1)}$. For any fixed $\eps>0$ truncate the singular values of $E$ above $n^{-1+\eps}$. The removed rank is $o(n)$. The remaining perturbation changes each singular value by at most $n^{-1+\eps}$. Each logarithm therefore changes by at most $\log(1+n^\eps)$, using the ratio of the larger argument to the smaller one. Letting $\eps\downarrow0$ proves that the limit is unchanged.
+
+In particular entry errors bounded by $n^{-3/2+o(1)}$ suffice for this determinant statistic, including the borderline constant times $n^{-3/2}$. A determinant of $I+nY$ with an uncontrolled negative eigenvalue near $-1/n$ would not have this stability.
+
+\parttitle{14}{Why the power of the accuracy cannot be relaxed freely}
+For a direct example, take a model with $Lm>1$ and $t_n=\log n$. Its operator norm need not be bounded by the total mass times $n^{-Lm}$ for an arbitrary spectral measure. For this example choose angular density bounded by one, with $y=V(\theta)$. Then $B_n\le n^{-Lm} I$ and the limiting determinant statistic is zero.
+
+Consider odd primes $n$ and the discrete Fourier basis on the cyclic index set. Put the quadratic characters $\chi(j)$, $j=0,\ldots,n-1$, on the diagonal in this basis, using $\chi(0)=0$. In ordinary coordinates this gives a Hermitian circulant matrix $Q_n$ with singular values one except for one zero. Its entries have modulus at most $n^{-1/2}$. To verify the last fact, write $\zeta=\exp(2\pi\ii/n)$ and $G_k=\sum_j\chi(j)\zeta^{kj}$. Then $G_0=0$. For nonzero $k$ the substitution $j\mapsto j/k$ gives $|G_k|=|G_1|$. Parseval gives $\sum_k|G_k|^2=n(n-1)$, proving $|G_1|=\sqrt n$.
+
+For $0<\eta<1$ add $n^{-1+\eta}Q_n$. Its entries are bounded by $n^{-3/2+\eta}$, but all except at most one singular value of the sum are $n^{-1+\eta}(1+o(1))$. The limiting value of $\mathcal L_n$ along the primes becomes $\eta$. This is a structured error, even retaining the Toeplitz form. It shows the significance of the exponent in Section~13 against arbitrary Hermitian errors. The example is not a claim about the signs of finite Wilson regularization errors.
+
+\topic{Error in time-dependent normalizations}
+Dividing by the equal-site value at the observation time can also change the law. For a fixed visible measure that value has logarithmic decay rate $Lm$ in units of $t_n$. Such a normalization shifts the power in the threshold. The formulas on page one use a time-independent normalization.
+
+\parttitle{15}{A free theory with a very late first detection}
+Consider the real massless free scalar in four dimensions. Use the canonical stress tensor and subtract its vacuum mean. Take $L=s=1$, a point vector at height $1/2$ and normalize its squared norm to one. Set $T=1+\log n$ and $x=\pi j$. Then the relevant Toeplitz entries are
+\[
+ b_n(j)=K(T,\pi j)-K(T+1,\pi j),\qquad
+ K(T,x)=\frac{3T^4-10T^2x^2+3x^4}{3(T^2+x^2)^6}.
+\]
+Indeed, with $R^2=T^2+x^2$, $u=(T,x,0,0)/R$, the Hessian of $R^{-2}$ is $-2R^{-4}(I-4uu^{\mathsf T})$. Wick contraction with signs $(1,-1,-1,-1)$ in the Euclidean density gives the sum of squares of the Hessian entries times the corresponding pair of signs. Dividing by its value at $(1,0)$ gives $K$. This is the translation generator channel on a genuinely gapless model.
+
+\begin{theorem}\label{first}
+For this example the matrix has no eigenvalue strictly above $1/n$ for any $1\le n\le 322\,549\,705\,890$. For every larger integer it has at least one such eigenvalue. Yet \emph{all} eigenvalues exceed
+\[
+                       \frac1{36n(1+\log n)^8}
+\]
+at every size. Both thresholds give limiting fraction one.
+\end{theorem}
+
+\topic{Small and moderate sizes}
+The matrix is bounded above in quadratic form by the one with entries $K(T,\pi j)$ since the subtracted kernel is positive. Use $|K(T,x)|\le (T^2+x^2)^{-4}$. Integral comparison gives a row bound of $T^{-8}+(5/16)T^{-7}$. Thus no eigenvalue passes for $2\le n\le10^{10}$. Indeed $\exp(T-1)(1+5T/16)T^{-8}$ is log convex for $T>0$. At the two endpoints use $T>3/2$ and $T>24$ respectively in the row bound. At $n=1$ use $b_1(0)=1-2^{-8}$.
+
+\parttitle{16}{The positive Fourier symbol}
+Put $\Psi(v)=\ee^{-v}\sum_{k=0}^5 v^k/k!$. With $q=|\theta|/\pi\le1$ the symbol of the difference matrix is
+\[
+  \sum_{\ell\in\ZZ} W_T(|q+2\ell|),\qquad
+  W_T(v)=\frac{\Psi(Tv)}{6T^7}
+                 -\frac{\Psi((T+1)v)}{6(T+1)^7}.
+\]
+To derive this, Fourier transform in $x$ using $\exp(-\ii kx)$. Write $Y=T^2+x^2$. The three terms of $K$ are
+\[
+     Y^{-4}-\tfrac{16}3 T^2Y^{-5}+\tfrac{16}3 T^4Y^{-6}.
+\]
+The transform of $Y^{-1}$ is $\pi\exp(-T|k|)/T$. Applying $-(2jT)^{-1}\partial_T$ to the transform at exponent $j$ raises the exponent by one. Combining the three results gives $\pi\Psi(T|k|)/(6T^7)$. Periodize the transform with step two, dividing by the physical spacing $\pi$. Absolute convergence and Fourier inversion give the stated symbol.
+
+The function $\Psi$ decreases on the positive axis, so every summand is positive. The derivative
+\[
+       W_T'(v)=-\frac{v^5}{720}
+               \left(\frac{\ee^{-Tv}}{T}-
+                          \frac{\ee^{-(T+1)v}}{T+1}\right)
+\]
+is negative for $v>0$. For $q\le1$ the central term alone is at least
+\[
+  \frac{\ee^{-T}}{6T^7}\left(1-\left(\frac{T}{T+1}\right)^7\right)
+      \ge\frac{1}{6\ee\,n T^7(T+1)}>\frac1{36nT^8}.
+\]
+This proves the lower threshold claim of Theorem~\ref{first}, by testing Fourier polynomials. For the raw threshold the sign change is controlled by the central value at $q=0$ with a correction for the other terms and for finite size.
+
+\parttitle{17}{Locating the exact first integer}
+Write $n_-=322\,549\,705\,890$, $n_+=n_-+1$, and
+\[
+       U(n)=n W_T(0)=\frac n6(T^{-7}-(T+1)^{-7}).
+\]
+It increases for $T>8$, as seen by writing the difference as $7\int_0^1(T+u)^{-8}\dd u$. Rational bounds from \cod{log\_rank\_bound.py} give
+\[
+ U(n_-)<1-1.3\cdot10^{-12},\qquad U(n_+)>1+8\cdot10^{-13}.
+\]
+The program bounds $\log n$ by extracting powers of two and using 24 terms of $2\sum_{j\ge0}v^{2j+1}/(2j+1)$ with $v=(y-1)/(y+1)$ on $1\le y\le2$. The remainder is at most $2v^{49}/(49(1-v^2))$.
+
+\topic{Other frequencies}
+For $10^{10}\le n\le n_-$ one has $24<T<28$. For $0\le q\le0.1$ use $b=1.9$, and for $0.1\le q\le1$ use $b=1$. Then
+\[
+ n\sum_{\ell\ne0} W_T(|q+2\ell|)
+       \le\frac{8b^5}{720 T^2}\exp[-1-(b-1)T].
+\]
+Indeed, for $z\ge24$ one has $\Psi(z)\le 2 z^5\ee^{-z}/120$. Bound each pair of distances below by $b+2j$, $j\ge0$. The majorant decreases there and successive ratios are at most $3^5\ee^{-2T}<1/2$. In the first region the bound is smaller than $3\cdot10^{-13}$. In the second it is below $10^{-5}$ and the central term loses more than $10^{-4}$ after multiplication by $n$, since
+\[
+  n[W_T(0)-W_T(0.1)]
+         \ge\frac{10^{10}\cdot10^{-6}}{27\cdot4320\cdot28\cdot29}.
+\]
+Use the derivative from Section~16 with $\ee^{-Tv}\ge1/27$ on $[0,0.1]$. Thus the whole symbol stays below $1/n$ for these sizes.
+
+\parttitle{18}{The other side of the crossing}
+For $n\ge n_+$ use the positive normalized sine vector
+\[
+          u_j=\sqrt{\frac2{n+1}}\sin\left(\frac{(j+1)\pi}{n+1}\right)
+                               \quad(0\le j<n).
+\]
+Ignoring the positive noncentral terms and integrating the derivative yields
+\[
+  W_T(0)-W_T(q)\le q^6/(4320T)
+               \le (2-2\cos\theta)/(17280T).
+\]
+Here $\sin(|\theta|/2)\ge|\theta|/\pi$. The quadratic form of $2-2\cos\theta$ on the sine vector is $2-2\cos(\pi/(n+1))$. Hence
+\[
+     n\,u^* B_n u\ge U(n)-\frac{\pi^2 n}{17280 T(n+1)^2}>1 .
+\]
+The loss is below $10^{-16}$ at $n_+$ and decreases thereafter. This completes Theorem~\ref{first}. \hfill$\square$
+
+\begin{center}\includegraphics[width=.99\linewidth]{delayed-rank.pdf}\end{center}
+\legend{\tagtext{Figure 2.} The central contribution to the scaled symbol at zero. At the crossing the separation in $U$ between consecutive integers is only about $2.2\cdot10^{-12}$. The exact sign uses the bounds of Sections 17--18.}
+
+The example uses a particular normalization of a free energy density. The first integer is not a universal scale and is unrelated to an actual Yang--Mills measurement. The replacement threshold is useful here as a diagnostic of finite-size sensitivity. It does not certify a gap or gaplessness from a finite count.
+
+\parttitle{19}{Three controls at accessible sizes}
+Take the same sampling scheme as in Section~15. Besides the density $K$ there, use
+\[
+ K_0=R^{-2},\qquad
+ K_M=\frac{1+MR}{1+M}\frac{\ee^{M(1-R)}}{R^3},
+       \qquad R=\sqrt{T^2+x^2},\quad M=13/20 .
+\]
+The first is a normalized massless scalar covariance in four Euclidean dimensions. The second is a normalized massive scalar covariance in five dimensions restricted to the sampled plane. For example it follows by integrating $(4\pi u)^{-5/2}\exp(-M^2u-R^2/(4u))$ over $u>0$. Fourier transformation or the positive mass shell gives the hypotheses of Section~1 with threshold $M$. The measured thresholds for the three examples are $0,0,M$ respectively.
+
+\begin{center}\small
+\begin{tabular}{@{}r rrr rrr@{}}
+\toprule
+&\multicolumn{3}{c}{Count above $1/n$}
+&\multicolumn{3}{c}{Normalized log determinant}\\
+\cmidrule(lr){2-4}\cmidrule(lr){5-7}
+$n$ & $K_0$ & $K$ & $K_M$ & $K_0$ & $K$ & $K_M$\\
+\midrule
+16 & 0&0&0 & 0.12176 & $1.19\cdot10^{-4}$ & 0.02478\\
+64 & 19&0&0 & 0.11563 & $2.32\cdot10^{-5}$ & 0.01242\\
+256 &111&0&0 &0.13003 & $9.31\cdot10^{-6}$ & 0.00851\\
+512 &246&0&0 &0.14025 & $7.02\cdot10^{-6}$ & 0.00758\\
+1024&531&0&0 &0.15128 & $5.78\cdot10^{-6}$ & 0.00699\\
+2048&1127&0&0 &0.16256 & $5.13\cdot10^{-6}$ & 0.00664\\
+\bottomrule
+\end{tabular}
+\end{center}
+\legend{\tagtext{Table 1.} The determinant statistic is $\log\det(I+nB_n)/(n\log n)$. Values are rounded from interval enclosures. The smaller threshold of Theorem~\ref{first} gives count $n$ for all three controls at every size in this table.}
+
+The limiting fractions for the first two columns are one and their determinant limits are $1/2$. For the massive model they are $0.759934\ldots$ and $0.169549\ldots$. The small finite values of the determinant statistic, even for the massless controls, preclude using this table as an asymptotic upper bound.
+
+\parttitle{20}{Verifying the inertia without trusting a recursion}
+The script \cod{log\_rank.py} uses Arb to enclose the first row and then integers to check a triangular congruence for the three shifted matrices. For the count take $T=B_n-\eta I$, for the determinant $T=B_n+I/n$. Let $D=2^{144}$ and choose integers $r_i$ so that $|D T_{0i}-r_i|\le1$.
+
+Construct a unit lower triangular matrix $L$ with row $k$ stored in reverse as $(a_0,\ldots,a_k)/D$ where $a_0=D$. We seek a row nearly orthogonal to earlier coordinate vectors for the form $T$. Begin with $(D)$. For each row set
+\[
+      p_k=\sum_{i=0}^k a_i r_i,\qquad
+      q_k=-\sum_{i=0}^k a_i r_{k+1-i}\quad(k+1<n).
+\]
+The next row is proposed by padding with one zero and adding the reversed padded row multiplied by $q_k/p_k$, rounding the increments down to integers. The program stops on a zero pivot. This choice of row is only a numerical proposal.
+
+\topic{Independent residual check on every row}
+Let $A$ be the maximum row sum of absolute integer coefficients. Let $E$ be the maximum absolute value of
+\[
+              \sum_{i=0}^k a_i r_{|i-j|},\qquad 1\le j\le k
+\]
+over all rows. These are checked directly by integer polynomial multiplication. For column $k-j$ with $j>0$, the absolute value of $(LT)_{k,k-j}$ is at most $(E+A)/D^2$. At $j=0$ its distance from $p_k/D^2$ is at most $A/D^2$. Right multiplication by $L^{\mathsf T}$ therefore gives
+\[
+     \norm{LTL^{\mathsf T}-\operatorname{diag}(p_k/D^2)}_{\rm op}
+                          \le n A(E+A)/D^3.
+\]
+Use the unit diagonal and the lower triangle, then symmetry. The bound is strictly smaller than every absolute diagonal model entry for the table. Inertia is preserved, and in the positive case enclosing the eigenvalues about the sorted entries gives a determinant bound since $\det L=1$.
+
+\parttitle{21}{Validation and boundaries of the result}
+\topic{Reproducing the table}
+The longer option in \cod{log\_rank.py} includes side 2048. With $n$ polynomial products of length $O(n)$ the residual calculation avoids a separate dense matrix product. For a second implementation \cod{log\_rank\_replay.py} computes the stress contraction by its Hessian entries and performs direct interval elimination at $n=16,64$. The first nonzero count proof uses \cod{log\_rank\_bound.py}, with integers and rational bounds on logarithms. None of the control programs uses sampled gauge configurations.
+
+\topic{What the tests would establish}
+The single-field method requires the local charge argument in \cite{energy}. For all words the mechanism is instead a countable dense family, the boost action, and full support of the phase measure. Both lead to a strict upper bound one must still prove on actual Wilson correlations. A finite numerical trend, a decay bound at a fixed regulator, or a check restricted to one unrepresentative word is insufficient.
+
+The Lean check begins with convergence of the normalized log determinant for every positive $p$. It does not verify the prediction proof, the field-theoretic input, or the interval programs. The separate Lean results of \cite{loss} concern the spectral projections, the short-time obstruction and a joint Wilson witness. No machine verification of the full paper is claimed.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{wil} Yang--Mills group, \href{https://github.com/yang-mills-group/OpenAI-YM-20261104/tree/c1bb5a5566b2bad9d593980d470439f815895317}{Wilson Yang--Mills comparators}, revision \cod{c1bb5a5566b2}.
+\bibitem{loss} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/b77ecfceea03b7a32aa4c08f2053fbe4e4b23c1c/papers/finite-loss.pdf}{How many exceptions can a relativistic gap test tolerate?}, companion review manuscript.
+\bibitem{energy} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/b77ecfceea03b7a32aa4c08f2053fbe4e4b23c1c/papers/energy-density.pdf}{A sharp mass-gap test using the local energy density}, companion review manuscript.
+\bibitem{samples} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/b77ecfceea03b7a32aa4c08f2053fbe4e4b23c1c/papers/finite-samples.pdf}{What finite energy-density data can say about a mass gap}, companion review manuscript. For tensor spectra see also D. Karateev, \href{https://arxiv.org/abs/2012.08538}{arXiv:2012.08538}.
+\bibitem{szego} B. Simon, \href{https://arxiv.org/abs/math/0402110}{The sharp form of the strong Szeg\H{o} theorem}, arXiv:math/0402110.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

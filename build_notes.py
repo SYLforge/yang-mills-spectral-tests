@@ -39,6 +39,7 @@ TITLES = {
     "anisotropic": ("Electric sectors", "Eight low states on an anisotropic SU(2) Wilson lattice"),
     "finite-loss": ("Spectral theory", "How many exceptions can a relativistic gap test tolerate?"),
     "checkerboard": ("Spatial sampling", "A sharp sampling threshold for the Wilson stress trace"),
+    "log-rank": ("Mass-gap criteria", "Spatial rank at logarithmic time and a relativistic mass gap"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1224,6 +1225,95 @@ def corner_curve(path):
     c.save()
 
 
+def rank_curves(path):
+    from math import sqrt, asinh
+    c = Canvas(str(path), pagesize=(500,184),invariant=1)
+    c.setAuthor("")
+    c.setTitle("Limiting rank fractions and logarithms of determinants")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for axis, title in enumerate(["A    FRACTION ABOVE THRESHOLD", "B    LOG DETERMINANT"]):
+        x0=34+252*axis
+        label(c,x0-28,171,title,9,MUTED,"Helvetica-Bold")
+        X=lambda p: x0+132*p
+        Y=lambda v: 31+118*v
+        for level in (0,.25,.5,.75,1):
+            y=Y(level)
+            c.setLineWidth(.55)
+            c.setStrokeColor(HexColor("#D0DEE3" if level else MUTED))
+            c.line(X(0),y,X(1.5),y)
+            label(c,x0-7,y-3,"%g"%level,8,MUTED,anchor="right")
+        for p in (0,.5,1,1.5):
+            label(c,X(p),19,"%g"%p,8.5,MUTED,anchor="center")
+        c.setDash([2,3])
+        c.setStrokeColor(HexColor(RULE))
+        c.line(X(1),Y(0),X(1),Y(1))
+        c.setDash([])
+        for a,col in [(0,SEA),(.65,WARM),(1.1,INK)]:
+            b=c.beginPath()
+            b.moveTo(X(0),Y(0))
+            b.lineTo(X(a),Y(0))
+            for j in range(1,211):
+                p=a+(1.5-a)*(j/210)**2
+                r=min(1.,sqrt(max(0.,p*p-a*a)))
+                f=p*r-(r*sqrt(a*a+r*r)+(a*a*asinh(r/a) if a else 0))/2
+                b.lineTo(X(p),Y(f if axis else r))
+            c.setStrokeColor(HexColor(col))
+            c.setLineWidth(1.7)
+            c.drawPath(b)
+    for x,u,col in [(7,"0",SEA),(92,"0.65",WARM),(192,"1.1",INK)]:
+        c.setStrokeColor(HexColor(col))
+        c.line(x,6,x+14,6)
+        label(c,x+20,3,"Lm = "+u,8.5,col)
+    label(c,490,3,"horizontal axis     p",8.5,MUTED,anchor="right")
+    c.showPage()
+    c.save()
+
+
+def delayed_rank(path):
+    from math import log
+    c = Canvas(str(path), pagesize=(500,151),invariant=1)
+    c.setAuthor("")
+    c.setTitle("The central contribution in the massless free example")
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    label(c,5,140,"SCALED CENTRAL VALUE",9,MUTED,"Helvetica-Bold")
+    label(c,493,140,"FREE MASSLESS SCALAR",9,MUTED,"Helvetica-Bold","right")
+    X=lambda k: 34+149*(k-9)
+    Y=lambda u: 27+41*u
+    def scaled(k):
+        n=10**k
+        t=1+log(n)
+        return n/6*(t**-7-(t+1)**-7)
+
+    for v in [0,1,2]:
+        c.setLineWidth(.65)
+        c.setStrokeColor(HexColor(RULE if v!=1 else MUTED))
+        c.line(X(9),Y(v),X(12),Y(v))
+        label(c,26,Y(v)-3,str(v),8.5,MUTED,anchor="right")
+    for k in (9,10,11,12):
+        label(c,X(k),14,"10^"+str(k),8.5,MUTED,anchor="center")
+    u0=log(322549705891)/log(10)
+    for lo,hi,col in [(9,u0,WARM),(u0,12,SEA)]:
+        path0=c.beginPath()
+        path0.moveTo(X(lo),Y(scaled(lo)))
+        for i in range(1,121):
+            u=lo+(hi-lo)*i/120
+            path0.lineTo(X(u),Y(scaled(u)))
+        c.setStrokeColor(HexColor(col))
+        c.setLineWidth(1.9)
+        c.drawPath(path0)
+    c.setFillColor(HexColor(INK))
+    c.circle(X(u0),Y(1),3.1,fill=1,stroke=0)
+    c.setLineWidth(.75)
+    c.setStrokeColor(HexColor(INK))
+    c.line(X(u0)-4,Y(1)+3,X(u0)-38,Y(1)+31)
+    label(c,X(u0)-42,Y(1)+29,"first detection at n = 322,549,705,891",9.2,INK,"Helvetica-Bold","right")
+    label(c,255,1,"number of sites, logarithmic scale",8.4,MUTED,anchor="center")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1293,6 +1383,9 @@ def build(key, scratch, target, cached):
     if key == "checkerboard":
         cubic_modes(work/"cubic-modes.pdf")
         corner_curve(work/"corner-curve.pdf")
+    if key == "log-rank":
+        rank_curves(work/"rank-curves.pdf")
+        delayed_rank(work/"delayed-rank.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

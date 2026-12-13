@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**Spatial rank at logarithmic time and a relativistic mass gap**](papers/log-rank.pdf) · [TeX](papers/log-rank.tex) · [Lean](formal/RankPressure.lean)
+
+At spatial spacing $\pi L$ and time $L\log n$, the paper proposes an exact rank law for a positive Toeplitz matrix of unselected Wilson correlations. For the full family of words the fraction of eigenvalues above $1/n$ tends to $\sqrt{\max(0,1-L^2m^2)}$, where $m$ is the infimum of the phase gaps. A common positive gap is equivalent to a limiting value strictly below $1/2$ for $\log\det(I+nB_n)/(n\log n)$. We also obtain a one-sided prediction criterion using $O(\log n)$ spatial lags. The strict bound is open.
+
+A warning for numerical applications follows from the canonical energy density of a massless free scalar. With the normalization in Section 15 the first eigenvalue above the raw threshold appears at matrix size 322,549,705,891. The proof uses Fourier bounds and rational enclosures. The smaller test threshold is diagnostic only.
+
 [**A sharp sampling threshold for the Wilson stress trace**](papers/checkerboard.pdf) · [TeX](papers/checkerboard.tex) · [Lean](formal/ThetaOrder.lean)
 
 At time separations $10t,11t,12t$ the vacuum-cancelling difference matrix in the [finite-loss gap test](papers/finite-loss.pdf) changes sign at a critical spatial spacing $a_c(t)t$. We obtain a uniform short-time limit $5.100855406611406<a_*<5.100855406611407$ in every reconstructed phase and the mixture. The sharp test is an alternating lattice sum. We derive the $1/(n+1)^2$ correction in a cube of side $n$ and the onset of a nonzero fraction of negative modes. These are spatial sampling results. They do not give a physical mass.
@@ -91,6 +97,19 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the logarithmic-time rank laws and controls
+
+Use Python 3.12. The first program uses the standard library. The other two require `python-flint==0.9.0`.
+
+```sh
+python -I -B tests/log_rank_bound.py
+python -I -B tests/log_rank.py
+python -I -B tests/log_rank_replay.py
+python -I -B tests/log_rank.py --large
+```
+
+The first script checks rational bounds for the exact first detection. The second encloses the Fourier coefficients and checks every row of a triangular congruence by integer polynomial multiplication. The third uses a separate direct interval elimination for the first two sizes. The optional last command includes all six matrix sizes up to 2048 in Table 1. The field theory, prediction and limit arguments in the manuscript go beyond the selected Lean checks. No Wilson sampling is used for the numerical controls.
 
 ## Check the spatial threshold and the finite cubes
 
@@ -379,6 +398,8 @@ lake env lean ../yang-mills-spectral-tests/formal/SpinResponse.lean
 lake env lean ../yang-mills-spectral-tests/formal/SpatialModes.lean
 lake exe cache get Mathlib/Algebra/Ring/GeomSum.lean Mathlib/MeasureTheory/Integral/Bochner/Basic.lean
 lake env lean ../yang-mills-spectral-tests/formal/ThetaOrder.lean
+lake exe cache get Mathlib/MeasureTheory/Integral/Bochner/Set.lean Mathlib/MeasureTheory/Measure/Lebesgue/Basic.lean Mathlib/Analysis/SpecialFunctions/Integrals/Basic.lean Mathlib/Analysis/Real/Sqrt.lean
+lake env lean ../yang-mills-spectral-tests/formal/RankPressure.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
