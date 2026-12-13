@@ -43,6 +43,7 @@ TITLES = {
     "neutral": ("Weak coupling", "Local neutral excitations at weak coupling in Wilson lattice gauge theory"),
     "periodic": ("Periodic gauge fields", "The low spectrum of a periodic Wilson lattice at fixed spatial size"),
     "electric": ("Electric flux", "The electric-flux exponent and sector ratios in a periodic Wilson box"),
+    "perimeter": ("Wilson loops", "A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops"),
 }
 INK, SEA, MUTED, WARM, RULE = "#172E43", "#11675E", "#465C6E", "#AF5014", "#ABC0C8"
 
@@ -1484,6 +1485,55 @@ def electric_actions(path):
     c.save()
 
 
+def spread_line(path):
+    c=Canvas(str(path),pagesize=(500,179),invariant=1)
+    c.setTitle("A spread line with the same endpoints")
+    c.setAuthor("")
+    c.setLineWidth(.45)
+    c.setLineJoin(1)
+    c.setLineCap(1)
+    for x in [27,349]:
+        for side,fill in [(116,"#EFF6F5"),(58,"#D9EDE9"),(29,"#BBE1D9")]:
+            c.setFillColor(HexColor(fill))
+            c.setStrokeColor(HexColor(RULE))
+            c.rect(x,26,side,side,stroke=1,fill=1)
+        for i in range(9):
+            c.setStrokeColor(HexColor(RULE))
+            c.setLineWidth(.25)
+            c.line(x+14.5*i,26,x+14.5*i,142)
+            c.line(x,26+14.5*i,x+116,26+14.5*i)
+    c.setLineWidth(1.25)
+    c.setStrokeColor(HexColor(MUTED))
+    c.setDash(4,3)
+    c.line(27,26,349,26)
+    c.setDash()
+    path_points=[(0,0),(1,0),(1,1),(3,1),(3,2),(5,2),(5,6)]
+    for x in [27,349]:
+        c.setLineWidth(2.1)
+        c.setStrokeColor(HexColor(SEA))
+        c.setFillColor(HexColor(SEA))
+        for (i,j),(k,l) in zip(path_points,path_points[1:]):
+            c.line(x+14.5*i,26+14.5*j,x+14.5*k,26+14.5*l)
+        for i,j in path_points[::2]:
+            c.circle(x+14.5*i,26+14.5*j,3.15,stroke=0,fill=1)
+    a,b=27+14.5*5,349+14.5*5
+    c.line(a,113,b,113)
+    c.setStrokeColor(HexColor(WARM))
+    c.setLineWidth(.75)
+    c.line(245,29,245,109)
+    for t in [29,109]:
+        c.line(241,t,249,t)
+    label(c,253,66,"offset",9,WARM)
+    label(c,245,122,"displaced transport",10,SEA,"Helvetica-Bold","center")
+    label(c,203,12,"original line",9,MUTED,anchor="center")
+    label(c,26,10,"start",9,INK,anchor="center")
+    label(c,350,10,"end",9,INK,anchor="center")
+    label(c,26,155,"outward walk",9,SEA,"Helvetica-Bold")
+    label(c,349,155,"translated reverse",9,SEA,"Helvetica-Bold")
+    c.showPage()
+    c.save()
+
+
 def overlay(w, h, category, name, index, total):
     stream = io.BytesIO()
     c = Canvas(stream, pagesize=(w,h), invariant=1)
@@ -1563,6 +1613,8 @@ def build(key, scratch, target, cached):
         periodic_coefficient(work/"coefficient.pdf")
     if key == "electric":
         electric_actions(work/"actions.pdf")
+    if key == "perimeter":
+        spread_line(work/"spread.pdf")
     cmd = ["tectonic","--untrusted","--keep-logs","--color","never"]
     if cached:
         cmd.append("--only-cached")

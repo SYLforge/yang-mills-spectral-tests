@@ -1,0 +1,677 @@
+\PassOptionsToClass{12pt}{article}
+\input{layout}
+\linespread{1.42}
+\setlength{\parskip}{.51em plus .08em minus .04em}
+\newcommand{\SU}{\mathrm{SU}}
+\newcommand{\Lie}{\mathfrak g}
+\newcommand{\Rea}{\operatorname{Re}}
+\newcommand{\E}{\mathbb E}
+\newcommand{\pr}{\operatorname{proj}}
+\newcommand{\D}{\mathrm d}
+\newcommand{\Id}{\mathbf 1}
+\newcommand{\cod}[1]{{\normalfont\ttfamily\small #1}}
+\begin{document}
+\pdfbookmark[1]{The perimeter estimate}{intro}
+{\linespread{1.16}\noteheading{A perimeter bound and a local Maxwell\\limit for four-dimensional Wilson loops}}
+\synopsis{We propose a bound on the loss of a rectangular Wilson loop that is linear in the perimeter at weak coupling. A quantitative comparison with the discrete Maxwell field starts the proof. Averaging open paths then extends the estimate to longer loops.}
+
+Let $G\subset{\rm U}(N)$ be a fixed compact matrix group. On a four-dimensional torus with even periods at least four give each plaquette the weight $\exp(\beta\,\Rea\tr U_p/N)$. Write $D$ for the shortest period. Consider a coordinate rectangle with integer sides $l,t$ no longer than their respective periods. Write $H$ for its holonomy and $W(l,t)=\E\Rea\tr H/N$.
+
+\begin{theorem}\label{per}
+For $\beta\ge1$ and $\min(l,t)\le D$ one has
+\[
+      \boxed{\quad 0\le1-W(l,t)\le C_G\frac{l+t}{\beta} .\quad}
+\]
+The constant is independent of all four periods. The same estimate holds for the normalized real character of any fixed smooth unitary representation, with a constant allowed to depend on it.
+\end{theorem}
+
+For $\min(l,t)\le c_G\beta$ this also gives $W(l,t)\ge\exp(-C_G\max(l,t)/\beta)$ under the same geometric conditions. In periodic infinite-volume limits the corresponding upper bound on the area coefficient is $C_G/\beta^2$. These consequences use convexity and are made precise below.
+
+\readnote{AI-assisted research manuscript for independent review. The additive bound becomes uninformative for long sides compared with $\beta$. It is compatible with confinement, and it does not give a positive continuum mass gap.}
+
+\parttitle{1}{A local Gaussian comparison}
+Give matrices the real scalar product $\Rea\tr(A^*B)/N$, and write $\Lie$ for the Lie algebra with this metric. Put $d_G=\dim\Lie$ and $\Pi=\pr_{\Lie}$. Use the positive combinatorial Laplacian on $\ZZ^j$ and its inverse kernel $G_j$ for $j\ge3$. With each geometric edge counted once let $c$ be the signed boundary current of the rectangle on $\ZZ^4$. Define
+\[
+         s=\max(l,t),\qquad \sigma_c^2=\ip c{G_4*c}/s,\qquad
+         R=\left\lfloor\min(\beta^{1/6},D/100)\right\rfloor .
+\]
+The kernel acts separately on each edge direction. Throughout this paper both lengths are positive. A zero side is trivial.
+
+\begin{theorem}\label{gauss}
+Suppose $R$ is sufficiently large and $s\le R^{2/3}$. Put $Z=\sqrt{\beta/s}\,(H-I)$ and $\eta=s^{3/2}/R$. For every unit real matrix direction $B$ and $\tau\in\RR$,
+\[
+\begin{split}
+ \left|\E\exp(\ii\tau\ip BZ)
+     -\exp(-\tau^2|\Pi B|^2\sigma_c^2/2)\right|
+                  &\le C\eta(|\tau|+\tau^2),\\
+ \left|\E\ip BZ^2-|\Pi B|^2\sigma_c^2\right|&\le C\eta .
+\end{split}
+\]
+Here $\ip BZ^2$ means the square of the real inner product.
+\end{theorem}
+
+In particular
+\[
+   1-W(l,t)=\frac{d_G}{2\beta}\ip c{G_4*c}
+                          +O\big(s^{5/2}/(\beta R)\big).
+\]
+For fixed loops this gives a Gaussian limit as both $D$ and $\beta$ increase. The approximation also applies to growing rectangles with $s=o(R^{2/3})$. No gauge choice in the bulk or continuum construction is an assumption.
+
+\parttitle{2}{How the two estimates fit together}
+A one-plaquette estimate followed by reflection positivity gives the elementary loss $C lt/\beta$. An improvement in the power of the size is needed already for squares with side of order $\sqrt\beta$. The proof will use the elementary estimate inside a local calculation, and again in the comparison of two short paths.
+
+\topic{Short loops}
+On a box of size $O(R)$ choose a frame by transport along a tree. Bianchi's identity and a Haar-preserving change of variables give estimates for the ordinary exterior difference of the curvature and for its adjoint tested against a deterministic vector field. A localized inverse Laplacian recovers the flux across a rectangle. The harmonic remainder is controlled by the elementary rectangle bound on the larger box. These steps give Theorem~\ref{gauss} and the starting range for Theorem~\ref{per}.
+
+\topic{Longer loops}
+Use a transfer along one of the sides. Replace the opposite spatial line by an average over paths with the same endpoints and with transverse displacement of order $\sqrt s$. The cost of an individual time step for the average is $O(1/\beta)$. Its discrepancy from the original straight line is controlled by thinner rectangles. Convexity along their long direction reduces the task to rectangles of side at most $\sqrt s$. A bounded number of iterations reaches the range where the additive estimate is trivial.
+
+\topic{Context}
+See \cite{prob,free,conf} for problems on the weak-coupling limit, free energy and confinement. We use standard positive Wilson transfers \cite{lus,os} and the Gaussian commutator estimate for a time step from \cite{neutral}. We are concerned with unsmeared holonomies of the original lattice field. The smoothed paths are auxiliary estimates. The assertions below concern four-dimensional tori, with no claim of priority or proof of a continuum limit.
+
+\parttitle{3}{Plaquette moments}
+Use independent Haar probability measures on the positive links before weighting. The negative link is the inverse. Put $w(V)=\Rea\tr V/N$, so $1-w(V)=|V-I|^2/2$ for $V\in G$. We use the following uniform estimate, also valid if one plaquette coupling is varied between $\beta/2$ and $\beta$:
+\[
+             \norm{U_p-I}_{L^a}\le C_a/\sqrt\beta
+                        \qquad(1\le a<\infty) .               \tag{1}
+\]
+Here in the inhomogeneous case $p$ denotes the varied plaquette. We give the argument to specify the volume uniformity.
+
+Remove the factor for $p$. The law of its holonomy has a continuous central positive-definite density $p_0$ relative to Haar. Continuity follows by integrating one link, centrality by gauge invariance. For positivity, reflect through the middle of two opposite bonds of $p$, with another plane half a period away. The crossing bonds form a matching. Gauge them to identity by independent changes at their endpoints. Crossing plaquettes now have kernels $\exp(\beta w(UV^*))$ in corresponding variables of the two halves. These are positive by the ambient Gaussian kernel. The omitted factor is the constant one. Inserting an irreducible character of the defect at this place gives the additional positive kernel $\chi(UV^*)$ by unitarity, or its conjugate. Identical interior weights in the two halves thus give a nonnegative integral. The character criterion for a central density proves positivity.
+
+For chord balls $B_r$ around the identity and $0<a\le b\le2$, positivity implies
+\[
+             \int_{B_b}p_0\le C(b/a)^{d_G}\int_{B_a}p_0 .      \tag{2}
+\]
+All integrals in (2) are in Haar probability. Here and below the group may be disconnected. The small-ball volume estimate follows from normal coordinates at the identity.
+
+\parttitle{4}{Restoring the weight and changing direction}
+For detail on (2), use $\phi=\Id_{B_{a/2}}*\Id_{B_{a/2}}$. It is central positive definite and dominates $c a^{d_G}$ on $B_{a/4}$ by the ball volume lower bound. It is supported on $B_a$ and bounded by $C a^{d_G}$. The convolution $p_0*\phi$ is positive definite, hence bounded by its value at the identity. Thus the $p_0$ mass of any translate of $B_{a/4}$ is at most $C\int_{B_a}p_0$. A packing argument covers $B_b$ by at most $C(b/a)^{d_G}$ such translates.
+
+Restore the factor $\exp(-\beta_p|U_p-I|^2/2)$ with $\beta/2\le\beta_p\le\beta$. Put $a=\beta^{-1/2}$. The denominator is bounded below by $\exp(-1/2)\int_{B_a}p_0$. Sum over shells $ja\le|U_p-I|<(j+1)a$ using (2) and $\exp(-j^2/4)$. This proves (1). Only the uniform law will be used for the following changes of direction.
+
+\topic{The transfer}
+Choose any coordinate as time, of period $M$. Let $\mu$ be Haar on one slice weighted by all within-slice plaquettes, normalized to probability. A transfer before gauge projection is the integral operator with kernel
+\[
+          K(U,V)=\exp\!\left(-\tfrac{\beta}{2}
+                          \sum_{e\ {\rm in\ slice}}|U_e-V_e|^2\right)
+\]
+against $\mu$. This is a positive trace-class operator by Gaussian factorization. It commutes with all gauge transformations of the slice. Its restriction to gauge invariants is $T$. Inserting its Haar projector between steps restores the temporal links and yields periodic Wilson averages by taking the trace. Scalar factors independent of links cancel.
+
+\parttitle{5}{Two times with fixed endpoints}
+Let $A(U)$ be a bounded matrix-valued open path observable, transforming by $A(U^g)=g_x A(U) g_y^{-1}$, with endpoints fixed. They may coincide. Averages of transports have the same property. Use the normalized Hilbert--Schmidt inner product on matrices, complexified for the trace calculation. Let $Q$ be the same unprojected transfer on matrix functions restricted to this covariance law. It is positive and trace class. Write $J$ for multiplication by $A$ on gauge-invariant scalar functions. For $0\le j\le M$ set
+\[
+      C_j(A)=\frac{\tr(T^{M-j}J^* Q^j J)}{\tr(T^M)} .
+\]
+A Haar projector onto the covariance law inserts the endpoint transports in the trace. Equivalently, if $L_x,L_y$ are the products of the first $j$ temporal links at the two endpoints, then
+\[
+ \begin{split}
+  C_j(A)&=\E\,\Rea\tr(A(U_0)^*L_x A(U_j)L_y^*)/N,\\
+  d_j(A)^2&:=\E|A(U_0)-L_x A(U_j)L_y^*|^2
+                         =2(C_0(A)-C_j(A)).
+ \end{split}                                                   \tag{3}
+\]
+Indeed the covariance projector sends a function $F(V)$ to the Haar average of $g_x^{-1}F(V^g)g_y$. After integration of $K$ and a change of variables this gives the average kernel $K(U,V^g)g_x F(V)g_y^{-1}$. These $g$ variables are the temporal links. This argument also treats the full period.
+
+In eigenbases the trace is a sum with coefficients $|J_{ab}|^2$ of nonnegative geometric terms $t_b^{M-j} q_a^j$. Thus $C_j$ is nonnegative, convex and log convex by H\"older. Use zeroth powers equal to one at endpoints. In particular
+\[
+                       d_j(A)^2\le j\,d_1(A)^2 .               \tag{4}
+\]
+
+\parttitle{6}{The preliminary rectangle estimates}
+For the straight spatial transport of length $l$, $C_j=W(l,j)$ with $C_0=1$. Log convexity separately in both directions gives
+\[
+            W(l,t)\ge W(1,1)^{lt},\qquad
+              \norm{H-I}_{L^2}\le C\sqrt{lt/\beta}.           \tag{5}
+\]
+Use (1) with exponent two and $1-a^m\le m(1-a)$ for $0\le a\le1$. More particularly, for $1\le u\le l$ the concavity of the loss gives
+\[
+               1-W(l,u)\le(l/u)(1-W(u,u)) .                  \tag{6}
+\]
+All such estimates are for the same torus. No assertion of monotonicity with length is needed.
+
+\topic{A rule for changing paths}
+Consider a closed path in the covering lattice made up of coordinate segments of lengths $l_j$, each no greater than its period. Interchanging two adjacent segments on distinct axes costs the norm of a translated rectangle defect by invariance of the matrix norm. Group the segments by axis without combining them until sorting is complete. The remaining collinear products cancel since the path closes in the cover. Thus
+\[
+             \norm{H_{\rm path}-I}_{L^2}
+                 \le C\beta^{-1/2}\Big(\sum_j\sqrt{l_j}\Big)^2. \tag{7}
+\]
+Products in this argument can be based at arbitrary starting points. No independence of different rectangles is used.
+
+\topic{An estimate for a single edge}
+The $L^a$ cost of a swap of a unit edge with a perpendicular segment of length $m$ is at most $C_a m/\sqrt\beta$ by (1) and $m$ elementary swaps. We will use this less precise but higher-moment estimate in a local frame.
+
+\parttitle{7}{A tree frame in the local box}
+Assume the hypotheses of Theorem~\ref{gauss}. Use a lifted box $[-6R,6R]^4$ about a corner of the rectangle. The box embeds in the torus. Choose its lowest corner as root. Join the root to each vertex by positive coordinate segments in a fixed order. The paths form a tree. Write $Q_x$ for the product from the root to $x$, and use framed links and their increments
+\[
+                   B_e=Q_x U_e Q_y^*,\qquad A_e=B_e-I,
+                              \qquad e=(x,y).
+\]
+For each positive interior link the word for $B_e$ is obtained by swapping one step through at most $C R$ unit edges. By Section~6,
+\[
+                         \norm{A_e}_{L^4}\le C R/\sqrt\beta.    \tag{8}
+\]
+We need no uniform small-field event over the box.
+
+At a plaquette based at its lowest vertex use the product $P_p$ of framed links and put $F_p=\Pi(P_p-I)$. Then
+\[
+  \norm{P_p-I}_{L^4}\le C/\sqrt\beta,\qquad
+  \norm{P_p-I-F_p}_{L^2}\le C/\beta .
+\]
+The normal projection error is pointwise bounded by $C|P_p-I|^2$ by the second-order contact of a smooth compact submanifold with its tangent plane at the base point. Away from that point increase $C$.
+
+The framed holonomy of a loop based at $x$ is $Q_x H Q_x^*$. Its distribution equals that of the original $H$. Indeed both laws are invariant under constant conjugation and agree on all class functions. Equivalently average any test function by conjugations before taking expectations. This allows us to use the moving frame even for the individual real components in the Gaussian comparison.
+
+\parttitle{8}{Ordinary differences and the cube identity}
+Use real cubical cochains with values in $\Lie$, indexed by the lowest vertex and an increasing list of directions. The differential $\D$ is alternating exterior multiplication by the forward differences. Its adjoint $\delta$ for counting measure uses backward differences with the corresponding sign. On $\ZZ^4$,
+\[
+        \D^2=0,\quad \delta^2=0,\quad
+        \D\delta+\delta\D=\Delta=\sum_i(2-S_i-S_i^{-1}),
+\]
+where $S_i$ is the shift by one. These follow from the commutation of shifts and the exterior algebra relations. The Laplacian acts separately on components. All test cochains below have support strictly inside the box when paired with the random cochains. Use $\ell^p$ for sums on cells and $L^p$ for moments of the links.
+
+For each elementary cube in the interior,
+\[
+                       \norm{(\D F)_{\rm cube}}_{L^2}
+                                      \le C R/\beta .          \tag{9}
+\]
+To see this, the six oriented face holonomies, transported to a common vertex by bounded-length cube paths, have product identity in an appropriate order. One explicit construction removes one face. The other five tile a disk. Start with its opposite face, glue the four side faces around it, and at each insertion replace the shared boundary arc by the remaining arc of the new face. A replacement multiplies the based word by a conjugate of the face word. The resulting boundary cancels the removed face with its induced orientation. Cyclic changes of face base are absorbed into the transports.
+
+For a product of unitaries the difference of its increment from the sum of increments is bounded by $C(\sum |B-I|)^2$ by telescoping. Inverse increments have the opposite sign up to $C|B-I|^2$. Apply these statements to the six faces. Removing the transports in the linear terms costs $C R/\beta$ in $L^2$ by (8), (1) and H\"older. Apply $\Pi$ to obtain (9).
+
+\parttitle{9}{Recovering the flux from the faces}
+Let $J$ be the scalar two-cochain equal to the signed indicator of an oriented coordinate rectangle in the box. Then $c=\delta J$ is its oriented edge boundary. If the longer side has length $m$, the framed holonomy $H_J$ satisfies
+\[
+                  \norm{H_J-I-\sum_p J_p F_p}_{L^2}
+                                    \le C m^2 R^2/\beta .      \tag{10}
+\]
+In fact each plaquette increment is the sum of signed edge increments plus an error bounded by a constant times the sum of the four squared increments, as in Section~8. In $L^2$ this costs $C R^2/\beta$ per plaquette, including the projection error. Interior linear terms cancel. On the boundary, the product increment differs from the signed sum by at most $C$ times the square of the sum of the norms of all increments. Use (8) again. The estimate is uniform in the base point if the product starts at a vertex of the rectangle and follows its boundary.
+
+In particular the sum of $F$ over any such rectangle of longer side at most $C R$ has
+\[
+        \left\|\sum_p J_p F_p\right\|_{L^2}
+                    \le C\left(R/\sqrt\beta+R^4/\beta\right) . \tag{11}
+\]
+This follows by (5). The second term is at most the first in our range of $R$. We will use (11) only on the larger scale in an integration by parts. On the original rectangle the comparison error (10) itself is small on the scale $\sqrt{s/\beta}$ as soon as $s^{3/2}/R$ is small.
+
+\topic{Why a second equation is needed}
+Estimate (9) controls the failure of the ordinary cube identity. The other part of the Laplacian involves $\delta F$. Its fluctuations are of first order and cannot be discarded. Their law will be tested by changing the original link variables.
+
+\parttitle{10}{A triangular change of links}
+Let $a$ be a deterministic $\Lie$-valued one-cochain supported at least two lattice steps inside the box. For a real parameter $v$, replace the positive link $e=(x,y)$ by
+\[
+                  U_e(v)=Q_x^*\exp(v a_e)Q_x U_e .             \tag{12}
+\]
+Use the \emph{original} values of all $Q_x$. The transformation preserves product Haar measure. Order the tree links from the root toward the ends and put all other links last. The multiplier of each link depends only on earlier links in the order, because every positive tree link points away from the root. Integrate against Haar in reverse order. This argument also proves invertibility by forward substitution.
+
+Write $S=\sum_p|U_p-I|^2/2$ over the torus. Let overdots denote derivatives at zero along (12) and put $X_a=\dot S$. Differentiating the integral of the transformed density twice, and that of the density times a differentiable test $f$ once, gives
+\[
+           \beta\,\E X_a^2=\E\ddot S,\qquad
+           \E[\sqrt\beta\, X_a f]=\beta^{-1/2}\E\dot f .      \tag{13}
+\]
+Compactness at fixed volume justifies these differentiations. No flow property for (12) is required.
+
+For computing $\dot S,\ddot S$, express the new links in the old frame. They are exactly $\exp(v a_e)B_e$. Write $D_p=\sum_{e\in\partial p}|a_e|$. Then
+\[
+ \begin{split}
+ |\dot P_p-(\D a)_p| &\le C D_p\sum_{e\in\partial p}|A_e|,\\
+             |\dot P_p|&\le C D_p,\qquad |\ddot P_p|\le C D_p^2 .
+ \end{split}                                                   \tag{14}
+\]
+Differentiate each of the four occurrences with its orientation. At identity links the linear part is exactly the ordinary difference. Removing all other unitary factors costs the displayed error by telescoping.
+
+\parttitle{11}{The force and its variance}
+Equations (8), (14) and the plaquette moments yield
+\[
+ \begin{split}
+  \norm{X_a-\ip{\D a}F}_{L^2}
+       &\le C(R/\beta)\norm{a}_{\ell^1},\\
+  \E\ddot S&\le C\norm{\D a}_{\ell^2}^2+
+     C\big(R^2/\beta+\beta^{-1/2}\big)\norm a_{\ell^2}^2 .
+ \end{split}                                                   \tag{15}
+\]
+For the first inequality take the real inner product of $\dot P_p$ with $P_p-I$. The product of the error in (14) with the plaquette increment costs $C D_p R/\beta$ in $L^2$ by H\"older. Since $\D a$ is Lie algebra valued, the main term pairs exactly with $F$. Sum over the finitely many incident faces per edge.
+
+For the second inequality, the second derivative of a face action is
+\[
+                |\dot P_p|^2+\ip{P_p-I}{\ddot P_p}.
+\]
+Bound the first term by twice the square of the leading differential plus twice the square of its error, and the second term in absolute mean by $C\beta^{-1/2} D_p^2$. This proves (15).
+
+\topic{The scale of the test field}
+We will construct $a$ from the boundary of the given rectangle so that
+\[
+  \norm{\D a}_{\ell^2}\le C\sqrt s,\quad
+  \norm{a}_{\ell^2}\le CR\sqrt s,\quad
+  \norm{a}_{\ell^1}\le C R s^2 .
+\]
+Then $\norm{X_a}_{L^2}\le C\sqrt{s/\beta}$ by (13) and (15). In particular the force tests cost only the square root of the perimeter in this norm. The small error in the first line of (15) uses a different norm of the test field.
+
+\parttitle{12}{A compactly supported inverse up to a smooth error}
+The lattice Green kernel in dimension $j\ge3$ is
+\[
+         G_j(x)=\int_{[-\pi,\pi]^j}
+          \frac{\ee^{\ii p\cdot x}}{4\sum_i\sin^2(p_i/2)}
+                               \frac{\dd^j p}{(2\pi)^j}.
+\]
+For $j=4$ and any fixed number $k$ of ordinary forward or backward differences,
+\[
+                  |\nabla^k G_4(x)|\le C_k(1+|x|)^{-2-k}.
+\]
+For a proof split the multiplier into a smooth part away from zero and a smooth dyadic partition at $|p|$ of order $\lambda=2^{-m}$. After $k$ differences the latter multipliers have derivatives of order $b$ bounded by $C_{k,b}\lambda^{k-2-b}$, by rescaling the smooth cutoff and the denominator. Integrating by parts in a coordinate of largest $|x_i|$ gives $C_{k,b}\lambda^{2+k}(1+\lambda|x|)^{-b}$ for a shell. Sum with $b>2+k$. The outer smooth part is periodic and has arbitrary power decay.
+
+Let $\theta$ be smooth, equal to one for $|x|_\infty\le1$ and zero for $|x|_\infty\ge2$, with values in $[0,1]$. Set
+\[
+          K_R(x)=G_4(x)\theta(x/R),\qquad
+               \rho_R=\Id_{\{0\}}-\Delta K_R .
+\]
+Then
+\[
+    \norm{\nabla K_R}_{\ell^1}\le CR,\qquad
+    \norm{\nabla^k\rho_R}_{\ell^\infty}\le C_k R^{-4-k}
+                                  \quad(k=0,1,2).             \tag{16}
+\]
+Indeed $\rho_R$ is supported on the transition annulus enlarged by one step since $\Delta G_4=\Id_{\{0\}}$. On that annulus the product difference bounds give a gain of $1/R$ per difference. Summing the first derivative of the cutoff Green kernel gives the first estimate.
+
+\parttitle{13}{A decomposition of the rectangle}
+With $J$ the surface of the original loop, put
+\[
+    a_0=\delta(K_R*J)=K_R*c,\qquad b_0=\D(K_R*J).
+\]
+These scalar cochains have support within the local box, at distance at least two from its boundary for large $R$. We have
+\[
+                  J=\D a_0+\delta b_0+\rho_R*J .              \tag{17}
+\]
+The same support property holds for all terms in (17). The first estimate of (16) gives
+$\norm{a_0}_{\ell^1}+\norm{b_0}_{\ell^1}\le C R s^2$.
+
+To control the energy, the restriction of $(1+|x|)^{-2}$ to any coordinate line has summable values uniformly in the line and its translation. Since $c$ is supported on four line segments with coefficients of modulus at most one,
+\[
+         \norm{a_0}_{\ell^\infty}\le C,\qquad
+                  0\le\ip c{G_4*c}\le Cs .                   \tag{18}
+\]
+For the uncut convolution, $\norm{\nabla(G_4*c)}_{\ell^2}^2=\ip c{G_4*c}$ by the Fourier transform. This identity uses the square-integrable differences and does not require a square-integrable Green function. The difference of the cut and uncut gradients on the transition annulus is at most $Cs/R^3$ pointwise by (16) and the corresponding Green derivative estimate. Beyond that annulus the uncut gradient is bounded by $Cs/(1+|x|)^3$ up to a fixed factor. Hence the squared norm of the difference is at most $C s^2/R^2$.
+
+Consequently $\norm{\D a_0}_{\ell^2}\le C\sqrt s$ and $\norm{a_0}_{\ell^2}\le CR\sqrt s$. The latter follows by summing one ordinary derivative along lines to the outside of the support and applying Cauchy's inequality. We will take $a=a_0\,\Pi B$ in (12).
+
+\parttitle{14}{The remainder from the outer box}
+We claim that the pairing of the last term of (17) with $F$ satisfies
+\[
+    \left\|\sum_p(\rho_R*J)_p F_p\right\|_{L^2}
+            \le C s^2\left(\frac1{R\sqrt\beta}
+                                 +\frac{R^2}{\beta}\right).    \tag{19}
+\]
+Each translate of $\rho_R$ paired with $F$ can be considered separately. In a fixed plane of the two directions of the surface, take partial sums of the components of $F$ from a common lower corner up to each pair of coordinates. They have $L^2$ norm at most $C(R/\sqrt\beta+R^4/\beta)$ by (11). All partial rectangles fit in the local box, for instance by using lower coordinates $-4R$ and summing up to $4R$.
+
+Ordinary summation by parts in the two coordinates transfers a mixed difference to $\rho_R$. There are no boundary terms beyond the support and its one-step enlargement. The mixed difference has size $C R^{-6}$ by (16). There are at most $C R^4$ sites after including the transverse planes. Thus the cost per translate is $C R^{-2}(R/\sqrt\beta+R^4/\beta)$. Sum over the at most $s^2$ translates to get (19). This use of the larger rectangles saves a factor of $R$ over a direct plaquette bound in the first term.
+
+\topic{The cube part}
+Similarly the middle term of (17) is bounded by
+\[
+  \left\|\sum_p(\delta b_0)_p F_p\right\|_{L^2}
+    =\left\|\sum_{\rm cubes}(b_0)_{\rm cube}(\D F)_{\rm cube}\right\|_{L^2}
+                   \le C s^2 R^2/\beta,
+\]
+using (9) and the $\ell^1$ estimate of Section~13. This pairing also takes place strictly inside the local box.
+
+\parttitle{15}{The normalized force is close to the observation}
+Write $H^Q$ for the framed holonomy based at the original corner. For the given unit matrix direction $B$ define
+\[
+                 Y=\sqrt{\beta/s}\,\ip B{H^Q-I},
+              \qquad Z_a=\sqrt{\beta/s}\,X_a,\qquad
+                 a=a_0\,\Pi B .
+\]
+We have
+\[
+             \norm{Y-Z_a}_{L^2}\le C\,s^{3/2}/R,\qquad
+             \norm{Z_a}_{L^2}+\norm{Y}_{L^2}\le C .            \tag{20}
+\]
+Indeed (10) and (17) reduce the comparison to the force term, the cube part and (19). The force discrepancy is bounded by the first estimate of (15) and $\norm a_{\ell^1}\le C R s^2$. In unscaled units the total error is bounded by
+\[
+              C s^2\left(\frac1{R\sqrt\beta}
+                              +\frac{R^2}{\beta}\right).
+\]
+Use $R^3\le\sqrt\beta$ for the first assertion. The second follows from (13), (15) and $s^{3/2}\le R$.
+
+In particular, using an orthonormal basis of the ambient real matrix space and the equality in distribution from Section~7, we already have
+\[
+                \E |H-I|^2\le Cs/\beta\qquad
+                 (s\le R^{2/3},\ R\text{ large}).              \tag{21}
+\]
+The argument works also for a finite group, in which case the projected force vanishes. No inverse powers of the dimension of the Lie algebra appear here.
+
+We next evaluate the response of the observation to (12). This will identify the coefficient and its Gaussian origin before we turn to increasing the size range in (21).
+
+\parttitle{16}{Differentiating the frame as well as the loop}
+Unlike in the differentiation of the action, the frame of $Y$ must be recomputed after the change of variables. We show
+\[
+ \left\|\frac{\dot Y}{\sqrt{\beta s}}
+          -|\Pi B|^2\sigma_c^2\right\|_{L^2}
+                                  \le C\,s^{3/2}/R .            \tag{22}
+\]
+In the old frame, differentiating the product around the boundary inserts $a_e$ at each positive occurrence and $-a_e$ at each reversed occurrence at the corresponding end. With all other factors set to identity the sum is $\sum_e c_e a_e$. The difference from this sum has $L^2$ norm at most $C s^2 R/\sqrt\beta$ by the uniform $\ell^\infty$ estimate of (18), telescoping unitary products and (8).
+
+Recomputing the frame conjugates this word by $Q_x(v)Q_x^*$, where $x$ is the corner and $Q_x(v)$ is computed on the changed links. Its derivative has norm at most $CR$ by counting the tree edges and using (18). The resulting commutator has $L^2$ norm at most $C R s/\sqrt\beta$ since one may subtract identity from $H^Q$ and apply (5).
+
+Now
+\[
+          \frac{1}{s}\ip B{\sum_e c_e a_e}
+                 =\frac{|\Pi B|^2}{s}\ip c{G_4*c} .
+\]
+The cutoff is identically one between any two boundary edges. Dividing the preceding errors by $s$ gives at most $Cs R/\sqrt\beta$, bounded by the stated right side because $R^3\le\sqrt\beta$. This proves (22). Both the direction in (12) and the observation are smooth functions on a finite product, so the derivative in (13) applies without any exceptional set.
+
+\parttitle{17}{A quantitative Gaussian identity}
+Set $v=|\Pi B|^2\sigma_c^2$. For any smooth scalar test $b$ on $\RR$, (13) implies
+\[
+       \E[Z_a b(Y)]=\E\!\left[b'(Y)
+                                    \frac{\dot Y}{\sqrt{\beta s}}\right].
+\]
+Replace $Z_a$ by $Y$ using (20) and the differentiated term by $v$ using (22). We obtain
+\[
+   \big|\E[Y b(Y)]-v\E b'(Y)\big|
+       \le C\eta\big(\norm{b(Y)}_{L^2}+\norm{b'(Y)}_{L^2}\big). \tag{23}
+\]
+In particular $b(y)=y$ gives the second moment statement of Theorem~\ref{gauss}. For $b(y)=\exp(\ii\tau y)$, the characteristic function $\phi(\tau)$ satisfies
+\[
+       |\phi'(\tau)+v\tau\phi(\tau)|\le C\eta(1+|\tau|).
+\]
+Multiply by $\exp(v\tau^2/2)$ and integrate from zero, then cancel the factor at the endpoint. The remaining exponential is bounded by one, also for negative $\tau$. This proves the first statement. Summing the second moment over the ambient orthonormal basis gives the Wilson loss formula since $\tr\Pi=d_G$. \hfill$\square$
+
+\topic{A normalization check}
+For a single plaquette in directions one and two, the Fourier numerator of $\ip c{G_4*c}$ is
+$4\sin^2(p_1/2)+4\sin^2(p_2/2)$. Permutation symmetry gives exactly $1/2$ after division by the four-dimensional symbol and integration. Thus the predicted leading one-plaquette loss is $d_G/(4\beta)$. For $\SU(2)$ this is $3/(4\beta)$.
+
+\parttitle{18}{The straight-line coefficient}
+The quadratic form from Theorem~\ref{gauss} has a simple large-rectangle limit. Put
+\[
+                      g_3=G_3(0)=\sum_{n\in\ZZ} G_4(n\hat1).
+\]
+For the equality, use the heat representation of the inverse Laplacian. The kernel factors into the continuous-time coordinate walk kernels, all nonnegative, and summing over one coordinate leaves the three-dimensional return probability. One may also obtain the formula directly by Fourier inversion using the summable line bound from Section~12.
+
+On a side of length $m$ the self-energy is
+\[
+      \sum_{|n|<m}(m-|n|)G_4(n\hat1)=m g_3+O(\log(2m)).
+\]
+Only parallel sides interact since the inverse acts componentwise. The opposite-side cross term for length $m$ and separation $b\ge1$ has absolute value at most
+\[
+             Cm\sum_{n\in\ZZ}(1+n^2+b^2)^{-1}\le C' m/b .
+\]
+Consequently
+\[
+        \ip c{G_4*c}=2(l+t)g_3+
+                   O\big(\log(2s)+s/\min(l,t)\big).
+\]
+If the smaller side tends to infinity and $s=o(R^{2/3})$, we get
+\[
+         \frac{\beta(1-W(l,t))}{l+t}\ \longrightarrow\ d_G g_3 .
+\]
+This statement uses the small-scale theorem. Extending an upper bound with an unspecified constant requires less information than extending this coefficient.
+
+\topic{What happens for a strip?}
+Keeping a fixed width $b$ and letting $m$ grow gives the limit $2(g_3-G_3(b\hat1))$ for the quadratic form divided by $m$. The line of interactions between opposite sides now contributes at leading order. This is the effective resistance between the endpoints of a length-$b$ displacement on the three-dimensional unit-conductance lattice.
+
+\parttitle{19}{A one-step inequality for an open line}
+We return to the transfer of Section~4. At adjacent times, gauge all crossing temporal links on the first step to identity by a change of variables on the second slice. The other arc has a kernel $B$ invariant under independent gauges at the two ends. Up to normalization the joint density on the two slices against $\mu\otimes\mu$ is
+\[
+                        K(U,V) B(U,V),
+\]
+where $B$ is the kernel of the projected transfer to power $M-1$. Both kernels are pointwise nonnegative and positive semidefinite. The marginals are the usual periodic slice law $\pi$. This joint law computes $d_1(A)^2$ as the mean squared difference of the matrix values. In particular the individual entries of $A$ need not be gauge invariant.
+
+Extend $A$ to a polynomial of the real ambient link coordinates and use orthonormal coordinates in the metric on matrices. The Gaussian commutator estimate gives
+\[
+        d_1(A)^2\le
+           \sum_{j\ge1}\frac{\beta^{-j}}{j!}\,
+                   \E_\pi\norm{\nabla^j A}^2 .                 \tag{24}
+\]
+The squared norm sums over ordered derivative coordinates and orthonormal real output components. We recall the proof of \cite[Sections 17--18 and 29]{neutral} to clarify the use for open paths.
+
+With $q$ ambient coordinates set $g_U(z)=(2\beta/\pi)^{q/4}\exp(-\beta|z-U|^2)$. Then $K(U,V)=\ip{g_U}{g_V}$. Also write $B(U,V)=\ip{b_U}{b_V}$ in a real Hilbert space by positivity and continuity, and put
+\[
+                  F=\int g_U\otimes b_U\dd\mu(U).
+\]
+Here $\norm F^2$ is the normalizing integral. Polynomial differential operators in $z$ can be passed under the integral and integrated by parts, since the input configurations are compact and the Gaussian has rapid decay.
+
+\parttitle{20}{Commuting the Gaussian derivatives}
+For each coordinate take $D_i=z_i+(2\beta)^{-1}\partial_i$ and $D_i^*=z_i-(2\beta)^{-1}\partial_i$. Then $D_i g_U=U_i g_U$ and $[D_i,D_j^*]=\beta^{-1}\delta_{ij}$. Here $U_i$ is a real coordinate. The operators in either family commute. For a scalar real component $p$ of $A$ and $H=p(D)$ the unnormalized squared difference is
+\[
+ \begin{split}
+   2\ip F{H^2 F}-2\norm{HF}^2
+        &=\ip F{[H,H^*]F}-\norm{(H-H^*)F}^2\\
+        &\le\sum_{|\alpha|\ge1}
+           \frac{\beta^{-|\alpha|}}{\alpha!}
+                       \norm{(\partial^\alpha p)(D)F}^2.
+ \end{split}
+\]
+For the last line commute the operators in $HH^*$ to put adjoints first. In one coordinate with powers $i,j$, exactly $r$ pairings give coefficient $\binom ir\binom jr r!\beta^{-r}$. Multiplying these identities gives the multi-index expression. After division by $\norm F^2$ each squared norm on the right is the joint mean of the derivative at one endpoint times the same derivative at the other endpoint. Bound the product by half the sum of squares. This last step uses pointwise positivity. Sum over output components and convert to ordered tuples to prove (24).
+
+\topic{Counting derivatives}
+For our upper bound, reversed links are extended as adjoints, a real-linear operation. An ordered tuple of $j$ derivatives hits distinct occurrences of links in a word, since each occurrence is linear in real coordinates. Repetition of a link in the path is permitted. Undifferentiated factors have norm one as operators. Differentiation of a factor costs only a fixed constant in operator norm, including the normalization of the coordinates.
+
+\parttitle{21}{Paths that spread a current}
+For a probability distribution of open paths $\gamma$ between the same endpoints, independent of the links, denote by $A$ the average matrix transport. Write $N_e(\gamma)$ for the number of occurrences of link $e$ in either orientation. Define
+\[
+             f_e=\E_{\rm path}N_e,\qquad
+             B_*=\max_\gamma \sum_e N_e(\gamma)^2 .
+\]
+We use only finite distributions. On unitary inputs, for $j\ge1$,
+\[
+        \norm{\nabla^j A}^2
+              \le C^j B_*^{j-1}\sum_e f_e^2 .                 \tag{25}
+\]
+For a tuple with link labels $e_1,\ldots,e_j$ the derivative norm is at most $C^j$ times the path expectation of $\prod_i N_{e_i}$. This counts even assignments excluded by the distinct-occurrence rule. Square it by taking two independent paths. Summing over all labels gives, up to the matrix coordinate constants,
+\[
+             \E_{\gamma,\gamma'}\Big(\sum_e
+                         N_e(\gamma)N_e(\gamma')\Big)^j .
+\]
+The inner sum is at most $B_*$ by Cauchy. The mean of one remaining power is $\sum_e f_e^2$. This proves (25).
+
+Equations (24)--(25) give the convenient bound
+\[
+           d_1(A)^2\le \frac C\beta
+              \left(\sum_e f_e^2\right)\exp(C B_*/\beta).       \tag{26}
+\]
+The first power of the overlap is averaged and the others can be bounded deterministically. For a straight line of length $l$, the sum of squared mean counts is $l$. The aim is to make it bounded while keeping $B_*$ of order $s$. This is possible because there are two transverse directions in the spatial slice in addition to the line direction.
+
+\parttitle{22}{A line with displacement of order the square root}
+For now $1\le l,t\le s\le D$ and $s\le\beta$. Use the length-$t$ axis as time and the first spatial direction for the line. By translation put the line from $0$ to $l\hat1$. Choose $w=2^m$, the largest dyadic integer no greater than $\sqrt s$. Hence $w^2\le s<4w^2$. Work on the covering lattice, projecting paths periodically.
+
+Choose independent uniform sites $x_j$ of $\{0,\ldots,2^j-1\}^3$ for $1\le j\le m$, with $x_0=0$. Walk from $x_{j-1}$ to $x_j$ in coordinate order. Continue from $x_m$ straight to $x_m+l\hat1$ and return along the reverse of the first walk translated by $l\hat1$. This defines the average $A$. Let $J_0$ denote the unshifted straight transport.
+
+\includegraphics[width=\linewidth]{spread.pdf}
+\legend{A two-dimensional projection of the path. The filling regions at both ends are three-dimensional. The straight middle segment is displaced in two transverse coordinates. Its starting position also has a longitudinal displacement.}
+
+The endpoints are unchanged. This makes the two sides of the comparison transform in exactly the same way. The two end walks may overlap. A straight segment itself uses any one edge at most once even if its length is a full period. All counts below concern geometrical occurrences after the paths have been projected to the torus.
+
+\parttitle{23}{The cost of the displaced line}
+On the straight middle segment the largest expected count per edge is at most $w^{-2}$, since the two transverse coordinates must match. Its contribution as a vector of expected counts has squared Euclidean norm at most $l/w^2\le4$. In step $j$ of the first walk, a specified edge can appear only when two transverse coordinates have fixed values from independent uniform choices of side at least $2^{j-1}$. The maximum expected count is at most $4/4^j$ and the total count at most $3\cdot2^j$. The Euclidean norm of these expectations is at most $C 2^{-j/2}$. Sum over $j$ and include the translated reverse to get
+\[
+                            \sum_e f_e^2\le C .
+\]
+For the deterministic bound, the straight segment contributes $l$ and the two other walks together have total length $O(w)$. Their squared counts sum to at most the square of the total length. Using $(a+b)^2\le2(a^2+b^2)$ handles any overlap, giving $B_*\le Cs$. Equations (4) and (26) imply
+\[
+                             d_t(A)^2\le C t/\beta .           \tag{27}
+\]
+The exponential factor is bounded since $s\le\beta$.
+
+\topic{Comparing to a short connector}
+Replace each end walk by the direct coordinate path between its endpoints, in the same fixed order, leaving the middle segment unchanged. The $L^2$ error per end is at most $C w/\sqrt\beta$ by (7). Indeed the sum of square roots of segment lengths along the dyadic walk is at most $C\sqrt w$, including when it is followed by the reversed direct path. This estimate holds for every choice of sites. Using only the total length in the elementary plaquette bound would give a worse power of $w$.
+
+\parttitle{24}{Reducing the comparison to smaller squares}
+Assume in every coordinate pair of the same torus we already have
+\[
+    \E|H(u,v)-I|^2\le B\max(u,v)/\beta\qquad (1\le u,v\le w).
+                                                               \tag{28}
+\]
+The direct connector in Section~23 first takes the longitudinal displacement and then the two transverse ones. Slide the long straight segment across each transverse displacement in reverse order. Each operation costs the defect of a rectangle of length $l$ and width $b\le w$. A zero displacement costs nothing. If $l\ge b>0$, (6) and (28) give cost squared in $L^2$ at most $B l/\beta$. If $l<b$ apply (28) directly. The remaining longitudinal segments cancel to the unshifted line in the cover. This comparison is valid even for a long line equal to a full period.
+
+All costs here use the periodic slice marginal, which is the marginal of the same four-dimensional law as in (28). No change of boundary conditions occurs. Combining the estimates and averaging over paths yields
+\[
+             \norm{J_0-A}_{L^2(\pi)}
+                 \le C(1+\sqrt B)\sqrt{s/\beta} .             \tag{29}
+\]
+The two marginals in (3) are the same, and the two time transports act isometrically. Hence
+\[
+       \big(\E |H(l,t)-I|^2\big)^{1/2}=d_t(J_0)
+                  \le d_t(A)+2\norm{J_0-A}_{L^2(\pi)} .
+\]
+Together with (27) this proves (28) through side $s$ with a new constant $C(1+B)$, provided the input covers the largest dyadic integer at most $\sqrt s$. The induction is simultaneous over all orientations. In particular it applies to rectangles involving the original time direction when a different axis is used as time at the next step.
+
+\parttitle{25}{Closing the size induction}
+Let $M_*=\min(\beta,D)$. For large $M_*$ the initial scale in (21) satisfies
+\[
+                    R^{2/3}\ge c M_*^{1/9}.
+\]
+For bounded $M_*$ the preliminary estimate (5) suffices on the whole range $s\le M_*$. Increase that bounded range by a fixed amount if necessary so that $M_*^{1/16}\le cM_*^{1/9}$ on its complement.
+
+Start from $s\le M_*^{1/16}$ and apply Section~24 four times. The successive size exponents are
+\[
+                 \frac{1}{16},\quad\frac18,\quad
+                        \frac14,\quad\frac12,\quad 1.
+\]
+If each step uses $C(1+B)$ the final constant is independent of $M_*$. There is no iteration with depth growing in $\beta$. This proves the estimate up to $s\le M_*$. If $s>\beta$ use $|H-I|\le2$. Finally if $s>D$ but $b=\min(l,t)\le D$, use (6) with the shorter side $b$. This gives the first assertion of Theorem~\ref{per} in its entire range.
+
+For a smooth unitary representation $\rho$, normalized by its own dimension, one has
+\[
+              |\rho(H)-I|_{\rho}\le C_\rho |H-I| .
+\]
+Use the derivative bound near identity and compactness elsewhere. Its normalized real character loss is half this squared norm in expectation. This proves the remaining assertion. \hfill$\square$
+
+\topic{Other path comparisons}
+For any bounded number of coordinate segments of lengths at most $s\le D$ closing in the cover, the same sorting argument as (7) now gives root mean square defect at most $C\sqrt{s/\beta}$. Here $C$ may depend on the number of segments. The bound also applies to comparisons of open paths that close when concatenated with the reverse of one another in the cover.
+
+\parttitle{26}{Long strips and an area coefficient}
+The transfer formula (3) holds with the endpoint indices in any fixed unitary representation. Thus the normalized real character expectation $W_\rho$ is log convex as well. For $b=\min(l,t)\le D$ and $b\le c_\rho\beta$, choose $c_\rho$ so that Theorem~\ref{per} gives
+\[
+       W_\rho(b,b)\ge1-C_\rho b/\beta\ge\exp(-2 C_\rho b/\beta)
+\]
+after adjusting the constant. Log convexity along the longer dimension $m=\max(l,t)$ gives
+\[
+                  W_\rho(m,b)\ge W_\rho(b,b)^{m/b}
+                                     \ge\exp(-C'_\rho m/\beta).
+                                                               \tag{30}
+\]
+This is a lower bound on the expectation in a strip of width up to order $\beta$, including cases with $m$ arbitrarily large.
+
+For sufficiently large $\beta$ and $D\ge b_0=\lfloor c_\rho\beta\rfloor$, applying log convexity in both directions also gives, for $l,t\ge b_0$ within their periods,
+\[
+         W_\rho(l,t)\ge W_\rho(b_0,b_0)^{lt/b_0^2}
+                          \ge\exp(-C''_\rho lt/\beta^2).        \tag{31}
+\]
+These are finite inequalities, so pass to any periodic infinite-volume limit. In particular $\limsup_{l,t\to\infty}-(lt)^{-1}\log W_\rho(l,t)\le C''_\rho/\beta^2$ at fixed sufficiently large $\beta$. No existence assumption on a string tension is needed.
+
+The static energy extracted by $-t^{-1}\log W_\rho(l,t)$ as $t\to\infty$ at fixed $l$ is at most $C'_\rho/\beta$ for $l\le b_0$. The limit exists by log convexity and these lower bounds. We do not obtain a separation-independent estimate for arbitrary $l$ at a fixed coupling.
+
+\parttitle{27}{Computing the infinite-lattice constants}
+The program \cod{wilson\_green.py} computes the quadratic forms in Section~18 in infinite volume, separately from any sampling. Here are details of its interval certificate. For $j=3,4$ use
+\[
+ G_j(a)=\frac12\int_0^\infty\prod_{\mu=1}^j
+   B_{|a_\mu|}(u)\dd u,\quad
+ B_n(u)=\ee^{-u} I_n(u)
+       =\frac1\pi\int_0^\pi\ee^{-u(1-\cos v)}\cos(nv)\dd v .
+\]
+This is Fourier inversion of the heat integral. In particular $|B_n|\le1$. Split at $T=128$. On $[0,T]$ put $u=Tx$ and keep powers through $M=2jT$ in the product of
+\[
+                    I_n(Tx)=\sum_{k\ge0}
+              \frac{(Tx/2)^{n+2k}}{k!(n+k)!}.
+\]
+The coefficients are nonnegative. For $0\le x\le1$ the discarded product terms, after multiplication by $\exp(-jTx)$, are at most $2^{-M-1}\exp(jT)$ since the whole product at $2x$ is bounded by $\exp(2jTx)$. The program uses twice the necessary integrated error. Integrate the retained polynomial using
+\[
+    m_0=\frac{1-\exp(-jT)}{jT},\qquad
+    m_k=\frac{k m_{k-1}-\exp(-jT)}{jT},
+\]
+the moments of $\exp(-jTx)$ on $[0,1]$. Arb at 580-bit precision accounts for cancellation in this recurrence.
+
+The line sum has the simple value $g_3=0.252731009858663003\ldots$. The two checks $6(G_3(0)-G_3(\hat1))=1$ and $8(G_4(0)-G_4(\hat1))=1$ follow from the Green equation and are reproduced numerically by the intervals.
+
+\parttitle{28}{A certificate for the remaining tail}
+Write $T_n$ for the Chebyshev polynomial of the first kind. The change of variables $y=1-\cos v$ gives
+\[
+      B_n(u)=\frac1{\pi\sqrt2}\int_0^2
+       \ee^{-uy} y^{-1/2} T_n(1-y)(1-y/2)^{-1/2}\dd y .
+\]
+Set $c_k=\binom{2k}{k}/8^k$, $J=44$ and
+$P(y)=T_n(1-y)\sum_{k=0}^{J-1} c_k y^k=\sum a_k y^k$.
+Approximate by integrating $P$ in place of the last two factors over $[0,\infty)$. This gives a polynomial in $u^{-1}$ times $u^{-1/2}$ by the gamma integral.
+
+For $u\ge T$, $0\le n\le16$, the absolute error is at most
+\[
+ \frac{2c_J\Gamma(J+1/2)}{\pi\sqrt2}\,u^{-J-1/2}
+  +\left(1+\frac{\sum |a_k|}{\pi\sqrt2(T-\deg P)}\right)\ee^{-u}.
+\]
+Indeed on $[0,1]$ the omitted power series is bounded by $2c_J y^J$ by the coefficient ratio, and $|T_n(1-y)|\le1$. On $[1,2]$ the original weighted integral costs at most $\exp(-u)$. For the extended polynomial integral over $[1,\infty)$ use $y^k\le\exp(k(y-1))$.
+
+Let $b$ be the sum of the individual error bounds at $T$. In the telescoping product, bound the other $j-1$ factors by $1+b$ each. Both the error majorant and the approximate product can now be integrated exactly over $[T,\infty)$ up to interval arithmetic. The resulting intervals for nine rectangles have radius less than $10^{-30}$ for the current energies as displayed by the program. No finite torus is substituted in this calculation.
+
+\parttitle{29}{Checks on the mathematics}
+For the fundamental $\SU(2)$ character the coefficient of $1/\beta$ in Section~1 is $3\ip c{G_4*c}/2$. Selected infinite-lattice values rounded to six places are
+\[
+ \begin{array}{rr|r@{\qquad}rr|r}
+      l & t &\text{coefficient} & l&t&\text{coefficient}\\\hline
+      1&1&0.750000&4&4&4.892226\\
+      1&2&1.293376&4&8&7.718676\\
+      2&2&2.053967&8&8&10.751790\\
+      2&3&2.717038&8&16&16.612467
+ \end{array}
+\]
+These numbers come from the interval calculation. They are the coefficients as both regulators grow in Theorem~\ref{gauss}, and need not describe sending $\beta$ to infinity at fixed period.
+
+\topic{An exact finite check}
+The file \cod{loop\_force.py} tests the cochain identity in Section~8 on integer arrays of 154,278 face components in total. The same program checks (12) for $\SU(2)$, $\SU(3)$ and $\SU(4)$ by forward substitution. Reversing the rotation with a recomputed frame on all links at once fails in this test. The program compares differentiated matrix words with finite differences of the action, and checks the quadratic behavior of the cube residual on small fields. These matrix tests are floating-point checks on specified inputs.
+
+\topic{Lean}
+The file \cod{RectangleForce.lean} checks ten declarations. In particular the two-form Laplacian decomposition is given for commuting forward and adjoint differences on an additive group. The file also checks the finite weighted path overlap inequality in (25) and the algebra behind four successive size enlargements. These checks do not formalize the measure transformations, Green estimates, probability limits or the entire perimeter theorem.
+
+\parttitle{30}{A direct sampling diagnostic}
+The optional program \cod{periodic\_loops.py} in the numerics directory measures ordinary periodic $\SU(2)$ Wilson loops. We include it to distinguish the scale of the predicted loss from the effects of finite periods, finite coupling and incomplete sampling. The analytical estimates use none of these data.
+
+Use double precision with a separate Philox stream per chain and link. A sweep visits each direction in two site parities. Conditional on the other colors the active links are independent. For a unit quaternion with linear exponent $k x$, where $x$ is its coordinate in the staple direction, the marginal density is proportional to $\sqrt{1-x^2}\exp(kx)$. The sampler uses a Haar rejection step at small field and a gamma rejection step otherwise. A reflection through the staple axis preserves this conditional law. Coordinates are normalized after each update.
+
+The first scan has three start classes. In each case use identity links, commuting constant links with noncentral holonomies, or independent Haar links. For the $8^4$ volume there are 16 chains per start, and for $12^4$ and $16^4$ there are eight per start. Each chain has 640 warmup cycles followed by 256 measurements four cycles apart. One cycle contains a heatbath sweep and three reflection sweeps. Each observation averages over origins and the six orientation pairs. We estimate standard errors from the dispersion of independent chain averages within each start class.
+
+In a control on side four, the maximum discrepancy for staples and moments of loops against separate CPU matrix products was below $3\cdot10^{-15}$. A reflection sweep preserved the mean plaquette to within $10^{-14}$. At three field strengths, 1,572,864 conditional draws in total gave sample means within 0.83 estimated standard errors of the Bessel ratios in the reported run. These checks concern local updates. They cannot certify global mixing.
+
+\parttitle{31}{Sensitivity to the initial state}
+Here are selected values of $\beta(1-W)$ on the symmetric torus. Parentheses give estimated standard errors in the final digits. For the first scan with identity start at side 16 we found
+\[
+ \begin{array}{r|rrr}
+  \beta&1\times1&2\times2&4\times4\\\hline
+ 16 &0.760068(27)&2.015427(80)&4.41379(33)\\
+ 64 &0.752466(38)&2.04452(17)&4.76903(33)\\
+ 256&0.750637(22)&2.051631(77)&4.86017(44)
+ \end{array}
+\]
+For squares of side half the period, the start dependence is material. We followed the scan with fresh, longer runs, selected after seeing the first results. The last row is a new coupling. Keep the start classes separate.
+\[
+ \begin{array}{rrl|rrr}
+  L & \beta & \text{run} & \text{identity} & \text{commuting} & \text{Haar}\\\hline
+ 8&256&\text{scan}&4.8223(20)&4.8330(20)&4.8260(23)\\
+ 8&256&\text{repeat}&4.82732(89)&4.83033(85)&4.82827(84)\\
+ 16&256&\text{scan}&10.5217(19)&10.5449(13)&10.5394(41)\\
+ 16&256&\text{repeat}&10.5258(19)&10.5406(22)&10.5385(17)\\
+ 16&1024&\text{repeat}&10.6577(14)&10.6872(11)&10.6737(17)
+ \end{array}
+\]
+The later $8^4$ run used 32 chains per start, 4,096 warmup cycles and 1,024 observations six cycles apart with four reflections per heatbath. At $16^4$ the two longer runs used 16 and 12 chains per start respectively, 2,048 warmup cycles and 512 and 384 observations four cycles apart.
+
+At $\beta=1024$ the first two start means in the last row disagree by about 16.9 combined estimated standard errors. We reject a pooled equilibrium estimate. In particular apparent agreement on small loops does not certify sampling on larger loops. The normalized loss for the single plaquette in that run was $0.750123(16)$ from identity and $0.750166(25)$ from commuting links. No difference between a simulation and the limiting coefficient is used as an error bound.
+
+\parttitle{32}{Scope and references}
+The bounds are for unmodified Wilson links. The proof of the local limit uses the finite periodic law throughout, so no interchange of an infinite-volume construction with a small-coupling expansion is required. The constants in Theorem~\ref{gauss} are absolute at fixed matrix group, but the admissible radius is a small power of $\beta$. The extension by (24) preserves an order bound and loses the exact Maxwell coefficient.
+
+On a trajectory where the lattice spacing decreases exponentially in $\beta$, a side of order $\beta$ still has vanishing physical length. Likewise an area coefficient bounded by $C_G/\beta^2$ in lattice units need not be small after division by the squared spacing. These estimates give neither a perimeter law for all loops at fixed coupling nor a positive gap for continuum Yang--Mills theory \cite{clay}.
+
+\begingroup\small
+\renewcommand{\refname}{\sffamily\color{ink}\normalsize References}
+\begin{thebibliography}{9}
+\setlength{\itemsep}{1pt}\setlength{\parskip}{0pt}
+\bibitem{prob} S. Chatterjee, \href{https://arxiv.org/abs/1803.01950}{Yang--Mills for probabilists}, arXiv:1803.01950.
+\bibitem{free} S. Chatterjee, \href{https://arxiv.org/abs/1602.01222}{The leading term of the Yang--Mills free energy}, arXiv:1602.01222.
+\bibitem{conf} S. Chatterjee, \href{https://arxiv.org/abs/2006.16229}{A probabilistic mechanism for quark confinement}, arXiv:2006.16229.
+\bibitem{lus} M. L\"uscher, \href{https://doi.org/10.1007/BF01614090}{Construction of a selfadjoint, strictly positive transfer matrix for Euclidean lattice gauge theories}, Commun. Math. Phys. 54 (1977).
+\bibitem{os} K. Osterwalder and E. Seiler, \href{https://doi.org/10.1016/0003-4916(78)90039-8}{Gauge field theories on a lattice}, Ann. Phys. 110 (1978).
+\bibitem{neutral} \href{https://github.com/SYLforge/yang-mills-spectral-tests/blob/d595894bc6e0e1d14437aca89ebb46a95dc68a05/papers/neutral.pdf}{Local neutral excitations at weak coupling in Wilson lattice gauge theory}, companion review manuscript. See Sections 5--8, 17--20 and 29.
+\bibitem{asano} Y. Asano and J. Nishimura, \href{https://arxiv.org/abs/2303.01008}{The dynamics of zero modes in lattice gauge theory}, JHEP 11 (2023) 204. See also their finite-volume simulations of $\SU(2)$ and $\SU(3)$ at large $\beta$.
+\bibitem{clay} A. Jaffe and E. Witten, \href{https://www.claymath.org/wp-content/uploads/2022/06/yangmills.pdf}{Quantum Yang--Mills Theory}, Clay Mathematics Institute.
+\end{thebibliography}
+\endgroup
+\end{document}

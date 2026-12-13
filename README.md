@@ -4,6 +4,12 @@ This repository contains AI-assisted mathematical manuscripts for independent re
 
 ## Manuscripts
 
+[**A perimeter bound and a local Maxwell limit for four-dimensional Wilson loops**](papers/perimeter.pdf) · [TeX](papers/perimeter.tex) · [Lean](formal/RectangleForce.lean) · [Green kernel](tests/wilson_green.py)
+
+For compact matrix groups on periodic four-dimensional lattices we propose $1-W(l,t)\le C(l+t)/\beta$ for a rectangular Wilson loop. The shorter side must be no greater than the shortest period. The proof uses a local Gaussian comparison, then four enlargements using averages of displaced open lines. In a periodic infinite-volume limit the upper bound on the area coefficient is $C/\beta^2$. It does not exclude confinement.
+
+Sections 30–31 include direct SU(2) sampling diagnostics. Large loops showed start dependence even after a longer run. No pooled equilibrium inference or validation of the theorem is based on those data.
+
 [**The electric-flux exponent and sector ratios in a periodic Wilson box**](papers/electric.pdf) · [TeX](papers/electric.tex) · [Lean](formal/ElectricPath.lean) · [Action integrals](tests/electric_action.py) · [Center process](tests/electric_chain.py)
 
 For a fixed periodic spatial lattice and isotropic SU(N) Wilson transfer, the proposed result gives the limit of $-\beta^{-1/2}\log E_k$ for every nontrivial electric ground energy. It also bounds the error in $E_k/E_{(1,0,0)}$ relative to $\sum_i\sin^2(\pi k_i/N)/\sin^2(\pi/N)$ by an exponentially small quantity. On the corresponding time scale the winding holonomies have a finite-state random walk limit.
@@ -115,6 +121,27 @@ Pages 7–9 give free-field examples with exactly matching finite stress data an
 [**What finite energy-density data can say about a mass gap**](papers/finite-samples.pdf) · [TeX](papers/finite-samples.tex)
 
 With the additional tensor covariance and conservation hypotheses of this paper, finitely many normalized time differences yield a sharp upper endpoint through generalized Gaussian quadrature. Attainability of all smaller gaps holds across a class allowing different field content and conserved improvements. This direction of the result does not apply within a specified microscopic gauge theory. The numerical examples use the free fields of the first note.
+
+## Check the perimeter estimate and its sampling diagnostics
+
+Use Python 3.12, `python-flint==0.9.0` and `numpy==2.5.5` from the repository root.
+
+```sh
+python -I -B tests/wilson_green.py
+python -I -B tests/loop_force.py
+```
+
+The first program encloses infinite-lattice Green functions and nine rectangular current energies. The second checks cochain identities on integer arrays and tests local frame calculations on deterministic matrix inputs. [RectangleForce.lean](formal/RectangleForce.lean) covers ten algebraic declarations.
+
+Optional sampling requires an NVIDIA GPU and the CUDA packages below. Each command emits JSON on standard output. The two longer commands can take several minutes. The reported standard errors use separate chains within each initial state. Their dispersion does not include common initialization bias.
+
+```sh
+python -m pip install scipy==1.18.1 cupy-cuda12x==14.2.0 nvidia-cuda-runtime-cu12==12.9.79 nvidia-cuda-nvrtc-cu12==12.9.86
+python -I -B numerics/periodic_loops.py --check
+python -I -B numerics/periodic_loops.py --quick
+python -I -B numerics/periodic_loops.py --scan
+python -I -B numerics/periodic_loops.py --repeat
+```
 
 ## Check the electric exponent and the center process
 
@@ -458,6 +485,7 @@ lake exe cache get Mathlib/Data/Nat/Choose/Basic.lean Mathlib/Data/Nat/Factorial
 lake env lean ../yang-mills-spectral-tests/formal/NeutralCost.lean
 lake env lean ../yang-mills-spectral-tests/formal/SlowModes.lean
 lake env lean ../yang-mills-spectral-tests/formal/ElectricPath.lean
+lake env lean ../yang-mills-spectral-tests/formal/RectangleForce.lean
 ```
 
 The paths assume the default clone name. [`ShiftEstimate.lean`](formal/ShiftEstimate.lean) checks the finite complex-matrix estimate in the translation note. The files print the axioms of the main checked statements. No upstream Yang–Mills build is required for these local lemmas.
